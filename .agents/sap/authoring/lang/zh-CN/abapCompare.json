@@ -1,0 +1,235 @@
+{
+  "abapCompare": {
+    "reportTitle": "ABAP 多版本对比报告",
+    "subtitle": "基于只读源码快照的版本差异与文本启发式信号对比（不判定绝对安全性）",
+    "verdict": {
+      "priority": "以「{baseline}」为基线对比 {variants} 个版本：{red} 个版本需重点审查（新增高风险信号或权限检查被移除）",
+      "attention": "以「{baseline}」为基线对比 {variants} 个版本：{amber} 个版本需关注，未发现新增高风险信号或权限检查被移除",
+      "identical": "以「{baseline}」为基线对比 {variants} 个版本：全部源码完全一致，无差异",
+      "formatOnly": "以「{baseline}」为基线对比 {variants} 个版本：仅注释/格式变化，无有效代码差异与风险信号变化"
+    },
+    "summary": "以「{baseline}」为基线对比 {otherCount} 个版本，共对齐 {objects} 个对象（与基线公共 {common} 个、仅基线存在 {baselineOnly} 个、相对基线独有 {unique} 个）。结论分布：需重点审查 {red} 个、需关注 {amber} 个、无有效差异 {green} 个。公共对象变更行 +{added} / -{removed}，行级 hunk {hunks} 个；新增风险信号 高 {high} / 中 {medium} / 低 {low}，移除风险信号 高 {removedHigh} / 中 {removedMedium} / 低 {removedLow}。",
+    "kpis": {
+      "variants": "对比版本",
+      "variantsNote": "1 个基线 + {count} 个对比版本",
+      "objects": "对齐对象",
+      "objectsNote": "公共 {common} · 仅基线 {baselineOnly} · 变体独有 {unique}",
+      "highAdded": "新增高风险信号",
+      "highAddedNote": "新增中风险 {medium} · 新增低风险 {low}",
+      "flags": "需重点审查版本",
+      "flagsNote": "需关注 {amber} 个 · 无有效差异 {green} 个"
+    },
+    "conclusions": {
+      "baseline": "基线参照",
+      "identical": "完全一致",
+      "formatOnly": "仅注释/格式变化",
+      "attention": "需关注",
+      "priority": "需重点审查"
+    },
+    "severity": { "high": "高", "medium": "中", "low": "低" },
+    "kinds": { "program": "程序", "class": "类", "include": "包含", "function": "函数模块", "interface": "接口" },
+    "objectStates": {
+      "baseline": "基线",
+      "identical": "一致",
+      "formatOnly": "仅注释/格式",
+      "changed": "已修改",
+      "unique": "独有",
+      "removed": "缺失",
+      "absent": "—"
+    },
+    "signalStatus": {
+      "added": "新增",
+      "removed": "移除",
+      "decreased": "减少",
+      "shifted": "有增有减",
+      "retained": "仍存在"
+    },
+    "sections": {
+      "matrix": {
+        "title": "结论对比表",
+        "description": "以 variants[0] 为参照基线；变更行与 hunk 只统计公共对象相对基线的行级 diff，“独有/缺失”为相对基线的对象集合差异。",
+        "empty": "没有可对比的版本。"
+      },
+      "changes": {
+        "title": "变更摘要与截断 diff",
+        "description": "按对比版本列出原因、对象级变更与截断的 unified 风格行级 diff；完整统计见 JSON 产物。",
+        "empty": "没有对比版本。"
+      },
+      "signals": {
+        "title": "新增 / 移除信号",
+        "description": "新增 = 本版本比基线多出的信号次数（含独有对象），移除 = 比基线少的次数（含缺失对象），仍存在 = 两边共同保留的次数；均为去除注释后的文本启发式线索。",
+        "empty": "未发现风险信号变化。"
+      },
+      "objects": {
+        "title": "对象清单与对齐状态",
+        "description": "按 source.name（不区分大小写）对齐；“独有”指相对基线新增的对象，“缺失”指基线存在而本版本未见。",
+        "empty": "快照未包含对象。"
+      },
+      "rules": {
+        "title": "判定规则与口径",
+        "description": "tone 与结论只表示相对基线的差异和人工审查关注度，不是对哪个版本更安全、更正确的绝对结论。"
+      },
+      "catalog": {
+        "title": "本次信号规则集",
+        "description": "12 条文本启发式信号；严重度仅表示人工确认优先级，不等同于 SAP 系统级定级。",
+        "empty": "未加载规则。"
+      }
+    },
+    "columns": {
+      "variant": "版本",
+      "changedLines": "变更行",
+      "hunks": "hunk",
+      "objectChanges": "对象变化",
+      "signalCounts": "风险信号（高/中/低）",
+      "authorityCheck": "AUTHORITY-CHECK",
+      "conclusion": "结论",
+      "object": "对象",
+      "kind": "类型",
+      "ruleId": "编号",
+      "signal": "信号",
+      "severity": "严重度",
+      "description": "说明",
+      "recommendation": "人工确认建议"
+    },
+    "matrix": {
+      "signalSub": "较基线 +{added} / -{removed}",
+      "objectChanges": "独有 {unique} · 缺失 {missing}"
+    },
+    "authority": {
+      "present": "出现 {count} 处",
+      "none": "未出现",
+      "removed": "移除 {count} 个对象",
+      "added": "新增 {count} 个对象"
+    },
+    "changes": {
+      "body": "相对基线：有效代码改动 {changedObjects} 个公共对象（+{added} / -{removed} 行，{hunks} 个 hunk）；独有对象 {unique} 个、缺失对象 {missing} 个；新增风险信号 {addedSignals} 处（高 {high} / 中 {medium} / 低 {low}），移除风险信号 {removedSignals} 处。",
+      "identicalBody": "与基线源码完全一致，无差异。",
+      "formatOnlyBody": "与基线仅存在注释/空白/大小写等不改变有效代码的变化，未发现风险信号差异。",
+      "objectLine": "{object}: +{added} / -{removed} 行（{hunks} 个 hunk）",
+      "formatObjectLine": "{object}: 仅注释/格式变化",
+      "uniqueObjectLine": "{object}: 独有对象（基线中不存在）",
+      "missingObjectLine": "{object}: 缺失（基线中存在，本版本未见）",
+      "moreObjects": "…另有 {count} 个对象未列出",
+      "diffOld": "--- 基线 {object}",
+      "diffNew": "+++ 变体 {object}",
+      "truncated": "… 已截断：仅显示前 {shown} 行 diff（完整统计与已存 hunk 见 JSON 产物）。",
+      "hunkHeader": "@@ -{oldStart},{oldLines} +{newStart},{newLines} @@",
+      "addedLine": "+ {line}: {text}",
+      "removedLine": "- {line}: {text}",
+      "contextLine": "  {line}: {text}"
+    },
+    "signals": {
+      "authorityTitle": "AUTHORITY-CHECK 权限检查",
+      "authorityRemovedBody": "公共对象中基线存在的 AUTHORITY-CHECK 在本版本消失，属于权限检查被移除，需重点人工审查；不能据此直接认定越权。",
+      "authorityAddedBody": "本版本在基线未出现 AUTHORITY-CHECK 的公共对象中新增了权限检查；需确认授权对象与检查逻辑是否准确。",
+      "authorityRetainedBody": "AUTHORITY-CHECK 在基线与本版本中均存在（次数可能变化）；只表示文本出现，不代表授权范围正确。",
+      "objectLineCommon": "{object}: 基线 {baseline} 处 → 变体 {variant} 处（{delta}）",
+      "objectLineUnique": "{object}（独有对象）: 新增 {variant} 处",
+      "objectLineMissing": "{object}（仅基线存在）: 移除 {baseline} 处",
+      "authorityObjectLine": "{object}: 基线 {baseline} 处 → 变体 {variant} 处",
+      "evidenceBullet": "证据 {location}: {evidence}",
+      "moreObjects": "…另有 {count} 个对象未列出",
+      "moreEvidence": "…另有 {count} 条证据行未列出"
+    },
+    "meta": {
+      "variant": "版本",
+      "severity": "严重度",
+      "count": "基线 → 变体",
+      "addedSignals": "新增信号",
+      "removedSignals": "移除信号"
+    },
+    "rules": {
+      "selectStar": {
+        "title": "SELECT * 读取全部字段",
+        "message": "使用 SELECT * 读取全部字段，增加传输与内存开销，也可能在表结构变化后引入隐式影响。",
+        "recommendation": "只选择实际需要的字段，并复核索引与读取范围。"
+      },
+      "unboundedSelect": {
+        "title": "SELECT 未显示范围限制",
+        "message": "SELECT 语句（向后最多拼接 30 行）未同时出现 WHERE、SINGLE 或 UP TO n ROWS；若由调用层限制或为多行语句，请人工核实。",
+        "recommendation": "确认访问路径，按业务键限制读取并检查索引/执行计划。"
+      },
+      "dbInLoop": {
+        "title": "LOOP 内的数据库操作",
+        "message": "在 LOOP AT … ENDLOOP 嵌套内检测到 SELECT/INSERT/UPDATE/DELETE/MODIFY 关键字，可能造成 N+1 查询或性能热点。",
+        "recommendation": "评估批量读取、缓存或内表连接，并用运行时跟踪验证。"
+      },
+      "forAllEntriesNoGuard": {
+        "title": "FOR ALL ENTRIES 前未见非空保护",
+        "message": "FOR ALL ENTRIES 之前 6 行内未见 IS NOT INITIAL 检查；空驱动内表可能导致全表读取。",
+        "recommendation": "读取前确保驱动内表非空并去重，复核目标表排序键与索引。"
+      },
+      "forAllEntriesNoSubrc": {
+        "title": "FOR ALL ENTRIES 后未见 sy-subrc 检查",
+        "message": "FOR ALL ENTRIES 语句结束后 3 行内未见 sy-subrc 检查；读取失败可能被忽略。",
+        "recommendation": "在 SELECT 后显式检查 sy-subrc 并处理失败路径。"
+      },
+      "readTableNoSubrc": {
+        "title": "READ TABLE 后未见 sy-subrc 检查",
+        "message": "READ TABLE 当前行及后 3 行内未见 sy-subrc；未命中时直接使用工作区可能引发逻辑或运行时问题。",
+        "recommendation": "读取后显式处理 sy-subrc，确保失败路径不继续使用未定义值。"
+      },
+      "noAuthorityCheck": {
+        "title": "存在数据访问但未见 AUTHORITY-CHECK",
+        "message": "对象包含 SELECT/READ TABLE/CALL FUNCTION，而全文未见 AUTHORITY-CHECK；权限可能由调用方或业务角色统一控制，需人工确认，不能据此判定越权。",
+        "recommendation": "核实程序入口、调用链与业务角色，必要时补充明确的授权检查。"
+      },
+      "hardcodedClient": {
+        "title": "疑似硬编码客户端",
+        "message": "在 MANDT 或 sy-mandt 条件中出现字面量三位客户端，可能绕过客户端依赖或误读其他集团数据。",
+        "recommendation": "确认必要性；通常使用当前客户端或通过授权/配置控制，避免硬编码。"
+      },
+      "hardcodedCredential": {
+        "title": "疑似硬编码凭据",
+        "message": "源码中出现 PASSWORD/PWD/API_KEY/SECRET 相关变量被赋值为字符串字面量，可能泄露敏感信息。",
+        "recommendation": "立即人工核查，不要在报告中扩散真实值；轮换凭据并改用安全凭据存储。"
+      },
+      "hardcodedEndpoint": {
+        "title": "硬编码外部端点",
+        "message": "源码中出现 HTTP(S) URL 字面量，环境切换与安全审计可能受影响。",
+        "recommendation": "确认是否应放到配置/通信场景中，并核实地址是否属于示例或测试地址。"
+      },
+      "callFunctionNoException": {
+        "title": "CALL FUNCTION 未见异常处理",
+        "message": "CALL FUNCTION 语句未见 EXCEPTIONS，附近（前 4 行至语句结束后 4 行）也未见 TRY/CATCH；失败路径可能被忽略。",
+        "recommendation": "确认函数模块的异常契约，补充 EXCEPTIONS 或 TRY/CATCH 处理并核对 sy-subrc。"
+      },
+      "tablesDeclaration": {
+        "title": "TABLES 声明",
+        "message": "使用旧式 TABLES 声明进入隐式工作区，降低可读性并妨碍现代 ABAP 语法。",
+        "recommendation": "改用显式类型声明；非本次只读对比的自动修改项。"
+      }
+    },
+    "verdictRules": {
+      "baseline": "基线：variants[0] 为参照基线，其余版本逐一与它比较；对象按 source.name（不区分大小写）对齐。",
+      "diff": "行级对比：公共对象用最短编辑脚本（Myers，等价 LCS）生成 hunk 与增删行数；去除注释、空白并统一大小写后有效代码一致时记为“仅注释/格式变化”。",
+      "red": "red（需重点审查）：相对基线新增高严重度信号（含独有对象中的高严重度信号），或公共对象基线的 AUTHORITY-CHECK 消失（权限检查被移除）。",
+      "amber": "amber（需关注）：未触发 red，但存在有效代码改动、对象新增/缺失、中/低风险信号新增、权限检查新增、数据访问/调用语句增加、风险信号移除等其他差异。",
+      "green": "green（无有效差异）：与基线完全一致，或仅注释/空白/大小写等不改变有效代码的变化，且无对象增删与信号变化。",
+      "scope": "信号来自去除注释后的文本行/固定窗口匹配，不做语法树、数据流或运行时分析；快照中未提供的对象不视为一致，移除风险信号不触发 red 但仍需确认改动完整。"
+    },
+    "notices": {
+      "heuristic": "本报告只基于输入快照中的源码文本做确定性行级对比与文本启发式信号检测，不解析 ABAP 语法树/数据流，不执行 ATC/SLIN，也不做运行时测试；可能存在误报与漏报。",
+      "noAbsolute": "tone 与结论只表示相对基线的差异和人工审查关注度，不代表对哪个版本更安全、更正确或性能更好的绝对判断，也不能替代完整代码审查、运行时测试、ATC/SLIN、传输检查与业务验收。",
+      "scope": "只读输入快照并写本地报告与证据；未连接 SAP、未修改源码或激活对象、未更改任何输入文件。差异统计仅覆盖快照中显式提供的对象，未提供的对象不视为一致。",
+      "authority": "AUTHORITY-CHECK 的“存在”仅指对象全文出现该语句；真实授权范围可能由调用链、业务角色或外部入口控制。"
+    },
+    "reasons": {
+      "identical": "与基线源码完全一致，无差异。",
+      "highRiskAdded": "新增高风险信号 {count} 处，需重点人工确认。",
+      "authorityCheckRemoved": "公共对象中 AUTHORITY-CHECK 被移除：{objects}（需重点审查权限影响）。",
+      "mediumRiskAdded": "新增中风险信号 {count} 处。",
+      "lowRiskAdded": "新增低风险信号 {count} 处。",
+      "authorityCheckAdded": "新增 AUTHORITY-CHECK：{objects}（需确认授权对象与检查逻辑）。",
+      "dataAccessAdded": "公共对象的数据访问/调用语句增加：{objects}。",
+      "riskRemoved": "风险信号较基线减少 {count} 处（移除高风险 {high} / 中 {medium} / 低 {low}），仍需确认改动未引入其他影响。",
+      "codeChanged": "有效代码改动的公共对象 {count} 个（+{added} / -{removed} 行，{hunks} 个 hunk）。",
+      "formatOnly": "仅注释/格式变化的公共对象 {count} 个（不改变有效代码）。",
+      "uniqueObjects": "相对基线新增独有对象 {count} 个：{objects}。",
+      "objectsRemoved": "相对基线缺失对象 {count} 个：{objects}。"
+    },
+    "common": {
+      "moreNames": "…等共 {count} 个"
+    }
+  }
+}

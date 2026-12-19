@@ -1,0 +1,161 @@
+{
+  "roleMatrix": {
+    "reportTitle": "角色与授权矩阵只读设计评审",
+    "subtitle": "基于角色、用户分配与 SoD 规则快照的 T-code 矩阵与职责分离线索检查（不连接 SAP）",
+    "verdict": {
+      "red": "发现 {high} 项高严重度 SoD 冲突（共 {conflicts} 项冲突），请调整角色设计后重新评审",
+      "amberConflict": "存在 {conflicts} 项中/低严重度 SoD 冲突（数据警告 {warnings} 项），需人工确认角色设计",
+      "amberWarnings": "未命中当前 SoD 规则，但存在 {warnings} 项数据警告，输入尚不完整，不能判为通过",
+      "green": "未命中当前 SoD 规则且无数据警告（仅基于输入快照，不代表真实 SAP 权限已验证或无审计风险）"
+    },
+    "summary": "共评审 {roles} 个角色、{users} 个用户（已分配角色 {assignedUsers} 个）、{tcodeEntries} 条 T-code 授权（{distinctTcodes} 个不同 T-code）和 {rules} 条 SoD 规则；命中 {conflicts} 项 SoD 线索（高 {high} / 中 {medium} / 低 {low}；角色内 {roleLevel} / 用户级 {userLevel}），{warnings} 项数据警告。结论仅来自输入快照与确定性规则，不代表真实 SAP 权限核实、字段级权限审计或正式审计结论。",
+    "kpis": {
+      "roles": {
+        "label": "角色总数",
+        "note": "业务 {business} · 技术 {technical}"
+      },
+      "users": {
+        "label": "用户总数",
+        "note": "已分配角色 {assigned} · 未分配 {withoutRoles}"
+      },
+      "tcodes": {
+        "label": "不同 T-code",
+        "note": "矩阵条目 {entries}（F {f} / C {c} / D {d}）"
+      },
+      "sod": {
+        "label": "SoD 冲突",
+        "note": "高 {high} · 中 {medium} · 低 {low}"
+      },
+      "authObjects": {
+        "label": "授权对象线索",
+        "note": "涉及 {roles} 个角色 · 非 SAP 实际核实"
+      },
+      "warnings": {
+        "label": "数据警告",
+        "note": "不阻断生成，但影响结论"
+      }
+    },
+    "levels": {
+      "F": "F 完全",
+      "C": "C 更改",
+      "D": "D 显示"
+    },
+    "roleTypes": {
+      "business": "业务角色",
+      "technical": "技术角色"
+    },
+    "severity": {
+      "high": "高",
+      "medium": "中",
+      "low": "低"
+    },
+    "scope": {
+      "role": "角色内",
+      "user": "用户级"
+    },
+    "emptyValue": "—",
+    "unassignedRoles": "（未分配角色）",
+    "warningBadge": "警告",
+    "roleMarks": {
+      "empty": "空角色",
+      "unassigned": "未分配"
+    },
+    "sections": {
+      "sodFindings": {
+        "title": "SoD 冲突线索",
+        "description": "规则基于 T-code 集合：同一主体同时持有 A 侧任一 T-code 与 B 侧任一 T-code 即记一条冲突；角色内与用户级分别判定，用户级按其全部角色合并后去重。",
+        "empty": "未命中当前 SoD 规则；未命中不等于无风险，请确认规则集合与角色 T-code 是否完整。"
+      },
+      "matrix": {
+        "title": "角色 × T-code 权限矩阵",
+        "description": "每行表示一个角色对一个 T-code 的设计权限级别（F 完全 / C 更改 / D 显示）；同一角色内重复 T-code 已按最高级别归并。级别仅为快照设计标签，不等同于 SAP 实际授权。",
+        "empty": "没有可展示的 T-code 授权（角色 T-code 列表均为空）。"
+      },
+      "userAssignments": {
+        "title": "用户分配与合并权限",
+        "description": "仅展示用户 ID 与角色分配；合并 T-code 数为该用户全部角色 T-code 并集（级别取最高）。不包含姓名、邮箱等个人信息。",
+        "empty": "快照未包含用户分配记录。"
+      },
+      "authorizationObjects": {
+        "title": "授权对象线索",
+        "description": "列出快照声明的授权对象/字段/值线索；本技能不连接 SAP 校验这些对象或字段值是否真实存在。",
+        "empty": "快照未提供授权对象线索；本次仅做 T-code 级矩阵与 SoD 检查。"
+      },
+      "rules": {
+        "title": "SoD 规则与命中摘要",
+        "description": "列出快照内每条 SoD 规则的 A/B 两侧 T-code 与角色内、用户级命中数；规则由团队提供，不是 SAP 标准 SoD 规则库。",
+        "empty": "快照未提供 SoD 规则；未执行冲突匹配（已产生数据警告）。"
+      },
+      "roles": {
+        "title": "角色统计总览",
+        "description": "按快照顺序汇总角色类型、负责人、说明、T-code 数、分配用户数与授权对象数；标记列显示空角色或未分配角色。",
+        "empty": "没有角色记录。"
+      },
+      "warnings": {
+        "title": "数据校验与警告",
+        "description": "以下为通过结构校验后仍存在的数据完整性/质量警告；结构或引用错误会直接拒绝快照，不写任何产物。",
+        "empty": "无数据警告，输入结构完整。"
+      }
+    },
+    "columns": {
+      "severity": "级别",
+      "scope": "类型",
+      "subject": "主体",
+      "rule": "规则",
+      "matchedA": "命中 A 侧 T-code",
+      "matchedB": "命中 B 侧 T-code",
+      "detail": "说明",
+      "role": "角色",
+      "roleType": "类型",
+      "tcode": "T-code",
+      "level": "级别",
+      "note": "说明",
+      "userId": "用户 ID",
+      "assignedRoles": "角色分配",
+      "roleCount": "角色数",
+      "effectiveTcodeCount": "合并 T-code 数",
+      "userConflictCount": "用户级冲突",
+      "authId": "记录 ID",
+      "authRole": "角色",
+      "object": "对象",
+      "field": "字段",
+      "value": "值",
+      "ruleId": "规则",
+      "ruleSeverity": "严重级别",
+      "sideA": "A 侧 T-code",
+      "sideB": "B 侧 T-code",
+      "ruleRoleHits": "角色内命中",
+      "ruleUserHits": "用户级命中",
+      "ruleDescription": "说明",
+      "roleId": "角色 ID",
+      "roleName": "名称",
+      "roleTcodeCount": "T-code 数",
+      "roleUserCount": "分配用户数",
+      "roleAuthCount": "授权对象数",
+      "roleMarks": "标记",
+      "roleOwner": "负责人",
+      "roleDesc": "说明"
+    },
+    "sod": {
+      "detailRole": "角色自身同时包含 A 侧与 B 侧 T-code。",
+      "detailUser": "用户经角色 {roles} 合并后同时包含 A 侧与 B 侧 T-code。"
+    },
+    "warnings": {
+      "EMPTY_ROLE": "角色 {roleId} 未配置任何 T-code，无法形成权限矩阵条目。",
+      "DUPLICATE_TCODE": "角色 {roleId} 的 T-code {tcode} 重复出现 {count} 次，已按最高级别 {level} 归并。",
+      "DUPLICATE_USER_ROLE": "用户 {userId} 重复引用角色 {roleId}（共 {count} 次），已去重。",
+      "USER_WITHOUT_ROLES": "用户 {userId} 未分配任何角色，无法检查其用户级 SoD 冲突。",
+      "UNASSIGNED_ROLE": "角色 {roleId} 未被任何用户分配，用户级 SoD 检查不会覆盖该角色。",
+      "NO_USERS": "快照未包含任何用户分配记录，无法检查用户级 SoD 冲突。",
+      "NO_SOD_RULES": "快照未提供 SoD 规则，未执行规则冲突检查；不能据此认定权限设计无冲突。"
+    },
+    "notices": {
+      "readOnly": "本报告为只读设计评审：不连接 SAP、不读取或写入 PFCG/角色/用户主数据、不修改任何 SAP 对象；所有变更需由有权限的人员在目标系统按流程执行。",
+      "snapshotScope": "结论只覆盖快照声明的角色、用户分配、授权对象与 SoD 规则；未提供的权限、未列出的 SoD 规则、字段级权限与实际 SAP 授权均未核实。",
+      "heuristic": "SoD 判定是基于 T-code 集合的确定性线索匹配，不验证 SAP 实际权限、组织级别限制（如公司代码/工厂）、S_TCODE 对象或复合授权；未命中规则不代表无 SoD 风险，也不是正式审计结论。",
+      "levels": "F/C/D 是快照中的设计级别标签（F 完全、C 更改、D 显示），不是从 SAP 导出的实际权限级别；同一角色内重复 T-code 按 F > C > D 归并。",
+      "authObjects": "授权对象明细为可选输入；未提供时仅评估 T-code 级矩阵，不评估字段/值级权限。",
+      "notImplemented": "未实现：从 SAP 实时同步角色/用户/权限或读取 SU53，枚举或修改 PFCG 角色，执行授权变更、审批、用户管理或正式审计。"
+    }
+  }
+}

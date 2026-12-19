@@ -1,9 +1,9 @@
 {
   "name": "sap-agent-pack",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
-  "description": "SAP 项目工作能力包：.agents Skills + 单一主 Agent + 语义能力、知识包与快照；v0.4 增加模块知识咨询与带引用的知识简报",
+  "description": "SAP 项目工作能力包：.agents Skills + 单一主 Agent + 语义能力、知识包与快照；v0.5 完成 M1 只读闭环（补充 CBO/角色/ABAP 对比/实际看板/切换就绪）",
   "engines": {
     "node": ">=20"
   },

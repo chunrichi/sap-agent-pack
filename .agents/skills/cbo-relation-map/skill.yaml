@@ -1,0 +1,33 @@
+name: cbo-relation-map
+version: 0.5.0
+stage: explore
+summary: "基于客户业务对象关系快照生成中文只读 CBO 关系图报告：业务 hub、连通分组、孤立点、影响面与内联 SVG 关系图。"
+description: "只读 CBO 客户业务对象关系图；不连接 SAP、不修改对象、关系来源明确区分 stated/inferred。"
+capabilities:
+  required: []
+  optional: []
+hostRequirements:
+  - file-read
+  - file-write
+  - terminal
+dependsOn:
+  - sap-setup
+snapshotSchema: "客户对象关系快照（schemaVersion 1；meta.id/synthetic/capturedAt/source/system? + nodes[]≤60 + edges?[]≤120[{from,to,kind,provenance}]，见 SKILL.md）"
+produces:
+  - cbo-relation-map-report-html
+  - cbo-relation-map-report-json
+  - cbo-relation-map-report-markdown
+artifacts:
+  - "sap-artifacts/cbo/<id>/<id>-cbo-relation-map-zh-CN.html"
+commands:
+  - "node .agents/skills/cbo-relation-map/scripts/cbo-relation-map.mjs --snapshot <graph.json>"
+notIncluded:
+  - "连接 SAP 或实时读取客户对象目录/调用链/源码"
+  - "修改、激活、删除或重命名 SAP 对象"
+  - "把 inferred 边当作已确认系统事实或生产影响结论"
+  - "非 zh-CN 交付语言"
+references:
+  - "../../sap/agent/AGENT.md"
+  - "../../sap/protocol/routing.md"
+  - "../../sap/protocol/evidence.md"
+  - "../../sap/protocol/confirmations.md"

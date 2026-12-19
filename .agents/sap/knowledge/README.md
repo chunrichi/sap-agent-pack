@@ -1,10 +1,10 @@
 # 领域知识目录（按阶段增量）
 
-当前 v0.4 交付：环境/项目计划基础技能、周报与 Q-gate 检查（`weekly-status`）、基于内置中文模块知识包的咨询检索（`sap-consult`），以及 4 个 SAP 只读分析技能（`abap-review`、`ops-report`、`sap-transport-check`、`sap-diagnose`）。
+当前 v0.5 交付：环境与项目计划基础、周报与 Q-gate（`weekly-status`）、模块知识咨询（`sap-consult`）、CBO 盘点与关系图、角色授权矩阵、ABAP 对比、实际进度融合看板、切换就绪检查，以及 4 个 SAP 只读分析技能（`abap-review`、`ops-report`、`sap-transport-check`、`sap-diagnose`）。
 
 ## 已交付知识资产
 
-- `modules/index.yaml` 与 `modules/zh-CN/{MM,SD,FI,CO,WM,CROSS}.yaml`：v0.4.0 初始模块知识包（5 个模块各 6 条 + 4 条跨模块流程，共 34 条）。每条有稳定 ID、类别（概览/流程/主数据与表/配置/集成/陷阱）、标签、要点与注意事项；全部用户可见简报标签来自 `authoring/lang/zh-CN/consult.json`。
+- `modules/index.yaml` 与 `modules/zh-CN/{MM,SD,FI,CO,WM,CROSS}.yaml`：初始模块知识包（5 个模块各 6 条 + 4 条跨模块流程，共 34 条；随 v0.5.0 交付）。每条有稳定 ID、类别（概览/流程/主数据与表/配置/集成/陷阱）、标签、要点与注意事项；全部用户可见简报标签来自 `authoring/lang/zh-CN/consult.json`。
 - 知识包是人工整理的**通用参考基线**，不是 SAP 官方文档全文、客户配置快照或实时数据。事务代码、表名、配置路径、BAPI/增强名称与版本可用性须在目标 SAP 版本与项目中核实。
 - 当前仅覆盖 MM/SD/FI/CO/WM 与跨模块流程；PP、QM、PM、PS、EWM、TM、LE、HCM、BW、Ariba、TR、BC 等没有详细包，未命中/未覆盖时 `sap-consult` 返回空命中/提示，回答必须说明未覆盖。
 - 规则与中文规则文案位于 `toolkit/lib/` 与 `authoring/lang/zh-CN/`；知识文本在 `knowledge/modules/zh-CN/`。

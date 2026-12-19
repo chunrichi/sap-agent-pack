@@ -1,0 +1,33 @@
+name: cbo-inventory
+version: 0.5.0
+stage: explore
+summary: "基于客户业务对象包盘点快照生成中文只读 CBO 盘点报告：类型/包计数、复用排行、未引用/孤岛候选与重复/近似线索。"
+description: "只读 CBO 客户业务对象盘点；不连接 SAP、不修改对象、候选仅为推断提示。"
+capabilities:
+  required: []
+  optional: []
+hostRequirements:
+  - file-read
+  - file-write
+  - terminal
+dependsOn:
+  - sap-setup
+snapshotSchema: "客户对象包盘点快照（schemaVersion 1；meta.id/synthetic/capturedAt/source/system? + objects[] + references?[{from,to,kind?}]，见 SKILL.md）"
+produces:
+  - cbo-inventory-report-html
+  - cbo-inventory-report-json
+  - cbo-inventory-report-markdown
+artifacts:
+  - "sap-artifacts/cbo/<id>/<id>-cbo-inventory-zh-CN.html"
+commands:
+  - "node .agents/skills/cbo-inventory/scripts/cbo-inventory.mjs --snapshot <inventory.json>"
+notIncluded:
+  - "连接 SAP 或实时读取客户对象目录/包/源码"
+  - "修改、激活、删除或重命名 SAP 对象"
+  - "自动判定重复对象或自动去重/合并决策"
+  - "非 zh-CN 交付语言"
+references:
+  - "../../sap/agent/AGENT.md"
+  - "../../sap/protocol/routing.md"
+  - "../../sap/protocol/evidence.md"
+  - "../../sap/protocol/confirmations.md"

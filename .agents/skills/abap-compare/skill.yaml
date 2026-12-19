@@ -1,0 +1,33 @@
+name: abap-compare
+version: 0.5.0
+stage: realize
+summary: "基于 2–5 个 ABAP 实现版本的只读源码快照做对象对齐、行级 diff 与文本启发式信号对比。"
+description: "只读 ABAP 多版本对比；不连接 SAP、不改源码、不判定绝对安全性。"
+capabilities:
+  required: []
+  optional: []
+hostRequirements:
+  - file-read
+  - file-write
+  - terminal
+dependsOn:
+  - sap-setup
+snapshotSchema: "多版本源码对比快照（schemaVersion 1；meta{id,synthetic,capturedAt,source,...} + variants[2–5]{id,label,sources[{name,kind,source}]}，总源码 ≤500KB，见 SKILL.md）"
+produces:
+  - abap-compare-report-html
+  - abap-compare-report-json
+  - abap-compare-report-markdown
+artifacts:
+  - "sap-artifacts/abap/compare/<id>/<id>-abap-compare-zh-CN.html"
+commands:
+  - "node .agents/skills/abap-compare/scripts/abap-compare.mjs --snapshot <compare.json>"
+notIncluded:
+  - "连接或修改 SAP、激活或修复源码"
+  - "完整代码审查、语法树/数据流分析、运行时测试、ATC/SLIN"
+  - "判定哪个版本更安全/更正确的绝对结论"
+  - "非 zh-CN 交付语言"
+references:
+  - "../../sap/agent/AGENT.md"
+  - "../../sap/protocol/routing.md"
+  - "../../sap/protocol/evidence.md"
+  - "../../sap/protocol/confirmations.md"

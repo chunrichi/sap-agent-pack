@@ -1,0 +1,34 @@
+name: cutover-readiness
+version: 0.5.0
+stage: run
+summary: "只读校验切换计划与演练快照，按确定性规则生成中文切换就绪检查报告。"
+description: "只读切换就绪检查；消费人工整理的切换计划、演练、回滚与 Go/No-Go 审批快照，不连接 SAP、不执行切换、不批准 Go/No-Go。"
+capabilities:
+  required: []
+  optional: []
+hostRequirements:
+  - file-read
+  - file-write
+  - terminal
+dependsOn:
+  - sap-setup
+snapshotSchema: "切换计划与演练人工快照（schemaVersion 1；meta.asOf/plannedCutoverStart/plannedGoLive + tasks/rehearsals/rollback/goNoGo，见 SKILL.md）"
+produces:
+  - cutover-readiness-report-html
+  - cutover-readiness-report-json
+  - cutover-readiness-report-markdown
+artifacts:
+  - "sap-artifacts/cutover/<id>/<id>-cutover-readiness-zh-CN.html"
+commands:
+  - "node .agents/skills/cutover-readiness/scripts/cutover-readiness.mjs --snapshot <cutover.json> [--id <id>]"
+notIncluded:
+  - "连接 SAP 或读取实时任务/演练/审批/回滚状态"
+  - "执行切换、回滚演练、审批流程或生成 runbook"
+  - "批准 Go/No-Go、正式签核或替代人工决策"
+  - "修改项目配置、基线模型或输入快照"
+  - "非 zh-CN 交付语言"
+references:
+  - "../../sap/agent/AGENT.md"
+  - "../../sap/protocol/routing.md"
+  - "../../sap/protocol/evidence.md"
+  - "../../sap/protocol/confirmations.md"

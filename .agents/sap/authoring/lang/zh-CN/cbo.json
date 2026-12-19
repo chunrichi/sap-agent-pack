@@ -1,0 +1,294 @@
+{
+  "cbo": {
+    "types": {
+      "table": "数据库表",
+      "structure": "结构",
+      "view": "视图",
+      "data-element": "数据元素",
+      "domain": "域",
+      "table-type": "表类型",
+      "search-help": "搜索帮助",
+      "program": "程序",
+      "class": "类",
+      "interface": "接口",
+      "function-module": "函数模块",
+      "cds-view": "CDS 视图",
+      "behavior-definition": "行为定义",
+      "service-definition": "服务定义",
+      "message-class": "消息类"
+    },
+    "provenance": {
+      "stated": "快照声明",
+      "inferred": "规则推断"
+    },
+    "edgeGroups": {
+      "typing": "DDIC typing",
+      "ddic": "DDIC 引用",
+      "view": "视图基表",
+      "data-access": "程序数据访问",
+      "call": "调用/实现",
+      "other": "其他使用关系"
+    },
+    "graphModes": {
+      "full": "完整图",
+      "top-hubs": "Top hub 子图"
+    },
+    "inventory": {
+      "title": "CBO 客户业务对象盘点报告",
+      "subtitle": "基于客户对象包盘点快照的确定性计数、复用排行与候选线索 · 只读离线报告",
+      "verdict": "已盘点 {objects} 个对象 · {references} 条引用 · {types} 种类型",
+      "summary": "快照包含 {objects} 个对象、{references} 条引用关系，覆盖 {types} 种类型与 {packages} 个包。入度最高的是 {top}（被引用 {topInDegree} 次）；未引用候选 {unused} 个、孤岛候选 {isolated} 个、重复/近似线索 {clues} 条。计数是快照观察值，候选与线索均为待人工核实的推断提示，不代表 SAP 实时系统现状。",
+      "kpis": {
+        "objects": "对象总数",
+        "objectsNote": "{types} 种类型 · {packages} 个包",
+        "references": "引用关系",
+        "referencesNote": "快照 references 中的规范化边数",
+        "reusable": "可复用对象",
+        "reusableNote": "可复用类型中入度大于 0 的有 {reused} 个",
+        "unused": "未引用候选",
+        "unusedNote": "可复用类型中入度为 0（推断提示）",
+        "isolated": "孤岛候选",
+        "isolatedNote": "入度与出度均为 0（推断提示）",
+        "clues": "重复/近似线索",
+        "cluesNote": "重复描述 {duplicateGroups} 组 · 近似名称 {nearPairs} 对"
+      },
+      "sections": {
+        "types": {
+          "title": "按对象类型分布",
+          "description": "统计快照中每个 type 的对象数量；类型使用规范化小写值。",
+          "empty": "快照中没有对象。"
+        },
+        "packages": {
+          "title": "按包分布",
+          "description": "统计对象所属 package 的数量，用于识别对象集中区域。",
+          "empty": "快照中没有包信息。"
+        },
+        "reuse": {
+          "title": "复用频率与入度排行",
+          "description": "按被引用入度降序展示前 {limit} 个对象（同入度按名称升序）；完整排行见 JSON 报告。",
+          "empty": "快照中没有对象。"
+        },
+        "topReusable": {
+          "title": "Top 可复用对象",
+          "description": "仅统计表、结构、视图、数据元素、域、表类型、搜索帮助、函数模块、类、接口、CDS 视图与消息类等可复用类型，按入度降序取前 {limit} 个；程序等入口/消费型对象不计入。",
+          "empty": "没有入度大于 0 的可复用对象。"
+        },
+        "unused": {
+          "title": "未引用候选",
+          "description": "可复用类型中入度为 0 的对象：可能未被快照内对象引用，也可能由快照外对象、动态调用或未采集关系使用；仅作人工核实线索。",
+          "empty": "没有未引用候选。"
+        },
+        "isolated": {
+          "title": "孤岛候选",
+          "description": "入度与出度均为 0 的对象：在快照引用关系中完全没有连线，既未引用其他对象，也未被其他对象引用；仅作人工核实线索。",
+          "empty": "没有孤岛候选。"
+        },
+        "clues": {
+          "title": "重复或近似名称/描述线索",
+          "description": "对描述做空白与大小写归一后的完全重复分组，对名称做编辑距离或包含关系比较；这些只是描述或命名可能重复的线索，不判断对象是否真的重复。",
+          "empty": "未发现明显的重复描述或近似名称线索。"
+        },
+        "boundary": {
+          "title": "口径、推断与边界",
+          "description": "说明计数口径、推断属性和本报告的只读边界。"
+        }
+      },
+      "columns": {
+        "type": "类型",
+        "objects": "对象数",
+        "package": "包",
+        "rank": "排名",
+        "object": "对象",
+        "inDegree": "入度（被引用）",
+        "outDegree": "出度（引用）",
+        "description": "描述"
+      },
+      "badges": {
+        "inDegree": "入度 {count}"
+      },
+      "clues": {
+        "duplicateBadge": "重复描述",
+        "duplicateTitle": "{count} 个对象使用相同描述",
+        "nearBadge": "近似名称",
+        "nearTitle": "{a} ↔ {b}",
+        "nearBody": "关系：{relation} · 编辑距离 {distance} · 相似度 {similarity}%",
+        "objectBullet": "{name} · {type} · {package}"
+      },
+      "clueReasons": {
+        "edit-distance": "编辑距离接近",
+        "name-contains": "名称包含"
+      },
+      "boundary": {
+        "observed": "观察值：对象、类型、包、描述与引用关系均来自输入快照；类型/包计数、入度/出度由快照确定性计算，不代表 SAP 实时系统现状。",
+        "inferred": "推断提示：可复用排行、未引用候选、孤岛候选与重复/近似线索属于基于快照的规则推断，需要结合调用入口、动态引用、未采集对象与业务用途人工核实，不能据此直接判定对象应删除或合并。",
+        "limits": "范围限制：只读取显式 --snapshot 的 JSON 快照，不连接 SAP、不读取实时对象目录、不修改或激活任何对象、不执行去重/重命名；快照未提供的对象与关系不会被推断补全。"
+      },
+      "notices": {
+        "snapshotOnly": "本报告只基于输入快照与确定性规则生成；未连接 SAP、未读取实时系统对象目录，也未写入或激活任何 SAP 对象。",
+        "candidatesInferred": "未引用/孤岛候选与重复/近似线索仅为待核实的推断提示，不是删除、合并或重命名的结论。",
+        "limits": "对象计数与入度/出度只反映快照中记录的对象和引用关系；快照未覆盖的动态调用、跨系统引用或已删除关系不会被推断补全。"
+      }
+    },
+    "relation": {
+      "title": "CBO 客户业务对象关系图报告",
+      "subtitle": "基于客户对象关系快照的确定性 hub、连通分组、影响面提示与内联 SVG 关系图 · 只读离线报告",
+      "verdict": "已解析 {nodes} 个节点 · {edges} 条边 · {hubs} 个业务 hub",
+      "summary": "快照包含 {nodes} 个节点、{edges} 条边（快照声明 {stated} / 规则推断 {inferred}），形成 {components} 个连通分组（其中多节点分组 {groups} 个）、孤立点 {isolated} 个。业务 hub 按排除 typing 后的关系度排序，共 {hubs} 个；DDIC typing 关系统计单列，覆盖 {typingHubs} 个 typing hub。所有计数来自快照；hub、连通性与影响面均为确定性推断提示。",
+      "kpis": {
+        "nodes": "节点总数",
+        "nodesNote": "{types} 种类型",
+        "edges": "边总数",
+        "edgesNote": "声明 {stated} · 推断 {inferred}",
+        "businessHubs": "业务 hub",
+        "businessHubsNote": "排除 typing 后按业务度取前 {limit} 个",
+        "components": "连通分组",
+        "componentsNote": "其中多节点分组 {groups} 个",
+        "isolated": "孤立点",
+        "isolatedNote": "没有任何入边或出边",
+        "inferred": "规则推断边",
+        "inferredNote": "在报告表格与 SVG 中均以标签/虚线标明"
+      },
+      "kinds": {
+        "typing": "DDIC 类型引用",
+        "check-table": "检查表",
+        "value-table": "值表",
+        "search-help": "搜索帮助",
+        "view-base": "视图基表",
+        "program-read": "程序读取",
+        "program-write": "程序写入",
+        "program-call": "程序调用",
+        "function-call": "函数模块调用",
+        "class-use": "类使用",
+        "interface-impl": "接口实现",
+        "uses": "一般使用",
+        "includes": "包含",
+        "enhancement": "增强",
+        "message": "消息关联",
+        "table-foreign-key": "表外键"
+      },
+      "impactLevels": {
+        "high": "影响面大",
+        "medium": "影响面中",
+        "low": "影响面小"
+      },
+      "sections": {
+        "nodeTypes": {
+          "title": "节点类型分布",
+          "description": "统计每个 type 的节点数量；节点在关系图中按类型着色，颜色对应图例。",
+          "empty": "快照中没有节点。"
+        },
+        "edgeKinds": {
+          "title": "边类型分布",
+          "description": "按 kind 统计边数量并标注所属关系分组；typing 为 DDIC typing，不计入业务 hub 的业务度。",
+          "empty": "快照中没有边。"
+        },
+        "provenance": {
+          "title": "关系来源（stated / inferred）",
+          "description": "stated 表示快照明确声明的直接关系，inferred 表示快照提供方标注为规则推断的关系；推断关系在报告与关系图中均明确区分。",
+          "empty": "快照中没有边。"
+        },
+        "hubs": {
+          "title": "业务关系 hub（排除 typing）",
+          "description": "按非 typing 边的度数（businessDegree）降序取前 {limit} 个节点，同分按总度数降序、名称升序；纯 typing 节点单列在 typing hub 表中。",
+          "empty": "没有非 typing 业务关系，无法计算业务 hub。"
+        },
+        "typingHubs": {
+          "title": "DDIC typing hub（单列）",
+          "description": "按 typing 边度数降序取前 {limit} 个节点，同分按总度数降序、名称升序；typing 关系不参与业务 hub 排名。",
+          "empty": "没有 DDIC typing 关系。"
+        },
+        "impact": {
+          "title": "影响面提示（推断）",
+          "description": "对业务 hub 沿非 typing 边做有向可达性计算：直接/间接被依赖数用于评估变更影响面，直接/间接依赖数用于评估变更敏感面；计数只来自快照关系，不是生产影响结论。",
+          "empty": "没有可给出影响面提示的业务 hub。"
+        },
+        "components": {
+          "title": "连通分组",
+          "description": "将边视为无向后计算的连通分组（含单节点分组）；按分组大小降序、首个节点名称升序编号。",
+          "empty": "快照中没有连通分组。"
+        },
+        "isolated": {
+          "title": "孤立点",
+          "description": "没有任何入边或出边的节点；可能尚未建立关系，也可能是快照采集缺漏，需人工核实。",
+          "empty": "没有孤立点。"
+        },
+        "edges": {
+          "title": "全部关系边",
+          "description": "列出快照中的全部边（from 为使用/依赖方，to 为被使用/被依赖方）；即使关系图只绘制 hub 子图，本表仍列出完整边集合。",
+          "empty": "快照中没有边。"
+        },
+        "adjacency": {
+          "title": "可读邻接列表",
+          "description": "按节点列出边（出边按目标、入边按来源排序）；与关系图配合阅读，包含快照中的全部边。",
+          "empty": "快照中没有带边的节点。"
+        },
+        "boundary": {
+          "title": "口径、推断与边界",
+          "description": "说明关系方向、hub/影响面口径与本报告的只读边界。"
+        }
+      },
+      "columns": {
+        "rank": "排名",
+        "node": "节点",
+        "type": "类型",
+        "package": "包",
+        "description": "描述",
+        "count": "数量",
+        "kind": "关系类型",
+        "group": "分组",
+        "provenance": "来源",
+        "from": "起点（使用方）",
+        "to": "终点（被使用方）",
+        "businessDegree": "业务度",
+        "businessIn": "业务入度",
+        "businessOut": "业务出度",
+        "typingDegree": "typing 度",
+        "totalDegree": "总度数",
+        "component": "分组编号",
+        "size": "节点数",
+        "nodes": "成员节点",
+        "edgeCount": "边数",
+        "businessEdgeCount": "业务边数"
+      },
+      "impact": {
+        "title": "{name}",
+        "body": "业务度 {businessDegree}（typing 度 {typingDegree}）· 直接/间接被依赖 {directDependents}/{transitiveDependents} · 直接/间接依赖 {directDependencies}/{transitiveDependencies}"
+      },
+      "adjacency": {
+        "outLine": "→ {to} · {kind}（{kindLabel}，{provenance}）",
+        "inLine": "← {from} · {kind}（{kindLabel}，{provenance}）"
+      },
+      "boundary": {
+        "direction": "关系方向：每条边 from 为使用/依赖方，to 为被使用/被依赖方；引用方向来自快照声明或提供方标注，不做反向推断。",
+        "hub": "hub 口径：businessDegree 为非 typing 边数（入+出）；业务 hub 按 businessDegree 降序、总度数降序、名称升序取前 10 个。kind=typing 的边不计入业务度，单独按 typingDegree 列出 typing hub（前 5 个）。",
+        "impact": "影响面口径：直接被依赖数为非 typing 入邻居数，间接被依赖数为沿非 typing 边反向可达的其他节点数；依赖数同理沿正向计算。计数用于人工评估变更影响与耦合，不构成生产影响结论。",
+        "display": "关系图布局：HTML 中以内联 SVG 绘制（无外部资源或脚本）；节点不超过 30 个时绘制全部节点，超过 30 个时仅绘制按业务度/总度数选出的前 30 个 hub 子图。无论是否绘制子图，边表和邻接表均列出全部边。",
+        "limits": "范围限制：只读取显式 --snapshot 的 JSON 快照，不连接 SAP、不读取实时对象目录、不修改或激活任何对象；快照未提供的节点与关系不会被推断补全，孤立点与 hub 需结合业务上下文核实。"
+      },
+      "notices": {
+        "snapshotOnly": "本报告只基于输入快照与确定性规则生成；未连接 SAP、未读取实时系统对象目录，也未写入或激活任何 SAP 对象。",
+        "provenance": "provenance=stated 的边来自快照明确声明；provenance=inferred 的边由快照提供方标注为规则推断。推断边不是系统事实，使用前需结合源码、调用链与目标系统核实。",
+        "impactInferred": "hub、连通分组、影响面提示与孤立点均是快照关系上的确定性计算或推断提示，不代表生产影响结论，也不替代人工架构评审。",
+        "display": "HTML 关系图在节点超过 30 个时仅绘制 Top hub 子图；报告表格与 JSON 始终保留全部节点和全部边，请以表格/JSON 为准核对未绘制部分。"
+      },
+      "mdGraph": {
+        "title": "关系图说明",
+        "body": "内联 SVG 关系图在 HTML 报告中提供（显示 {shownNodes}/{totalNodes} 个节点、{shownEdges}/{totalEdges} 条边；模式：{mode}）。本 Markdown 版本列出全部边与邻接表；完整可视化请打开 HTML 报告。"
+      }
+    },
+    "graph": {
+      "title": "内联 SVG 关系图",
+      "description": "节点按类型着色，圆内数字为节点编号（与下方节点编号图例对应）；箭头由使用/依赖方指向被使用/被依赖方。实线为快照声明（stated），虚线为规则推断（inferred）；颜色代表关系分组。图形为纯内联 SVG，无外部资源或脚本。",
+      "ariaLabel": "CBO 业务对象关系图，包含 {nodes} 个可见节点、{edges} 条可见边",
+      "svgTitle": "CBO 业务对象关系图",
+      "svgDesc": "节点按类型着色并按确定性环形布局排列；边带箭头，虚线表示推断关系。",
+      "typeLegend": "节点类型",
+      "nodeLegend": "节点编号",
+      "edgeLegend": "关系分组与来源",
+      "statedLine": "实线：快照声明（stated）",
+      "inferredLine": "虚线：规则推断（inferred）",
+      "caption": "显示快照中的全部 {nodes} 个节点与 {edges} 条边；完整边表见“全部关系边”章节。",
+      "captionTruncated": "节点数超过 {limit}，图中仅绘制按业务度与总度数选取的前 {shownNodes} / {totalNodes} 个 hub 子图（含 {shownEdges} / {totalEdges} 条边）；完整节点与全部边仍列于报告表格和 JSON。"
+    }
+  }
+}

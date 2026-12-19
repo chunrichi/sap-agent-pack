@@ -1,0 +1,252 @@
+{
+  "cutoverReadiness": {
+    "reportTitle": "切换就绪与演练只读检查",
+    "subtitle": "评估日 {asOf} · 计划切换开始 {start} · 计划上线 {goLive} · 就绪检查，不是 Go/No-Go 批准",
+    "summary": "截至 {asOf}（计划切换开始 {start}，计划上线 {goLive}）：任务完成 {tasksDone}/{tasksTotal}，演练通过 {rehearsalsPassed}/{rehearsalsTotal}，回滚{rollbackState}，审批批准 {approvalsApproved}/{approvalsTotal}；阻断 {red} 项、关注 {amber} 项。ready={ready}，tone={tone}。本结论仅为就绪检查，不构成 Go/No-Go 批准。",
+    "notProvided": "未提供",
+    "none": "—",
+    "approvalWho": "{role}（{name}）",
+    "readyValue": {
+      "true": "ready=true · 就绪",
+      "false": "ready=false · 未就绪"
+    },
+    "verdict": {
+      "red": "未就绪：{red} 项阻断、{amber} 项关注",
+      "amber": "未就绪：无阻断，{amber} 项关注",
+      "green": "就绪检查通过（不构成 Go/No-Go 批准）"
+    },
+    "levels": {
+      "red": "阻断",
+      "amber": "关注"
+    },
+    "boolean": {
+      "true": "是",
+      "false": "否"
+    },
+    "criticality": {
+      "critical": "关键",
+      "high": "高",
+      "medium": "中",
+      "low": "低"
+    },
+    "taskStatus": {
+      "done": "已完成",
+      "in_progress": "进行中",
+      "planned": "计划中",
+      "blocked": "受阻"
+    },
+    "rehearsalStatus": {
+      "passed": "通过",
+      "failed": "未通过",
+      "planned": "计划中",
+      "notRun": "未执行"
+    },
+    "approvalStatus": {
+      "approved": "已批准",
+      "pending": "待批准",
+      "rejected": "已拒绝"
+    },
+    "rollbackStates": {
+      "notProvided": "未提供",
+      "readyTested": "已就绪且已演练",
+      "planNotReady": "计划未就绪",
+      "notTested": "未演练",
+      "planNotReadyNotTested": "计划未就绪且未演练"
+    },
+    "kpis": {
+      "ready": "就绪判定（ready）",
+      "readyNote": "仅表示确定性规则是否全部通过，不构成 Go/No-Go 批准",
+      "tasks": "任务完成",
+      "tasksNote": "已完成 / 全部任务；缺证据 {missingEvidence} 项、受阻 {blocked} 项、逾期 {overdue} 项",
+      "tasksMissingNote": "未提供任务数据，不视为全部任务完成",
+      "blockers": "红色阻断项",
+      "blockersNote": "命中红色规则的发现条数；0 项阻断且无关注项才可能 ready=true",
+      "rehearsals": "演练通过",
+      "rehearsalsNote": "通过 / 全部演练；failed {failed} 项、planned {planned} 项、notRun {notRun} 项",
+      "rehearsalsMissingNote": "未提供演练数据，不视为演练通过",
+      "rollback": "回滚准备",
+      "rollbackNote": "planReady={planReady} · tested={tested} · 最近演练 {lastTestedAt}",
+      "rollbackMissingNote": "未提供回滚计划，不视为计划就绪或已演练",
+      "approvals": "审批批准",
+      "approvalsNote": "已批准 / 全部审批；pending {pending} 项、rejected {rejected} 项",
+      "approvalsMissingNote": "未提供审批数据，不视为审批通过"
+    },
+    "sections": {
+      "findings": {
+        "title": "阻断与关注清单",
+        "description": "按规则码列出红色阻断与关注项；证据来自输入快照。未提供的数据不会被当作通过，需由项目团队逐项核实处理。",
+        "empty": "未触发阻断或关注规则；仍需人工完成正式 Go/No-Go 决策。"
+      },
+      "tasks": {
+        "title": "任务检查表",
+        "description": "逐项列出切换任务、负责人、重要度、状态、计划窗口、依赖与证据；done 任务需有非空 evidence，blocked 需有 note，逾期按 end < asOf 且非 done 判定。",
+        "empty": "未提供任务数据；不能视为全部任务完成。"
+      },
+      "rehearsals": {
+        "title": "演练检查表",
+        "description": "演练状态只来自快照；criticality 省略按 high（保守）处理，passed/failed 的 date 不能晚于 asOf。",
+        "empty": "未提供演练数据；不能视为演练通过。"
+      },
+      "approvals": {
+        "title": "Go/No-Go 审批表",
+        "description": "Go/No-Go 审批记录来自快照；审批项 criticality 省略按 high 保守处理。本表只展示证据，不代表正式审批。",
+        "empty": "未提供 Go/No-Go 审批数据；不能视为审批通过。"
+      },
+      "rollback": {
+        "title": "回滚计划与演练",
+        "description": "回滚计划与演练信息来自快照；planReady 与 tested 均为 true 才可能就绪，lastTestedAt 不能晚于 asOf。",
+        "empty": "未提供回滚计划数据；不能视为回滚计划就绪或已演练。"
+      },
+      "dataGaps": {
+        "title": "数据缺口声明",
+        "description": "说明快照中未提供或无法验证的数据；缺口保持未提供，不按通过、完成或 0 处理。"
+      }
+    },
+    "columns": {
+      "task": "任务",
+      "owner": "负责人",
+      "criticality": "重要度",
+      "status": "状态",
+      "window": "计划（开始 → 结束）",
+      "dependsOn": "依赖",
+      "evidence": "证据",
+      "checks": "检查结果（规则码）",
+      "note": "备注",
+      "rehearsal": "演练",
+      "date": "日期",
+      "issues": "问题",
+      "approvalRole": "审批角色",
+      "approvalName": "姓名",
+      "approvalNote": "说明",
+      "rollbackPlanReady": "计划就绪（planReady）",
+      "rollbackTested": "已演练（tested）",
+      "rollbackOwner": "负责人",
+      "rollbackLastTestedAt": "最近演练日期（lastTestedAt）",
+      "rollbackNote": "说明"
+    },
+    "meta": {
+      "ruleCode": "规则码",
+      "level": "级别",
+      "count": "发现条数"
+    },
+    "labels": {
+      "missingEvidence": "缺少证据"
+    },
+    "notices": {
+      "readOnly": "本报告只读消费切换计划与演练快照，不连接 SAP、不执行切换或回滚、不修改任何系统、项目配置或快照文件。",
+      "notApproval": "就绪结论只表示确定性规则是否全部通过，不是 Go/No-Go 决策或上线批准；最终决策由人或正式治理流程负责。",
+      "snapshotScope": "任务、演练、回滚与审批数据全部来自项目团队/人工整理的输入快照，不代表实时系统状态；未提供或未验证的数据不按通过处理。",
+      "rules": "规则码与保守默认值（如演练/审批 criticality 省略按 high）见 SKILL.md；synthetic=true 的报告会显示合成样例提示。"
+    },
+    "gaps": {
+      "snapshot": "快照 {id}：评估日 {asOf}；来源 {source}；采集时间 {capturedAt}；计划切换开始 {start}，计划上线 {goLive}。",
+      "tasksCoverage": "任务：已提供 {count} 项，其中已完成 {done} 项；未完成项按规则计入阻断或关注。",
+      "tasksMissing": "任务：未提供（tasks 缺失或为空）；不视为全部任务完成。",
+      "rehearsalsCoverage": "演练：已提供 {count} 项，其中 passed {passed} 项；未提供日期 {missingDate} 项。",
+      "rehearsalsMissing": "演练：未提供（rehearsals 缺失或为空）；不视为演练通过。",
+      "rollbackCoverage": "回滚：已提供（planReady={planReady}，tested={tested}，lastTestedAt={lastTestedAt}）。",
+      "rollbackMissing": "回滚：未提供 rollback 对象；不视为计划就绪或已演练。",
+      "approvalsCoverage": "Go/No-Go 审批：已提供 {count} 项，其中 approved {approved} 项。",
+      "approvalsMissing": "Go/No-Go 审批：未提供（goNoGo.approvals 缺失或为空）；不视为审批通过。",
+      "nonDoneTasksWithoutEnd": "日期缺口：{count} 项未完成任务的 end 未提供，无法判定逾期；仍按未完成参与就绪判断。",
+      "doneTasksWithoutEvidence": "证据缺口：{count} 项已完成任务未提供 evidence（已计入 TASK_DONE_NO_EVIDENCE）。",
+      "rehearsalsWithoutDate": "日期缺口：{count} 项演练未提供 date，无法核对演练时间。",
+      "rollbackTestedWithoutDate": "日期缺口：rollback.tested=true 但未提供 lastTestedAt。",
+      "boundary": "以上缺口仅表示输入快照未提供或未验证，不能推断为正常或通过；本报告不连接 SAP、不执行切换或回滚演练，不构成 Go/No-Go 批准。"
+    },
+    "rules": {
+      "TASKS_NOT_PROVIDED": {
+        "title": "未提供任务数据",
+        "detail": "快照没有提供任何切换任务。全部任务是否完成无法确认，按红色阻断处理；请在任务清单中提供任务、负责人、重要度、状态、日期、依赖与证据。"
+      },
+      "TASK_BLOCKED": {
+        "title": "任务受阻",
+        "detail": "状态为 blocked 的任务不可能视为完成。关键/高重要任务受阻为红色阻断，中低重要任务受阻为关注；需解除阻塞并补充 note 与 evidence。"
+      },
+      "TASK_OVERDUE": {
+        "title": "任务逾期未完成",
+        "detail": "截至 asOf，end 已早于评估日且状态不是 done。关键/高重要任务逾期为红色阻断，中低重要任务逾期为关注；请核实实际进度并更新快照或处理延期。"
+      },
+      "TASK_NOT_DONE": {
+        "title": "任务尚未完成",
+        "detail": "状态为 planned 或 in_progress 的任务尚未完成。关键/高重要任务未完成即阻断就绪，中低重要任务未完成为关注；全部任务 done 且具备证据才可能就绪。"
+      },
+      "TASK_DONE_NO_EVIDENCE": {
+        "title": "已完成任务缺少证据",
+        "detail": "status=done 但 evidence 未提供，不能把已完成当成已验证。关键/高重要任务缺证据为红色阻断，中低重要任务缺证据为关注；请补充可核对的交付物、记录或测试证据引用。"
+      },
+      "DEPENDENCY_INCOMPLETE": {
+        "title": "依赖任务未完成",
+        "detail": "任务的 dependsOn 引用了尚未完成的依赖。依赖方为关键/高重要任务时为红色阻断，中低重要任务时为关注；请先完成前置任务，或修正存在矛盾的完成状态与依赖。"
+      },
+      "REHEARSALS_NOT_PROVIDED": {
+        "title": "未提供演练数据",
+        "detail": "快照没有提供任何切换演练。无法确认演练是否通过，按红色阻断处理；请至少提供一次切换演练及其状态、日期、重要度与问题记录。"
+      },
+      "REHEARSAL_FAILED": {
+        "title": "演练未通过",
+        "detail": "failed 的演练说明切换步骤或回滚路径尚不可靠。关键/高重要演练未通过为红色阻断，中低重要演练未通过为关注；请分析问题并重新演练后更新快照。"
+      },
+      "REHEARSAL_PLANNED": {
+        "title": "演练尚未执行（planned）",
+        "detail": "planned 演练不等于通过。该演练按关注处理并阻止 ready=true；请执行并记录结果。"
+      },
+      "REHEARSAL_NOT_RUN": {
+        "title": "演练未执行（notRun）",
+        "detail": "notRun 演练未执行，不能视为通过。该演练按关注处理并阻止 ready=true；请安排并执行演练或说明范围调整。"
+      },
+      "ROLLBACK_NOT_PROVIDED": {
+        "title": "未提供回滚计划",
+        "detail": "快照未提供 rollback 对象，无法确认回滚计划是否就绪、是否演练，按红色阻断处理。"
+      },
+      "ROLLBACK_PLAN_NOT_READY": {
+        "title": "回滚计划未就绪",
+        "detail": "rollback.planReady=false。回滚计划尚未就绪是红色阻断；请完成回滚计划及其依赖确认后再更新快照。"
+      },
+      "ROLLBACK_NOT_TESTED": {
+        "title": "回滚尚未演练",
+        "detail": "rollback.tested=false。回滚路径尚未经过演练是红色阻断；请执行回滚演练并记录 lastTestedAt 与结果。"
+      },
+      "APPROVALS_NOT_PROVIDED": {
+        "title": "未提供 Go/No-Go 审批数据",
+        "detail": "快照未提供任何审批记录。无法确认审批是否批准，按红色阻断处理；请提供审批角色、状态，并可选提供姓名、重要度与说明。"
+      },
+      "APPROVAL_REJECTED": {
+        "title": "Go/No-Go 审批被拒绝",
+        "detail": "存在 rejected 的审批，无论重要度均为红色阻断；请记录拒绝原因并完成正式复核，不能将就绪检查当作批准。"
+      },
+      "APPROVAL_PENDING_CRITICAL": {
+        "title": "关键审批仍待批准",
+        "detail": "关键/高重要审批为 pending（未提供 criticality 时按 high 保守处理），属于红色阻断；请取得正式批准或更新审批记录。"
+      },
+      "APPROVAL_PENDING_NONCRITICAL": {
+        "title": "非关键审批仍待批准",
+        "detail": "中低重要审批为 pending，按关注处理并阻止 ready=true；如需按关键审批处理，请将 criticality 标为 critical 或 high。"
+      },
+      "GONOGO_OPEN_ISSUES": {
+        "title": "Go/No-Go 仍有未决问题",
+        "detail": "goNoGo.openIssues 非空，说明仍有未决问题，按关注处理并阻止 ready=true；请在正式 Go/No-Go 决策前关闭并更新快照（没有未决问题时可省略该字段）。"
+      }
+    },
+    "evidence": {
+      "taskBlocked": "{id}「{title}」（{criticality}，负责人 {owner}）：状态 blocked；说明：{note}",
+      "taskOverdue": "{id}「{title}」（{criticality}，负责人 {owner}）：计划结束 {end}，当前状态 {status}，截至 {asOf} 逾期 {days} 天。",
+      "taskNotDone": "{id}「{title}」（{criticality}，负责人 {owner}）：当前状态 {status}，尚未完成。",
+      "taskDoneNoEvidence": "{id}「{title}」（{criticality}，负责人 {owner}）：status=done 但 evidence 未提供。",
+      "dependencyIncomplete": "{id}「{title}」（{criticality}）依赖 {depId}「{depTitle}」，其状态为 {depStatus}，尚未完成。",
+      "tasksNotProvided": "快照未提供任务数据（tasks 缺失或为空）；不视为全部任务完成。",
+      "rehearsalFailed": "{id}「{name}」（{criticality}，日期 {date}）：failed；问题：{issues}",
+      "rehearsalPlanned": "{id}「{name}」（{criticality}，日期 {date}）：planned，尚未演练。",
+      "rehearsalNotRun": "{id}「{name}」（{criticality}，日期 {date}）：notRun，尚未演练。",
+      "rehearsalsNotProvided": "快照未提供演练数据（rehearsals 缺失或为空）；不视为演练通过。",
+      "rollbackNotProvided": "快照未提供 rollback 对象；不视为回滚计划就绪或已演练。",
+      "rollbackPlanNotReady": "回滚计划 planReady=false；负责人：{owner}；说明：{note}",
+      "rollbackNotTested": "回滚演练 tested=false；最近演练日期：{lastTestedAt}；说明：{note}",
+      "approvalsNotProvided": "快照未提供审批数据（goNoGo.approvals 缺失或为空）；不视为审批通过。",
+      "approvalRejected": "{who}（{criticality}）：rejected；说明：{note}",
+      "approvalPendingCritical": "{who}（{criticality}）：pending，关键审批尚未批准；说明：{note}",
+      "approvalPendingNoncritical": "{who}（{criticality}）：pending，非关键审批尚未批准；说明：{note}",
+      "openIssues": "goNoGo.openIssues 未决问题：{text}"
+    }
+  }
+}

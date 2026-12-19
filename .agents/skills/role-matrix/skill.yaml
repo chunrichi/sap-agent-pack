@@ -1,0 +1,33 @@
+name: role-matrix
+version: 0.5.0
+stage: realize
+summary: "基于角色与用户分配设计快照生成 T-code 权限矩阵并做 SoD 线索只读检查。"
+description: "只读角色与授权矩阵及 SoD 线索检查；不连接 SAP、不写 PFCG、不读取 SU53。"
+capabilities:
+  required: []
+  optional: []
+hostRequirements:
+  - file-read
+  - file-write
+  - terminal
+dependsOn:
+  - sap-setup
+snapshotSchema: "只读角色与授权设计快照（schemaVersion 1：meta + roles + users/assignments + authorizationObjects? + sodRules?，见 SKILL.md）"
+produces:
+  - role-matrix-report-html
+  - role-matrix-report-json
+  - role-matrix-report-markdown
+artifacts:
+  - "sap-artifacts/roles/<id>/<id>-role-matrix-zh-CN.html"
+commands:
+  - "node .agents/skills/role-matrix/scripts/role-matrix.mjs --snapshot <roles.json> [--id <id>]"
+notIncluded:
+  - "连接 SAP、实时同步角色/用户/权限或读取 SU53"
+  - "创建、修改或分配 PFCG 角色，执行授权变更或审批"
+  - "字段级/组织级别真实授权核实与正式审计结论"
+  - "非 zh-CN 交付语言"
+references:
+  - "../../sap/agent/AGENT.md"
+  - "../../sap/protocol/routing.md"
+  - "../../sap/protocol/evidence.md"
+  - "../../sap/protocol/confirmations.md"

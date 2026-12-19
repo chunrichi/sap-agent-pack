@@ -1,0 +1,272 @@
+{
+  "projectActuals": {
+    "reportTitle": "项目基线 / 实际进度融合看板",
+    "kicker": "基线 / 实际融合看板",
+    "subtitle": "{project}（{code}） · 评估日 {asOf} · 快照 {snapshot} · 周期 {period}",
+    "periodJoin": "至",
+    "notProvided": "未提供",
+    "notReported": "未上报",
+    "unitPp": "个百分点",
+    "reportedThisPeriod": "本期已上报",
+    "notUpdatedBaseline": "本期未更新，沿用基线",
+    "kpiUpdated": "本期已更新",
+    "kpiBaseline": "沿用基线值（本期未更新）",
+    "kpiManualNote": "人工填报值，非 SAP 自动计算",
+    "kpiBaselineNote": "本期未上报更新，显示模型基线值",
+    "baselineFingerprint": "基线模型 SHA-256",
+    "taskName": "{id} · {label}",
+    "milestoneName": "{id} · {label}",
+    "verdict": {
+      "red": "红色关注：存在未通过里程碑，需优先处理（红色 {red} 项、关注 {amber} 项）",
+      "amber": "关注：存在延迟、风险或未上报事项（{amber} 项）",
+      "green": "已上报进度与基线基本一致，未触发关注规则",
+      "noReports": "本期无任务上报，无法评估实际进度（未上报不等于 0% 或健康）"
+    },
+    "summary": "本期已上报 {reported}/{total} 个叶子任务，实际上报平均完成度 {actual}；截至 {asOf} 的基线计划进度 {planned}，进度偏差 {gap}；进度{schedule}。里程碑延期 {msDelayed} 个、未通过 {msFailed} 个；触发红色原因 {red} 项、关注原因 {amber} 项。未上报任务保持未上报，不计入实际平均完成度，也不按 0% 处理；本报告不改写基线模型、看板或快照。",
+    "meta": {
+      "project": "项目",
+      "snapshotId": "快照标识",
+      "source": "数据来源",
+      "capturedAt": "采集时间",
+      "system": "系统信息",
+      "asOf": "评估日"
+    },
+    "kpis": {
+      "planned": "基线计划进度",
+      "plannedNote": "截至评估日，按全部叶子任务的计划起止日期线性折算",
+      "actual": "实际上报平均完成度",
+      "actualNote": "仅统计已上报 {reported}/{total} 个叶子任务；未上报不按 0% 计",
+      "notReportedValue": "未上报",
+      "gap": "进度偏差",
+      "gapNote": "实际 − 基线计划（百分点）；正值为领先",
+      "schedule": "进度延迟 / 提前",
+      "scheduleNote": "按基线时间进度曲线折算的估算天数，仅作进度参考",
+      "coverage": "任务上报覆盖",
+      "coverageNote": "已上报叶子任务 / 全部叶子任务",
+      "attention": "需关注任务",
+      "attentionNote": "逾期、到期未报、预测延期、受阻/有风险或明显落后"
+    },
+    "bars": {
+      "planned": "基线计划",
+      "actual": "实际上报",
+      "actualUnreported": "未上报",
+      "legendPlan": "基线计划进度",
+      "legendActual": "实际上报平均完成度",
+      "overallRow": "全项目",
+      "overallSub": "已上报 {reported}/{total} 个叶子任务",
+      "workstreamSub": "已上报 {reported}/{total} 个叶子任务",
+      "phaseSub": "计划 {from} 至 {to} · 已上报 {reported}/{total} 个叶子任务"
+    },
+    "scopeBadge": {
+      "green": "基本符合计划",
+      "amber": "关注",
+      "red": "明显落后",
+      "gray": "未上报"
+    },
+    "gapText": {
+      "ahead": "领先基线 {gap} 个百分点",
+      "behind": "落后基线 {gap} 个百分点",
+      "same": "与基线时间进度一致",
+      "notReported": "本期未上报，无法比较"
+    },
+    "taskStatus": {
+      "planned": "未开始",
+      "in_progress": "进行中",
+      "done": "已完成",
+      "blocked": "受阻",
+      "at_risk": "有风险",
+      "notReported": "未上报"
+    },
+    "taskFlags": {
+      "unreportedPastDue": "计划已到期但本期未上报",
+      "overdue": "逾期 {days} 天",
+      "slipping": "预测延期 {days} 天",
+      "blocked": "受阻",
+      "atRisk": "有风险",
+      "behindPlan": "低于时间进度 {gap} 个百分点"
+    },
+    "milestoneStatus": {
+      "planned": "计划中",
+      "passed": "已通过",
+      "conditional": "有条件通过",
+      "failed": "未通过"
+    },
+    "milestoneKinds": {
+      "qgate": "质量门（Q-gate）",
+      "signoff": "签核",
+      "golive": "上线",
+      "cutover": "切换 / Go-No-Go",
+      "other": "其他"
+    },
+    "dates": {
+      "actual": "实际 {date}",
+      "forecast": "预测 {date}"
+    },
+    "deviation": {
+      "actualLate": "实际延后 {days} 天",
+      "actualAhead": "实际提前 {days} 天",
+      "forecastLate": "预测延后 {days} 天",
+      "forecastAhead": "预测提前 {days} 天",
+      "onTime": "按期"
+    },
+    "milestoneFlags": {
+      "overdue": "已逾期 {days} 天"
+    },
+    "distribution": {
+      "done": "本期上报已完成，完成度 100%",
+      "in_progress": "本期上报进行中",
+      "blocked": "本期上报受阻，需说明阻塞原因",
+      "at_risk": "本期上报有风险",
+      "planned": "本期上报未开始，完成度 0%",
+      "notReported": "本期未上报（未验证，不计入平均完成度，也不按 0% 计）"
+    },
+    "schedule": {
+      "delay": "落后 {days} 天",
+      "ahead": "领先 {days} 天",
+      "onTrack": "与基线一致",
+      "notReported": "未上报"
+    },
+    "sections": {
+      "overall": {
+        "title": "总体进度对比（基线 vs 实际）",
+        "description": "截至评估日 {asOf}：基线计划进度按全部叶子任务的计划起止日期线性折算；实际为已上报叶子任务完成度的平均值，未上报任务不计入、不按 0% 处理。"
+      },
+      "reasons": {
+        "title": "本期关注原因",
+        "description": "依据输入快照与确定性规则列出红色/关注原因；仅覆盖已上报范围与计划日期规则。",
+        "empty": "本期未触发红色/关注规则（仅限已上报范围，不代表项目全部健康）。"
+      },
+      "workstreams": {
+        "title": "按工作流：基线计划 vs 实际上报",
+        "description": "按工作流汇总叶子任务：基线计划进度为时间进度平均，实际为已上报任务完成度平均；未上报不计 0%。仅列出含叶子任务的工作流。",
+        "empty": "模型中没有含叶子任务的工作流。"
+      },
+      "phases": {
+        "title": "按阶段：基线计划 vs 实际上报",
+        "description": "按 WBS 顶层阶段汇总其叶子任务；口径同上，仅列出含叶子任务的阶段。",
+        "empty": "模型中没有含叶子任务的阶段。"
+      },
+      "milestones": {
+        "title": "里程碑：基准日期 vs 实际 / 预测日期",
+        "description": "基准日期来自项目基线模型；实际/预测日期与状态来自本期快照，未更新则沿用基线并标注。偏差 = 实际（或预测）日期 − 基准日期，正值为延后。",
+        "empty": "模型中没有里程碑。"
+      },
+      "distribution": {
+        "title": "任务状态分布",
+        "description": "仅统计输入快照明确上报的叶子任务状态；“未上报”单列，不能当作 0% 或已完成。",
+        "empty": "模型中没有叶子任务。"
+      },
+      "attention": {
+        "title": "需关注任务",
+        "description": "列出已上报逾期、预测延期、受阻/有风险、明显落后于时间进度（低 15 个百分点及以上）的计划已到期未上报任务；未上报任务不按 0% 或完成处理。",
+        "empty": "未发现需关注的叶子任务（仅基于已上报范围与计划日期规则）。"
+      },
+      "kpis": {
+        "title": "手动 KPI：基线 vs 本期更新",
+        "description": "KPI 为人工填报值，不是 SAP 自动计算；本期未上报更新的 KPI 显示基线值并标注“沿用基线值（本期未更新）”。",
+        "empty": "模型没有手动 KPI。"
+      },
+      "methodology": {
+        "title": "计算口径与数据边界",
+        "description": "说明本看板使用的公式、覆盖范围与限制，避免把未上报当作 0% 或健康。"
+      }
+    },
+    "columns": {
+      "scope": "范围",
+      "basis": "上报 / 叶子",
+      "planned": "基线计划",
+      "actual": "实际上报平均",
+      "gap": "进度偏差",
+      "judgement": "判断",
+      "milestone": "里程碑",
+      "milestoneKind": "类型",
+      "baseDate": "基准日期",
+      "dateOrForecast": "实际 / 预测日期",
+      "milestoneStatus": "里程碑状态",
+      "deviation": "偏差",
+      "note": "提示",
+      "status": "状态",
+      "count": "数量",
+      "share": "占比",
+      "scopeNote": "统计口径",
+      "task": "任务",
+      "owner": "负责人",
+      "workstream": "工作流",
+      "plannedEnd": "计划完成",
+      "reportedStatus": "上报状态",
+      "progress": "实际完成度",
+      "forecastEnd": "预测完成",
+      "flags": "偏差 / 说明",
+      "kpi": "KPI",
+      "target": "目标",
+      "baselineValue": "基线值",
+      "currentValue": "本期更新",
+      "dataStatus": "数据情况",
+      "kpiNote": "说明"
+    },
+    "coverage": {
+      "snapshot": "输入实际快照 {id}；来源：{source}；采集时间：{capturedAt}；评估日 {asOf}；周期：{period}。",
+      "plannedFormula": "基线计划进度：对每个叶子任务按“截至评估日已过计划工期 ÷ 计划总工期”线性折算（开始日 0%、完成日 100%、四舍五入到整数），再对范围内全部叶子任务取平均；阶段/工作流取各自叶子任务平均。",
+      "actualFormula": "实际上报平均完成度：仅对本期快照明确上报的叶子任务完成度取平均（四舍五入到整数）；done 记 100、planned 记 0，其余按快照 progress；未上报任务不参与计算，不按 0% 处理。",
+      "gapFormula": "进度偏差（百分点）= 实际上报平均完成度 − 基线计划进度；偏差 ≥ −5 为绿色、−15 至 −5 为关注（amber）、低于 −15 为明显落后（red）；未上报为灰色。",
+      "scheduleFormula": "进度延迟/提前天数：按总体实际完成度在基线时间进度曲线上找到对应日期，与评估日比较后取整；落后记为延迟天数，领先记为提前天数。该值为线性折算的进度参考，不是关键路径或合同工期分析。",
+      "milestoneFormula": "里程碑偏差 = 实际通过日期（若无则预测日期）− 基准日期；正值为延后、负值为提前；未通过且当前日期（预测优先、否则基准）早于评估日记为逾期；快照未更新的里程碑沿用基线状态与日期。",
+      "coverageNote": "任务覆盖：已上报 {reported}/{total} 个叶子任务；未上报任务保持未上报，不计入平均完成度。KPI 覆盖：本期更新 {kpiReported}/{kpiTotal} 个，其余沿用基线值。",
+      "boundary": "本看板仅基于项目基线模型与人工/宿主整理的实际快照；不连接 SAP、不修改基线模型/看板/快照、不自动更正数据或责任归属；偏差与关注项需项目团队人工确认。"
+    },
+    "notices": {
+      "unreported": "未上报的任务保持“未上报”，不按 0%、完成或健康处理；结果仅代表输入快照覆盖范围。",
+      "milestone": "里程碑未更新沿用基线状态与日期；预测/实际日期与 KPI 均为人工快照填报值，不代表 SAP 实时数据。",
+      "schedule": "延迟/提前天数为按基线计划时间进度折算的估算，不是关键路径/CPM 分析或正式工期结论。",
+      "readOnly": "本看板不修改项目基线模型、基线看板或输入快照，不写 SAP；所有偏差与关注原因需人工确认后处理。"
+    },
+    "reasons": {
+      "red": "红色关注",
+      "amber": "关注",
+      "MILESTONE_FAILED": {
+        "title": "里程碑未通过（{count} 个）",
+        "detail": "本期快照标记为 failed：{items}。请核实原因与整改计划。"
+      },
+      "MILESTONE_DELAYED": {
+        "title": "里程碑预测或实际延期（{count} 个）",
+        "detail": "{items}。"
+      },
+      "MILESTONE_OVERDUE": {
+        "title": "里程碑已逾期且未通过（{count} 个）",
+        "detail": "按预测日期（若无则基准日期）早于评估日且未通过：{items}。"
+      },
+      "TASK_BLOCKED": {
+        "title": "任务受阻（{count} 个）",
+        "detail": "{items}。"
+      },
+      "TASK_AT_RISK": {
+        "title": "任务有风险（{count} 个）",
+        "detail": "{items}。"
+      },
+      "TASK_OVERDUE": {
+        "title": "已上报任务逾期（{count} 个）",
+        "detail": "已上报未完成且预测/计划完成日早于评估日：{items}。"
+      },
+      "TASK_UNREPORTED_PAST_DUE": {
+        "title": "计划已到期但本期未上报（{count} 个）",
+        "detail": "{items}。"
+      },
+      "TASK_FORECAST_DELAYED": {
+        "title": "任务预测完成晚于计划（{count} 个）",
+        "detail": "{items}。"
+      },
+      "TASK_PROGRESS_BEHIND": {
+        "title": "任务实际完成度明显落后时间进度（{count} 个）",
+        "detail": "已上报完成度低于时间进度 15 个百分点及以上：{items}。"
+      },
+      "SCHEDULE_BEHIND": {
+        "title": "总体实际进度落后基线计划",
+        "detail": "截至评估日基线计划进度 {planned}%，实际上报平均完成度 {actual}%，进度偏差 {gap} 个百分点；按基线时间进度曲线折算约落后 {days} 天。"
+      },
+      "NO_TASK_UPDATES": {
+        "title": "本期未提供任务实际进度",
+        "detail": "快照未包含任何任务完成度，无法评估实际进度；未上报不等于 0% 或健康。"
+      }
+    }
+  }
+}

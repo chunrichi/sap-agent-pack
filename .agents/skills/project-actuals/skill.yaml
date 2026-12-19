@@ -1,0 +1,36 @@
+name: project-actuals
+version: 0.5.0
+stage: run
+summary: "基于项目基线模型与本期实际快照生成中文基线/实际进度融合看板。"
+description: "只读消费基线模型与实际快照；不改基线模型/看板/快照、不连接 SAP、不自动更正数据。"
+capabilities:
+  required: []
+  optional: []
+hostRequirements:
+  - file-read
+  - file-write
+  - terminal
+dependsOn:
+  - sap-setup
+  - project-dashboard
+snapshotSchema: "项目实际进度人工快照（schemaVersion 1；meta.id/synthetic/asOf/period + tasks/milestones/kpis，见 SKILL.md）"
+produces:
+  - project-actuals-board-html
+  - project-actuals-board-json
+  - project-actuals-board-markdown
+artifacts:
+  - "sap-artifacts/projects/<CODE>/actuals/<id>/<CODE>-actuals-<id>-zh-CN.html"
+commands:
+  - "node .agents/skills/project-actuals/scripts/project-actuals.mjs --project <CODE> --snapshot <actuals.json> [--id <id>] [--root <dir>]"
+notIncluded:
+  - "连接 SAP 或自动读取实际进度/事务数据"
+  - "修改基线模型、基线看板或输入快照"
+  - "Q-gate 验收证据检查、风险/待决事项管理"
+  - "关键路径/资源平衡、成本预测或正式工期结论"
+  - "页面编辑、导入导出、历史趋势对比"
+  - "非 zh-CN 交付语言"
+references:
+  - "../../sap/agent/AGENT.md"
+  - "../../sap/protocol/routing.md"
+  - "../../sap/protocol/evidence.md"
+  - "../../sap/protocol/confirmations.md"
