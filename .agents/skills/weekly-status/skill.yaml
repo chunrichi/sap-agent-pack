@@ -1,0 +1,35 @@
+name: weekly-status
+version: 0.3.0
+stage: run
+summary: "基于项目模型与执行快照生成中文项目周报并做 Q-gate 只读证据检查。"
+description: "只读周报与 Q-gate 检查；不改基线模型或看板、不连接 SAP。"
+capabilities:
+  required: []
+  optional: []
+hostRequirements:
+  - file-read
+  - file-write
+  - terminal
+dependsOn:
+  - project-dashboard
+  - sap-setup
+snapshotSchema: "项目执行人工快照（meta.asOf/period + tasks/milestones/risks/decisions/kpis/gates，见 SKILL.md）"
+produces:
+  - weekly-status-report-html
+  - weekly-status-report-json
+  - weekly-status-report-markdown
+artifacts:
+  - "sap-artifacts/projects/<CODE>/weekly/<meta.id>/<CODE>-weekly-<meta.id>-zh-CN.html"
+commands:
+  - "node .agents/skills/weekly-status/scripts/weekly-status.mjs --project <CODE> --snapshot <execution.json>"
+notIncluded:
+  - "从 SAP 自动读取实际进度/文档/审批状态"
+  - "修改基线模型或看板、页面编辑"
+  - "切换就绪/演练/runbook"
+  - "正式审批或签核"
+  - "非 zh-CN 交付语言"
+references:
+  - "../../sap/agent/AGENT.md"
+  - "../../sap/protocol/routing.md"
+  - "../../sap/protocol/evidence.md"
+  - "../../sap/protocol/confirmations.md"

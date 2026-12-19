@@ -1,0 +1,248 @@
+{
+  "weeklyStatus": {
+    "reportTitle": "项目执行周报与 Q-gate 检查",
+    "subtitle": "{project}（{code}） · 报告周期 {from} 至 {to} · 评估日 {asOf}",
+    "verdict": {
+      "red": "本期红色关注：{red} 类、关注 {amber} 类，需优先处理",
+      "amber": "本期关注：{amber} 类事项需跟进",
+      "green": "本期未触发关注规则（仅限已上报范围）"
+    },
+    "summary": "本期上报任务 {reported}/{total} 个，已上报任务平均完成度 {avg}；Q-gate 已通过 {gatesPassed}/{gatesTotal}；触发红色原因 {red} 项、关注原因 {amber} 项。未上报任务/检查项保持未验证，不按完成或通过处理；本报告不修改基线模型或看板。",
+    "none": "无",
+    "notProvided": "未提供",
+    "notUpdated": "未更新",
+    "reported": "本期已上报",
+    "updatedThisPeriod": "本期已更新",
+    "notOverdue": "未逾期",
+    "overdueBadge": "逾期 {days} 天",
+    "kpiUpdated": "本期已更新",
+    "kpiBaseline": "沿用基线值（本期未更新）",
+    "kpiManualNote": "人工填报值，非 SAP 自动计算",
+    "gateCounts": "通过 {passed}/{total}",
+    "defaultMissingNote": "本期快照未提供该项证据",
+    "kpis": {
+      "coverage": "任务上报覆盖",
+      "coverageNote": "已上报叶子任务 / 全部叶子任务；未上报不按完成计",
+      "reportedProgress": "已上报平均完成度",
+      "reportedProgressNote": "仅统计本期已上报任务，不代表全项目实际进度",
+      "attentionTasks": "需关注任务",
+      "attentionTasksNote": "逾期、到期未更新、受阻、有风险或预测延期",
+      "gates": "Q-gate 通过",
+      "gatesNote": "未通过 {failed} 个 · 证据不完整 {incomplete} 个",
+      "highRisks": "开放高风险",
+      "highRisksNote": "模型基线与本期更新合并后的开放 H 影响风险",
+      "overdueDecisions": "逾期待决事项",
+      "overdueDecisionsNote": "截至评估日仍未决定且期限已过"
+    },
+    "sections": {
+      "reasons": {
+        "title": "本期关注原因",
+        "description": "以评估日 {asOf} 为基准，按确定性规则列出红色/关注原因；仅覆盖输入快照与模型中的信息。",
+        "empty": "本期未触发关注规则；仍仅代表已上报范围，不代表项目实际全部健康。"
+      },
+      "tasks": {
+        "title": "需关注的任务",
+        "description": "列出逾期、计划到期未更新、受阻/有风险或预测延迟的叶子任务；未上报任务不按 0% 或完成处理。",
+        "empty": "未发现逾期、到期未更新、受阻、有风险或预测延期的任务。"
+      },
+      "distribution": {
+        "title": "任务状态分布",
+        "description": "仅统计输入快照明确上报的叶子任务；“未上报”单列，不能当作 0% 或已完成。",
+        "empty": "模型中没有叶子任务。"
+      },
+      "milestones": {
+        "title": "里程碑与 Q-gate 结论",
+        "description": "里程碑状态来自本期更新（未更新则沿用基线 planned）；Q-gate 结论只基于快照中提供的验收标准检查。",
+        "empty": "模型中没有带验收标准的里程碑。"
+      },
+      "gateChecks": {
+        "title": "Q-gate 验收标准检查明细",
+        "description": "逐项列出模型验收标准与快照证据；passed 必须有非空 evidence，failed 必须有证据或说明，缺失项视为未核实。",
+        "empty": "没有可检查的验收标准。"
+      },
+      "risks": {
+        "title": "开放风险",
+        "description": "模型基线风险与本期更新合并后的开放项；逾期按评估日与当前期限比较。",
+        "empty": "当前没有开放风险。"
+      },
+      "decisions": {
+        "title": "未决事项",
+        "description": "模型基线待决事项与本期更新合并后的开放项；已决定事项不再列出。",
+        "empty": "当前没有未决事项。"
+      },
+      "kpis": {
+        "title": "手动 KPI",
+        "description": "KPI 是人工填报值，不是从 SAP 自动计算；本期未更新的显示基线值并明确标注。",
+        "empty": "模型没有手动 KPI。"
+      },
+      "coverage": {
+        "title": "数据覆盖与边界",
+        "description": "说明本报告实际使用的快照、任务与检查覆盖，避免把未上报当成正常。"
+      }
+    },
+    "columns": {
+      "task": "任务",
+      "owner": "负责人",
+      "plannedEnd": "计划完成",
+      "reportedStatus": "上报状态",
+      "progress": "完成度",
+      "forecastEnd": "预测完成",
+      "note": "偏差 / 说明",
+      "status": "状态",
+      "count": "数量",
+      "scopeNote": "统计口径",
+      "milestone": "里程碑",
+      "milestoneKind": "类型",
+      "baseDate": "基准日期",
+      "dateOrForecast": "预测 / 实际",
+      "milestoneStatus": "里程碑状态",
+      "gateVerdict": "Q-gate 结论",
+      "deviation": "偏差 / 提示",
+      "criterion": "验收标准",
+      "checkResult": "检查结果",
+      "evidence": "证据引用",
+      "id": "编号",
+      "risk": "风险描述",
+      "impact": "影响",
+      "due": "期限",
+      "overdue": "逾期",
+      "updateNote": "本期备注",
+      "decision": "待决事项",
+      "kpi": "指标",
+      "target": "目标",
+      "current": "本期值",
+      "dataStatus": "数据情况"
+    },
+    "taskStatus": {
+      "planned": "未开始",
+      "in_progress": "进行中",
+      "done": "已完成",
+      "blocked": "受阻",
+      "at_risk": "有风险",
+      "notReported": "未上报"
+    },
+    "taskFlags": {
+      "unreportedPastDue": "计划已到期但本期未上报",
+      "overdue": "逾期 {days} 天",
+      "slipping": "预测延期 {days} 天",
+      "blocked": "受阻",
+      "atRisk": "有风险"
+    },
+    "milestoneStatus": {
+      "planned": "计划中",
+      "passed": "已通过",
+      "conditional": "有条件通过",
+      "failed": "未通过"
+    },
+    "gates": {
+      "passed": "已通过",
+      "failed": "未通过",
+      "incomplete": "证据不完整"
+    },
+    "checkStatus": {
+      "passed": "通过",
+      "failed": "未通过",
+      "notVerified": "未核实",
+      "notApplicable": "不适用"
+    },
+    "milestoneKinds": {
+      "qgate": "质量门（Q-gate）",
+      "signoff": "签核",
+      "golive": "上线",
+      "cutover": "切换 / Go-No-Go",
+      "other": "其他"
+    },
+    "impact": {
+      "H": "高",
+      "M": "中",
+      "L": "低"
+    },
+    "dates": {
+      "actual": "实际 {date}",
+      "forecast": "预测 {date}"
+    },
+    "dev": {
+      "overdue": "逾期 {days} 天",
+      "slip": "预测延期 {days} 天",
+      "passedLate": "实际延期 {days} 天",
+      "gateOverdue": "Q-gate 已过期仍未通过",
+      "passedNoGate": "已标记通过但 Q-gate 证据未通过"
+    },
+    "distribution": {
+      "reportedNote": "本期已上报",
+      "notReportedNote": "本期未上报（未验证，不按完成计）"
+    },
+    "coverage": {
+      "snapshot": "输入执行快照 {id}；来源：{source}；采集时间：{capturedAt}；评估日 {asOf}。",
+      "tasks": "任务覆盖：已上报 {reported}/{total} 个叶子任务；未上报任务不计入平均完成度，过去计划日期未上报的任务会列为关注。",
+      "gates": "Q-gate 覆盖：{gates} 个带验收标准的里程碑、{checks} 条标准，其中 {provided} 条由本期快照提供检查结果；其余按未核实处理。",
+      "boundary": "该报告是只读执行状态评估，不改写基线模型/看板，不连接 SAP，不自动更正数据或责任归属。"
+    },
+    "notices": {
+      "snapshot": "未上报的任务、里程碑与验收标准保持“未上报/未核实”，不按完成、通过或 0 计算；结果仅代表输入快照覆盖范围。",
+      "gates": "Q-gate 结论只依据快照中的检查结果与证据引用，不读取 SAP 文档系统、审批流或测试工具；passed 需非空 evidence，failed 需 evidence 或 note。",
+      "manual": "风险、待决事项与 KPI 来自项目模型基线和本期人工快照；KPI 是人工填报值，不是 SAP 自动计算。",
+      "readOnly": "本报告不修改项目模型或基线看板，不写 SAP；所有偏差与关注原因需项目团队人工确认后处理。"
+    },
+    "reasons": {
+      "red": "红色关注",
+      "amber": "关注",
+      "GATE_FAILED": {
+        "title": "Q-gate 检查未通过（{count} 个）",
+        "detail": "存在 failed 验收标准：{items}。请核实证据与整改计划，不将里程碑视为无条件通过。"
+      },
+      "MILESTONE_FAILED": {
+        "title": "里程碑标记未通过（{count} 个）",
+        "detail": "本期快照标记为 failed：{items}。"
+      },
+      "PASSED_WITHOUT_GATE": {
+        "title": "里程碑已标记通过但 Q-gate 证据不足（{count} 个）",
+        "detail": "需更正状态或补齐通过证据：{items}。"
+      },
+      "GATE_OVERDUE": {
+        "title": "Q-gate 已过期且未通过（{count} 个）",
+        "detail": "按基准/预测日期早于评估日且结论非通过：{items}。"
+      },
+      "GATE_DUE_SOON": {
+        "title": "Q-gate 即将到期但证据不完整（{count} 个）",
+        "detail": "未来 7 天内到期且存在未核实项：{items}。"
+      },
+      "MILESTONE_OVERDUE": {
+        "title": "里程碑已逾期且未通过（{count} 个）",
+        "detail": "按当前日期早于评估日且未通过：{items}。"
+      },
+      "MILESTONE_DELAYED": {
+        "title": "里程碑预测或实际延期（{count} 个）",
+        "detail": "{items}。"
+      },
+      "TASK_BLOCKED": {
+        "title": "任务受阻（{count} 个）",
+        "detail": "{items}。"
+      },
+      "TASK_AT_RISK": {
+        "title": "任务有风险（{count} 个）",
+        "detail": "{items}。"
+      },
+      "TASK_OVERDUE": {
+        "title": "任务逾期或到期未上报（{count} 个）",
+        "detail": "已上报且逾期：{overdue}；计划已到期但未上报：{unreported}。"
+      },
+      "TASK_FORECAST_DELAYED": {
+        "title": "任务预测完成晚于计划（{count} 个）",
+        "detail": "{items}。"
+      },
+      "HIGH_RISK_OPEN": {
+        "title": "仍有开放的高影响风险（{count} 个）",
+        "detail": "{items}。"
+      },
+      "OVERDUE_RISK_OR_DECISION": {
+        "title": "风险或待决事项逾期（{count} 个）",
+        "detail": "逾期开放风险：{risks}；逾期待决事项：{decisions}。"
+      },
+      "NO_TASK_UPDATES": {
+        "title": "本期未提供任务执行更新",
+        "detail": "快照未包含任何任务进度，无法评估实际执行；不能据此认为项目健康或按 0% 完成处理。"
+      }
+    }
+  }
+}

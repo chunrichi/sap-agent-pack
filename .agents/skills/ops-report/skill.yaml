@@ -1,5 +1,5 @@
 name: ops-report
-version: 0.2.0
+version: 0.3.0
 stage: run
 summary: "基于运行时导出快照生成中文只读运维事件聚合与周期对比报告。"
 description: "只读运维事件报告；不实时监控、不做告警或修复。"

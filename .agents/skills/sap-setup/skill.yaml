@@ -1,5 +1,5 @@
 name: sap-setup
-version: 0.2.0
+version: 0.3.0
 stage: prepare
 summary: 初始化或检查 SAP 项目工作区、记录只读能力绑定并生成中文能力报告。
 description: 初始化项目配置与检查当前会话 SAP 能力；不安装连接器、不写 SAP。

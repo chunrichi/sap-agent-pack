@@ -1,6 +1,6 @@
 # 领域知识目录（按阶段增量）
 
-当前 v0.2 交付：环境/项目计划基础技能，以及基于**规范化输入快照**的 4 个只读分析技能（`abap-review`、`ops-report`、`sap-transport-check`、`sap-diagnose`）。规则与中文规则文案位于 `toolkit/lib/` 与 `authoring/lang/zh-CN/`，未建立独立的模块知识包；不预建没有技能消费的空目录。
+当前 v0.3 交付：环境/项目计划基础技能、基于项目模型+执行快照的周报与 Q-gate 检查（`weekly-status`），以及 4 个 SAP 只读分析技能（`abap-review`、`ops-report`、`sap-transport-check`、`sap-diagnose`）。规则与中文规则文案位于 `toolkit/lib/` 与 `authoring/lang/zh-CN/`，未建立独立的模块知识包；不预建没有技能消费的空目录。
 
 规划中的目录（在对应阶段实现）：
 

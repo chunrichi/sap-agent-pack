@@ -1,7 +1,7 @@
 schemaVersion: 1
 updatedAt: "2026-12-20"
 language: zh-CN
-description: "SAP 语义能力注册表（v0.2：环境会话、ABAP 源码、运行时事件/日志、传输请求与依赖/目标快照；只读能力，实际绑定由本机连接器或导出快照提供）。"
+description: "SAP 语义能力注册表（v0.3：环境会话、ABAP 源码、运行时事件/日志、传输请求与依赖/目标快照；只读能力，实际绑定由本机连接器或导出快照提供）。"
 capabilities:
   sap.session.describe:
     name: "描述当前 SAP 会话"

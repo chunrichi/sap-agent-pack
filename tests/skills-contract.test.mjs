@@ -20,7 +20,7 @@ test('技能包契约：frontmatter 仅通用字段，skill.yaml 与注册表一
     assert.equal(def.effect, 'read');
   }
   const skillDirs = fs.readdirSync(path.join(ROOT, '.agents/skills'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
-  assert.deepEqual(skillDirs, ['abap-review', 'ops-report', 'project-dashboard', 'sap-diagnose', 'sap-setup', 'sap-transport-check']);
+  assert.deepEqual(skillDirs, ['abap-review', 'ops-report', 'project-dashboard', 'sap-diagnose', 'sap-setup', 'sap-transport-check', 'weekly-status']);
   for (const name of skillDirs) {
     const skill = read(`.agents/skills/${name}/SKILL.md`);
     const m = skill.match(/^---\n([\s\S]*?)\n---\n/);
@@ -34,7 +34,7 @@ test('技能包契约：frontmatter 仅通用字段，skill.yaml 与注册表一
     assert.doesNotMatch(skill, /mcp__[a-z]/i);
     const manifest = parseYaml(read(`.agents/skills/${name}/skill.yaml`));
     assert.equal(manifest.name, name);
-    assert.match(manifest.version, /^0\.2\.0$/);
+    assert.match(manifest.version, /^0\.3\.0$/);
     assert.ok(manifest.summary.length > 0 && manifest.produces.length > 0);
     for (const cap of [...(manifest.capabilities?.required || []), ...(manifest.capabilities?.optional || [])]) {
       assert.ok(cap in registry.capabilities, `${name}: 未注册能力 ${cap}`);
