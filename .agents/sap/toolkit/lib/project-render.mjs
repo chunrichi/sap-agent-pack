@@ -1,6 +1,6 @@
 import { summarizeProject, WRICEF_KINDS, RISK_IMPACTS } from './project-model.mjs';
 
-export const TOOL_VERSION = '0.3.0';
+export const TOOL_VERSION = '0.4.0';
 
 const CSS = `
 :root{--ink:#13233f;--muted:#63718a;--line:#dfe5ef;--bg:#f2f5fa;--card:#fff;--brand:#155eef;--brand-soft:#eaf1ff;--navy:#0c1f3d;--green:#0e8a5f;--amber:#b25e00;--red:#c53030;--radius:16px;--shadow:0 10px 30px rgba(15,36,72,.06)}

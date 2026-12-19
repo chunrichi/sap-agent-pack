@@ -1,0 +1,104 @@
+schemaVersion: 1
+language: zh-CN
+description: "模块咨询知识包索引（v0.4 初始包：MM/SD/FI/CO/WM + 跨模块流程）。每条知识有稳定 ID、类别、标签与要点，供 sap-consult 检索引用；内容为人工整理的通用基线，不替代目标 SAP 版本、系统配置和项目文档核实。"
+modules:
+  - code: MM
+    name: "物料管理"
+    nameEn: "Materials Management"
+    pack: zh-CN/MM.yaml
+  - code: SD
+    name: "销售与分销"
+    nameEn: "Sales and Distribution"
+    pack: zh-CN/SD.yaml
+  - code: FI
+    name: "财务会计"
+    nameEn: "Financial Accounting (FI)"
+    pack: zh-CN/FI.yaml
+  - code: CO
+    name: "管理会计"
+    nameEn: "Controlling (CO)"
+    pack: zh-CN/CO.yaml
+  - code: WM
+    name: "仓库管理"
+    nameEn: "Warehouse Management (WM)"
+    pack: zh-CN/WM.yaml
+  - code: CROSS
+    name: "跨模块集成"
+    nameEn: "Cross-module Integration"
+    pack: zh-CN/CROSS.yaml
+outOfScopeModules:
+  - code: PP
+    name: "生产计划"
+    aliases:
+      - "生产计划"
+      - "生产订单"
+      - "物料需求计划"
+      - MRP
+  - code: QM
+    name: "质量管理"
+    aliases:
+      - "质量管理"
+      - "质量检验"
+      - "检验批"
+      - "检验计划"
+      - "采样方案"
+  - code: PM
+    name: "工厂维护"
+    aliases:
+      - "工厂维护"
+      - "设备维护"
+      - "维修工单"
+  - code: PS
+    name: "项目系统"
+    aliases:
+      - "项目系统"
+      - "项目定义"
+      - "项目结构"
+  - code: EWM
+    name: "扩展仓库管理"
+    aliases:
+      - "扩展仓库管理"
+      - "扩展仓库"
+      - "仓储任务"
+      - "波次管理"
+      - "仓库资源"
+  - code: TM
+    name: "运输管理"
+    aliases:
+      - "运输管理"
+      - "运输计划"
+      - "运费结算"
+  - code: LE
+    name: "物流执行"
+    aliases:
+      - "物流执行"
+      - "装运"
+  - code: HCM
+    name: "人力资本管理"
+    aliases:
+      - "人力资本"
+      - "人力资源"
+      - "薪资核算"
+      - "考勤"
+  - code: BW
+    name: "数据仓库"
+    aliases:
+      - "数据仓库"
+      - "数据建模"
+      - "数据抽取"
+  - code: Ariba
+    name: "Ariba 采购云"
+    aliases:
+      - Ariba
+      - "采购云"
+  - code: TR
+    name: "传输管理"
+    aliases:
+      - "传输管理"
+      - "传输请求"
+      - "传输组织器"
+  - code: BC
+    name: "Basis 基础"
+    aliases:
+      - Basis
+      - "基础架构"

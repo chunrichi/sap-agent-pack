@@ -1,9 +1,9 @@
 {
   "name": "sap-agent-pack",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
-  "description": "SAP 项目工作能力包：.agents Skills + 单一主 Agent + 语义能力与快照；v0.3 增加执行周报与 Q-gate 检查",
+  "description": "SAP 项目工作能力包：.agents Skills + 单一主 Agent + 语义能力、知识包与快照；v0.4 增加模块知识咨询与带引用的知识简报",
   "engines": {
     "node": ">=20"
   },

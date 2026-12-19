@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// sap-diagnose v0.3：只读快照 → 确定性报告；不连接 SAP、不写 SAP。
+// sap-diagnose v0.4：只读快照 → 确定性报告；不连接 SAP、不写 SAP。
 import { resolveReportRun } from '../../../sap/toolkit/lib/report-cli.mjs';
 import { buildDiagnoseReport } from '../../../sap/toolkit/lib/diagnose.mjs';
 

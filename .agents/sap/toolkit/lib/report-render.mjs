@@ -1,6 +1,6 @@
 import { TOOL_VERSION } from './project-render.mjs';
 
-export const REPORT_VERSION = '0.3.0';
+export const REPORT_VERSION = '0.4.0';
 
 const CSS = `
 :root{--ink:#13233f;--muted:#63718a;--line:#dfe5ef;--bg:#f2f5fa;--card:#fff;--brand:#155eef;--brand-soft:#eaf1ff;--navy:#0c1f3d;--green:#0e8a5f;--amber:#b25e00;--red:#c53030;--radius:16px;--shadow:0 10px 30px rgba(15,36,72,.06)}
@@ -39,7 +39,7 @@ h1,h2,h3{margin:0;line-height:1.3;font-weight:700}h2{font-size:21px}h3{font-size
 .sub{display:block;font-size:11px;color:var(--muted);margin-top:3px}
 code.inline{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:#f1f5fb;border:1px solid #e3ebf5;border-radius:5px;padding:1px 5px;word-break:break-word}
 pre.code{margin:8px 0 0;padding:10px 12px;background:#0f1e36;color:#dce9ff;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.55;overflow-x:auto;white-space:pre}
-.item{border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-top:10px;background:#fff}.item:first-child{margin-top:0}.item-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}.item-title{font-weight:700;font-size:14px}.item-body{margin-top:5px;color:#34445f;font-size:13px}.item-meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:7px}.item-meta b{color:var(--ink);font-weight:600}
+.item{border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-top:10px;background:#fff}.item:first-child{margin-top:0}.item-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}.item-title{font-weight:700;font-size:14px}.item-body{margin-top:5px;color:#34445f;font-size:13px}.item-bullets{margin:7px 0 0;padding-left:20px;color:#34445f;font-size:13px;display:flex;flex-direction:column;gap:4px}.item-bullets li::marker{color:var(--brand)}.item-meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:7px}.item-meta b{color:var(--ink);font-weight:600}
 .paragraphs{display:flex;flex-direction:column;gap:8px;color:#2b3a55}.paragraphs p{background:#f8faff;border:1px solid #e6eefb;border-radius:9px;padding:9px 12px}
 .empty{border:1px dashed #cbd8eb;border-radius:12px;padding:18px;text-align:center;color:var(--muted);background:#fbfdff}
 .notice-list{margin:0;padding-left:18px;color:#3d4c66;font-size:13px;display:flex;flex-direction:column;gap:6px}.notice-list li::marker{color:var(--amber)}
@@ -101,7 +101,8 @@ export function renderReportHtml(report, t, { generatedAt = report.generatedAt, 
       content = items.length ? items.map((it) => {
         const badge = it.badge || it.tone ? `<span class="badge ${it.tone ? esc(it.tone) : ''}">${esc(it.badge ?? '')}</span>` : '';
         const metaHtmlItem = Array.isArray(it.meta) && it.meta.length ? `<div class="item-meta">${it.meta.map((m) => `<span>${esc(m.label)}: <b>${esc(m.value)}</b></span>`).join('')}</div>` : '';
-        return `<div class="item"><div class="item-head"><div class="item-title">${esc(it.title)}</div>${badge}</div>${it.body ? `<div class="item-body">${esc(it.body)}</div>` : ''}${it.code ? `<pre class="code">${esc(it.code)}</pre>` : ''}${metaHtmlItem}</div>`;
+        const bulletsHtml = Array.isArray(it.bullets) && it.bullets.length ? `<ul class="item-bullets">${it.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : '';
+        return `<div class="item"><div class="item-head"><div class="item-title">${esc(it.title)}</div>${badge}</div>${it.body ? `<div class="item-body">${esc(it.body)}</div>` : ''}${bulletsHtml}${it.code ? `<pre class="code">${esc(it.code)}</pre>` : ''}${metaHtmlItem}</div>`;
       }).join('') : `<div class="empty">${esc(s.emptyText || t('reports.shell.empty'))}</div>`;
     } else if (s.kind === 'paragraph') {
       const paras = Array.isArray(s.paragraphs) ? s.paragraphs : [];
@@ -180,6 +181,7 @@ export function renderReportMarkdown(report, t, { generatedAt = report.generated
       else for (const it of s.items) {
         out.push(`### ${it.badge ? `[${it.badge}] ` : ''}${it.title}`, '');
         if (it.body) out.push(it.body, '');
+        if (Array.isArray(it.bullets) && it.bullets.length) out.push(...it.bullets.map((b) => `- ${b}`), '');
         if (it.meta && it.meta.length) out.push(it.meta.map((m) => `- ${m.label}: ${m.value}`).join('\n'), '');
         if (it.code) out.push('```text', it.code, '```', '');
       }

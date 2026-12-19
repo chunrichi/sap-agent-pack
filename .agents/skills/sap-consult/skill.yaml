@@ -1,0 +1,45 @@
+name: sap-consult
+version: 0.4.0
+stage: explore
+summary: "基于内置中文模块知识包检索并生成带引用的 SAP 模块咨询简报。"
+description: "模块知识只读咨询；覆盖 MM/SD/FI/CO/WM 与跨模块流程；不连接 SAP。"
+capabilities:
+  required: []
+  optional: []
+hostRequirements:
+  - file-read
+  - file-write
+  - terminal
+dependsOn:
+  - sap-setup
+knowledge:
+  version: 0.4.0
+  root: "../../sap/knowledge/modules"
+  index: index.yaml
+  language: zh-CN
+  modules:
+    - MM
+    - SD
+    - FI
+    - CO
+    - WM
+    - CROSS
+snapshotSchema: "无外部 SAP 快照；查询来自内置知识包，问题长度 2–500 字符"
+produces:
+  - consult-brief-html
+  - consult-brief-json
+  - consult-brief-markdown
+artifacts:
+  - "sap-artifacts/consult/<ID>/<ID>-brief-zh-CN.html"
+commands:
+  - "node .agents/skills/sap-consult/scripts/sap-consult.mjs --question \"<问题>\" --top 5"
+notIncluded:
+  - "连接 SAP 或读取客户配置/数据"
+  - "外部网络/SAP Help 检索与自动知识更新"
+  - "详细 PP/QM/PM/PS/EWM/TM/LE/HCM/BW/Ariba/TR/BC 知识包"
+  - "非 zh-CN 语言知识包"
+references:
+  - "../../sap/agent/AGENT.md"
+  - "../../sap/protocol/routing.md"
+  - "../../sap/protocol/evidence.md"
+  - "../../sap/protocol/confirmations.md"

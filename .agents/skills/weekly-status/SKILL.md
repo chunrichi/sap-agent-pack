@@ -1,9 +1,9 @@
 ---
 name: weekly-status
-description: 基于 project-dashboard 规范模型与项目执行快照生成中文项目周报，并做里程碑/Q-gate 准入的只读证据检查：对比叶子任务实际上报状态与预测完成、里程碑预测/实际日期、验收标准通过/未通过/未核实证据，更新风险/待决事项/手动 KPI，输出红色/关注原因与 HTML/Markdown/JSON 报告。用于“生成本周项目周报 / 更新实际进度 / 检查 Q-gate 是否通过 / 看里程碑是否延期”。当前 v0.3 只读消费人工或宿主整理的执行快照，不连接 SAP、不修改基线模型或看板、不自动更正数据。
+description: 基于 project-dashboard 规范模型与项目执行快照生成中文项目周报，并做里程碑/Q-gate 准入的只读证据检查：对比叶子任务实际上报状态与预测完成、里程碑预测/实际日期、验收标准通过/未通过/未核实证据，更新风险/待决事项/手动 KPI，输出红色/关注原因与 HTML/Markdown/JSON 报告。用于“生成本周项目周报 / 更新实际进度 / 检查 Q-gate 是否通过 / 看里程碑是否延期”。当前 v0.4 只读消费人工或宿主整理的执行快照，不连接 SAP、不修改基线模型或看板、不自动更正数据。
 ---
 
-# 项目执行周报与 Q-gate 只读检查（v0.3）
+# 项目执行周报与 Q-gate 只读检查（v0.4）
 
 > 先读 [AGENT.md](../../sap/agent/AGENT.md)、[routing.md](../../sap/protocol/routing.md)、[evidence.md](../../sap/protocol/evidence.md)。本技能只读评估输入快照并写本地报告，不改基线模型/看板，不写 SAP。
 
