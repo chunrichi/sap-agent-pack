@@ -1,0 +1,35 @@
+name: sap-transport-check
+version: 0.2.0
+stage: realize
+summary: "基于传输请求、对象、依赖与目标快照做只读导入前检查并输出中文证据报告。"
+description: "导入前只读传输检查；不释放、导入或回滚。"
+capabilities:
+  required:
+    - sap.transport.requests.search
+  optional:
+    - sap.repository.where_used.read
+    - sap.transport.request.read
+    - sap.transport.target_state.read
+hostRequirements:
+  - file-read
+  - file-write
+  - terminal
+snapshotSchema: "只读 JSON 快照（meta + candidateRequests + dependencies + target，见 SKILL.md）"
+produces:
+  - transport-check-report-html
+  - transport-check-report-json
+  - transport-check-report-markdown
+artifacts:
+  - "sap-artifacts/transport/checks/TR-<meta.id>/TR-<meta.id>-transport-check-zh-CN.html"
+commands:
+  - "node .agents/skills/sap-transport-check/scripts/sap-transport-check.mjs --snapshot <file>"
+notIncluded:
+  - "释放/导入/回滚请求"
+  - "实时目标或导入队列检查"
+  - "ATC/版本比较/审批流程"
+  - "非 zh-CN 交付语言"
+references:
+  - "../../sap/agent/AGENT.md"
+  - "../../sap/protocol/routing.md"
+  - "../../sap/protocol/evidence.md"
+  - "../../sap/protocol/confirmations.md"

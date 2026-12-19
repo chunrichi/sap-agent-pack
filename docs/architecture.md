@@ -1,62 +1,67 @@
-# 当前架构与阶段边界（v0.1）
+# 当前架构与阶段边界（v0.2）
 
 ## 设计要点
 
-1. **文件包，不是运行时**：发布物是可复制到项目 `.agents/` 的技能、协议、语言包、知识、模板与确定性工具库；任务执行者是宿主自带的单一主 Agent。
-2. **同一套技能跨宿主**：遵循 Agent Skills 的通用约定（`SKILL.md` + `name`/`description` frontmatter）。不依赖 Claude 专属插件、hooks、斜杠命令或某个 MCP 产品的工具名。
-3. **语义能力与连接器解耦**：技能需要 SAP 动作时引用 `capabilities/registry.yaml` 的语义能力；实际工具/命令来自本机绑定。本阶段注册表只有 `sap.session.describe`，无 SAP 连接时如实记录不可用；不实现 MCP 服务器、不保存凭据。
-4. **默认简体中文**：UI/报告文案、模板、错误提示来自 `authoring/lang/zh-CN/`；SAP 标识符保持原文。语言包机制不绑定其他语言，当前只交付 `zh-CN`。
-5. **模型先行、页面可重建**：项目以 JSON 规范模型为事实源；看板/组合页由规范模型确定性渲染为自包含离线 HTML，不把页面当唯一数据。
-6. **证据可追溯**：脚本动作写入 `.sap-workbench/runs/<run-id>/run.json` 与 `evidence.jsonl`，报告引用运行 ID；模板生成的计划标为基线而非实际进度。
-7. **无需运行时依赖**：工具库只使用 Node.js 内置模块与自带 YAML 子集解析器，`.agents/` 复制即用。
+1. **文件包，不是运行时**：可复制到项目 `.agents/` 的技能、协议、语言包、规则与确定性工具库；执行者是宿主自带的单一主 Agent。
+2. **同一套技能跨宿主**：`SKILL.md` frontmatter 仅通用 `name` + `description`；不依赖某家插件、hooks、斜杠命令或具体 MCP 工具名。
+3. **连接器无关的只读能力**：技能引用 `capabilities/registry.yaml` 中 14 个只读语义能力；实际工具/命令或导出文件由本机绑定提供。脚本不连接 SAP、不收凭据；连接器卡片是声明式资料。
+4. **快照为输入事实，规则为推断**：四个只读技能消费规范化 JSON 快照；报告记录 `snapshot.sha256`、来源、采集时间、系统信息与 `synthetic` 标记，输出均为待人工确认的规则结果。
+5. **默认简体中文**：所有新报告、规则标题/消息/建议、表头与声明来自 `authoring/lang/zh-CN/`；SAP 标识符保持原文；语言机制不绑定其他语言，当前只交付 `zh-CN`。
+6. **模型先行、离线可复核**：项目计划、只读分析均有 JSON 规范模型 + Markdown + 自包含 HTML（内联 CSS，无外链脚本/样式/图片），证据写 `.sap-workbench/runs/<runId>/`。
+7. **零外部运行时依赖**：Node.js 内置模块 + 自带 YAML 子集解析器；`.agents/` 复制即用。
 
 ## 工作区与产物
 
 ```text
 <用户项目>/
-├── .agents/                         # 复制来的工作能力包
-├── .sap-workbench/                  # 本地状态，不提交
-│   ├── project.yaml                 # 项目配置（可提交）：项目代码/名称、语言、国家、行业、模块、产物目录
-│   ├── .gitignore                   # 排除 local/、runs/、cache/
-│   ├── local/                       # 本机状态：bindings.yaml
-│   ├── runs/<run-id>/               # run.json + evidence.jsonl
-│   └── cache/                       # 预留，可丢弃
-└── sap-artifacts/                   # 默认产物目录（可配置）
+├── .agents/                              # 技能与工具包
+├── inputs/                               # 用户提供的输入/导出快照（示例项目约定，非框架强制目录）
+├── .sap-workbench/                       # 本地状态（不提交）
+│   ├── project.yaml                      # 项目配置（可提交）
+│   ├── local/bindings.yaml               # 本机语义能力绑定
+│   ├── snapshots/                        # 宿主只读工具采集的规范化快照（按需）
+│   ├── runs/<run-id>/                    # run.json + evidence.jsonl
+│   └── .gitignore                        # 排除 local/、runs/、cache/
+└── sap-artifacts/                        # 默认产物目录
     ├── setup/capability-report.{md,json}
-    └── projects/
-        ├── portfolio-zh-CN.html
-        └── <CODE>/
-            ├── <CODE>-project.json      # 项目规范模型（事实源）
-            └── <CODE>-dashboard-zh-CN.html
+    ├── projects/…                        # 项目模型、看板、组合页
+    ├── abap/reviews/AR-<id>/…            # 源码审查
+    ├── ops/OPS-<id>/…                    # 运维事件报告
+    ├── transport/checks/TR-<id>/…        # 传输检查
+    └── diagnose/DG-<id>/…                # 事件诊断
 ```
 
-## 组件现状
+## 只读能力与数据流
 
-| 组件 | 位置 | v0.1 状态 |
-|---|---|---|
-| Agent 契约 | `.agents/sap/agent/AGENT.md` | 单 Agent、边界、行为与证据要求 |
-| 协议 | `.agents/sap/protocol/` | `routing.md`（当前技能与路由）、`evidence.md`、`confirmations.md` |
-| 语义能力 | `.agents/sap/capabilities/registry.yaml` | 仅 `sap.session.describe`；绑定 Schema 可用 |
-| 连接器 | `.agents/sap/connectors/_template.yaml` | 仅声明式卡片模板与说明，无内置连接器实现 |
-| 语言与文风 | `.agents/sap/authoring/` | `zh-CN` 语言包、初始术语表、中文写作规范 |
-| 知识 | `.agents/sap/knowledge/README.md` | 按阶段增量；当前未迁入模块/行业等知识包 |
-| 工具库 | `.agents/sap/toolkit/lib/` | YAML 子集、原子文件、证据运行、i18n、工作区、项目模板/模型/校验/渲染 |
-| 技能 | `.agents/skills/` | `sap-setup` v0.1、`project-dashboard` v0.1 |
+```text
+用户导出快照 ─────────────┐
+宿主绑定只读工具 ─► 主 Agent 调用并规范化快照 ─► 技能脚本校验/分析/渲染 ─► 报告 + 运行证据
+file-snapshot 绑定 path ──┘                          （不连接 SAP、不写 SAP）
+```
 
-## 为什么模板生成与负责人匹配是确定性规则
+- `sap-setup record` 将能力状态与绑定写入 `local/bindings.yaml`（`file-snapshot` 含 `path`；宿主工具为 `host-tool`/`connector-cli`）。
+- `report-cli` 统一处理参数、配置/语言加载、快照解析（`--snapshot` 优先，其次 `file-snapshot` 绑定的 `path` 或显式 `--snapshot`）、SHA-256、安全报告 ID、证据、HTML/Markdown/JSON 写盘与错误 JSON。
+- `meta.synthetic` 必须显式为 `true`/`false`；合成快照报告显示固定声明。`meta.id` 与各技能 ID 规则防止路径穿越。
+- `snapshot` 只读输入；所有写入在项目产物目录与 `.sap-workbench/runs/` 内。
 
-- 项目类型模板放在 `project-dashboard/assets/templates/zh-CN.yaml`：每个类型给出工作流、阶段、任务、里程碑与验收标准，日期由开始/上线/结束日期按比例计算。
-- 任务负责人按 `ownerRole` 从团队 `role`（必要时结合 `module`）匹配；匹配不到时保持为空并产生警告，不编造人员。
-- 计算得到的健康度是确定性的：有未通过里程碑或逾期高影响风险 → 风险（红）；有条件通过、逾期里程碑、未关闭高影响风险或逾期待决事项 → 关注（黄）；否则正常（绿）。它只是项目治理提示，不是业务结论。
+## 技能与规则（v0.2）
 
-## 阶段路线（增量实现）
+| 技能 | 输入快照 | 确定性规则（全部为只读启发式） | 产物子目录 |
+|---|---|---|---|
+| `abap-review` | 源码对象数组（name/type/source…） | AR001–AR011：命名、SELECT *、未限制 SELECT、硬编码客户端/凭据/URL、READ TABLE sy-subrc、AUTHORITY-CHECK、TABLES、循环内 DB、FOR ALL ENTRIES 空表保护 | `abap/reviews` |
+| `ops-report` | 四类数据集 current/previous + period + 可选 transportChanges | 周期 1–31 天；分组对比；unavailable 不当 0；仅同程序转储重合提示 | `ops` |
+| `sap-transport-check` | candidateRequests、tasks、objects、可选 inactive/dependencies/target | TR001–TR009：未释放任务/本地包/未激活/开放请求重复对象/未释放依赖/目标未读取/目标覆盖/缺依赖/回滚；按阻断 > 需检查 > 就绪 | `transport/checks` |
+| `sap-diagnose` | incident（dump/job_failure/idoc_error）+ evidence.sources/recentChanges | 错误码/错误文本分类、源码异常行附近线索、对象/消息类型与近期变更重合、时间关系标注；可信度排序 | `diagnose` |
 
-| 阶段 | 主要内容 |
+每个技能均输出 HTML/Markdown/JSON 三种格式与独立运行证据；规则文案、字段与失败错误码见各 `SKILL.md`。
+
+## 曾交付与当前路线
+
+| 版本/阶段 | 已交付/状态 |
 |---|---|
-| M0 基础 + S1 Prepare（当前 v0.1） | `.agents` 架构、中文语言与渲染底座、证据、`sap-setup`、`project-dashboard` 项目初始化/看板/组合 |
-| M1 全角色只读闭环 | 咨询/诊断/运维/传输只读；ABAP 审查/对比；CBO 盘点与关系图；角色矩阵；项目看板扩展（周报/Q-gate/切换与实际数据）等 |
-| M2 文档、设计与场景 | 规格、手册、接口映射、配置文档、流程地图/Gap、UAT 场景与检查；表单预览 |
-| M3 写入与验证闭环 | ABAP 新建/修改（预览-同意-读回）、程序测试工件与判定、表单构建 |
-| M4 业务动作与深度交互 | 业务单据查询/预览/确认后执行、影响分析、更多交互与语言能力 |
+| v0.1 · M0 基础 + S1 Prepare | `.agents` 架构、zh-CN 基础、证据、`sap-setup`、`project-dashboard` 基线计划/看板/组合 |
+| v0.2 · M1 第一个只读增量（当前） | 能力注册表扩至 14 个只读能力；共享报告壳与四个只读技能（审查/运维/传输/诊断）；快照与合成标记；26 项测试 |
+| M1 后续增量（未实现） | 模块知识咨询问答、ABAP 双版本对比、CBO 盘点与关系图、角色/权限矩阵；`project-dashboard` 的实际数据/周报/Q-gate/切换就绪/编辑 |
+| 后续阶段（未实现） | 规格/手册/流程/接口/配置文档、UAT、表单、ABAP 构建与测试工件、业务单据助手与更多交互/语言 |
 
-每个阶段先交付可运行的一版，再用该版通过实际宿主生成该阶段的结果样例并复核。未实现的能力只在路线中出现，不放进当前技能说明或伪装为可用。
+每个增量以同一版代码通过宿主（如 opencode CLI）实际驱动，产出样例报告后复核。未实现领域只出现在路线中，不放进当前技能或伪装为可用。

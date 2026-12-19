@@ -1,0 +1,38 @@
+name: sap-diagnose
+version: 0.2.0
+stage: run
+summary: "基于事件证据快照生成中文只读诊断报告、根因候选与下一步验证建议。"
+description: "只读事件诊断与根因候选；不确认根因、不修复。"
+capabilities:
+  required:
+    - sap.runtime.dump.read
+  optional:
+    - sap.runtime.job_log.read
+    - sap.runtime.idoc.read
+    - sap.runtime.idocs.search
+    - abap.source.read
+    - sap.transport.changes.list
+    - sap.transport.request.read
+hostRequirements:
+  - file-read
+  - file-write
+  - terminal
+snapshotSchema: "只读 JSON 快照（meta + incident.subject + evidence.sources/recentChanges，见 SKILL.md）"
+produces:
+  - diagnose-report-html
+  - diagnose-report-json
+  - diagnose-report-markdown
+artifacts:
+  - "sap-artifacts/diagnose/DG-<meta.id>/DG-<meta.id>-diagnose-zh-CN.html"
+commands:
+  - "node .agents/skills/sap-diagnose/scripts/sap-diagnose.mjs --snapshot <file>"
+notIncluded:
+  - "连接 SAP 或读取实时堆栈/日志"
+  - "自动修复、回退或重处理"
+  - "确认根因"
+  - "非 zh-CN 交付语言"
+references:
+  - "../../sap/agent/AGENT.md"
+  - "../../sap/protocol/routing.md"
+  - "../../sap/protocol/evidence.md"
+  - "../../sap/protocol/confirmations.md"

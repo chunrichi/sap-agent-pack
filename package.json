@@ -1,9 +1,9 @@
 {
   "name": "sap-agent-pack",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "SAP 项目工作能力包：.agents Skills + 单一主 Agent + 语义能力绑定（当前为阶段一基线）",
+  "description": "SAP 项目工作能力包：.agents Skills + 单一主 Agent + 语义能力绑定；当前为只读诊断/审查/运维/传输增量",
   "engines": {
     "node": ">=20"
   },

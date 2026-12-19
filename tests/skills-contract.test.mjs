@@ -15,12 +15,12 @@ test('技能包契约：frontmatter 仅通用字段，skill.yaml 与注册表一
   assert.equal(registry.schemaVersion, 1);
   assert.ok(Object.keys(registry.capabilities).length >= 1);
   for (const [id, def] of Object.entries(registry.capabilities)) {
-    assert.ok(id.startsWith('sap.'));
+    assert.match(id, /^(?:sap|abap)\./);
     assert.ok(def.name && def.description);
     assert.equal(def.effect, 'read');
   }
   const skillDirs = fs.readdirSync(path.join(ROOT, '.agents/skills'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
-  assert.deepEqual(skillDirs, ['project-dashboard', 'sap-setup']);
+  assert.deepEqual(skillDirs, ['abap-review', 'ops-report', 'project-dashboard', 'sap-diagnose', 'sap-setup', 'sap-transport-check']);
   for (const name of skillDirs) {
     const skill = read(`.agents/skills/${name}/SKILL.md`);
     const m = skill.match(/^---\n([\s\S]*?)\n---\n/);
@@ -34,7 +34,7 @@ test('技能包契约：frontmatter 仅通用字段，skill.yaml 与注册表一
     assert.doesNotMatch(skill, /mcp__[a-z]/i);
     const manifest = parseYaml(read(`.agents/skills/${name}/skill.yaml`));
     assert.equal(manifest.name, name);
-    assert.match(manifest.version, /^0\.1\.0$/);
+    assert.match(manifest.version, /^0\.2\.0$/);
     assert.ok(manifest.summary.length > 0 && manifest.produces.length > 0);
     for (const cap of [...(manifest.capabilities?.required || []), ...(manifest.capabilities?.optional || [])]) {
       assert.ok(cap in registry.capabilities, `${name}: 未注册能力 ${cap}`);
@@ -46,6 +46,9 @@ test('语言包：仅 zh-CN 已交付，直接引用的词条全部存在', () =
   assert.deepEqual(listLanguages(), ['zh-CN']);
   const t = createTranslator('zh-CN');
   const sources = ['.agents/sap/toolkit/lib/project-render.mjs', '.agents/skills/sap-setup/scripts/sap-setup.mjs'];
+  for (const file of fs.readdirSync(path.join(ROOT, '.agents/sap/toolkit/lib'))) {
+    if (file.endsWith('.mjs')) sources.push(`.agents/sap/toolkit/lib/${file}`);
+  }
   const keys = new Set();
   for (const file of sources) {
     const src = read(file);

@@ -1,0 +1,111 @@
+{
+  "abapReview": {
+    "reportTitle": "ABAP 静态审查报告",
+    "subtitle": "基于导出源码快照的规则审查（只读、无自动修复）",
+    "verdict": {
+      "high": "已审查 {objects} 个对象 · 发现 {total} 项，其中高 {high} 项需优先人工确认",
+      "medium": "已审查 {objects} 个对象 · 发现 {total} 项，均为中优先级及以下，需人工确认",
+      "low": "已审查 {objects} 个对象 · 发现 {total} 项，均为低/提示级观察"
+    },
+    "summary": "共审查 {objects} 个对象，得到 {total} 项静态规则发现（高 {high} / 中 {medium} / 低 {low} / 提示 {info}）。以上为基于输入源码文本的启发式观察，不等同于运行时缺陷、SAP 标准检查或安全认证结论。",
+    "kpis": {
+      "objects": "审查对象",
+      "objectsNote": "输入快照中的 ABAP 对象",
+      "total": "规则发现",
+      "totalNote": "全部命中项，均需人工核实",
+      "high": "高优先级",
+      "medium": "中优先级"
+    },
+    "sections": {
+      "findings": {
+        "title": "规则发现明细",
+        "description": "按对象与行号列出证据；行号从 1 开始，仅作定位参考。",
+        "empty": "未命中当前规则集。"
+      },
+      "coverage": {
+        "title": "审查对象覆盖",
+        "description": "仅覆盖快照中显式提供源码的对象；未读取 SAP 中的其他对象或增强。",
+        "empty": "快照未包含对象。"
+      },
+      "rules": {
+        "title": "本次规则集",
+        "description": "规则为文本启发式，不具备语法树、数据流或运行时上下文判断。"
+      }
+    },
+    "columns": {
+      "severity": "严重度",
+      "rule": "规则",
+      "location": "对象:行",
+      "observation": "观察",
+      "recommendation": "建议",
+      "evidence": "代码证据",
+      "object": "对象",
+      "type": "类型",
+      "module": "模块",
+      "description": "说明",
+      "lines": "行数",
+      "findings": "发现数"
+    },
+    "rules": {
+      "namespace": {
+        "title": "非 Z/Y 自定义命名空间",
+        "message": "对象名不以 Z 或 Y 开头；本次仅作只读参考，不建议直接修改标准对象。",
+        "recommendation": "确认对象来源；标准对象应使用官方扩展点，保留原对象不改。"
+      },
+      "selectStar": {
+        "title": "SELECT * 读取全部字段",
+        "message": "使用 SELECT * 读取全部字段，增加传输与内存开销，也可能在表结构变化后引入隐式影响。",
+        "recommendation": "只选择实际需要的字段，并复核索引与读取范围。"
+      },
+      "unboundedSelect": {
+        "title": "SELECT 未显示范围限制",
+        "message": "该行 SELECT 未同时出现 WHERE、SINGLE 或 UP TO n ROWS；若为多行语句或由调用层限制，请人工核实。",
+        "recommendation": "确认访问路径，按业务键限制读取并检查索引/执行计划。"
+      },
+      "hardcodedClient": {
+        "title": "疑似硬编码客户端",
+        "message": "在 MANDT 或 sy-mandt 条件中出现字面量三位客户端，可能绕过客户端依赖或误读其他集团数据。",
+        "recommendation": "确认必要性；通常使用当前客户端或通过授权/配置控制，避免硬编码。"
+      },
+      "readTableSubrc": {
+        "title": "READ TABLE 后未见 sy-subrc 检查",
+        "message": "READ TABLE 后 3 行内未见 sy-subrc 检查；若后续直接使用未命中工作区，可能引发逻辑或运行时问题。",
+        "recommendation": "读取后显式处理 sy-subrc；确保失败路径不继续使用未定义值。"
+      },
+      "authorityCheck": {
+        "title": "未发现 AUTHORITY-CHECK",
+        "message": "对象包含数据库/功能读取，但源码中未出现 AUTHORITY-CHECK；权限可能由调用方或业务角色统一控制，需人工确认，不能据此判定越权。",
+        "recommendation": "核实程序入口、调用链与业务角色；必要时补充明确的授权检查。"
+      },
+      "tablesDeclaration": {
+        "title": "TABLES 声明",
+        "message": "使用旧式 TABLES 声明进入隐式工作区，降低可读性并妨碍现代 ABAP 语法。",
+        "recommendation": "改用显式类型声明；非本次只读审查的自动修改项。"
+      },
+      "hardcodedCredential": {
+        "title": "疑似硬编码凭据",
+        "message": "源码中出现 PASSWORD/PWD/API_KEY/SECRET 赋值或字符串字面量，可能泄露敏感信息。",
+        "recommendation": "立即人工核查；不要在报告中扩散真实值，应轮换凭据并改用安全凭据存储。"
+      },
+      "hardcodedEndpoint": {
+        "title": "硬编码外部端点",
+        "message": "源码中出现 HTTP(S) URL 字面量，环境切换与安全审计可能受影响。",
+        "recommendation": "确认是否应放到配置/通信场景中并核实地址是否属于测试示例。"
+      },
+      "dbInLoop": {
+        "title": "循环中的数据库操作",
+        "message": "在 LOOP 内检测到数据库访问关键字，可能导致 N+1 查询或性能热点（基于关键字深度的启发式）。",
+        "recommendation": "评估批量读取、缓存或内表连接；用运行时跟踪验证影响。"
+      },
+      "forAllEntries": {
+        "title": "FOR ALL ENTRIES 未见空表保护",
+        "message": "FOR ALL ENTRIES 前 6 行未见 IS NOT INITIAL 检查；空驱动内表可能导致全表读取。",
+        "recommendation": "读取前确保驱动内表非空并去重；复核目标表排序键与索引。"
+      }
+    },
+    "notices": {
+      "heuristic": "静态文本规则存在误报与漏报；所有发现都需结合调用链、权限模型、数据量、运行时跟踪与业务上下文确认。",
+      "noRuntime": "本次未读取运行时数据、SQL 跟踪、ATC/SLIN 结果或增强实现，也未修改任何 ABAP 对象。"
+    }
+  }
+}

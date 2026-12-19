@@ -1,0 +1,27 @@
+schemaVersion: 1
+id: file-snapshot
+name: "本地规范化只读快照"
+kind: file-snapshot
+summary: "由用户导出或宿主只读工具采集后保存到项目内的 JSON 快照；只读、离线、无凭据。用于 v0.2 的四个只读分析技能与离线验证。"
+version: 0.2.0
+requirements:
+  - "快照为符合各 SKILL.md 结构的 JSON，包含 schemaVersion、meta.id、meta.synthetic 与来源/采集时间"
+  - "绑定通过 sap-setup record 写入 .sap-workbench/local/bindings.yaml，kind 为 file-snapshot，path 为项目内相对路径"
+  - "合成样例必须 meta.synthetic:true；真实导出用 false 且来源可追溯"
+capabilities:
+  abap.source.read: "abap-review 源码快照（meta + objects[]）"
+  sap.runtime.dumps.list: "ops-report 运维快照（meta.period + datasets.*）"
+  sap.runtime.job_runs.search: "运维快照中 jobFailures 数据集"
+  sap.runtime.update_errors.list: "运维快照中 updateErrors 数据集"
+  sap.runtime.idocs.search: "运维快照中 idocErrors 数据集"
+  sap.transport.changes.list: "运维快照中 transportChanges 时间线线索"
+  sap.transport.requests.search: "sap-transport-check 传输快照（meta + candidateRequests + dependencies + target）"
+  sap.runtime.dump.read: "sap-diagnose 事件快照（meta + incident + evidence；dump）"
+  sap.runtime.job_log.read: "sap-diagnose 事件快照（job_failure）"
+  sap.runtime.idoc.read: "sap-diagnose 事件快照（idoc_error）"
+  sap.repository.where_used.read: "传输快照中 dependencies 的来源（可选）"
+  sap.transport.target_state.read: "传输快照中 target 的覆盖/缺依赖/回滚事实（可选）"
+limits:
+  - "不连接 SAP，不提供导出器或实时刷新；需要用户/宿主自行把导出整理为约定 JSON"
+  - "不证明目标系统当前状态、不确认根因；启发式结论必须人工复核"
+  - "文件只读；脚本只写本地报告与运行证据，不写回快照"

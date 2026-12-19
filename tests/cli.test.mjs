@@ -65,7 +65,8 @@ test('sap-setup：初始化、检查、记录不可用能力与再次绑定', (t
   const record = run(SETUP, ['record', '--input', probe], dir);
   assert.equal(record.status, 0, record.stderr);
   const rec = JSON.parse(record.stdout);
-  assert.deepEqual(rec.counts, { bound: 0, partial: 0, candidate: 0, unavailable: 1 });
+  const registryCount = Object.keys(parseYaml(fs.readFileSync(path.join(ROOT, '.agents/sap/capabilities/registry.yaml'), 'utf8')).capabilities).length;
+  assert.deepEqual(rec.counts, { bound: 0, partial: 0, candidate: 0, unavailable: registryCount });
   const reportMd = fs.readFileSync(path.join(dir, 'sap-artifacts/setup/capability-report.md'), 'utf8');
   assert.match(reportMd, /SAP 环境能力检查报告/);
   assert.match(reportMd, /不可用/);

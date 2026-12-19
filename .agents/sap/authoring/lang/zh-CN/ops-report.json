@@ -1,0 +1,90 @@
+{
+  "opsReport": {
+    "reportTitle": "运维事件与运行健康报告",
+    "subtitle": "统计期间 {from} 至 {to} · 基于运行时导出快照的聚合对比",
+    "verdict": {
+      "partial": "已读取 {read}/{datasets} 个数据集，另有 {unread} 个未读取；不能据此判断无异常",
+      "clear": "{from} 至 {to} 已读取范围内没有记录到运维异常事件",
+      "attention": "当前周期记录：转储 {dumps} · 失败作业 {jobs} · 更新错误 {updates} · 错误 IDoc {idocs}"
+    },
+    "summary": "统计期间 {from} 至 {to}（共 {days} 天，已读取 {read}/{total} 个数据集）；上一周期为 {prev}。数据集标记“未读取”时按不可用处理，不按 0 计算；事件数按快照内记录累计，未读取范围不代表健康。",
+    "noPreviousPeriod": "未提供",
+    "notProvided": "未提供",
+    "newGroup": "新出现",
+    "emptyRead": "本期已读取，未记录到该类事件。",
+    "noReason": "快照未说明原因",
+    "unavailableBody": "本数据集未读取：{reason}。因此不能判断该类事件为 0。",
+    "transportMatched": "存在同程序转储",
+    "transportNoMatch": "未发现同程序转储",
+    "kpis": {
+      "dumps": "转储事件",
+      "affectedPrograms": "涉及程序数",
+      "groupedBy": "按错误/程序分为 {count} 组",
+      "failedJobs": "失败作业运行",
+      "updateErrors": "更新错误",
+      "idocErrors": "错误 IDoc",
+      "previousRead": "上一周期 {value}",
+      "previousUnavailable": "上一周期未读取",
+      "previousNotProvided": "未提供上一周期"
+    },
+    "datasets": {
+      "dumps": "运行时转储",
+      "jobFailures": "失败作业运行",
+      "updateErrors": "更新错误",
+      "idocErrors": "错误 IDoc"
+    },
+    "sections": {
+      "status": {
+        "title": "数据集读取状态与周期对比",
+        "description": "“未读取”与“已读取 0 条”严格区分；“变化”仅在两个周期均可读时计算。"
+      },
+      "dumps": {
+        "title": "运行时转储分组",
+        "description": "按“运行时错误 · 程序”聚合；新出现表示上一周期可读且该组为 0 或不存在。"
+      },
+      "jobFailures": {
+        "title": "失败作业分组",
+        "description": "仅汇总快照中的异常作业运行，按作业名分组；不包含正常完成或未提供的运行。"
+      },
+      "updateErrors": {
+        "title": "更新错误分组",
+        "description": "按错误消息文本分组；动态文本可能拆成多组，需结合原始日志判断根因。"
+      },
+      "idocErrors": {
+        "title": "错误 IDoc 分组",
+        "description": "按“消息类型 · 状态”分组；不推断业务单据或合作伙伴，建议到 WE02/WE05 等核对。"
+      },
+      "transport": {
+        "title": "相关传输变更（时间线线索）",
+        "description": "仅将最近变更程序与同程序转储做重合提示，不证明因果关系；需结合释放/导入时间和运行时证据。",
+        "empty": "未提供传输变更记录；无法做时间线关联。"
+      }
+    },
+    "columns": {
+      "dataset": "数据集",
+      "currentStatus": "本期状态",
+      "current": "本期事件数",
+      "previousStatus": "上期状态",
+      "previous": "上期事件数",
+      "change": "变化",
+      "flag": "分组标记",
+      "dumps": "运行时错误 · 程序",
+      "jobFailures": "作业名",
+      "updateErrors": "错误消息",
+      "idocErrors": "消息类型 · 状态",
+      "request": "传输请求",
+      "description": "说明",
+      "changedAt": "变更/记录日期",
+      "changedPrograms": "涉及程序",
+      "matchedDumps": "匹配到的转储数",
+      "match": "关联提示"
+    },
+    "notices": {
+      "scope": "本报告只汇总输入快照内的记录，不是完整系统监控；未读取范围、未提供的上一周期及未纳入统计的系统均无法判断。",
+      "unavailable": "快照中标记 unavailable 的数据集未做任何猜测或估算，在状态表和结论中明确保留为未读取。",
+      "correlation": "转储与传输的时间线重合仅用于确定排查顺序，不构成根因结论；请进一步查看 ST22、作业日志、SM21、SLG1 等原始证据。",
+      "grouping": "按错误文本/程序/作业名分组是确定性聚合，可能合并不同根因或拆分同一根因；性能阈值、趋势告警与自动派单未实现。"
+    },
+    "changeUnavailable": "上期不可比"
+  }
+}

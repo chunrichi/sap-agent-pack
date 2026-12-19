@@ -1,0 +1,38 @@
+reports:
+  shell:
+    kicker: SAP 只读分析报告
+    languageName: 简体中文
+    synthetic: 合成样例数据，仅用于功能验证，不代表任何真实 SAP 系统、客户或业务状态。
+    readOnly: 本报告仅基于输入快照与确定性规则生成；不连接 SAP、不修改任何系统、不提交、不释放、不执行任何业务动作。
+    generatedAt: 生成时间
+    snapshotId: 快照标识
+    source: 数据来源
+    capturedAt: 采集时间
+    system: 系统信息
+    summary: 摘要
+    keyMetrics: 关键指标
+    details: 详细结果
+    notices: 边界与未验证项
+    footer: 由 sap-agent-pack v{version} 生成 · 只读离线 HTML · 规范模型为事实源
+    fingerprint: 快照 SHA-256
+    notAvailable: 未提供
+    empty: 暂无记录
+    noNotices: 无额外说明
+    target: 目标环境
+    period: 统计期间
+    verdict: 结论
+  labels:
+    high: 高
+    medium: 中
+    low: 低
+    info: 提示
+    blocked: 阻断
+    check: 需检查
+    ready: 就绪
+    read: 已读取
+    unavailable: 未读取
+    passed: 通过
+    failed: 未通过
+    synthetic: 合成样例
+    notRequested: 未请求
+    unverified: 未验证

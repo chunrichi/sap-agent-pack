@@ -1,0 +1,35 @@
+name: ops-report
+version: 0.2.0
+stage: run
+summary: "基于运行时导出快照生成中文只读运维事件聚合与周期对比报告。"
+description: "只读运维事件报告；不实时监控、不做告警或修复。"
+capabilities:
+  required:
+    - sap.runtime.dumps.list
+  optional:
+    - sap.runtime.job_runs.search
+    - sap.runtime.update_errors.list
+    - sap.runtime.idocs.search
+    - sap.transport.changes.list
+hostRequirements:
+  - file-read
+  - file-write
+  - terminal
+snapshotSchema: "只读 JSON 快照（meta.period + datasets.*.current/previous，见 SKILL.md）"
+produces:
+  - ops-report-html
+  - ops-report-json
+  - ops-report-markdown
+artifacts:
+  - "sap-artifacts/ops/OPS-<meta.id>/OPS-<meta.id>-ops-report-zh-CN.html"
+commands:
+  - "node .agents/skills/ops-report/scripts/ops-report.mjs --snapshot <file>"
+notIncluded:
+  - "连接 SAP 或实时监控"
+  - "阈值告警/自动派单/自动修复"
+  - "非 zh-CN 交付语言"
+references:
+  - "../../sap/agent/AGENT.md"
+  - "../../sap/protocol/routing.md"
+  - "../../sap/protocol/evidence.md"
+  - "../../sap/protocol/confirmations.md"

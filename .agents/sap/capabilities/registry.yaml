@@ -1,11 +1,11 @@
 schemaVersion: 1
-updatedAt: "2026-12-19"
+updatedAt: "2026-12-20"
 language: zh-CN
-description: SAP 语义能力注册表（v0.1 阶段：仅声明当前 sap-setup 使用的最小能力；后续阶段按技能实际需要扩展）。
+description: "SAP 语义能力注册表（v0.2：环境会话、ABAP 源码、运行时事件/日志、传输请求与依赖/目标快照；只读能力，实际绑定由本机连接器或导出快照提供）。"
 capabilities:
   sap.session.describe:
-    name: 描述当前 SAP 会话
-    description: 返回当前连接的系统标识、客户端、用户、SAP 版本/ABAP release 与登录语言，供环境核实；只读、不读业务数据。
+    name: "描述当前 SAP 会话"
+    description: "返回当前连接的系统标识、客户端、用户、SAP 版本/ABAP release 与登录语言，供环境核实；只读、不读业务数据。"
     effect: read
     dataClass: metadata
     readOnlyProbe: true
@@ -22,3 +22,157 @@ capabilities:
       - tool_or_command
       - observedAt
       - resultSummary
+  abap.source.read:
+    name: "读取 ABAP 对象源码"
+    description: "按对象类型与名称读取 ABAP 源码（可含激活/未激活版本与系统版本信息）；只读，不保存或修改对象。"
+    effect: read
+    dataClass: source_code
+    inputs:
+      - objectType
+      - objectName
+      - "version?"
+    outputs:
+      - name
+      - type
+      - source
+      - system
+      - abapRelease
+  sap.repository.where_used.read:
+    name: "查询对象使用处/依赖"
+    description: "返回候选对象被哪些对象引用，供传输依赖与影响检查；只读元数据。"
+    effect: read
+    dataClass: repository_metadata
+    inputs:
+      - objectType
+      - objectName
+      - "scope?"
+    outputs:
+      - "references[]"
+  sap.runtime.dumps.list:
+    name: "列出运行时转储摘要"
+    description: "按日期范围读取运行时转储摘要（错误文本、程序、日期）；不读取完整内存转储。"
+    effect: read
+    dataClass: runtime_event
+    inputs:
+      - from
+      - to
+    outputs:
+      - "items[]"
+  sap.runtime.dump.read:
+    name: "读取单个运行时转储详情"
+    description: "按事件/转储标识读取运行时错误、程序/Include、行号与调用栈摘要；只读。"
+    effect: read
+    dataClass: runtime_event
+    inputs:
+      - "dumpId?"
+      - "incidentRef?"
+    outputs:
+      - runtimeError
+      - program
+      - include
+      - line
+      - occurredAt
+  sap.runtime.job_runs.search:
+    name: "检索失败/异常作业运行"
+    description: "按日期范围检索失败或异常的作业运行摘要；不触发、修改或重启作业。"
+    effect: read
+    dataClass: runtime_event
+    inputs:
+      - from
+      - to
+      - "status?"
+    outputs:
+      - "items[]"
+  sap.runtime.job_log.read:
+    name: "读取作业日志摘要"
+    description: "读取给定失败作业运行的步骤、错误文本、程序与上次成功时点；只读日志。"
+    effect: read
+    dataClass: runtime_log
+    inputs:
+      - jobName
+      - "runRef?"
+    outputs:
+      - jobName
+      - program
+      - jobStatus
+      - step
+      - errorText
+      - lastKnownGoodAt
+  sap.runtime.update_errors.list:
+    name: "列出更新错误摘要"
+    description: "按日期范围读取异步更新错误摘要（日期、错误消息）；只读。"
+    effect: read
+    dataClass: runtime_event
+    inputs:
+      - from
+      - to
+    outputs:
+      - "items[]"
+  sap.runtime.idocs.search:
+    name: "检索错误 IDoc 摘要"
+    description: "按日期范围按消息类型/状态检索错误 IDoc 摘要；只读。"
+    effect: read
+    dataClass: runtime_event
+    inputs:
+      - from
+      - to
+      - "status?"
+    outputs:
+      - "items[]"
+  sap.runtime.idoc.read:
+    name: "读取单个错误 IDoc 详情"
+    description: "读取错误 IDoc 的消息类型、状态、错误文本与处理上下文；只读，不重处理。"
+    effect: read
+    dataClass: runtime_log
+    inputs:
+      - "idocNumber?"
+      - "incidentRef?"
+    outputs:
+      - messageType
+      - idocStatus
+      - idocNumber
+      - errorText
+  sap.transport.requests.search:
+    name: "检索传输请求与任务对象"
+    description: "按请求或范围读取传输请求、任务、状态与对象清单；只读，不创建/释放/导入请求。"
+    effect: read
+    dataClass: transport_metadata
+    inputs:
+      - "requestId?"
+      - "status?"
+    outputs:
+      - "requests[]"
+  sap.transport.request.read:
+    name: "读取传输请求详情"
+    description: "读取单个传输请求的任务、对象、描述与释放/导入元数据；只读。"
+    effect: read
+    dataClass: transport_metadata
+    inputs:
+      - requestId
+    outputs:
+      - id
+      - description
+      - "tasks[]"
+      - "objects[]"
+  sap.transport.changes.list:
+    name: "列出时间窗内传输变更"
+    description: "读取时间窗内请求释放/变更涉及的程序对象，用于运维报告时间线关联；只读。"
+    effect: read
+    dataClass: transport_metadata
+    inputs:
+      - from
+      - to
+    outputs:
+      - "changes[]"
+  sap.transport.target_state.read:
+    name: "读取目标系统的导入前状态事实"
+    description: "只读核对候选对象在目标系统的覆盖风险、缺失依赖与回滚风险事实；不执行导入/回滚。"
+    effect: read
+    dataClass: target_state
+    inputs:
+      - requestIds
+      - targetSystem
+    outputs:
+      - "overwrites[]"
+      - "missingDependencies[]"
+      - "rollbacks[]"

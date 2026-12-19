@@ -1,0 +1,32 @@
+name: abap-review
+version: 0.2.0
+stage: realize
+summary: "基于 ABAP 源码快照做只读静态规则审查并输出中文证据报告。"
+description: "只读 ABAP 源码启发式审查；不连接 SAP、不修复代码。"
+capabilities:
+  required:
+    - abap.source.read
+  optional: []
+hostRequirements:
+  - file-read
+  - file-write
+  - terminal
+snapshotSchema: "只读 JSON 快照（meta + objects[]，见 SKILL.md）"
+produces:
+  - abap-review-report-html
+  - abap-review-report-json
+  - abap-review-report-markdown
+artifacts:
+  - "sap-artifacts/abap/reviews/AR-<meta.id>/AR-<meta.id>-review-zh-CN.html"
+commands:
+  - "node .agents/skills/abap-review/scripts/abap-review.mjs --snapshot <file>"
+notIncluded:
+  - "连接或修改 SAP"
+  - "语法树/数据流分析、ATC/SLIN 执行"
+  - "自动修复代码"
+  - "非 zh-CN 交付语言"
+references:
+  - "../../sap/agent/AGENT.md"
+  - "../../sap/protocol/routing.md"
+  - "../../sap/protocol/evidence.md"
+  - "../../sap/protocol/confirmations.md"

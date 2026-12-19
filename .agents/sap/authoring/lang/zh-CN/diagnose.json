@@ -1,0 +1,176 @@
+{
+  "diagnose": {
+    "reportTitle": "事件诊断与根因候选分析",
+    "subtitle": "{kind} · {title}",
+    "verdict": {
+      "high": "发现高可信根因候选：{title}（仍需人工确认）",
+      "medium": "最可能候选（中等可信）：{title}",
+      "low": "证据不足，尚不能确认根因：{title}"
+    },
+    "summary": "基于事件快照生成 {count} 个根因候选（按可信度排序），匹配 {changes} 条近期变更，并读取 {sources} 份源码上下文。所有候选均为待验证假设，不是已确认结论。",
+    "kinds": {
+      "dump": "运行时转储（Dump）",
+      "job_failure": "作业失败",
+      "idoc_error": "IDoc 错误"
+    },
+    "confidence": {
+      "high": "高",
+      "medium": "中",
+      "low": "低"
+    },
+    "kpis": {
+      "candidates": "根因候选",
+      "candidatesNote": "按证据强弱排序",
+      "topConfidence": "最高可信度",
+      "matchedChanges": "匹配的近期变更",
+      "matchedChangesNote": "仅对象名/消息类型重合",
+      "sources": "已读取源码",
+      "sourcesNote": "输入快照中的源码片段"
+    },
+    "columns": {
+      "fact": "事实",
+      "value": "值",
+      "confidence": "可信度",
+      "evidence": "现有证据",
+      "verify": "验证方法"
+    },
+    "facts": {
+      "title": "事件标题",
+      "kind": "事件类型",
+      "occurredAt": "发生时间",
+      "symptom": "症状描述",
+      "runtimeError": "运行时错误",
+      "program": "程序",
+      "include": "Include",
+      "line": "行号",
+      "jobName": "作业名",
+      "jobStatus": "作业状态",
+      "step": "失败步骤",
+      "messageType": "IDoc 消息类型",
+      "idocStatus": "IDoc 状态",
+      "idocNumber": "IDoc 编号",
+      "errorText": "错误文本",
+      "lastKnownGoodAt": "上次已知良好时点"
+    },
+    "sections": {
+      "facts": {
+        "title": "事件事实",
+        "description": "仅展示快照显式提供的字段；未提供的字段不推断。"
+      },
+      "hypotheses": {
+        "title": "根因候选（按可信度排序）",
+        "description": "高可信需要与直接证据吻合；中/低可信候选需补充现场数据后才能确认。",
+        "empty": "未能生成候选。"
+      },
+      "evidence": {
+        "title": "源码上下文与变更证据",
+        "description": "源码片段仅展示异常位置附近或文件开头行，不改变源码；变更重合用于确定排查顺序。",
+        "empty": "快照未提供可匹配的源码上下文或近期变更记录。"
+      },
+      "next": {
+        "title": "建议的下一步",
+        "description": "先验证高价值证据，再决定修复或回退；本工具不执行任何修改。"
+      }
+    },
+    "evidence": {
+      "sourceTitle": "源码上下文 · {name}",
+      "sourceAround": "异常行附近（±2 行，仅显示快照内容）",
+      "sourceHead": "未提供行号，仅显示源码开头（最多 8 行）",
+      "divideNear": "异常行 ±3 行内源码出现除法运算符或 DIVIDE 语句。",
+      "noDivideNear": "异常行附近未匹配到除法运算符/DIVIDE；可能是其他算术或跨行表达式，需查看 ST22 堆栈。",
+      "memoryGeneric": "未在匹配源码中定位到明显的全表读取/大内表增长模式；仍可能来自数据量或未提供的代码。",
+      "dbGeneric": "匹配源码中未定位到明确数据库语句；需查看 ST22 失败 SQL 与调用栈。",
+      "refGeneric": "匹配源码中未定位到明确 READ TABLE/ASSIGN；需查看 ST22 堆栈与字段符号状态。",
+      "unmappedRuntime": "运行时错误不在内置分类表中，未做自动归类。",
+      "noErrorText": "未提供错误文本",
+      "errorTextKeyword": "错误文本命中内置关键词：{text}",
+      "unmappedText": "错误文本未命中内置关键词，或快照未提供错误文本。",
+      "changeRecord": "近期变更 {request}（{changedAt}）涉及对象：{objects}",
+      "changeRecordShort": "近期变更",
+      "changeAfterGood": "变更日期晚于上次已知良好时点 {lastGood}",
+      "afterLastGood": "晚于上次已知良好时点",
+      "relativeUnknown": "相对基准时间未知",
+      "changeBody": "记录日期：{changedAt} · 涉及对象：{objects}",
+      "changedAfterGood": "晚于上次良好时点"
+    },
+    "nextSteps": {
+      "common": "在测试或只读环境中保留原始证据，不直接修改生产；用最小可复现场景验证候选，并记录确认或排除的理由。",
+      "dump": "优先查看 ST22 完整堆栈、异常文本与调用时变量；如近期有相关传输，对比变更前后版本或安排在测试环境复现。",
+      "job_failure": "查看 SM37 作业日志、失败步骤的作业日志与 spool；补充错误文本、上次成功运行时间和相关变更后再诊断。",
+      "idoc_error": "查看 WE02/WE05 状态记录、处理函数日志与分段数据；确认是主数据、映射、锁、权限还是自定义逻辑问题后再处理。"
+    },
+    "candidates": {
+      "dumpArithmeticZero": {
+        "title": "算术异常：除数为零候选",
+        "summary": "运行时错误 {error} 指向算术计算异常；若源码附近存在除法，优先检查分母为 0 或空值时的边界数据。",
+        "verify": "检查异常行附近除数/分母在边界数据（0、空值）下是否为零，并用 ST22 调用栈与实际变量值确认。"
+      },
+      "dumpMemory": {
+        "title": "内存/分页资源耗尽候选",
+        "summary": "运行时错误 {error} 指向内存或内表分页耗尽；源码存在全表/大范围读取线索时优先复核，仍需结合数据量与堆栈。",
+        "verify": "查看 ST22 内存使用与调用栈，检查 SELECT/FOR ALL ENTRIES/大内表增长，并验证读取范围限制。"
+      },
+      "dumpDatabase": {
+        "title": "数据库访问/SQL 异常候选",
+        "summary": "运行时错误 {error} 指向数据库访问层；需结合失败 SQL、目标表/字段与动态语句核实。",
+        "verify": "查看 ST22 中失败 SQL、表/字段与执行位置，核对版本、权限与动态语句。"
+      },
+      "dumpReference": {
+        "title": "引用/字段符号未赋值候选",
+        "summary": "运行时错误 {error} 指向引用或字段符号使用异常；读取/赋值失败后的 sy-subrc 与字段符号状态需核实。",
+        "verify": "沿调用栈检查 READ TABLE/ASSIGN 是否成功、sy-subrc 是否处理、字段符号是否已赋值。"
+      },
+      "dumpGeneric": {
+        "title": "未映射的运行时错误候选",
+        "summary": "运行时错误 {error} 未在内置分类中，仅凭当前快照不能给出具体根因。",
+        "verify": "读取 ST22 完整堆栈、异常文本与相关源码，再补充运行时证据。"
+      },
+      "text_lock": {
+        "title": "锁/并发冲突线索（来自错误文本）",
+        "summary": "错误文本包含锁或并发关键词：{error}。命中仅基于文本关键词匹配。",
+        "verify": "检查 SM12 锁、SM13 更新记录与并发作业时间线，确认是否在同一对象/时间段出现冲突。"
+      },
+      "text_timeout": {
+        "title": "超时线索（来自错误文本）",
+        "summary": "错误文本包含超时关键词：{error}。需确认是对话超时、作业超时还是外部接口超时。",
+        "verify": "查看运行时限制、作业日志、外部接口日志与耗时分解，确认超时发生的环节。"
+      },
+      "text_authorization": {
+        "title": "权限/授权线索（来自错误文本）",
+        "summary": "错误文本包含权限或授权关键词：{error}。命中仅基于文本关键词。",
+        "verify": "核对执行用户、业务角色、授权对象与 SU53/SUIM 记录，确认缺失的权限对象与活动。"
+      },
+      "text_missingData": {
+        "title": "主数据/业务数据缺失线索（来自错误文本）",
+        "summary": "错误文本包含未找到/不存在/未维护等关键词：{error}。命中仅基于文本关键词。",
+        "verify": "按实际对象核对主数据/配置/业务单据是否缺失或键值不匹配，确认后再补数据或修正逻辑。"
+      },
+      "text_syntax": {
+        "title": "语法/解析错误线索（来自错误文本）",
+        "summary": "错误文本包含语法或解析关键词：{error}。需检查对象版本、生成状态与解析日志。",
+        "verify": "查看具体语法错误位置、对象激活状态与运行时版本，确认是否由近期变更或未激活对象导致。"
+      },
+      "jobGeneric": {
+        "title": "作业失败信息不足",
+        "summary": "快照仅提供失败作业事实，错误文本为“{text}”或未提供；当前没有可确认的直接根因。",
+        "verify": "读取 SM37 作业日志与失败步骤、ST22/SM13/SLG1 等补充证据后再诊断。"
+      },
+      "idocGeneric": {
+        "title": "错误 IDoc 信息不足",
+        "summary": "当前错误文本为“{text}”或未提供，且未命中内置关键词；需查看 IDoc 状态记录与处理日志。",
+        "verify": "在 WE02/WE05 查看 IDoc 状态文本、分段字段、合作伙伴与处理函数日志后再诊断。"
+      },
+      "changeMatch": {
+        "title": "近期变更与故障对象/消息类型重合：{request}",
+        "summary": "传输请求 {request} 于 {changedAt} 的记录包含重合对象（{objects}）；时间线仅提供排查线索，不证明因果；与上次已知良好时点的关系：{afterGood}。",
+        "verify": "核对该请求实际导入时间、变更内容与目标系统版本，必要时在测试环境对照回退或复现。"
+      }
+    },
+    "notices": {
+      "correlation": "源码位置、错误文本关键词与近期变更的重合都是候选线索，不构成已确认根因；禁止据此自动修改系统或对生产做未验证操作。",
+      "scope": "诊断只使用输入快照中的事实、源码片段与变更记录；未读取 SAP 运行时、ST22 原始转储、完整作业日志或外部系统。",
+      "staticSnippet": "源码上下文仅按行号选取或截取开头，未做完整语法/数据流分析；行号偏移、Include 拼接或动态代码可能导致不匹配。",
+      "privacy": "不要在快照或报告中写入用户口令、API 密钥或不必要的个人/业务敏感数据；源码片段中的疑似凭据应人工脱敏处理。"
+    }
+  }
+}

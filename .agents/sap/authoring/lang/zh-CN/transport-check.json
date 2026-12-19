@@ -1,0 +1,124 @@
+{
+  "transportCheck": {
+    "reportTitle": "传输请求导入前只读检查",
+    "subtitle": "基于请求、对象、依赖与目标快照的候选请求核对（不连接或操作 SAP）",
+    "verdicts": {
+      "ready": "就绪",
+      "check": "需检查",
+      "blocked": "阻断"
+    },
+    "verdict": {
+      "blocked": "共 {total} 个候选请求：就绪 {ready} / 需检查 {check} / 阻断 {blocked}，存在导入前阻断项",
+      "check": "共 {total} 个候选请求：就绪 {ready} / 需检查 {check}，无硬阻断项但需人工确认",
+      "ready": "共 {total} 个候选请求均未命中当前检查规则，仍需满足导入流程与目标确认"
+    },
+    "summary": "共检查 {total} 个候选请求，结论为就绪 {ready} / 需检查 {check} / 阻断 {blocked}；共命中 {blockFindings} 项阻断、{checkFindings} 项需检查发现。结论仅基于快照与当前规则，不代表目标系统实际导入结果。",
+    "read": "已读取",
+    "unavailable": "未读取",
+    "noReason": "快照未说明原因",
+    "findingCounts": "阻断 {block} · 需检查 {check}",
+    "localPackage": "本地包",
+    "transportable": "可传输包",
+    "inactive": "未激活",
+    "active": "已激活/未标记",
+    "dependenciesSummary": "快照提供 {count} 条对象依赖记录；仅核对 released 标志，不判断依赖对象的版本、对象是否存在或目标状态。",
+    "noDependencies": "快照未提供对象依赖记录；无法核对跨请求依赖阻塞，不代表不存在。",
+    "targetReadBoundary": "目标系统信息只来自快照中的声明，不读取导入队列、ATC 结果、版本或实际对象；未读取时不会视为通过。",
+    "kpis": {
+      "total": "候选请求",
+      "totalNote": "快照内全部候选请求",
+      "target": "目标系统读取",
+      "targetNote": "仅快照声明，不是实时核实"
+    },
+    "target": {
+      "notRequested": "未请求目标系统检查：本次仅基于传输请求/对象/依赖快照；目标覆盖、缺依赖与回滚风险未评估。",
+      "notRequestedShort": "本次未请求目标检查",
+      "unavailable": "目标系统未读取（{reason}）；所有候选请求均已叠加 TARGET_UNREAD 检查项，不能视为可导入。",
+      "read": "目标信息已读取：记录覆盖风险 {overwrites} 项、缺少被引用对象 {missing} 项、回滚风险 {rollbacks} 项；仅为快照声明，不替代目标系统实时核实。"
+    },
+    "sections": {
+      "requests": {
+        "title": "候选请求结论",
+        "description": "按阻断优先于需检查、需检查优先于就绪的规则汇总；未命中规则不等于可无条件导入。"
+      },
+      "findings": {
+        "title": "规则发现明细",
+        "description": "阻断项与需检查项均列出证据；可在源系统或目标系统进一步核实。",
+        "empty": "当前快照未命中任何检查规则。"
+      },
+      "objects": {
+        "title": "纳入检查的对象清单",
+        "description": "对象来自候选请求的任务；本地包以 $ 开头或 localPackage=true 标记，未激活可来自对象或 inactiveObjects。"
+      },
+      "target": {
+        "title": "目标读取与依赖边界",
+        "description": "明确哪些信息来自快照、哪些尚未核实。"
+      }
+    },
+    "columns": {
+      "request": "请求",
+      "verdict": "结论",
+      "description": "描述",
+      "owner": "负责人",
+      "objects": "对象数",
+      "tasks": "任务",
+      "openTasks": "未释放任务",
+      "severity": "级别",
+      "rule": "规则",
+      "evidence": "证据",
+      "recommendation": "建议",
+      "type": "类型",
+      "name": "对象名",
+      "package": "包",
+      "transportability": "可传输性",
+      "activation": "激活标记",
+      "alsoIn": "同对象其他未释放请求",
+      "object": "对象",
+      "target": "目标"
+    },
+    "rules": {
+      "TR001": {
+        "title": "存在未释放任务",
+        "recommendation": "确认请求是否完整、是否仍需修改；已准备好导入时按流程释放任务/请求。"
+      },
+      "TR002": {
+        "title": "本地包对象（$TMP 或本地包）",
+        "recommendation": "将对象放入可传输的客户开发包，再记录到工作台请求。"
+      },
+      "TR003": {
+        "title": "请求含未激活对象",
+        "recommendation": "先激活对象并确保工作台/请求版本一致；未激活对象会影响目标对象完整性。"
+      },
+      "TR004": {
+        "title": "同一对象出现在其他未释放请求",
+        "recommendation": "确认是否重复记录或存在覆盖风险；协调请求顺序/合并，避免同对象版本互相覆盖。"
+      },
+      "TR005": {
+        "title": "依赖未释放请求中的对象",
+        "recommendation": "先释放/导入依赖对象，或调整依赖顺序并重新检查。"
+      },
+      "TR006": {
+        "title": "目标系统未读取",
+        "recommendation": "确认目标导入队列/对象状态后再判断就绪，不将当前结果视为通过。"
+      },
+      "TR007": {
+        "title": "目标存在覆盖风险",
+        "recommendation": "核实目标系统版本与覆盖范围，必要时协调请求、备份或回滚方案。"
+      },
+      "TR008": {
+        "title": "目标缺少被引用对象",
+        "recommendation": "确认目标系统缺失对象；先补齐依赖或调整导入顺序。"
+      },
+      "TR009": {
+        "title": "目标存在回滚风险",
+        "recommendation": "确认回滚影响并准备回退方案，经变更负责人批准后再导入。"
+      }
+    },
+    "notices": {
+      "readOnly": "本检查为只读静态核对：不释放请求、不导入、不回滚、不修改任何 SAP 对象；所有操作仍由有权限的人员按变更流程执行。",
+      "snapshotScope": "结论只覆盖快照中的候选请求与对象；未提供的请求、未激活对象、依赖或目标信息无法评估，不代表不存在。",
+      "rules": "规则是确定性启发式前置检查，不替代 ATC、传输日志、导入队列、版本比较、目标系统实际验证或审批流程。",
+      "targetHint": "目标快照 requested=true 且 status=unavailable 时会阻止“就绪”结论；requested=false 时明确显示未做目标检查，不把未检查当作通过。"
+    }
+  }
+}

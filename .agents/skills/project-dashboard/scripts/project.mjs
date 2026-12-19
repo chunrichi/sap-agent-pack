@@ -125,7 +125,7 @@ function cmdInit(args) {
   try { model = createProjectModel({ answers, config: ctx.config, templates, t: ctx.t, now }); }
   catch (err) { fail('INVALID_PROJECT_INPUT', err.message); }
   const paths = pathsFor(ctx, model.code);
-  if (fs.existsSync(paths.model)) fail('PROJECT_EXISTS', `项目 ${model.code} 已存在（${relativePosix(ctx.root, paths.model)}）；v0.1 不覆盖已有项目，如需重新渲染请运行 build`);
+  if (fs.existsSync(paths.model)) fail('PROJECT_EXISTS', `项目 ${model.code} 已存在（${relativePosix(ctx.root, paths.model)}）；当前版本不覆盖已有项目，如需重新渲染请运行 build`);
   const validation = validateProjectModel(model);
   if (!validation.valid) fail('INVALID_PROJECT', `项目模型校验失败: ${formatErrors(validation.errors)}`, { errors: validation.errors, warnings: validation.warnings });
   const generatedAt = now.toISOString();

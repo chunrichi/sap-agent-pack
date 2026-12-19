@@ -3,7 +3,7 @@ name: sap-setup
 description: 初始化或检查 SAP 项目工作区：创建 .sap-workbench 项目配置（默认简体中文、业务国家、行业、模块、产物目录），检查当前宿主实际可见的 SAP 工具与连接器能力，执行只读会话能力探测，记录本机绑定并生成中文能力报告。用于“准备 SAP 环境、初始化项目配置、检查 SAP 连接/能力、记录能力报告、重新检查配置”。不安装 MCP 或连接器，不收取凭据，不写 SAP，不创建项目计划。
 ---
 
-# SAP 环境就绪与能力绑定（v0.1）
+# SAP 环境就绪与能力绑定（v0.2）
 
 > 先读 [AGENT.md](../../sap/agent/AGENT.md)。本技能工作流，当前只交付本机项目配置与能力检查；不创建连接器配置。
 
@@ -48,7 +48,7 @@ description: 初始化或检查 SAP 项目工作区：创建 .sap-workbench 项�
 node .agents/skills/sap-setup/scripts/sap-setup.mjs check
 ```
 
-- 退出码 0 且 `ok: true`：已有项目配置。若用户只是查看状态或重新检查，继续第 4 步（必要时先按第 3 步修改需要由用户确认的字段；v0.1 的 `init` 不覆盖已有配置）。
+- 退出码 0 且 `ok: true`：已有项目配置。若用户只是查看状态或重新检查，继续第 4 步（必要时先按第 3 步修改需要由用户确认的字段；当前版本的 `init` 不覆盖已有配置）。
 - 退出码非 0 且错误码 `NOT_INITIALIZED`：进入第 2 步初始化。
 - 其他错误：把错误 JSON 的 `error.code` 与 `message` 告诉用户并停止，不要绕过。
 
@@ -109,4 +109,4 @@ node .agents/skills/sap-setup/scripts/sap-setup.mjs record --input .sap-workbenc
 
 - 所有失败返回 JSON `{ "ok": false, "error": { "code", "message" } }` 到 stderr；按 `message` 修正输入或报告给用户，不要循环重试同一错误。
 - 不要修改 `.agents/`、不要直接手写伪造 `bindings.yaml` 中的 `bound` 状态、不要调用未声明的 SAP 写入工具。
-- 不修改已有 `.sap-workbench/project.yaml`；若用户要变更模块/语言等，说明当前 v0.1 配置初始化不覆盖，后续版本再提供设置修订。
+- 不修改已有 `.sap-workbench/project.yaml`；若用户要变更模块/语言等，说明当前版本配置初始化不覆盖，后续版本再提供设置修订。
