@@ -1,0 +1,217 @@
+projectDashboard:
+  common:
+    languageName: 简体中文
+    dash: —
+    notAvailable: 暂无
+    unassigned: 待分配
+    generatedAt: 生成时间
+    modelVersion: 模型版本
+    asOf: 评估日期
+    offlineReadOnly: 离线只读页面 · 简体中文
+    footer: 由 sap-agent-pack v{version} 生成 · 规范模型为事实源
+    linkDashboard: 打开项目看板
+  types:
+    implementation: SAP Activate 实施项目
+    conversion: S/4HANA 转换项目
+    rollout: 推广项目
+    ams: AMS 发布与运维
+    task: 小型项目 / 任务
+  roles:
+    pm: 项目经理
+    pmo: 项目管理办公室
+    lead: 方案负责人 / 架构师
+    module: 模块顾问
+    dev: 开发顾问
+    basis: Basis 与基础架构
+    security: 安全与授权
+    data: 数据迁移
+    test: 测试管理
+    ocm: 培训与变更管理
+    business: 业务负责人 / 关键用户
+    other: 其他
+  modules:
+    SD: 销售与分销
+    MM: 物料管理
+    PP: 生产计划
+    PM: 工厂维护
+    QM: 质量管理
+    WM: 仓库管理
+    EWM: 扩展仓库管理
+    LE: 物流执行
+    TM: 运输管理
+    TR: 资金管理
+    FI: 财务会计
+    CO: 管理会计
+    HCM: 人力资源
+    PS: 项目系统
+    BW: 数据仓库
+    Ariba: Ariba 采购
+    BC: BASIS 基础平台
+  workstreamKinds:
+    module: 模块
+    cross: 跨模块
+  status:
+    milestones:
+      planned: 计划中
+      passed: 已通过
+      conditional: 有条件通过
+      failed: 未通过
+    wbs:
+      planned: 计划中
+      in_progress: 进行中
+      done: 已完成
+      blocked: 受阻
+      at_risk: 有风险
+    risks:
+      open: 开放
+      closed: 已关闭
+    decisions:
+      open: 待决
+      decided: 已决
+    impact:
+      H: 高
+      M: 中
+      L: 低
+  milestoneKinds:
+    qgate: 质量门（Q-gate）
+    signoff: 签核
+    golive: 上线
+    cutover: 切换
+    other: 其他
+  wricefKinds:
+    R: R · 报表
+    I: I · 接口
+    C: C · 转换
+    E: E · 增强
+    F: F · 表单
+    W: W · 工作流
+  health:
+    green: 正常
+    amber: 关注
+    red: 风险
+    reason:
+      milestone_failed: 存在未通过的里程碑
+      high_risk_due: 存在已逾期的高影响未关闭风险
+      conditional_milestone: 存在有条件通过的里程碑
+      overdue_milestone: 存在超过计划日期的里程碑
+      high_risk_open: 存在未关闭的高影响风险
+      decision_due: 存在已逾期的待决事项
+  dashboard:
+    kicker: SAP 实施项目 · 项目看板
+    summary: 项目概览
+    portfolioLink: 查看项目组合
+    meta:
+      system: 系统
+      industry: 行业
+      countries: 业务国家/地区
+      modules: 覆盖模块
+      period: 项目周期
+      goLive: 上线日期
+      type: 项目类型
+    health: 项目健康度
+    nextMilestone: 下一个里程碑
+    noNextMilestone: 暂无待完成里程碑
+    daysToGoLive: 距计划上线 {days} 天
+    goLiveToday: 今日计划上线
+    goLivePast: 已过计划上线日 {days} 天
+    alertsTitle: 需关注
+    alert:
+      unassignedTasks: '{count} 项 WBS 任务尚未分配负责人'
+      noOwner: 项目团队中尚未指定项目经理（PM）或 PMO
+      noWricef: 尚未录入 WRICEF 清单
+      overdueMilestones: '{count} 个里程碑已超过计划日期'
+    kpi:
+      milestones: 里程碑通过
+      milestonesValue: '{passed} / {total}'
+      progress: 平均完成度
+      team: 团队成员
+      teamValue: '{count} 人'
+      wricef: WRICEF 条目
+      risks: 开放风险
+      decisions: 待决事项
+      unassigned: 待分配任务
+      manualKpis: 手动 KPI
+      target: 目标
+      current: 当前
+    milestones:
+      title: 里程碑与质量门
+      desc: 计划日期、预测/实际日期与通过标准。
+      empty: 尚未设置里程碑。
+      base: 计划
+      forecast: 预测
+      actual: 实际
+      approver: 批准 / 确认
+      criteria: 通过标准
+      phase: 阶段
+    wbs:
+      title: 工作分解与进度
+      desc: 按项目类型模板生成的阶段与任务基线；可在项目模型中调整负责人、日期与进度。
+      empty: 尚未建立工作分解结构。
+      owner: 负责人
+      workstream: 工作流
+      period: 起止
+      status: 状态
+      progress: 完成度
+      counts: '{count} 个任务'
+      unassigned: 待分配
+    wricef:
+      title: WRICEF 清单
+      desc: 报表、接口、转换、增强、表单与工作流初稿。
+      empty: 尚未录入 WRICEF 清单。
+      kind: 类型
+      titleCol: 标题
+      module: 模块
+      stage: 阶段
+      owner: 负责人
+      due: 期限
+      objects: 对象
+    team:
+      title: 项目团队
+      desc: 团队角色、覆盖模块与参与周期。
+      empty: 尚未录入团队成员。
+      name: 姓名
+      role: 角色
+      module: 模块
+      period: 参与周期
+      note: 备注
+      current: 在岗
+      departed: 已离场
+    risks:
+      title: 风险与待决事项
+      risksCol: 风险
+      decisionsCol: 待决事项
+      risksEmpty: 暂无风险。
+      decisionsEmpty: 暂无待决事项。
+      impact: 影响
+      owner: 负责人
+      due: 期限
+      status: 状态
+      decided: 已决日期
+      note: 备注
+    footerNote: 当前版本 v0.1：覆盖项目初始化、团队、WBS/里程碑、WRICEF 与离线看板/组合。SAP 实际数据、周报/Q-gate 与切换就绪在后续版本实现。
+  portfolio:
+    kicker: SAP 项目组合
+    title: 项目组合概览
+    subtitle: 共 {count} 个项目 · 评估日期 {asOf}
+    empty: 尚未创建项目。
+    col:
+      project: 项目
+      type: 类型
+      health: 健康度
+      progress: 平均完成度
+      milestones: 里程碑通过
+      next: 下一个里程碑
+      goLive: 上线日期
+      risks: 开放风险 / 待决
+      link: 看板
+    kpi:
+      projects: 项目数
+      green: 正常
+      amber: 关注
+      red: 风险
+      openRisks: 开放风险
+      openDecisions: 待决事项
+    none: 暂无
+    countValue: '{count} 个'
+    milestonesValue: '{passed} / {total}'
+    risksValue: '{risks} 项风险 · {decisions} 项待决'

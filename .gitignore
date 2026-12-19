@@ -1,0 +1,5 @@
+# 本地只读参考快照与工作笔记，不属于本项目交付
+tmp/
+
+.DS_Store
+node_modules/

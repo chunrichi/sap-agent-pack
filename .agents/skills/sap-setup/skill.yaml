@@ -1,0 +1,32 @@
+name: sap-setup
+version: 0.1.0
+stage: prepare
+summary: 初始化或检查 SAP 项目工作区、记录只读能力绑定并生成中文能力报告。
+description: 初始化项目配置与检查当前会话 SAP 能力；不安装连接器、不写 SAP。
+capabilities:
+  required: []
+  optional:
+    - sap.session.describe
+hostRequirements:
+  - file-read
+  - file-write
+  - terminal
+produces:
+  - project-config
+  - local-bindings
+  - capability-report
+artifacts:
+  - sap-artifacts/setup/capability-report.md
+  - sap-artifacts/setup/capability-report.json
+commands:
+  - node .agents/skills/sap-setup/scripts/sap-setup.mjs check
+  - node .agents/skills/sap-setup/scripts/sap-setup.mjs init --answers <file>
+  - node .agents/skills/sap-setup/scripts/sap-setup.mjs record --input <file>
+notIncluded:
+  - 安装或启动 MCP / 连接器
+  - 凭据输入或保存
+  - SAP 写入或变更
+  - 多语言 / 双语伴随版本
+references:
+  - ../../sap/agent/AGENT.md
+  - ../../sap/protocol/evidence.md

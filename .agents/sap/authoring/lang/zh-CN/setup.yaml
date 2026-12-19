@@ -1,0 +1,44 @@
+setup:
+  reportTitle: SAP 环境能力检查报告
+  generatedAt: 生成时间
+  inspectedAt: 检查时间
+  host: 宿主
+  profile: 逻辑配置
+  defaultProfile: 默认（本机）
+  summary: 摘要
+  capabilitiesTitle: 能力状态
+  capabilitiesEmpty: 能力注册表中暂无能力定义。
+  capability: 能力
+  status: 状态
+  reason: 说明
+  boundary: 边界
+  nextSteps: 下一步
+  nextStepsNone: 当前能力已满足本阶段技能的需求，可以开始项目工作。
+  nextStepsMissing: 当前会话未发现可用的 SAP 连接工具。请先在宿主或连接器中配置 SAP 连接并授权只读会话信息能力，然后重新运行 sap-setup 刷新绑定。
+  boundaryText: 本次检查只读取当前会话可见工具信息并做只读探测；不修改 SAP，不安装连接器，不保存任何凭据。
+  noSapTools: 未发现 SAP 连接器工具
+  statusLabels:
+    bound: 已绑定
+    partial: 部分支持
+    candidate: 候选待验证
+    unavailable: 不可用
+  projectSection: 项目配置
+  projectCode: 项目代码
+  projectName: 项目名称
+  language: 默认交付语言
+  languages: 可用交付语言
+  countries: 业务国家/地区
+  industry: 行业
+  modules: 模块
+  artifactsDir: 产物目录
+  unset: 未设置
+  initialized: 项目配置已创建。
+  recordDone: 能力检查已记录。
+  reportPath: 报告路径
+  checkOk: 环境配置已就绪。
+  notInitialized: 尚未初始化项目配置，请先运行 sap-setup 的 init 流程。
+  bindingsMissing: 尚未记录本机能力绑定，请运行 sap-setup 的检查流程。
+  localOnlyNote: 当前版本仅支持离线本地配置；SAP 能力绑定将随可用的宿主工具或连接器出现。
+  reportCapabilityRowMissing: 未声明
+  onlineProbeNote: 未绑定能力仅表示当前会话不可用，不代表 SAP 系统本身不可用。
+  evidenceRun: 运行记录

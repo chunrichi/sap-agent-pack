@@ -1,0 +1,24 @@
+schemaVersion: 1
+updatedAt: "2026-12-19"
+language: zh-CN
+description: SAP 语义能力注册表（v0.1 阶段：仅声明当前 sap-setup 使用的最小能力；后续阶段按技能实际需要扩展）。
+capabilities:
+  sap.session.describe:
+    name: 描述当前 SAP 会话
+    description: 返回当前连接的系统标识、客户端、用户、SAP 版本/ABAP release 与登录语言，供环境核实；只读、不读业务数据。
+    effect: read
+    dataClass: metadata
+    readOnlyProbe: true
+    inputs: []
+    outputs:
+      - sid
+      - client
+      - user
+      - sapVersion
+      - abapRelease
+      - language
+    evidence:
+      - provider
+      - tool_or_command
+      - observedAt
+      - resultSummary

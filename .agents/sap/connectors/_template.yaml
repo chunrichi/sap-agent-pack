@@ -1,0 +1,32 @@
+schemaVersion: 1
+# 连接器卡片（声明式资料，不是 MCP 实现，不包含凭据）。
+# 复制为 connectors/<id>.yaml 后按实际连接器填写；未经验证的能力不要声明为已支持。
+id: example-connector
+name: 示例 SAP 连接器
+summary: 说明连接器形态（MCP / 自带 CLI / API / 文件快照）、覆盖的 SAP 版本与限制。
+version: "0.1.0"
+modes:
+  - host-tool
+requirements:
+  - 用户在宿主或连接器中自行安装并授权
+  - 只读能力优先；写入能力需单独验证
+capabilities:
+  sap.session.describe:
+    kind: host-tool
+    tool: "mcp__example__session_describe"
+    args: {}
+    resultMapping:
+      sid: "result.systemId"
+      client: "result.client"
+      user: "result.user"
+      sapVersion: "result.sapVersion"
+      abapRelease: "result.abapRelease"
+      language: "result.language"
+    probe:
+      kind: read-only
+      expect: "返回会话元数据，不读取业务表行"
+    notes: "以上工具名为格式示例，必须替换为宿主实际可见工具。"
+limitations:
+  - 说明不支持的能力或版本限制
+security:
+  - 凭据由用户/宿主/连接器持有，不写入本卡片或产物

@@ -1,0 +1,76 @@
+schemaVersion: 1
+language: zh-CN
+note: 初始术语建议，最终由项目术语评审冻结；SAP 标识符、T-code、表/字段与代码保持原文。
+terms:
+  purchase_order:
+    en: Purchase Order
+    zh: 采购订单
+  purchase_requisition:
+    en: Purchase Requisition
+    zh: 采购申请
+  sales_order:
+    en: Sales Order
+    zh: 销售订单
+  delivery:
+    en: Delivery
+    zh: 交货单
+  billing_document:
+    en: Billing Document
+    zh: 开票凭证
+  goods_receipt:
+    en: Goods Receipt
+    zh: 收货
+  goods_issue:
+    en: Goods Issue
+    zh: 发货
+  material_document:
+    en: Material Document
+    zh: 物料凭证
+  company_code:
+    en: Company Code
+    zh: 公司代码
+  controlling_area:
+    en: Controlling Area
+    zh: 控制范围
+  plant:
+    en: Plant
+    zh: 工厂
+  storage_location:
+    en: Storage Location
+    zh: 库存地点
+  cost_center:
+    en: Cost Center
+    zh: 成本中心
+  profit_center:
+    en: Profit Center
+    zh: 利润中心
+  work_center:
+    en: Work Center
+    zh: 工作中心
+  transport_request:
+    en: Transport Request
+    zh: 传输请求
+  business_role:
+    en: Business Role
+    zh: 业务角色
+  authorization_object:
+    en: Authorization Object
+    zh: 授权对象
+  segregation_of_duties:
+    en: Segregation of Duties (SoD)
+    zh: 职责分离（SoD）
+  business_partner:
+    en: Business Partner
+    zh: 业务伙伴
+  handling_unit:
+    en: Handling Unit
+    zh: 处理单元
+  qgate:
+    en: Quality Gate (Q-gate)
+    zh: 质量门（Q-gate）
+  hypercare:
+    en: Hypercare
+    zh: 上线后稳定支持期（Hypercare）
+  wricef:
+    en: WRICEF (Workflow, Report, Interface, Conversion, Enhancement, Form)
+    zh: WRICEF（工作流、报表、接口、转换、增强、表单）

@@ -1,0 +1,971 @@
+schemaVersion: 1
+language: zh-CN
+projectTypes:
+  implementation:
+    label: SAP Activate 实施项目
+    description: 以 SAP Activate 六阶段为主线的端到端实施基线计划。
+    hasHypercare: true
+    hypercareDays: 30
+    workstreams:
+      - code: PMO
+        label: 项目管理
+      - code: DM
+        label: 数据迁移
+      - code: INT
+        label: 接口与集成
+      - code: BAS
+        label: 基础架构与 Basis
+      - code: SEC
+        label: 安全与授权
+      - code: TST
+        label: 测试管理
+      - code: OCM
+        label: 组织变革与培训
+      - code: CUT
+        label: 上线切换
+    phases:
+      - key: prepare
+        label: 项目准备
+        range: pre
+        startPct: 0
+        endPct: 8
+        workstream: PMO
+        ownerRole: pmo
+        tasks:
+          - label: 项目治理、团队与计划基线
+            workstream: PMO
+            ownerRole: pmo
+            startPct: 0
+            endPct: 8
+          - label: 系统景观、工具与传输通道就绪
+            workstream: BAS
+            ownerRole: basis
+            startPct: 0
+            endPct: 8
+          - label: 命名规范、文档标准与项目规则
+            workstream: PMO
+            ownerRole: pmo
+            startPct: 2
+            endPct: 8
+      - key: explore
+        label: 业务蓝图与 Fit-Gap
+        range: pre
+        startPct: 8
+        endPct: 28
+        workstream: PMO
+        ownerRole: lead
+        tasks:
+          - label: '{moduleLabel} Fit-to-Standard 研讨'
+            perModule: true
+            ownerRole: module
+            startPct: 8
+            endPct: 24
+          - label: 流程地图、Fit-Gap 与 WRICEF 初稿
+            workstream: PMO
+            ownerRole: lead
+            startPct: 16
+            endPct: 28
+          - label: 接口清单与集成设计
+            workstream: INT
+            ownerRole: dev
+            startPct: 16
+            endPct: 28
+          - label: 数据迁移对象与转换规则范围确认
+            workstream: DM
+            ownerRole: data
+            startPct: 18
+            endPct: 28
+          - label: 角色蓝图与授权设计
+            workstream: SEC
+            ownerRole: security
+            startPct: 16
+            endPct: 28
+          - label: UAT/SIT 场景草案与测试策略
+            workstream: TST
+            ownerRole: test
+            startPct: 20
+            endPct: 28
+      - key: realize
+        label: 系统实现与开发
+        range: pre
+        startPct: 28
+        endPct: 62
+        workstream: PMO
+        ownerRole: lead
+        tasks:
+          - label: '{moduleLabel} 配置与单元验证'
+            perModule: true
+            ownerRole: module
+            startPct: 28
+            endPct: 52
+          - label: '{moduleLabel} WRICEF 开发与单元测试'
+            perModule: true
+            ownerRole: dev
+            startPct: 32
+            endPct: 58
+          - label: 接口与表单实现
+            workstream: INT
+            ownerRole: dev
+            startPct: 32
+            endPct: 60
+          - label: 数据迁移脚本与首轮验证
+            workstream: DM
+            ownerRole: data
+            startPct: 36
+            endPct: 60
+          - label: 配置文档与流程文档更新
+            workstream: PMO
+            ownerRole: lead
+            startPct: 44
+            endPct: 62
+          - label: 集成测试场景与测试数据准备
+            workstream: TST
+            ownerRole: test
+            startPct: 52
+            endPct: 62
+      - key: test
+        label: 测试与验收
+        range: pre
+        startPct: 58
+        endPct: 86
+        workstream: TST
+        ownerRole: test
+        tasks:
+          - label: SIT 集成测试与缺陷修复
+            workstream: TST
+            ownerRole: test
+            startPct: 58
+            endPct: 78
+          - label: UAT 准备与用户验收
+            workstream: TST
+            ownerRole: test
+            startPct: 68
+            endPct: 84
+          - label: 角色与权限核对
+            workstream: SEC
+            ownerRole: security
+            startPct: 72
+            endPct: 84
+          - label: 回归测试与测试退出评审
+            workstream: TST
+            ownerRole: test
+            startPct: 78
+            endPct: 86
+      - key: deploy
+        label: 上线准备与切换
+        range: pre
+        startPct: 84
+        endPct: 100
+        workstream: CUT
+        ownerRole: pmo
+        tasks:
+          - label: 切换计划、演练与 Go-No-Go 准备
+            workstream: CUT
+            ownerRole: pmo
+            startPct: 84
+            endPct: 100
+          - label: 上线传输清单与目标系统检查
+            workstream: INT
+            ownerRole: dev
+            startPct: 88
+            endPct: 98
+          - label: 生产环境、作业与运行准备
+            workstream: BAS
+            ownerRole: basis
+            startPct: 86
+            endPct: 100
+          - label: 最终用户手册与培训交付
+            workstream: OCM
+            ownerRole: ocm
+            startPct: 84
+            endPct: 98
+      - key: run
+        label: 上线支持与稳定运行
+        range: post
+        startPct: 0
+        endPct: 100
+        workstream: PMO
+        ownerRole: pmo
+        tasks:
+          - label: Hypercare 日常支持与问题跟踪
+            workstream: PMO
+            ownerRole: pmo
+            startPct: 0
+            endPct: 70
+          - label: 用户支持、问题收口与知识转移
+            workstream: OCM
+            ownerRole: ocm
+            startPct: 15
+            endPct: 80
+          - label: 上线复盘、文档归档与项目关闭
+            workstream: PMO
+            ownerRole: pmo
+            startPct: 60
+            endPct: 100
+    milestones:
+      - label: 项目启动与计划就绪
+        kind: signoff
+        phase: prepare
+        at: {anchor: pre, pct: 8}
+        approver: PM / PMO
+        criteria:
+          - 项目范围、模块、团队与里程碑已确认
+          - 项目配置与能力检查已记录
+          - 命名规范与文档标准可用
+      - label: Fit-Gap 与蓝图签核
+        kind: qgate
+        phase: explore
+        at: {anchor: pre, pct: 28}
+        approver: PMO / 业务负责人
+        criteria:
+          - 流程地图与 Fit-Gap 已评审
+          - WRICEF 与接口清单已确认
+          - UAT/SIT 场景草案已形成
+      - label: 构建完成 / 开发退出
+        kind: qgate
+        phase: realize
+        at: {anchor: pre, pct: 62}
+        approver: 方案负责人 / PMO
+        criteria:
+          - 批准的规格已实现、激活并读回
+          - 单元测试与代码审查记录完整
+          - 未决项已有明确处置
+      - label: 测试退出 / UAT 签核
+        kind: qgate
+        phase: test
+        at: {anchor: pre, pct: 86}
+        approver: 业务负责人 / 测试负责人
+        criteria:
+          - UAT 与 SIT 结果已汇总
+          - 未关闭缺陷与豁免已有业务确认
+          - 角色与权限核对完成
+      - label: 上线就绪 / Go-No-Go 评审
+        kind: cutover
+        phase: deploy
+        at: {anchor: pre, pct: 96}
+        approver: 项目经理 / 指导委员会
+        criteria:
+          - 最终传输清单与目标系统检查通过
+          - 切换演练完成，关键路径在窗口内
+          - 最终用户手册、培训与支持安排到位
+      - label: 上线切换 Go-Live
+        kind: golive
+        phase: deploy
+        at: {anchor: goLive}
+        approver: 项目经理 / 业务负责人
+        criteria:
+          - 切换窗口任务已完成并确认
+          - 上线确认已记录，支持通道开启
+      - label: Hypercare 退出与项目交接
+        kind: signoff
+        phase: run
+        at: {anchor: end}
+        approver: PMO / 运维负责人
+        criteria:
+          - 上线后问题收敛并有跟进记录
+          - 运维文档与支持责任已交接
+          - 项目复盘与文档归档完成
+  conversion:
+    label: S/4HANA 转换项目
+    description: 面向系统转换/棕地实施的基线计划，突出存量客制化评估与转换验证。
+    hasHypercare: true
+    hypercareDays: 30
+    workstreams:
+      - code: PMO
+        label: 项目管理
+      - code: DM
+        label: 数据迁移与转换
+      - code: INT
+        label: 接口与集成
+      - code: BAS
+        label: 基础架构与 Basis
+      - code: SEC
+        label: 安全与授权
+      - code: TST
+        label: 测试管理
+      - code: OCM
+        label: 组织变革与培训
+      - code: CUT
+        label: 上线切换
+    phases:
+      - key: prepare
+        label: 转换准备与基线
+        range: pre
+        startPct: 0
+        endPct: 8
+        workstream: PMO
+        ownerRole: pmo
+        tasks:
+          - label: 转换范围、治理与计划基线
+            workstream: PMO
+            ownerRole: pmo
+            startPct: 0
+            endPct: 8
+          - label: 转换景观、沙盒与工具就绪
+            workstream: BAS
+            ownerRole: basis
+            startPct: 0
+            endPct: 8
+          - label: 项目规则、命名与文档标准
+            workstream: PMO
+            ownerRole: pmo
+            startPct: 2
+            endPct: 8
+      - key: explore
+        label: 差异分析与蓝图确认
+        range: pre
+        startPct: 8
+        endPct: 30
+        workstream: PMO
+        ownerRole: lead
+        tasks:
+          - label: '{moduleLabel} 业务基线确认'
+            perModule: true
+            ownerRole: module
+            startPct: 10
+            endPct: 24
+          - label: '{moduleLabel} 客制化影响评估与去留建议'
+            perModule: true
+            ownerRole: dev
+            startPct: 12
+            endPct: 28
+          - label: 流程地图、差异与 WRICEF 清单
+            workstream: PMO
+            ownerRole: lead
+            startPct: 16
+            endPct: 30
+          - label: 接口与数据转换范围确认
+            workstream: INT
+            ownerRole: dev
+            startPct: 16
+            endPct: 30
+          - label: 角色与权限差异评估
+            workstream: SEC
+            ownerRole: security
+            startPct: 20
+            endPct: 30
+          - label: 测试策略与 UAT/SIT 场景草案
+            workstream: TST
+            ownerRole: test
+            startPct: 22
+            endPct: 30
+      - key: realize
+        label: 转换实现与代码整改
+        range: pre
+        startPct: 30
+        endPct: 64
+        workstream: PMO
+        ownerRole: lead
+        tasks:
+          - label: '{moduleLabel} 配置与转换适配'
+            perModule: true
+            ownerRole: module
+            startPct: 30
+            endPct: 54
+          - label: '{moduleLabel} 客制化整改与开发'
+            perModule: true
+            ownerRole: dev
+            startPct: 34
+            endPct: 60
+          - label: 接口调整与数据转换程序
+            workstream: INT
+            ownerRole: dev
+            startPct: 34
+            endPct: 60
+          - label: 数据清洗与转换验证
+            workstream: DM
+            ownerRole: data
+            startPct: 36
+            endPct: 62
+          - label: 配置与流程文档更新
+            workstream: PMO
+            ownerRole: lead
+            startPct: 46
+            endPct: 64
+          - label: 沙盒转换与集成测试准备
+            workstream: TST
+            ownerRole: test
+            startPct: 52
+            endPct: 64
+      - key: test
+        label: 转换验证与验收
+        range: pre
+        startPct: 60
+        endPct: 86
+        workstream: TST
+        ownerRole: test
+        tasks:
+          - label: 转换沙盒验证与 SIT
+            workstream: TST
+            ownerRole: test
+            startPct: 60
+            endPct: 78
+          - label: UAT 准备与业务验收
+            workstream: TST
+            ownerRole: test
+            startPct: 68
+            endPct: 84
+          - label: 角色与权限核对
+            workstream: SEC
+            ownerRole: security
+            startPct: 72
+            endPct: 84
+          - label: 回归测试与测试退出评审
+            workstream: TST
+            ownerRole: test
+            startPct: 78
+            endPct: 86
+      - key: deploy
+        label: 切换演练与上线转换
+        range: pre
+        startPct: 84
+        endPct: 100
+        workstream: CUT
+        ownerRole: pmo
+        tasks:
+          - label: 切换演练、转换窗口与 Go-No-Go 准备
+            workstream: CUT
+            ownerRole: pmo
+            startPct: 84
+            endPct: 100
+          - label: 上线传输清单与目标检查
+            workstream: INT
+            ownerRole: dev
+            startPct: 88
+            endPct: 98
+          - label: 生产转换与运行准备
+            workstream: BAS
+            ownerRole: basis
+            startPct: 86
+            endPct: 100
+          - label: 最终用户手册与培训交付
+            workstream: OCM
+            ownerRole: ocm
+            startPct: 84
+            endPct: 98
+      - key: run
+        label: 上线支持与稳定运行
+        range: post
+        startPct: 0
+        endPct: 100
+        workstream: PMO
+        ownerRole: pmo
+        tasks:
+          - label: 上线后转换支持与问题跟踪
+            workstream: PMO
+            ownerRole: pmo
+            startPct: 0
+            endPct: 70
+          - label: 用户支持、问题收口与交接
+            workstream: OCM
+            ownerRole: ocm
+            startPct: 15
+            endPct: 80
+          - label: 项目复盘与文档归档
+            workstream: PMO
+            ownerRole: pmo
+            startPct: 60
+            endPct: 100
+    milestones:
+      - label: 转换计划与范围就绪
+        kind: signoff
+        phase: prepare
+        at: {anchor: pre, pct: 8}
+        approver: PM / PMO
+        criteria:
+          - 转换范围、模块与团队确认
+          - 转换景观、沙盒与项目规则就绪
+      - label: 差异蓝图与客制化处置签核
+        kind: qgate
+        phase: explore
+        at: {anchor: pre, pct: 30}
+        approver: PMO / 业务负责人
+        criteria:
+          - 业务基线与差异清单确认
+          - 存量客制化去留建议评审通过
+          - 接口与数据转换范围明确
+      - label: 整改完成 / 转换验证就绪
+        kind: qgate
+        phase: realize
+        at: {anchor: pre, pct: 64}
+        approver: 方案负责人 / PMO
+        criteria:
+          - 客制化整改与开发完成并读回
+          - 转换程序与数据清洗完成首轮验证
+          - 单元测试与审查记录完整
+      - label: 转换验证退出 / UAT 签核
+        kind: qgate
+        phase: test
+        at: {anchor: pre, pct: 86}
+        approver: 业务负责人 / 测试负责人
+        criteria:
+          - 沙盒转换验证与 SIT/UAT 结果汇总
+          - 未关闭缺陷已有处置
+          - 角色与权限核对完成
+      - label: 上线就绪 / Go-No-Go 评审
+        kind: cutover
+        phase: deploy
+        at: {anchor: pre, pct: 96}
+        approver: 项目经理 / 指导委员会
+        criteria:
+          - 切换演练与转换窗口完成确认
+          - 最终传输清单与目标检查通过
+          - 手册、培训与支持安排到位
+      - label: 转换上线 Go-Live
+        kind: golive
+        phase: deploy
+        at: {anchor: goLive}
+        approver: 项目经理 / 业务负责人
+        criteria:
+          - 生产转换完成并确认
+          - 上线确认已记录，支持通道开启
+      - label: Hypercare 退出与项目交接
+        kind: signoff
+        phase: run
+        at: {anchor: end}
+        approver: PMO / 运维负责人
+        criteria:
+          - 上线后问题收敛并有跟进记录
+          - 运维文档与支持责任已交接
+          - 项目复盘与文档归档完成
+  rollout:
+    label: 推广项目
+    description: 将已验证方案推广到新公司、工厂或地区的基线计划。
+    hasHypercare: true
+    hypercareDays: 30
+    workstreams:
+      - code: PMO
+        label: 项目管理
+      - code: DM
+        label: 推广数据
+      - code: INT
+        label: 接口与集成
+      - code: SEC
+        label: 安全与授权
+      - code: TST
+        label: 测试管理
+      - code: OCM
+        label: 组织变革与培训
+      - code: CUT
+        label: 上线切换
+    phases:
+      - key: prepare
+        label: 推广准备与差异评估
+        range: pre
+        startPct: 0
+        endPct: 15
+        workstream: PMO
+        ownerRole: pmo
+        tasks:
+          - label: 推广模板与范围确认
+            workstream: PMO
+            ownerRole: pmo
+            startPct: 0
+            endPct: 15
+          - label: '{moduleLabel} 本地差异与流程核对'
+            perModule: true
+            ownerRole: module
+            startPct: 4
+            endPct: 15
+          - label: 接口、数据与权限范围确认
+            workstream: INT
+            ownerRole: dev
+            startPct: 5
+            endPct: 15
+      - key: realize
+        label: 差异配置与开发
+        range: pre
+        startPct: 15
+        endPct: 50
+        workstream: PMO
+        ownerRole: lead
+        tasks:
+          - label: '{moduleLabel} 差异配置与实现'
+            perModule: true
+            ownerRole: module
+            startPct: 15
+            endPct: 45
+          - label: 接口与表单调整及单元验证
+            workstream: INT
+            ownerRole: dev
+            startPct: 18
+            endPct: 48
+          - label: 推广数据准备与核对
+            workstream: DM
+            ownerRole: data
+            startPct: 20
+            endPct: 48
+          - label: 角色与权限配置
+            workstream: SEC
+            ownerRole: security
+            startPct: 20
+            endPct: 48
+          - label: 配置与流程文档更新
+            workstream: PMO
+            ownerRole: lead
+            startPct: 30
+            endPct: 50
+      - key: test
+        label: 测试与验收
+        range: pre
+        startPct: 48
+        endPct: 80
+        workstream: TST
+        ownerRole: test
+        tasks:
+          - label: SIT / 接口验证
+            workstream: TST
+            ownerRole: test
+            startPct: 48
+            endPct: 68
+          - label: UAT 准备与业务验收
+            workstream: TST
+            ownerRole: test
+            startPct: 58
+            endPct: 76
+          - label: 角色权限核对
+            workstream: SEC
+            ownerRole: security
+            startPct: 60
+            endPct: 78
+          - label: 回归测试与测试退出评审
+            workstream: TST
+            ownerRole: test
+            startPct: 68
+            endPct: 80
+      - key: deploy
+        label: 推广上线与切换
+        range: pre
+        startPct: 78
+        endPct: 100
+        workstream: CUT
+        ownerRole: pmo
+        tasks:
+          - label: 推广上线切换与 Go-No-Go 准备
+            workstream: CUT
+            ownerRole: pmo
+            startPct: 78
+            endPct: 100
+          - label: 推广上线包与目标检查
+            workstream: INT
+            ownerRole: dev
+            startPct: 84
+            endPct: 96
+          - label: 最终用户手册与培训
+            workstream: OCM
+            ownerRole: ocm
+            startPct: 78
+            endPct: 96
+      - key: run
+        label: 上线支持与交接
+        range: post
+        startPct: 0
+        endPct: 100
+        workstream: PMO
+        ownerRole: pmo
+        tasks:
+          - label: Hypercare 支持与问题收口
+            workstream: PMO
+            ownerRole: pmo
+            startPct: 0
+            endPct: 70
+          - label: 培训支持与知识交接
+            workstream: OCM
+            ownerRole: ocm
+            startPct: 15
+            endPct: 80
+          - label: 推广复盘与项目关闭
+            workstream: PMO
+            ownerRole: pmo
+            startPct: 60
+            endPct: 100
+    milestones:
+      - label: 推广范围与方案签核
+        kind: signoff
+        phase: prepare
+        at: {anchor: pre, pct: 15}
+        approver: PM / PMO
+        criteria:
+          - 推广范围、目标组织与差异确认
+          - 接口、数据与权限范围明确
+      - label: 差异实现完成 / 开发退出
+        kind: qgate
+        phase: realize
+        at: {anchor: pre, pct: 50}
+        approver: 方案负责人 / PMO
+        criteria:
+          - 差异配置与开发完成并读回
+          - 单元验证与文档更新完成
+      - label: 测试退出 / UAT 签核
+        kind: qgate
+        phase: test
+        at: {anchor: pre, pct: 80}
+        approver: 业务负责人 / 测试负责人
+        criteria:
+          - SIT/UAT 结果已汇总
+          - 未关闭问题已有处置与确认
+      - label: 上线就绪 / Go-No-Go 评审
+        kind: cutover
+        phase: deploy
+        at: {anchor: pre, pct: 96}
+        approver: 项目经理 / 业务负责人
+        criteria:
+          - 上线包与目标检查完成
+          - 切换方案与支持安排确认
+      - label: 推广上线 Go-Live
+        kind: golive
+        phase: deploy
+        at: {anchor: goLive}
+        approver: 项目经理 / 业务负责人
+        criteria:
+          - 推广上线完成并确认
+      - label: Hypercare 退出与交接
+        kind: signoff
+        phase: run
+        at: {anchor: end}
+        approver: PMO / 运维负责人
+        criteria:
+          - 上线后问题收敛
+          - 文档与支持责任交接完成
+  ams:
+    label: AMS 发布与运维
+    description: 面向持续运维、发布窗口与变更交付的轻量计划。
+    hasHypercare: true
+    hypercareDays: 14
+    workstreams:
+      - code: PMO
+        label: 发布管理
+      - code: SEC
+        label: 安全与授权
+      - code: TST
+        label: 测试管理
+      - code: CUT
+        label: 上线发布
+    phases:
+      - key: prepare
+        label: 发布计划与影响评估
+        range: pre
+        startPct: 0
+        endPct: 25
+        workstream: PMO
+        ownerRole: pmo
+        tasks:
+          - label: 发布范围、窗口与变更分级
+            workstream: PMO
+            ownerRole: pmo
+            startPct: 0
+            endPct: 20
+          - label: '{moduleLabel} 影响分析与技术方案'
+            perModule: true
+            ownerRole: module
+            startPct: 0
+            endPct: 25
+          - label: 测试范围与回归清单
+            workstream: TST
+            ownerRole: test
+            startPct: 10
+            endPct: 25
+      - key: realize
+        label: 变更实现与发布包准备
+        range: pre
+        startPct: 25
+        endPct: 65
+        workstream: PMO
+        ownerRole: lead
+        tasks:
+          - label: '{moduleLabel} 配置与变更实现'
+            perModule: true
+            ownerRole: module
+            startPct: 25
+            endPct: 60
+          - label: '{moduleLabel} 开发与单元验证'
+            perModule: true
+            ownerRole: dev
+            startPct: 25
+            endPct: 60
+          - label: 传输与发布包准备
+            workstream: CUT
+            ownerRole: dev
+            startPct: 45
+            endPct: 64
+          - label: 文档更新与配置记录
+            workstream: PMO
+            ownerRole: lead
+            startPct: 45
+            endPct: 64
+      - key: verify
+        label: 测试验证与发布评审
+        range: pre
+        startPct: 60
+        endPct: 86
+        workstream: TST
+        ownerRole: test
+        tasks:
+          - label: 回归与集成验证
+            workstream: TST
+            ownerRole: test
+            startPct: 60
+            endPct: 78
+          - label: 业务验收与发布评审
+            workstream: PMO
+            ownerRole: pmo
+            startPct: 74
+            endPct: 86
+      - key: deploy
+        label: 上线发布与稳定观察
+        range: pre
+        startPct: 84
+        endPct: 100
+        workstream: CUT
+        ownerRole: pmo
+        tasks:
+          - label: 发布执行与切换验证
+            workstream: CUT
+            ownerRole: basis
+            startPct: 84
+            endPct: 98
+          - label: 业务验证与发布确认
+            workstream: PMO
+            ownerRole: pmo
+            startPct: 92
+            endPct: 100
+          - label: 文档归档与运维交接
+            workstream: PMO
+            ownerRole: lead
+            startPct: 90
+            endPct: 100
+      - key: run
+        label: 稳定观察与复盘
+        range: post
+        startPct: 0
+        endPct: 100
+        workstream: PMO
+        ownerRole: pmo
+        tasks:
+          - label: Hypercare 观察与事件响应
+            workstream: CUT
+            ownerRole: basis
+            startPct: 0
+            endPct: 80
+          - label: 发布复盘与关闭
+            workstream: PMO
+            ownerRole: pmo
+            startPct: 60
+            endPct: 100
+    milestones:
+      - label: 发布范围与方案确认
+        kind: signoff
+        phase: prepare
+        at: {anchor: pre, pct: 25}
+        approver: 发布经理 / 业务负责人
+        criteria:
+          - 发布范围、窗口与影响分析确认
+          - 测试范围与回归清单明确
+      - label: 发布评审通过
+        kind: qgate
+        phase: verify
+        at: {anchor: pre, pct: 86}
+        approver: 发布经理 / 业务负责人
+        criteria:
+          - 回归与业务验证完成
+          - 发布包与回退方案确认
+      - label: 上线发布 Go-Live
+        kind: golive
+        phase: deploy
+        at: {anchor: goLive}
+        approver: 发布经理 / 运维负责人
+        criteria:
+          - 发布执行与切换验证完成
+      - label: 稳定观察完成与归档
+        kind: signoff
+        phase: run
+        at: {anchor: end}
+        approver: PMO / 运维负责人
+        criteria:
+          - 观察期内事件闭环
+          - 文档归档与运维交接完成
+  task:
+    label: 小型项目 / 任务
+    description: 面向小型增强、修复或评估任务的轻量计划。
+    hasHypercare: false
+    hypercareDays: 0
+    workstreams:
+      - code: PMO
+        label: 任务管理
+    phases:
+      - key: accept
+        label: 受理与方案确认
+        range: pre
+        startPct: 0
+        endPct: 30
+        workstream: PMO
+        ownerRole: lead
+        tasks:
+          - label: 需求澄清与方案确认
+            workstream: PMO
+            ownerRole: lead
+            startPct: 0
+            endPct: 30
+          - label: 工作量与计划确认
+            workstream: PMO
+            ownerRole: pmo
+            startPct: 0
+            endPct: 25
+      - key: implement
+        label: 实施与验证
+        range: pre
+        startPct: 30
+        endPct: 75
+        workstream: PMO
+        ownerRole: lead
+        tasks:
+          - label: '{moduleLabel} 配置与实现'
+            perModule: true
+            ownerRole: module
+            startPct: 30
+            endPct: 70
+          - label: '{moduleLabel} 开发与单元验证'
+            perModule: true
+            ownerRole: dev
+            startPct: 35
+            endPct: 72
+          - label: 自检与测试
+            workstream: PMO
+            ownerRole: test
+            startPct: 55
+            endPct: 75
+      - key: deliver
+        label: 交付与关闭
+        range: pre
+        startPct: 75
+        endPct: 100
+        workstream: PMO
+        ownerRole: pmo
+        tasks:
+          - label: 交付物核对与用户确认
+            workstream: PMO
+            ownerRole: pmo
+            startPct: 75
+            endPct: 95
+          - label: 文档归档与任务关闭
+            workstream: PMO
+            ownerRole: pmo
+            startPct: 85
+            endPct: 100
+    milestones:
+      - label: 方案确认
+        kind: signoff
+        phase: accept
+        at: {anchor: pre, pct: 30}
+        approver: 请求人 / 方案负责人
+        criteria:
+          - 需求、范围与方案确认
+          - 工作量与计划确认
+      - label: 交付验收
+        kind: signoff
+        phase: deliver
+        at: {anchor: goLive}
+        approver: 请求人 / PMO
+        criteria:
+          - 交付物核对完成
+          - 用户验收确认，任务关闭

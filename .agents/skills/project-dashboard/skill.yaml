@@ -1,0 +1,37 @@
+name: project-dashboard
+version: 0.1.0
+stage: prepare
+summary: 创建 SAP 实施项目的中文基线计划与离线看板/组合页（v0.1）。
+description: 按项目类型生成团队、工作流、WBS、里程碑、WRICEF、风险与待决事项并渲染离线 HTML 看板与组合页。
+capabilities:
+  required: []
+  optional: []
+hostRequirements:
+  - file-read
+  - file-write
+  - terminal
+templates:
+  - assets/templates/zh-CN.yaml
+produces:
+  - project-model
+  - project-dashboard-html
+  - portfolio-html
+commands:
+  - node .agents/skills/project-dashboard/scripts/project.mjs init --answers <file>
+  - node .agents/skills/project-dashboard/scripts/project.mjs build --project <CODE>
+  - node .agents/skills/project-dashboard/scripts/project.mjs check --project <CODE>
+  - node .agents/skills/project-dashboard/scripts/project.mjs portfolio
+implemented:
+  - 按五种项目类型生成基线模板
+  - 团队、工作流、WBS、里程碑、WRICEF、风险、待决事项与手动 KPI 的模型与校验
+  - 只读离线中文看板与组合页
+notYet:
+  - SAP 实际数据读取
+  - 周报、Q-gate 证据检查
+  - 切换就绪、演练与 runbook
+  - 页面内编辑、导入导出与已有项目修改
+  - 中文以外的交付语言与双语伴随版本
+references:
+  - ../../sap/agent/AGENT.md
+  - ../../sap/protocol/evidence.md
+  - ../../sap/protocol/routing.md
