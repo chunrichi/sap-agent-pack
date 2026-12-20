@@ -82,6 +82,19 @@ export function runBusinessAssistCli(argv = process.argv.slice(2), { stdout = pr
     const htmlPath = path.join(outDir, baseName + '.html');
     const markdownPath = path.join(outDir, baseName + '.md');
     const jsonPath = path.join(outDir, baseName + '.json');
+    const reportExists = fs.existsSync(htmlPath) || fs.existsSync(markdownPath) || fs.existsSync(jsonPath);
+    if (reportExists) {
+      let existing = null;
+      if (fs.existsSync(jsonPath)) { try { existing = JSON.parse(fs.readFileSync(jsonPath, 'utf8')); } catch { existing = null; } }
+      const existingIntent = existing && typeof existing.intent === 'string' ? existing.intent : null;
+      const existingDocId = existing && typeof existing.docId === 'string' && existing.docId ? existing.docId : null;
+      const sameTarget = existingIntent === intent;
+      if (!sameTarget) {
+        const prior = existingIntent ? existingIntent + (existingDocId ? ' / ' + existingDocId : '') : '其他报告或无法识别的既有文件';
+        const suggest = (String(analysis.meta.id).slice(0, 32) + '-' + intent).slice(0, 64);
+        throw new CliError('REPORT_ID_CONFLICT', '报告 ID "' + report.id + '" 已用于 ' + prior + '，不能静默覆盖为 ' + intent + (docId ? ' / ' + docId : '') + '；同一快照生成多个意图时请用 --id 指定不同报告 ID（例如 --id ' + suggest + '）。');
+      }
+    }
     const rs = report.resultSummary;
     run = createRun(root, 'business-assist', {
       stage: 'realize', trigger: 'skill',

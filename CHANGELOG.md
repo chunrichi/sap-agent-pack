@@ -5,7 +5,8 @@
 - 新增 `system-logic` 技能：从显式全系统证据图确定性反演入口可达闭包、代表链、共享核心、跨包矩阵与包级循环、对象 SCC、依赖分层、数据重力、枢纽与覆盖缺口；输出 HTML / Markdown / JSON / manifest + 4 张 SVG。
 - `system-logic` 与 `solution-docs` 报告升级为 Editorial Enterprise 纸面主题与 Editorial Cockpit 阅读驾驶舱：覆盖环图、关键发现、入口漏斗、章节密度、折叠证据与 CSS-only 微动效；保留离线、无脚本、无外链、白底打印与 `prefers-reduced-motion`。
 - Markdown 输出与 HTML 同步重排：摘要/KPI 表、ASCII 进度条、Mermaid 拓扑/代表链/阅读流与 `<details>` 完整清单；保留来源、边界与缺口披露。
-- 新增阅读体验契约测试；测试套件共 178 项全部通过。
+- 新增阅读体验契约测试；测试套件共 179 项全部通过。
+- 修复 `business-assist` 在同一快照上生成多个意图（如 `order-delivery` 与 `action-plan`）时默认 `reportId` 相同、会静默覆盖旧报告的问题：写入前检测不同 `intent` 的既有报告并以 `REPORT_ID_CONFLICT` 拒绝，提示使用 `--id` 区分；补充对应测试与使用说明。
 - 开源发布准备：MIT License、贡献指南、安全策略、GitHub Actions CI、PR/Issue 模板、合成演示示例（`examples/`）与公开文档清理。
 
 ## v0.7.0 — 解决方案文档中心

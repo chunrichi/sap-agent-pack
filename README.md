@@ -4,7 +4,7 @@
 
 让支持 `.agents/skills` 的 AI 开发工具成为 SAP 项目的实施助手：**同一套 Skills + 宿主自带的同一个主 Agent + 连接器无关的只读语义能力、内置知识包与显式快照**，默认交付简体中文报告。
 
-> **30 个技能 · 178 项测试 · 零运行时依赖 · 默认离线只读 · 不写 SAP**
+> **30 个技能 · 179 项测试 · 零运行时依赖 · 默认离线只读 · 不写 SAP**
 
 [MIT License](LICENSE) · [参与贡献](CONTRIBUTING.md) · [安全策略](SECURITY.md) · [版本记录](CHANGELOG.md) · [架构与边界](docs/architecture.md) · [报告界面设计](docs/report-design-system.md) · [实机验证记录](docs/abap-cli-live-testing.md)
 
@@ -138,7 +138,7 @@ SAP 项目的分析、设计、文档与预演往往散落在单个事务、截�
 **前置条件**：Node.js ≥ 20；支持项目 `.agents/skills/` 约定的 AI 开发工具；零外部 npm 依赖。
 
 ```bash
-# 1. 获取仓库并运行离线验证（178 项测试）
+# 1. 获取仓库并运行离线验证（179 项测试）
 git clone https://github.com/chunrichi/sap-agent-pack.git
 cd sap-agent-pack
 npm test
@@ -188,10 +188,11 @@ node .agents/skills/abap-test/scripts/abap-test.mjs --snapshot inputs/abap-test.
 node .agents/skills/smartform-build/scripts/smartform-build.mjs --snapshot inputs/layout-build.json
 node .agents/skills/smartform-to-adobe/scripts/smartform-to-adobe.mjs --snapshot inputs/layout-convert.json
 node .agents/skills/adobe-build/scripts/adobe-build.mjs --snapshot inputs/layout-adobe-build.json
-node .agents/skills/business-assist/scripts/business-assist.mjs --snapshot inputs/business.json --intent order-delivery --doc SO-1000
-node .agents/skills/business-assist/scripts/business-assist.mjs --snapshot inputs/business.json --intent purchase-fulfillment --doc PO-2000
-node .agents/skills/business-assist/scripts/business-assist.mjs --snapshot inputs/business.json --intent document-impact --doc SO-1000
-node .agents/skills/business-assist/scripts/business-assist.mjs --snapshot inputs/business.json --intent action-plan
+# 同一快照生成多个意图时，为每个报告传不同的 --id，避免默认 report id 相同而冲突/覆盖
+node .agents/skills/business-assist/scripts/business-assist.mjs --snapshot inputs/business.json --intent order-delivery --doc SO-1000 --id SO-1000-delivery
+node .agents/skills/business-assist/scripts/business-assist.mjs --snapshot inputs/business.json --intent purchase-fulfillment --doc PO-2000 --id PO-2000-fulfillment
+node .agents/skills/business-assist/scripts/business-assist.mjs --snapshot inputs/business.json --intent document-impact --doc SO-1000 --id SO-1000-impact
+node .agents/skills/business-assist/scripts/business-assist.mjs --snapshot inputs/business.json --intent action-plan --id BIZ-RETAIL-01-actions
 
 # 解决方案文档中心（v0.7 引入）：六卷 + 门户 + 5 SVG + 结构化模型
 node .agents/skills/solution-docs/scripts/solution-docs.mjs --snapshot inputs/solution.json
@@ -222,7 +223,7 @@ docs/
 ├── solution-docs-blueprint.md  # 文档中心方案与信息架构设计
 ├── report-design-system.md     # Editorial Enterprise / Cockpit 报告界面设计系统
 └── abap-cli-live-testing.md    # 宿主外部 abap CLI 实机验证记录与边界
-tests/                           # 178 项 Node 内建测试（25 个测试文件）
+tests/                           # 179 项 Node 内建测试（25 个测试文件）
 AGENTS.md                        # 开发与文档质量准则
 CONTRIBUTING.md / SECURITY.md / CHANGELOG.md / LICENSE
 package.json                     # 零依赖脚本入口（npm test / npm run check）
@@ -234,6 +235,6 @@ package.json                     # 零依赖脚本入口（npm test / npm run ch
 npm test
 ```
 
-测试只依赖 Node.js 内置模块与临时夹具，不访问 SAP 或网络；当前 **178 项全部通过**（原有 151 项回归 + `solution-docs` 13 项 + `system-logic` 9 项 + 报告主题 3 项 + 阅读体验契约 2 项；语言包、SVG/HTML/Markdown 转义、质量缺口、移动端提示、图算法与 30 技能契约全部通过）。架构与规则见 [docs/architecture.md](docs/architecture.md)；文档中心方案见 [docs/solution-docs-blueprint.md](docs/solution-docs-blueprint.md)；贡献流程、安全策略与开源元数据见 [CONTRIBUTING.md](CONTRIBUTING.md)、[SECURITY.md](SECURITY.md)、[LICENSE](LICENSE)。CI 在 Node.js 20 / 22 上运行同一套 `npm test`。
+测试只依赖 Node.js 内置模块与临时夹具，不访问 SAP 或网络；当前 **179 项全部通过**（既有回归 + `solution-docs` 13 项 + `system-logic` 9 项 + 报告主题 3 项 + 阅读体验契约 2 项 + `business-assist` 多意图防覆盖 1 项；语言包、SVG/HTML/Markdown 转义、质量缺口、移动端提示、图算法与 30 技能契约全部通过）。架构与规则见 [docs/architecture.md](docs/architecture.md)；文档中心方案见 [docs/solution-docs-blueprint.md](docs/solution-docs-blueprint.md)；贡献流程、安全策略与开源元数据见 [CONTRIBUTING.md](CONTRIBUTING.md)、[SECURITY.md](SECURITY.md)、[LICENSE](LICENSE)。CI 在 Node.js 20 / 22 上运行同一套 `npm test`。
 
 **实机验证（可选，需用户明确要求）**：宿主提供 `abap` CLI 时，可在隔离工作区用 `abap init --profile test --yes` 绑定 test（CLI 2.9.0 无 `profile use` 子命令）并验证 `abap-build` 生成物的 create/push/syntax/ABAP Unit/run-report/readback；已实机发现并修复 SELECT 对应字段映射和 report 参数默认值问题。步骤与边界见 [docs/abap-cli-live-testing.md](docs/abap-cli-live-testing.md)；技能脚本仍不连接 SAP、`--apply`/`--execute` 仍拒绝，实机命令由主 Agent 逐次确认后执行。

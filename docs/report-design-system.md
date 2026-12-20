@@ -66,7 +66,7 @@
 
 ## 6. 验证
 
-- 自动化：`tests/report-theme.test.mjs` 3 项（令牌与无渐变/无外链、主题加载顺序、SVG 色板迁移）；`tests/reading-experience.test.mjs` 2 项（logic 与文档驾驶舱/环图/漏斗/折叠/Markdown 图形契约）；`npm test` 全套 **178 项通过**（30 技能契约、XSS 转义、移动端横滑提示、响应式与打印规则均覆盖）。
+- 自动化：`tests/report-theme.test.mjs` 3 项（令牌与无渐变/无外链、主题加载顺序、SVG 色板迁移）；`tests/reading-experience.test.mjs` 2 项（logic 与文档驾驶舱/环图/漏斗/折叠/Markdown 图形契约）；`npm test` 全套 **179 项通过**（30 技能契约、XSS 转义、移动端横滑提示、响应式与打印规则均覆盖）。
 - 布局验收：在 Chrome headless 下以 1440px 桌面与 390px 移动视口检查 `solution-docs` 门户/六卷与 `system-logic` 报告——无控制台错误、无失败请求、`scrollWidth === innerWidth`；打印为白底 PDF 并保留折叠明细。验收产物属于本地 `tmp/`，不随仓库发布。
 - 可访问性与降级：测试检查 `prefers-reduced-motion: reduce` 与 `@media print` 规则存在；环图具有 `role="img"` 与 `aria-label`；图表/表格容器有横滑提示且提示位于滚动容器外。
 

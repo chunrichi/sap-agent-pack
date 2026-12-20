@@ -31,6 +31,7 @@ node .agents/skills/business-assist/scripts/business-assist.mjs --snapshot <busi
 
 - 意图取值：`order-delivery`（销售订单交付预检，`--doc`=销售订单 ID）、`purchase-fulfillment`（采购订单到货与发票状态，`--doc`=采购订单 ID）、`document-impact`（影响预检，`--doc`=销售订单/采购订单/交货单/发票 ID 或物料号；单据 ID 优先于物料号）、`action-plan`（动作计划，不使用 `--doc`，要求在 `requestedActions` 中引用单据）。
 - `--id` 与 `meta.id` 须匹配 `^[A-Za-z0-9][A-Za-z0-9._-]{1,63}$`；不提供 `--id` 时报告 id 取 `meta.id`；`--id` 不改变 `snapshot.id`。产物目录只由安全 id 组成，防止路径穿越。
+- **多意图防覆盖**：不传 `--id` 时报告 ID 默认取 `meta.id`；同一快照生成多个意图时请为每个报告传不同 `--id`（例如 `--id SO-1000-delivery`、`--id BIZ-RETAIL-01-actions`）。若目标报告已有不同的 `intent`，CLI 会在写产物/建 run 前以 `REPORT_ID_CONFLICT` 拒绝并提示 `--id`；相同意图可重跑覆盖，同一快照重复生成其他意图不应静默覆盖旧报告。
 - 成功：stdout 输出 JSON 摘要（`ok: true`、`reportId`、`tone`、`verdict`、`resultSummary`、三个产物路径、`runId` 等）；失败：stderr 输出 `{ ok:false, error:{ code, message } }`，已知输入/参数错误退出码 1，内部错误退出码 2。
 
 ## 输入快照完整 schema（`schemaVersion: 1`）
@@ -124,7 +125,7 @@ node .agents/skills/business-assist/scripts/business-assist.mjs --snapshot <busi
 
 stderr JSON `{ ok:false, error:{ code, message } }`，退出码 1（内部错误 2）。常见错误码：
 
-- 参数：`INVALID_ARGUMENTS`（未知参数/多余位置参数/`action-plan` 传 `--doc`）、`INVALID_ID`（`--id` 非法）、`SNAPSHOT_REQUIRED`、`INTENT_REQUIRED`、`UNKNOWN_INTENT`（意图未识别）、`DOC_REQUIRED`（缺少 `--doc`）、`WRITE_CAPABILITY_UNAVAILABLE`（传入 `--execute` 一律拒绝）。
+- 参数：`INVALID_ARGUMENTS`（未知参数/多余位置参数/`action-plan` 传 `--doc`）、`INVALID_ID`（`--id` 非法）、`SNAPSHOT_REQUIRED`、`INTENT_REQUIRED`、`UNKNOWN_INTENT`（意图未识别）、`DOC_REQUIRED`（缺少 `--doc`）、`REPORT_ID_CONFLICT`（同一报告 ID 已用于不同意图；用 `--id` 区分）、`WRITE_CAPABILITY_UNAVAILABLE`（传入 `--execute` 一律拒绝）。
 - 项目与快照：`NOT_INITIALIZED`（先运行 `sap-setup init`）、`UNSUPPORTED_LANGUAGE`、`INVALID_PROJECT_CONFIG`/`INVALID_ARTIFACTS_DIR`（工作区模块返回）、`SNAPSHOT_NOT_FOUND`、`INVALID_SNAPSHOT_JSON`、`INVALID_SNAPSHOT`（结构/数量/枚举/引用/重复单据 ID/单位或币种不一致等）、`UNSUPPORTED_SNAPSHOT_VERSION`、`INVALID_SNAPSHOT_META`。
 - 查询：`DOC_NOT_FOUND`（未知单据/物料，或 `--doc` 不是该意图要求的单据类型）、`REQUESTED_ACTIONS_REQUIRED`（`action-plan` 缺少非空 `requestedActions`）。
 - 参数错误、非法输入或 `--execute` 拒绝时**不写产物、不创建报告目录、不新增运行证据**；按 stderr message 修正命令/快照后重试一次，不要修改脚本或伪造快照。

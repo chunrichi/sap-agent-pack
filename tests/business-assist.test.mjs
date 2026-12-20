@@ -1271,7 +1271,7 @@ test('business-assist：action-plan 动作预览与写入门禁（前置条件/�
   assert.ok(runJson.warnings.includes('ACTION_DOC_NOT_PROVIDED'));
 
   // 其它意图仅带入与查询相关的动作预览（不相关动作被过滤）
-  const res2 = run(CLI, ['--snapshot', 'inputs/actions.json', '--intent', 'order-delivery', '--doc', 'SO-A'], dir);
+  const res2 = run(CLI, ['--snapshot', 'inputs/actions.json', '--intent', 'order-delivery', '--doc', 'SO-A', '--id', 'BA-ACT-ORDER'], dir);
   assert.equal(res2.status, 0, res2.stderr);
   const out2 = JSON.parse(res2.stdout);
   assert.equal(out2.tone, 'amber'); assert.equal(out2.subjectType, 'salesOrder');
@@ -1610,4 +1610,36 @@ test('business-assist：中文语言包键完整（finding/nextStep/actions/sect
   assert.equal(BUSINESS_ASSIST_VERSION, '0.8.0');
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   assert.ok(pkg);
+});
+
+test('business-assist：同一快照多意图默认 ID 冲突保护；--id 区分且不覆盖旧报告、不新增 run', (t) => {
+  const dir = initProject(t);
+  const file = writeJson(path.join(dir, 'inputs/actions.json'), actionPlanSnapshot());
+  const first = run(CLI, ['--snapshot', 'inputs/actions.json', '--intent', 'order-delivery', '--doc', 'SO-A'], dir);
+  assert.equal(first.status, 0, first.stderr);
+  const out1 = JSON.parse(first.stdout);
+  assert.equal(out1.reportId, 'BA-ACT-01');
+  const html1 = path.join(dir, out1.htmlPath); const json1 = path.join(dir, out1.jsonPath);
+  const beforeHtml = hash(html1); const beforeJson = hash(json1); const runsBefore = runDirNames(dir).length;
+  const conflict = run(CLI, ['--snapshot', 'inputs/actions.json', '--intent', 'action-plan'], dir);
+  assert.equal(conflict.status, 1);
+  const err = JSON.parse(conflict.stderr);
+  assert.equal(err.error.code, 'REPORT_ID_CONFLICT');
+  assert.ok(err.error.message.includes('--id') && err.error.message.includes('action-plan'));
+  assert.equal(runDirNames(dir).length, runsBefore, '冲突失败不应新增 run');
+  assert.equal(hash(html1), beforeHtml, '旧 HTML 报告不得被覆盖');
+  assert.equal(hash(json1), beforeJson, '旧 JSON 报告不得被覆盖');
+  const action = run(CLI, ['--snapshot', 'inputs/actions.json', '--intent', 'action-plan', '--id', 'BA-ACT-PLAN'], dir);
+  assert.equal(action.status, 0, action.stderr);
+  const out2 = JSON.parse(action.stdout);
+  assert.equal(out2.reportId, 'BA-ACT-PLAN');
+  assert.equal(out2.intent, 'action-plan');
+  assert.ok(fs.existsSync(path.join(dir, out2.htmlPath)) && fs.existsSync(html1));
+  assert.equal(hash(json1), beforeJson, '新增另一意图后旧报告保持不变');
+  const rerun = run(CLI, ['--snapshot', 'inputs/actions.json', '--intent', 'order-delivery', '--doc', 'SO-A'], dir);
+  assert.equal(rerun.status, 0, rerun.stderr);
+  assert.equal(JSON.parse(rerun.stdout).reportId, 'BA-ACT-01');
+  const explicitConflict = run(CLI, ['--snapshot', 'inputs/actions.json', '--intent', 'action-plan', '--id', 'BA-ACT-01'], dir);
+  assert.equal(explicitConflict.status, 1);
+  assert.equal(JSON.parse(explicitConflict.stderr).error.code, 'REPORT_ID_CONFLICT');
 });
