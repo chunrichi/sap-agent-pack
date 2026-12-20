@@ -7,7 +7,7 @@ import { CliError } from './report-cli.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const KNOWLEDGE_ROOT = path.resolve(HERE, '..', '..', 'knowledge', 'modules');
-export const CONSULT_KNOWLEDGE_VERSION = '0.6.0';
+export const CONSULT_KNOWLEDGE_VERSION = '0.7.0';
 const CATEGORY_TONES = { overview: 'blue', process: 'green', 'master-data': 'purple', config: 'amber', integration: 'blue', pitfall: 'red' };
 const STOP_WORDS_ZH = ['共同点','共同','有什么','为什么','怎么样','怎么','怎样','什么','哪些','多少','如何','是否','可以','需要','应该','请问','一下','以及','关于','对于','这个','那个','一个','有没有','有哪些','介绍','解释','说明','了解','情况','内容','方面','地方','主要','具体','一般','通常','相关','进行','处理','问题','方法','模块','系统','功能','操作','设置','请','我','我们','你','的','了','和','与','及','在','是','中','里','时','后','吗','呢']; 
 const STOP_WORDS_EN = new Set(['the', 'and', 'for', 'with', 'how', 'what', 'why', 'which', 'does', 'do', 'is', 'are', 'to', 'of', 'in', 'on', 'a', 'an', 'i', 'we', 'you', 'sap', 's4hana', 's/4hana']);

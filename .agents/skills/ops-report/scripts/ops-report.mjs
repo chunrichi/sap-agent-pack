@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// ops-report v0.6：只读快照 → 确定性报告；不连接 SAP、不写 SAP。
+// ops-report v0.7：只读快照 → 确定性报告；不连接 SAP、不写 SAP。
 import { resolveReportRun } from '../../../sap/toolkit/lib/report-cli.mjs';
 import { buildOpsReport } from '../../../sap/toolkit/lib/ops-report.mjs';
 

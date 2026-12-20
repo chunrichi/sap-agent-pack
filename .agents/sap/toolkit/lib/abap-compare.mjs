@@ -1,6 +1,6 @@
 import { CliError } from './report-cli.mjs';
 
-export const ABAP_COMPARE_VERSION = '0.6.0';
+export const ABAP_COMPARE_VERSION = '0.7.0';
 export const MAX_SOURCE_BYTES = 500 * 1024;
 export const MIN_VARIANTS = 2;
 export const MAX_VARIANTS = 5;

@@ -1,10 +1,12 @@
-# SAP Agent Pack（0.6.0 · M2 完整 + M3–M4 离线/安全门禁基线）
+# SAP Agent Pack（0.7.0 · 解决方案文档中心 + M1–M4 离线/安全门禁基线）
 
 让支持 `.agents/skills` 的 AI 开发工具成为 SAP 项目实施助手：**同一套 Skills + 宿主自带的同一个主 Agent + 连接器无关的语义能力、知识包与显式快照**，默认交付简体中文。
 
-> v0.6 在 v0.5 的 14 个 M1 只读技能之上新增 14 个技能，共 **28 个技能**：M2 的规格/手册/接口规格/配置文档/流程地图/UAT 场景/SmartForm 与 Adobe 离线打印预览完整落地；M3 的 ABAP 离线构建草稿与 diff、ABAP 测试结果汇总、SmartForm 构建规格、SmartForm→Adobe 映射计划、实验性 Adobe 构建可行性槽；M4 的业务单据只读预检、影响分析与动作计划预览。**脚本不连接 SAP、不收凭据、不写 SAP**；当前不存在写连接器/绑定、ADS 或实时业务接口，全部 M3–M4 写入/执行意图一律以 `WRITE_CAPABILITY_UNAVAILABLE` 拒绝，仅交付离线工件、安全门禁与只读预检。实机创建/修改/激活/读回、测试执行、实际表单转换/PDF 输出与业务动作未实现、未验证。
+> **v0.7.0：把重点转向逻辑梳理、结构化与可视化文档交付。** 在 v0.6 的 28 个技能之上新增 **`solution-docs` 解决方案文档中心**，共 **29 个技能**：用一份统一解决方案知识模型吸收项目事实，离线编译出**架构设计、功能设计、详细设计、开发、配置、用户使用**六卷文档、文档门户、结构化 JSON、Markdown 与 5 张确定性 SVG 图表；数据驱动的完整度/覆盖度/缺口/警告让文档缺口可见，不补造事实。
+>
+> 既有 M1 只读闭环（14 个）、M2 文档/场景/预览（8 个）、M3–M4 离线构建/测试/表单/业务助手（6 个）继续保留。**所有技能脚本默认不连接 SAP、不收凭据、不写 SAP**；M3–M4 `--apply`/`--execute` 仍以 `WRITE_CAPABILITY_UNAVAILABLE` 拒绝（external abap CLI 实机验证范围见下文与 [实机记录](docs/abap-cli-live-testing.md)）。方案与信息架构见 [docs/solution-docs-blueprint.md](docs/solution-docs-blueprint.md)。
 
-## 技能总览（28 个）
+## 技能总览（29 个）
 
 ### M1 只读闭环（14 个，v0.5 已完成）
 
@@ -49,19 +51,29 @@
 | `adobe-build` | **实验/未来槽（非基线承诺）**：布局快照 → Adobe 表单构建可行性/离线规格草案、缺失能力（表单设计器/渲染器/写入 API/ADS/SAP 连接器）、前置条件与未来写入门禁。**不生成可部署表单、不调用 ADS**。 | `sap-artifacts/forms/build/<id>/<id>-adobe-build-zh-CN.{html,md,json}` |
 | `business-assist` | 显式业务快照只读预检：`order-delivery`（未交/库存候选/缺口与待发货）、`purchase-fulfillment`（未收/已收未开票/逾期）、`document-impact`（订单→交货/发票链或物料汇总）、`action-plan`（`requestedActions` → 前置/权限/审批/回滚/读回/未验证项）。**不连接 SAP、不执行业务动作**，`--execute` 拒绝。 | `sap-artifacts/business/<id>/<id>-business-assist-zh-CN.{html,md,json}` |
 
-所有报告为自包含离线中文 HTML，并写 Markdown/JSON（UAT 另写 CSV、abap-build 另写源码与 diff）；每次成功在 `.sap-workbench/runs/<runId>/` 写 `run.json` 与 `evidence.jsonl`。合成快照（`meta.synthetic: true`）显示合成声明；真实导出为 `false`。
+所有报告为自包含离线中文 HTML，并写 Markdown/JSON（UAT 另写 CSV、abap-build 另写源码与 diff、solution-docs 另写结构化文档模型与 SVG）；每次成功在 `.sap-workbench/runs/<runId>/` 写 `run.json` 与 `evidence.jsonl`。合成快照（`meta.synthetic: true`）显示合成声明；真实导出为 `false`。
+
+### 解决方案文档中心（1 个，v0.7 新增）
+
+| 技能 | 当前能力 | 产物 |
+|---|---|---|
+| `solution-docs` | 只读显式 `--snapshot <solution.json>`，校验/规范化统一知识模型，输出**架构设计、功能设计、详细设计、开发、配置、用户使用**六卷离线 HTML（粘性侧栏目录/章节锚点/卡片/矩阵/时间线/可折叠附录/打印样式）、Markdown 与结构化 JSON；文档门户含阅读路线、文档地图、六卷卡片、完整度与数据缺口；内联并独立导出**文档地图、架构上下文、架构分层、功能流程、开发依赖** 5 张 SVG。完整度/缺口/警告数据驱动，严格区分未读取/未提供与 0。**不连接 SAP、不修改快照、不生成 SAP 对象/源码/表单/PDF、不执行审批或测试**。 | `sap-artifacts/docs/<id>/index.{html,md}`、六卷各 `*.{html,md,json}`、`manifest.json`、`knowledge-model.json`、`diagrams/*.svg`（共 27 个文件） |
+
+文档中心是**文档编译与呈现层**，不替代现有检查器：`abap-to-spec`、`abap-to-manual`、`interface-spec`、`config-doc`、`process-map`、`uat-scenarios`、`abap-build`、`abap-test`、`business-assist` 等仍作为事实来源/证据输入；由主 Agent/团队把事实整理进统一知识快照。不自动读取旧报告、不做需求访谈或设计决策、不做实机采集/执行。
 
 ## 输入与知识来源
 
 - 所有新技能只读显式 `--snapshot <file.json>` 的本地 JSON；项目须先由 `sap-setup init` 初始化。快照来自人工、团队或宿主整理，脚本不连接 SAP、不访问网络、不改写快照/输入。
 - M1 原有技能继续消费项目模型/内置知识或显式快照；SAP 语义能力注册表保留 14 个只读能力，不包含写入、ADS、业务执行或凭据能力。
 - `sap-consult` 继续只检索 `.agents/sap/knowledge/modules/` 的 34 条内置中文知识，不联网、不查 SAP Help。
+- `solution-docs` 消费单一解决方案知识快照（`schemaVersion: 1`，覆盖项目/需求/功能/流程/架构/接口/数据实体/配置/开发对象/用户/证据/开放问题）；可吸收团队整理的既有技能事实，但不自动抓取报告/源码或实时系统，未提供项显式保留缺口。
 - 缺失、未读取、未上报、未核实、未提供均保留原状，不按 0/完成/通过/就绪/安全处理；表单字段缺失显示 `{field}` 占位并告警；业务预检缺库存/未交等保留缺口。
 - **技能脚本没有内置实机写连接器**：`abap-build`/`smartform-build`/`adobe-build` 的 `--apply` 等与 `business-assist --execute` 仍被拒绝。v0.6 的实机验证由宿主外部 `abap` CLI 2.9.0 在用户明确要求后、绑定 `test` 工作区并只操作 `$TMP` 专用对象完成，已验证 ABAP 源对象的 create/push/语法/ABAP Unit/classrun/run-report/更新/激活版读回；步骤与安全性见 [docs/abap-cli-live-testing.md](docs/abap-cli-live-testing.md)。未来若把实机写入内置到技能脚本，仍须逐次“预览精确目标/差异 → 明确确认 → 执行 → 真实读回 → 证据”。
 
 ## 当前明确边界与未实现
 
 - **M2**：全部 8 个文档/场景/预览技能已交付离线快照版本；不做实时 SAP 读取，不生成官方标准文档或正式签核。
+- **v0.7 文档中心**：`solution-docs` 仅编译显式快照；不自动吸收已有报告、不联网/不连 SAP、不支持页面编辑/在线协同/搜索服务、不导出 XLSX/Word/PDF/PPTX、仅 `zh-CN`；完整度分数只衡量输入结构完整性，不代表业务正确性、真实系统质量或验收通过。
 - **M3/M4**：离线构建工件/计划、测试结果汇总、表单构建规格/映射/未来可行性槽与业务只读预检/动作计划预览均已交付；**ABAP 源对象的 create/push/更新/语法/ABAP Unit/classrun/run-report/读回**已通过外部 abap CLI 在 `test` profile、`$TMP` 专用对象上实机验证（见 [实机记录](docs/abap-cli-live-testing.md)）。仍未实现：技能脚本内置实机写入路径、传输创建/释放/导入、ATC/SLIN（本次 ATC 因无 variant 记录 gap）、真实 SmartForm 创建/打印、ADS 转换、Adobe 表单部署、业务过账/收货/发货/开票/清账/主数据写入。
 - 未交付页面内编辑、导入导出 XLSX/PDF、多语言（仅 `zh-CN`）、实时 SAP 看板或外部数据接入；没有安装连接器或接收凭据的流程。
 - 知识包仅 MM/SD/FI/CO/WM 与跨模块流程 34 条；PP/QM/PM/PS/EWM/TM/LE/HCM/BW/Ariba/TR/BC 无详细包。
@@ -79,6 +91,7 @@
 - “离线生成 ABAP 报表草稿/看变更 diff” → `abap-build`；“汇总 ABAP 测试结果” → `abap-test`
 - “规划 SmartForm 构建/映射到 Adobe/评估 Adobe 构建可行性” → `smartform-build` / `smartform-to-adobe` / `adobe-build`
 - “看这张销售订单能否交付/采购订单到货与发票状态/单据影响/生成动作计划” → `business-assist`
+- “把方案事实整理成架构/功能/详细设计/开发/配置/用户文档并生成文档中心” → `solution-docs`
 
 ## 手工运行
 
@@ -113,25 +126,29 @@ node .agents/skills/business-assist/scripts/business-assist.mjs --snapshot input
 node .agents/skills/business-assist/scripts/business-assist.mjs --snapshot inputs/business.json --intent purchase-fulfillment --doc PO-2000
 node .agents/skills/business-assist/scripts/business-assist.mjs --snapshot inputs/business.json --intent document-impact --doc SO-1000
 node .agents/skills/business-assist/scripts/business-assist.mjs --snapshot inputs/business.json --intent action-plan
+
+# v0.7 解决方案文档中心：六卷 + 门户 + 5 SVG + 结构化模型
+node .agents/skills/solution-docs/scripts/solution-docs.mjs --snapshot inputs/solution.json
 ```
 
-可选 `--id <ID>`、`--root <dir>` 等按各 `SKILL.md`；各快照 schema、规则、错误码与边界以 **28 个 `SKILL.md`** 为准。
+可选 `--id <ID>`、`--root <dir>` 等按各 `SKILL.md`；各快照 schema、规则、错误码与边界以 **29 个 `SKILL.md`** 为准；`solution-docs` 的统一模型 schema、六卷栏目、质量口径与图表截断上限见其 `SKILL.md`。
 
 ## 目录
 
 ```text
 .agents/
-├── skills/                     # 28 个技能（M1 14 + M2 8 + M3/M4 6）
+├── skills/                     # 29 个技能（M1 14 + M2 8 + M3/M4 6 + solution-docs 1）
 └── sap/
-    ├── agent/AGENT.md          # 唯一主 Agent 行为契约（v0.6）
-    ├── protocol/               # 路由、证据、确认边界
+    ├── agent/AGENT.md          # 唯一主 Agent 行为契约（v0.7）
+    ├── protocol/               # 路由、证据、确认边界（含实机验证与文档中心口径）
     ├── capabilities/           # 14 个只读语义能力 registry + 绑定 Schema（无写入能力）
     ├── connectors/             # 声明式连接器卡片（只读模板、file-snapshot 说明）
     ├── knowledge/modules/      # 34 条中文模块知识包：MM/SD/FI/CO/WM/CROSS
-    ├── authoring/              # zh-CN 语言包与术语/文风（JSON/YAML）
-    └── toolkit/lib/            # 零依赖工具库：YAML、证据、模型、渲染、SVG、文档/流程/UAT/表单/构建/业务规则
+    ├── authoring/              # zh-CN 语言包（含 solutionDocs）与术语/文风（JSON/YAML）
+    └── toolkit/lib/            # 零依赖工具库：YAML/证据/i18n、doc-* 文档引擎（模型/HTML/PDF 无关页/图表）、业务/流程/表单/构建规则
 docs/architecture.md             # 架构、数据流、技能规则与路线
-tests/                           # 151 项 Node 内建测试（21 个测试文件）
+docs/solution-docs-blueprint.md  # v0.7 文档中心方案与信息架构设计
+tests/                           # 164 项 Node 内建测试（22 个测试文件）
 ```
 
 ## 开发与验证
@@ -140,6 +157,6 @@ tests/                           # 151 项 Node 内建测试（21 个测试文�
 npm test
 ```
 
-测试只依赖 Node.js 内置模块与临时夹具，不访问 SAP 或网络；当前 **151 项全部通过**（新增技能测试 85 项；既有回归、语言包与 28 技能契约全部通过）。架构与规则见 [docs/architecture.md](docs/architecture.md)。
+测试只依赖 Node.js 内置模块与临时夹具，不访问 SAP 或网络；当前 **164 项全部通过**（原有 151 项回归 + `solution-docs` 13 项；语言包、SVG/HTML/Markdown 转义、质量缺口、移动端提示与 29 技能契约全部通过）。架构与规则见 [docs/architecture.md](docs/architecture.md)；文档中心方案见 [docs/solution-docs-blueprint.md](docs/solution-docs-blueprint.md)。
 
 **实机验证（可选，需用户明确要求）**：宿主提供 `abap` CLI 时，可在隔离工作区用 `abap init --profile test --yes` 绑定 test（CLI 2.9.0 无 `profile use` 子命令）并验证 `abap-build` 生成物的 create/push/syntax/ABAP Unit/run-report/readback；已实机发现并修复 SELECT 对应字段映射和 report 参数默认值问题。步骤与边界见 [docs/abap-cli-live-testing.md](docs/abap-cli-live-testing.md)；技能脚本仍不连接 SAP、`--apply`/`--execute` 仍拒绝，实机命令由主 Agent 逐次确认后执行。

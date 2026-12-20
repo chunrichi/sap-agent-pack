@@ -1,9 +1,9 @@
 ---
 name: smartform-build
-description: 基于显式打印布局快照离线生成 SmartForm 构建规格/元数据包：校验布局与可选 build 元数据（表单名/包/传输），确定性映射 text→窗口文本、field→字段文本、table→表、line/rect→线/框，统计页面、元素、字段引用与表格行列，输出构建前置条件、生成物、验收/回读清单、风险警告与自包含中文 HTML、Markdown、JSON 报告。用于“生成 SmartForm 构建规格 / SmartForm 离线构建 / 规划 SmartForm 表单 / SmartForm 构造映射与构建计划 / 离线检查 SmartForm 布局构建前置条件”等请求。当前 v0.6.0 仅离线输出规格与门禁，不生成可导入 SAP 的 SmartForm 源码/XML，不连接 SAP、不创建/激活/打印 SmartForm、不产出真实表单或 PDF；传入 --apply 等写入意图会以 WRITE_CAPABILITY_UNAVAILABLE 拒绝。
+description: 基于显式打印布局快照离线生成 SmartForm 构建规格/元数据包：校验布局与可选 build 元数据（表单名/包/传输），确定性映射 text→窗口文本、field→字段文本、table→表、line/rect→线/框，统计页面、元素、字段引用与表格行列，输出构建前置条件、生成物、验收/回读清单、风险警告与自包含中文 HTML、Markdown、JSON 报告。用于“生成 SmartForm 构建规格 / SmartForm 离线构建 / 规划 SmartForm 表单 / SmartForm 构造映射与构建计划 / 离线检查 SmartForm 布局构建前置条件”等请求。当前 v0.7.0 仅离线输出规格与门禁，不生成可导入 SAP 的 SmartForm 源码/XML，不连接 SAP、不创建/激活/打印 SmartForm、不产出真实表单或 PDF；传入 --apply 等写入意图会以 WRITE_CAPABILITY_UNAVAILABLE 拒绝。
 ---
 
-# SmartForm 离线构建规格包（v0.6.0）
+# SmartForm 离线构建规格包（v0.7.0）
 
 > 先读 [AGENT.md](../../sap/agent/AGENT.md)、[routing.md](../../sap/protocol/routing.md)、[evidence.md](../../sap/protocol/evidence.md)、[confirmations.md](../../sap/protocol/confirmations.md)。本技能只读消费显式 `--snapshot` 的本地布局快照，离线生成 SmartForm 构建规格与构造映射；**不连接 SAP、不生成可导入 SAP 的 SmartForm 源码/XML、不创建/激活/打印任何 SmartForm、不产出真实表单或 PDF**。
 

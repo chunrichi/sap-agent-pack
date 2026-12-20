@@ -1,5 +1,5 @@
 name: project-actuals
-version: 0.6.0
+version: 0.7.0
 stage: run
 summary: "基于项目基线模型与本期实际快照生成中文基线/实际进度融合看板。"
 description: "只读消费基线模型与实际快照；不改基线模型/看板/快照、不连接 SAP、不自动更正数据。"

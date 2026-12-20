@@ -20,7 +20,7 @@ function initProject(t) {
 }
 
 test('consult：知识包完整性、中文检索相关性、模块过滤与未覆盖边界', () => {
-  assert.equal(CONSULT_KNOWLEDGE_VERSION, '0.6.0');
+  assert.equal(CONSULT_KNOWLEDGE_VERSION, '0.7.0');
   const kb = loadKnowledgeModules();
   assert.deepEqual(kb.modules.map((m) => m.code), ['MM', 'SD', 'FI', 'CO', 'WM', 'CROSS']);
   assert.deepEqual(kb.modules.map((m) => m.entries.length), [6, 6, 6, 6, 6, 4]);
@@ -71,7 +71,7 @@ test('consult CLI：简报三格式、运行证据、零命中不编造与 XSS �
   assert.match(out.htmlPath, /^sap-artifacts\/consult\/C-P2P-01\/C-P2P-01-brief-zh-CN\.html$/);
   const dirPath = path.join(dir, 'sap-artifacts/consult/C-P2P-01'); for (const ext of ['html', 'md', 'json']) assert.ok(fs.existsSync(path.join(dirPath, `C-P2P-01-brief-zh-CN.${ext}`)));
   const html = fs.readFileSync(path.join(dir, out.htmlPath), 'utf8'); const md = fs.readFileSync(path.join(dir, out.markdownPath), 'utf8'); const report = JSON.parse(fs.readFileSync(path.join(dir, out.jsonPath), 'utf8'));
-  assert.match(html, /<html lang="zh-CN">/); assert.match(html, /模块知识咨询简报/); assert.match(html, /item-bullets/); assert.match(html, /sap-agent-pack v0\.6\.0/); assert.match(md, /# 模块知识咨询简报/); assert.match(md, /- 1）需求与采购/);
+  assert.match(html, /<html lang="zh-CN">/); assert.match(html, /模块知识咨询简报/); assert.match(html, /item-bullets/); assert.match(html, /sap-agent-pack v0\.7\.0/); assert.match(md, /# 模块知识咨询简报/); assert.match(md, /- 1）需求与采购/);
   assert.doesNotMatch(`${html}\n${md}`, /MISSING_I18N|undefined|\{(?:question|count|modules|items|supported|entries)\}/);
   assert.equal(report.kind, 'consult'); assert.equal(report.resultSummary.hitCount, out.hitCount); assert.equal(report.resultSummary.knowledgeDigest, knowledgePackDigest()); assert.equal(report.snapshot.sha256, report.resultSummary.knowledgeDigest);
   assert.equal(report.knowledgeHits.length, out.hitCount); assert.ok(report.knowledgeHits[0].bullets.length > 0); assert.equal(report.snapshot.synthetic, false);

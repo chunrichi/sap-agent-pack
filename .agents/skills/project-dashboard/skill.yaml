@@ -1,5 +1,5 @@
 name: project-dashboard
-version: 0.6.0
+version: 0.7.0
 stage: prepare
 summary: 创建 SAP 实施项目的中文基线计划与离线看板/组合页。
 description: 按项目类型生成团队、工作流、WBS、里程碑、WRICEF、风险与待决事项并渲染离线 HTML 看板与组合页。

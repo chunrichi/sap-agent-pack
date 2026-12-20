@@ -1,5 +1,5 @@
 name: role-matrix
-version: 0.6.0
+version: 0.7.0
 stage: realize
 summary: "基于角色与用户分配设计快照生成 T-code 权限矩阵并做 SoD 线索只读检查。"
 description: "只读角色与授权矩阵及 SoD 线索检查；不连接 SAP、不写 PFCG、不读取 SU53。"

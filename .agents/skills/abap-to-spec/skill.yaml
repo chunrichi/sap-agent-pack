@@ -1,5 +1,5 @@
 name: abap-to-spec
-version: 0.6.0
+version: 0.7.0
 stage: explore
 summary: "基于 ABAP 源码快照生成带行号的中文只读规格观察：程序头、选择屏幕、字段、表访问、SELECT、循环内数据库访问、权限检查、处理块、消息、依赖、增强与硬编码线索、缺口与 ASSUMPTIONS。"
 description: "只读 ABAP 源码快照→中文规格观察报告（带行号、启发式、未验证声明）；不编译、不连接 SAP、不修改源码。"

@@ -656,11 +656,11 @@ test('uat-scenarios：最小必填快照、自动生成步骤 ID、可选字段�
   assert.equal(hash(sf), before, '输入快照不得被改写');
 });
 
-test('uat-scenarios：中文语言包完整、动态键齐全，SKILL.md 与 skill.yaml 符合 v0.6.0 契约', () => {
+test('uat-scenarios：中文语言包完整、动态键齐全，SKILL.md 与 skill.yaml 符合 v0.7.0 契约', () => {
   assert.deepEqual(Object.keys(LANG), ['uatScenarios']);
   const t = createTranslator('zh-CN');
   assert.equal(t.raw('uatScenarios.reportTitle'), 'UAT/SIT 测试场景与执行只读报告');
-  assert.equal(UAT_SCENARIOS_VERSION, '0.6.0');
+  assert.equal(UAT_SCENARIOS_VERSION, '0.7.0');
   const literalKeys = new Set();
   for (const file of ['uat-scenarios.mjs', 'uat-scenarios-cli.mjs', 'uat-scenarios-render.mjs']) {
     const src = fs.readFileSync(path.join(ROOT, '.agents/sap/toolkit/lib', file), 'utf8');
@@ -694,7 +694,7 @@ test('uat-scenarios：中文语言包完整、动态键齐全，SKILL.md 与 ski
   for (const key of ['reportTitle', 'subtitle', 'summary', 'emptyValue', 'notProvided', 'notAvailable', 'warningBadge', 'meta.owner', 'meta.priority']) assert.equal(t.has('uatScenarios.' + key), true, key);
 
   const manifest = parseYaml(fs.readFileSync(path.join(ROOT, '.agents/skills/uat-scenarios/skill.yaml'), 'utf8'));
-  assert.equal(manifest.name, 'uat-scenarios'); assert.equal(manifest.version, '0.6.0'); assert.ok(manifest.stage);
+  assert.equal(manifest.name, 'uat-scenarios'); assert.equal(manifest.version, '0.7.0'); assert.ok(manifest.stage);
   assert.ok(manifest.summary.length > 0); assert.ok(manifest.description.length > 0); assert.ok(manifest.snapshotSchema.includes('schemaVersion 1'));
   assert.deepEqual(manifest.capabilities, { required: [], optional: [] }); assert.deepEqual(manifest.dependsOn, ['sap-setup']);
   for (const field of ['name', 'version', 'stage', 'summary', 'description', 'capabilities', 'hostRequirements', 'dependsOn', 'snapshotSchema', 'produces', 'artifacts', 'commands', 'notIncluded', 'references']) assert.ok(field in manifest, 'skill.yaml 缺少字段: ' + field);

@@ -1,7 +1,7 @@
-# 确认与变更边界（v0.6）
+# 确认与变更边界（v0.7）
 
 - **本地只读分析/离线生成**：用户要求报告、审查、诊断、文档、测试场景、离线构建草稿或预检时，授权在当前项目内写本地报告、源码草稿/计划/预览与证据；脚本拒绝非法快照、重复项目或覆盖输入；不覆盖 `.agents/`、输入快照或基线模型/看板。
-- **不写 SAP（v0.6 强制）**：本版不提供 SAP 写入或业务动作。脚本不连 SAP、不激活/创建/修改 ABAP 或表单对象、不写 PFCG/角色、不创建/释放/导入传输、不执行切换/回滚/演练、不重处理 IDoc、不执行业务过账/收货/发货/开票/清账/改主数据。M3–M4 技能的 `--apply`/`--execute` 等写入意图直接以 `WRITE_CAPABILITY_UNAVAILABLE` 拒绝，不写产物/不建 run。
+- **不写 SAP（v0.7 强制）**：本版不提供 SAP 写入或业务动作。脚本不连 SAP、不激活/创建/修改 ABAP 或表单对象、不写 PFCG/角色、不创建/释放/导入传输、不执行切换/回滚/演练、不重处理 IDoc、不执行业务过账/收货/发货/开票/清账/改主数据。M3–M4 技能的 `--apply`/`--execute` 等写入意图直接以 `WRITE_CAPABILITY_UNAVAILABLE` 拒绝，不写产物/不建 run。
 - **离线草稿不是可上线代码**：`abap-build` 仅生成待评审源码、diff/patch、验收清单；未做目标系统语法/DDIC 检查、ATC/SLIN、传输释放/导入或激活读回。`smartform-build` 仅构造规格/映射计划，不生成可导入 SmartForm 源码/XML；`smartform-to-adobe` 不执行转换/不调用 ADS；`adobe-build` 是实验/未来槽，不生成可部署表单。
 - **周报/看板不改写基线**：`weekly-status`/`project-actuals` 消费人工执行快照生成独立报告，不覆盖基线模型、看板或原始快照；Q-gate/进度结论仅基于快照证据，不构成正式签核或实时状态。
 - **文档/场景/预览需复核**：`abap-to-spec`/`abap-to-manual`/`interface-spec`/`config-doc`/`process-map` 只依据快照与规则；未提供/未读取/未评估/未验证明确标注，不补造事实；`uat-scenarios` 的 notRun 不计通过且不是验收签核；`smartform-preview`/`adobe-preview` 仅为离线 SVG，不是真实打印件/PDF。

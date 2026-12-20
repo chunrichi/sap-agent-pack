@@ -1,5 +1,5 @@
 name: process-map
-version: 0.6.0
+version: 0.7.0
 stage: realize
 summary: "基于流程地图快照生成中文只读流程地图报告：校验 L1–L4 层级与流程顺序边，统计节点数、层级分布、fit/partial/gap/notAssessed、Gap 与 CBO 覆盖，输出内联 SVG 层级图/流程图、Gap 与处置清单、CBO/系统对应表及 HTML/Markdown/JSON。"
 description: "只读流程地图：消费显式 --snapshot 的本地 JSON 流程快照，校验层级、所有权/系统与 fit/partial/gap/notAssessed，生成内联 SVG 层级图/流程图、KPI、流程明细、Gap 与处置清单、CBO/系统对应表、未确认项与证据；不连接 SAP、不读取实时流程/配置、不修改对象，notAssessed 不计为 fit。"

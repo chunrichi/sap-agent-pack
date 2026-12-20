@@ -1,0 +1,54 @@
+name: solution-docs
+version: 0.7.0
+stage: realize
+summary: "基于统一解决方案快照离线编译中文文档中心：只读消费显式 --snapshot，生成架构设计、功能设计、详细设计、开发、配置、用户使用六卷文档与门户的离线 HTML、Markdown、结构化 JSON，内联 5 张 SVG 图表并输出 manifest 与 knowledge-model；数据驱动完整度、缺口与数据警告。"
+description: "只读消费显式 --snapshot 的本地 JSON 解决方案快照（schemaVersion 1），严格校验结构/枚举/重复 ID/超限/跨域引用，输出固定 27 个文件：门户与六卷文档（HTML/Markdown/JSON）、5 张自包含 SVG、manifest.json、knowledge-model.json；提供数据驱动完整度评分、需求→功能追溯、接口/配置/用户口径与 BROKEN_REFERENCE 等警告；不连接 SAP、不联网、不修改系统或快照，未提供/不可用项显式标注。"
+capabilities:
+  required: []
+  optional: []
+hostRequirements:
+  - file-read
+  - file-write
+  - terminal
+dependsOn:
+  - sap-setup
+snapshotSchema: "统一解决方案快照（schemaVersion 1；meta{id,synthetic(显式bool),capturedAt,source,system?,asOf?,title?,subtitle?,version?,status?} + project + requirements/functions/processes/architecture/interfaces/dataEntities/configuration/development/users/evidence/openIssues，见 SKILL.md）"
+produces:
+  - solution-docs-portal-html
+  - solution-docs-portal-markdown
+  - solution-docs-volume-html
+  - solution-docs-volume-markdown
+  - solution-docs-volume-json
+  - solution-docs-manifest
+  - solution-docs-knowledge-model
+  - solution-docs-diagrams
+artifacts:
+  - "sap-artifacts/docs/<id>/index.html"
+  - "sap-artifacts/docs/<id>/index.md"
+  - "sap-artifacts/docs/<id>/architecture-design-zh-CN.{html,md,json}"
+  - "sap-artifacts/docs/<id>/functional-design-zh-CN.{html,md,json}"
+  - "sap-artifacts/docs/<id>/detail-design-zh-CN.{html,md,json}"
+  - "sap-artifacts/docs/<id>/development-guide-zh-CN.{html,md,json}"
+  - "sap-artifacts/docs/<id>/configuration-guide-zh-CN.{html,md,json}"
+  - "sap-artifacts/docs/<id>/user-guide-zh-CN.{html,md,json}"
+  - "sap-artifacts/docs/<id>/manifest.json"
+  - "sap-artifacts/docs/<id>/knowledge-model.json"
+  - "sap-artifacts/docs/<id>/diagrams/document-map.svg"
+  - "sap-artifacts/docs/<id>/diagrams/architecture-context.svg"
+  - "sap-artifacts/docs/<id>/diagrams/architecture-layers.svg"
+  - "sap-artifacts/docs/<id>/diagrams/functional-process.svg"
+  - "sap-artifacts/docs/<id>/diagrams/development-dependencies.svg"
+commands:
+  - "node .agents/skills/solution-docs/scripts/solution-docs.mjs --snapshot <solution.json>"
+  - "node .agents/skills/solution-docs/scripts/solution-docs.mjs --snapshot <solution.json> --id <id> --root <dir>"
+notIncluded:
+  - "连接 SAP、联网或读取实时系统、配置、对象、源码、日志与业务数据"
+  - "修改输入快照、SAP 配置、对象、源码、传输请求或业务数据"
+  - "生成 ABAP 源码/表单草稿、调用 ADS、执行测试或业务事务、审批或签核"
+  - "替代正式设计评审、配置验证、接口联调、ATC/SLIN、UAT 或验收"
+  - "非 zh-CN 交付语言"
+references:
+  - "../../sap/agent/AGENT.md"
+  - "../../sap/protocol/routing.md"
+  - "../../sap/protocol/evidence.md"
+  - "../../sap/protocol/confirmations.md"

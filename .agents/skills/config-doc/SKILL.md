@@ -1,9 +1,9 @@
 ---
 name: config-doc
-description: 基于配置范围与活动快照生成中文只读配置文档：校验活动状态、重复 ID、空配置项与表行，汇总范围与活动索引、配置项明细、配置表值、客户变更/传输记录和标准值/客户值基线，单列 unavailable/notProvided 未读取项与数据缺口，输出统计、核验步骤及自包含 HTML、Markdown 与 JSON。用于“生成配置文档 / 整理 SAP 配置清单 / 配置活动与配置项文档 / 配置表值记录 / 客户变更与传输记录 / 标准值与客户值对比 / 数据缺口说明”。当前 v0.6.0 只读消费显式 --snapshot 的本地 JSON 快照，不连接 SAP、不读取实时 IMG 或自定义表、不修改任何配置；未读取/未提供状态不按无配置或默认值处理，合成快照会显式标注。
+description: 基于配置范围与活动快照生成中文只读配置文档：校验活动状态、重复 ID、空配置项与表行，汇总范围与活动索引、配置项明细、配置表值、客户变更/传输记录和标准值/客户值基线，单列 unavailable/notProvided 未读取项与数据缺口，输出统计、核验步骤及自包含 HTML、Markdown 与 JSON。用于“生成配置文档 / 整理 SAP 配置清单 / 配置活动与配置项文档 / 配置表值记录 / 客户变更与传输记录 / 标准值与客户值对比 / 数据缺口说明”。当前 v0.7.0 只读消费显式 --snapshot 的本地 JSON 快照，不连接 SAP、不读取实时 IMG 或自定义表、不修改任何配置；未读取/未提供状态不按无配置或默认值处理，合成快照会显式标注。
 ---
 
-# SAP 配置文档（只读快照，v0.6.0）
+# SAP 配置文档（只读快照，v0.7.0）
 
 > 先读 [AGENT.md](../../sap/agent/AGENT.md)、[routing.md](../../sap/protocol/routing.md)、[evidence.md](../../sap/protocol/evidence.md)、[confirmations.md](../../sap/protocol/confirmations.md)。本技能只校验显式传入的配置快照并写本地中文配置文档与证据；不连接 SAP、不读取实时 IMG、不修改配置、传输或快照。
 

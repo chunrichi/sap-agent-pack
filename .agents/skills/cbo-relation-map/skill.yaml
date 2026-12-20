@@ -1,5 +1,5 @@
 name: cbo-relation-map
-version: 0.6.0
+version: 0.7.0
 stage: explore
 summary: "基于客户业务对象关系快照生成中文只读 CBO 关系图报告：业务 hub、连通分组、孤立点、影响面与内联 SVG 关系图。"
 description: "只读 CBO 客户业务对象关系图；不连接 SAP、不修改对象、关系来源明确区分 stated/inferred。"

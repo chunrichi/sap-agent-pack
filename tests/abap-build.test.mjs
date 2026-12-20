@@ -91,7 +91,7 @@ function classSnapshot() {
 }
 
 test('abap-build 单元：Myers unified diff、写入意图检测与常量', () => {
-  assert.equal(ABAP_BUILD_VERSION, '0.6.0');
+  assert.equal(ABAP_BUILD_VERSION, '0.7.0');
   assert.deepEqual(MODES, ['create-program', 'update-program']);
   assert.deepEqual(TEMPLATES, ['report', 'class']);
   assert.deepEqual(STEP_KINDS, ['write', 'message', 'check', 'call', 'comment']);
@@ -165,7 +165,7 @@ test('abap-build：create-program report 模板生成真实源码、报告、证
   assert.equal(shaText(source), rs.source.sha256);
   assert.equal(source.split('\n').length - 1, rs.source.lines);
   const mustHave = [
-    '* 离线构建草稿（abap-build v0.6.0，模式 新建（create-program），模板 报表程序（report））',
+    '* 离线构建草稿（abap-build v0.7.0，模式 新建（create-program），模板 报表程序（report））',
     '本文件尚未在 SAP 中创建/修改/激活，也未读回校验；不得视为已激活或可上线即用。必须经过代码审查、ATC 检查、传输释放与写入前明确确认。',
     '* 对象: ZMMR_PO_LIST | 包: $TMP | 传输: 本地（$TMP，无传输请求）',
     '* 用途: 按采购订单号读取采购订单行项目并输出清单',
@@ -245,7 +245,7 @@ test('abap-build：create-program report 模板生成真实源码、报告、证
   assert.match(html, /<header class="hero hero-amber">/);
   assert.match(html, /ABAP 离线构建计划与源码草稿/);
   assert.match(html, /合成样例数据，仅用于功能验证/);
-  assert.match(html, /sap-agent-pack v0\.6\.0/);
+  assert.match(html, /sap-agent-pack v0\.7\.0/);
   assert.ok(html.includes('REPORT ZMMR_PO_LIST.'));
   assert.match(html, /class="code"/);
   assert.match(html, /当前基线没有 SAP 写入连接器\/绑定/);
@@ -299,7 +299,7 @@ test('abap-build：create-program class 模板生成类定义/实现，参数转
   assert.equal(out.sourcePath, 'sap-artifacts/builds/abap/BLD-CLASS-01/BLD-CLASS-01-ZCL_MM_PO_SERVICE.abap');
   const source = fs.readFileSync(path.join(dir, out.sourcePath), 'utf8');
   const mustHave = [
-    '* 离线构建草稿（abap-build v0.6.0，模式 新建（create-program），模板 类（class））',
+    '* 离线构建草稿（abap-build v0.7.0，模式 新建（create-program），模板 类（class））',
     'CLASS ZCL_MM_PO_SERVICE DEFINITION',
     '  PUBLIC',
     '  FINAL',
@@ -770,7 +770,7 @@ test('abap-build：XSS 转义、--id/--root、非合成报告与输入不变', (
   assert.ok(qsource.includes('* 第一行\n*\n* 第三行'));
 });
 
-test('abap-build：中文语言键完整、动态键齐全，manifest 与 SKILL 契约符合 v0.6.0', () => {
+test('abap-build：中文语言键完整、动态键齐全，manifest 与 SKILL 契约符合 v0.7.0', () => {
   const raw = JSON.parse(fs.readFileSync(LANG, 'utf8'));
   assert.deepEqual(Object.keys(raw), ['abapBuild']);
   const t = createTranslator('zh-CN');
@@ -805,7 +805,7 @@ test('abap-build：中文语言键完整、动态键齐全，manifest 与 SKILL 
   for (const key of ['scopeItem', 'scopeValue', 'paramName', 'paramType', 'paramKind', 'paramLabel', 'index', 'selectFields', 'selectFrom', 'selectWhere', 'selectInto', 'authObject', 'authField', 'authValue', 'checkItem', 'checkRequirement', 'checkStatus']) assert.equal(t.has('abapBuild.columns.' + key), true, key);
 
   const manifest = parseYaml(fs.readFileSync(path.join(ROOT, '.agents/skills/abap-build/skill.yaml'), 'utf8'));
-  assert.equal(manifest.name, 'abap-build'); assert.equal(manifest.version, '0.6.0');
+  assert.equal(manifest.name, 'abap-build'); assert.equal(manifest.version, '0.7.0');
   assert.deepEqual(manifest.dependsOn, ['sap-setup']);
   assert.deepEqual(manifest.capabilities, { required: [], optional: [] });
   for (const item of ['abap-build-plan-html', 'abap-build-plan-json', 'abap-build-plan-markdown', 'abap-source-draft', 'abap-update-patch']) assert.ok(manifest.produces.includes(item), item);

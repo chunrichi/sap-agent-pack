@@ -1,9 +1,9 @@
 import { CliError } from './report-cli.mjs';
 
-// cbo-model v0.6.0：CBO（客户业务对象）盘点与关系图的共享常量、校验、确定性分析与报告模型。
+// cbo-model v0.7.0：CBO（客户业务对象）盘点与关系图的共享常量、校验、确定性分析与报告模型。
 // 只消费调用方传入的 JSON 快照；不连接 SAP，不做任何写操作。
 
-export const CBO_VERSION = '0.6.0';
+export const CBO_VERSION = '0.7.0';
 
 export const OBJECT_TYPES = [
   'table', 'structure', 'view', 'data-element', 'domain', 'table-type', 'search-help',

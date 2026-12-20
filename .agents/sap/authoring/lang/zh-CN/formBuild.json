@@ -264,7 +264,7 @@
       },
       "feasibility": {
         "title": "实验/未来项声明与可行性结论",
-        "description": "adobe-build 是实验/未来槽，不是 v0.6.0 基线承诺；仅输出离线可行性/规格草案与缺口。",
+        "description": "adobe-build 是实验/未来槽，不是 v0.7.0 基线承诺；仅输出离线可行性/规格草案与缺口。",
         "empty": "没有可行性结论。"
       },
       "groups": {
@@ -693,7 +693,7 @@
         "notImplemented": "未实现：连接 SAP/ADS、解析 SmartForm 源对象、生成 XDP/XML 或 Adobe 表单、转换执行、PDF 输出、非 zh-CN 语言。"
       },
       "adobeBuild": {
-        "experimental": "实验/未来项 · 未执行/未生成可部署表单：adobe-build 是实验/未来槽，不是 v0.6.0 基线承诺。",
+        "experimental": "实验/未来项 · 未执行/未生成可部署表单：adobe-build 是实验/未来槽，不是 v0.7.0 基线承诺。",
         "missingCapabilities": "当前没有已绑定的表单设计器、渲染器、写入 API、ADS 或 SAP 表单连接器；本报告不伪造任何 Adobe/SAP 绑定或能力。",
         "futureWriteGate": "任何写入都需未来真实连接器、逐次用户确认、读回与审计；当前传入 --apply 等写入意图会以 WRITE_CAPABILITY_UNAVAILABLE 拒绝。",
         "noRealOutput": "本次仅写出三份离线报告；未生成可部署 Adobe 表单、未调用 ADS、未产出 PDF、未写入 SAP。",

@@ -2,8 +2,8 @@ schemaVersion: 1
 id: file-snapshot
 name: "本地规范化只读快照"
 kind: file-snapshot
-summary: "由用户导出或宿主只读工具采集后保存到项目内的 JSON 快照；只读、离线、无凭据。用于 v0.6 的四个 SAP 只读分析技能与离线验证。"
-version: 0.6.0
+summary: "由用户导出或宿主只读工具采集后保存到项目内的 JSON 快照；只读、离线、无凭据。用于 v0.7 的四个 SAP 只读分析技能与离线验证。"
+version: 0.7.0
 requirements:
   - "快照为符合各 SKILL.md 结构的 JSON，包含 schemaVersion、meta.id、meta.synthetic 与来源/采集时间"
   - "绑定通过 sap-setup record 写入 .sap-workbench/local/bindings.yaml，kind 为 file-snapshot，path 为项目内相对路径"

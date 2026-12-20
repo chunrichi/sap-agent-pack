@@ -1,9 +1,9 @@
 ---
 name: smartform-preview
-description: 基于显式 SmartForm 打印布局 JSON 快照生成中文离线预览报告：逐页内联 SVG（文字/字段/表格/线条/矩形、页边距、越界与溢出告警）、字段替换与缺字段占位、KPI、元素清单与警告表，并同时输出 Markdown 与 JSON 及证据。用于“预览 SmartForm 打印布局 / SmartForm 离线预览 / 检查表单越界与表格溢出 / 生成表单预览 HTML / 看表单打印版式”等请求。当前 v0.6.0 只读消费 --snapshot 本地 JSON 快照，不连接 SAP、不解析 Smart Forms 源对象、不调用 SAP 表单渲染或打印、不产出 PDF；仅为离线预览，不代表 SAP 真实打印件或像素级一致。
+description: 基于显式 SmartForm 打印布局 JSON 快照生成中文离线预览报告：逐页内联 SVG（文字/字段/表格/线条/矩形、页边距、越界与溢出告警）、字段替换与缺字段占位、KPI、元素清单与警告表，并同时输出 Markdown 与 JSON 及证据。用于“预览 SmartForm 打印布局 / SmartForm 离线预览 / 检查表单越界与表格溢出 / 生成表单预览 HTML / 看表单打印版式”等请求。当前 v0.7.0 只读消费 --snapshot 本地 JSON 快照，不连接 SAP、不解析 Smart Forms 源对象、不调用 SAP 表单渲染或打印、不产出 PDF；仅为离线预览，不代表 SAP 真实打印件或像素级一致。
 ---
 
-# SmartForm 离线打印布局预览（v0.6.0）
+# SmartForm 离线打印布局预览（v0.7.0）
 
 > 先读 [AGENT.md](../../sap/agent/AGENT.md)、[routing.md](../../sap/protocol/routing.md)、[evidence.md](../../sap/protocol/evidence.md)。本技能只读消费显式 `--snapshot` 的本地 JSON 布局快照，生成离线 SVG/HTML 预览与 Markdown/JSON 报告；不连接 SAP、不调用 SAP/Adobe 表单渲染或打印、不产出 PDF，也不修改任何 SAP 对象或输入快照。
 

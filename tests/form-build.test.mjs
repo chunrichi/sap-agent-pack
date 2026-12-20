@@ -87,7 +87,7 @@ function runAll(t, snapshot, extraArgs = []) {
 }
 
 test('form-build 单元：常量、写入意图检测与 build 元数据校验', () => {
-  assert.equal(FORM_BUILD_VERSION, '0.6.0');
+  assert.equal(FORM_BUILD_VERSION, '0.7.0');
   assert.deepEqual([...SKILLS], ['smartform-build', 'smartform-to-adobe', 'adobe-build']);
   assert.deepEqual({ ...CONSTRUCT_BY_KIND }, { text: 'windowText', field: 'fieldText', table: 'table', line: 'line', rect: 'box' });
   assert.deepEqual([...CONSTRUCT_CODES], ['windowText', 'fieldText', 'table', 'line', 'box']);

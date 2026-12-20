@@ -1,5 +1,5 @@
 name: adobe-build
-version: 0.6.0
+version: 0.7.0
 stage: realize
 summary: "【实验/未来项，非基线承诺】只读消费布局快照，离线输出 Adobe 表单构建可行性/规格草案与缺口报告：元素分组、潜在字段绑定候选、前置条件、缺失能力（设计器/渲染器/写入 API/ADS/SAP 表单连接器）与未来写入门禁；不生成可部署表单。"
 description: "实验/未来槽的 Adobe 表单构建可行性草案；只读布局快照，不生成可部署 Adobe 表单、不连接 SAP、不调用 ADS、不产出 PDF；--apply 等写入意图一律拒绝。"

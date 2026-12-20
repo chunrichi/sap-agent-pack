@@ -1,11 +1,11 @@
 ---
 name: adobe-build
-description: 【实验/未来项，非基线承诺】基于显式布局快照只读生成 Adobe 表单构建可行性/离线规格草案与缺口报告：校验布局，按静态文本、字段绑定候选、表格/子表单结构、矢量图形分组元素，列出潜在字段绑定候选（均未绑定真实数据源）、前置条件、依赖的缺失能力（表单设计器、渲染器、写入 API、ADS、SAP 表单连接器均未提供）、未来写入门禁与逐次用户确认要求，输出自包含中文 HTML、Markdown、JSON 与证据。用于“评估 Adobe 表单构建可行性 / 生成 Adobe 表单离线规格草案 / 规划 Adobe 表单构建缺口 / 检查 Adobe 表单设计器与写入能力是否具备”等请求。当前 v0.6.0 为实验/未来槽，无 Adobe LiveCycle/AEM Forms/ADS/SAP 写入连接器时不生成可部署 Adobe 表单，不连接 SAP、不调用 ADS、不产出 PDF；传入 --apply 等写入意图会以 WRITE_CAPABILITY_UNAVAILABLE 拒绝；报告徽标为“实验/未来项 · 未执行/未生成可部署表单”。
+description: 【实验/未来项，非基线承诺】基于显式布局快照只读生成 Adobe 表单构建可行性/离线规格草案与缺口报告：校验布局，按静态文本、字段绑定候选、表格/子表单结构、矢量图形分组元素，列出潜在字段绑定候选（均未绑定真实数据源）、前置条件、依赖的缺失能力（表单设计器、渲染器、写入 API、ADS、SAP 表单连接器均未提供）、未来写入门禁与逐次用户确认要求，输出自包含中文 HTML、Markdown、JSON 与证据。用于“评估 Adobe 表单构建可行性 / 生成 Adobe 表单离线规格草案 / 规划 Adobe 表单构建缺口 / 检查 Adobe 表单设计器与写入能力是否具备”等请求。当前 v0.7.0 为实验/未来槽，无 Adobe LiveCycle/AEM Forms/ADS/SAP 写入连接器时不生成可部署 Adobe 表单，不连接 SAP、不调用 ADS、不产出 PDF；传入 --apply 等写入意图会以 WRITE_CAPABILITY_UNAVAILABLE 拒绝；报告徽标为“实验/未来项 · 未执行/未生成可部署表单”。
 ---
 
-# Adobe 表单构建可行性草案（实验/未来项，v0.6.0）
+# Adobe 表单构建可行性草案（实验/未来项，v0.7.0）
 
-> ⚠ **实验/未来项 · 未执行/未生成可部署表单**：adobe-build 是**实验/未来槽，不是 v0.6.0 基线承诺**。先读 [AGENT.md](../../sap/agent/AGENT.md)、[routing.md](../../sap/protocol/routing.md)、[evidence.md](../../sap/protocol/evidence.md)、[confirmations.md](../../sap/protocol/confirmations.md)。本技能只读消费显式 `--snapshot` 的布局快照，输出**离线可行性/规格草案与缺口报告**；不生成可部署 Adobe 表单，不连接 SAP、不调用 ADS、不产出 PDF。
+> ⚠ **实验/未来项 · 未执行/未生成可部署表单**：adobe-build 是**实验/未来槽，不是 v0.7.0 基线承诺**。先读 [AGENT.md](../../sap/agent/AGENT.md)、[routing.md](../../sap/protocol/routing.md)、[evidence.md](../../sap/protocol/evidence.md)、[confirmations.md](../../sap/protocol/confirmations.md)。本技能只读消费显式 `--snapshot` 的布局快照，输出**离线可行性/规格草案与缺口报告**；不生成可部署 Adobe 表单，不连接 SAP、不调用 ADS、不产出 PDF。
 
 ## 何时使用
 

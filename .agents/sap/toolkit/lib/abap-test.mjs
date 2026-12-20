@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import { CliError, normalizeSnapshotMeta } from './report-cli.mjs';
 import { isIsoDate } from './fsutil.mjs';
 
-export const ABAP_TEST_VERSION = '0.6.0';
+export const ABAP_TEST_VERSION = '0.7.0';
 export const ABAP_TEST_KIND = 'abap-test';
 export const ABAP_TEST_SNAPSHOT_VERSION = 1;
 export const SAFE_ID = /^[A-Za-z0-9][A-Za-z0-9._-]{1,63}$/;

@@ -9,7 +9,7 @@ import { loadProjectConfig, resolveRoot, resolveArtifactsDir } from './workspace
 import { REPORT_VERSION } from './report-render.mjs';
 import { renderCboHtml, renderCboMarkdown } from './cbo-render.mjs';
 
-// cbo-cli v0.6.0：CBO 盘点/关系图共享的显式 --snapshot 参数、项目上下文、证据与输出流程。
+// cbo-cli v0.7.0：CBO 盘点/关系图共享的显式 --snapshot 参数、项目上下文、证据与输出流程。
 // 所有校验在写产物和创建 run 之前完成；失败输入不会产生 sap-artifacts 产物或 run 目录。
 
 const REPORT_ID_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{1,63}$/;

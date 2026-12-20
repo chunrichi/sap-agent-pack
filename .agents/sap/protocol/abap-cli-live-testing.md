@@ -1,6 +1,6 @@
 # ABAP CLI 实机验证（test profile）
 
-本文记录 v0.6.0 通过宿主的外部 `abap` CLI 在 test 连接上对 ABAP 构建/测试能力所做的实机验证与复用步骤。**技能脚本本身仍保持离线默认**：它们不连接 SAP、不读取凭据；`abap-build --apply` 与 `business-assist --execute` 仍按技能契约为 `WRITE_CAPABILITY_UNAVAILABLE`。实机操作由主 Agent 在用户明确要求后、使用宿主提供的 `abap` CLI 按本文件逐次执行。
+本文记录 v0.7.0 通过宿主的外部 `abap` CLI 在 test 连接上对 ABAP 构建/测试能力所做的实机验证与复用步骤。**技能脚本本身仍保持离线默认**：它们不连接 SAP、不读取凭据；`abap-build --apply` 与 `business-assist --execute` 仍按技能契约为 `WRITE_CAPABILITY_UNAVAILABLE`。实机操作由主 Agent 在用户明确要求后、使用宿主提供的 `abap` CLI 按本文件逐次执行。
 
 ## 前置与安全门禁
 
@@ -33,7 +33,7 @@
 - `abap test ZCL_PO_TRACK_CALC --all` → `summary: {classes:1, methods:3, passed:3, failed:0, errored:0}`；`abap run ZCL_PO_TRACK_CALC` → 输出 `open_qty(10,4)=6`、`open_qty(6,9)=0`（classrun 路由）。
 - `abap project gate ZCL_PO_TRACK_CALC --type CLAS` → `PASS_WITH_GAPS`：content pass、syntax pass、unit pass（3/3）、ATC gap（未提供变体）。
 
-## 实机测试发现并修复的构建缺陷（随 v0.6.0 修复）
+## 实机测试发现并修复的构建缺陷（随 v0.7.0 修复）
 
 1. **SELECT 字段按位置映射错误**：原模板声明 `DATA GT_PO TYPE STANDARD TABLE OF EKPO WITH EMPTY KEY` 后生成 `SELECT EBELN EBELP MATNR ... FROM EKPO INTO TABLE GT_PO`，实机语法检查在首个 SELECT 报数据组件类型不匹配（`EBELP` vs `MATNR`）。已改为 `INTO CORRESPONDING FIELDS OF TABLE`（按字段名匹配），生成测试断言同步。
 2. **run-report `--param` 不生效**：CLI 的 `--param` 仅回显（服务端静态 SUBMIT 限制）；为 report 模板的 `parameters[]` 增加可选 `default`（仅 `param`、仅 report）：生成 `PARAMETERS P_EBELN TYPE EBELN DEFAULT '0099100000'.`；`select-option` 与 class 模板方法参数若带 `default` 以 `INVALID_SNAPSHOT` 拒绝，默认值表达式沿用自由表达式注入防护。

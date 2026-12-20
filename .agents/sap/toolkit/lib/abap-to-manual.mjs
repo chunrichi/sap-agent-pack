@@ -2,7 +2,7 @@ import { CliError } from './report-cli.mjs';
 
 const K_MANUAL_WARNINGS = 'abapDocs.manual.warnings';
 
-export const ABAP_MANUAL_VERSION = '0.6.0';
+export const ABAP_MANUAL_VERSION = '0.7.0';
 export const ABAP_DOC_SNAPSHOT_VERSION = 1;
 export const SAFE_REPORT_ID = /^[A-Za-z0-9][A-Za-z0-9._-]{1,63}$/;
 export const MANUAL_WARNING_CODES = ['NO_PREREQUISITES_PROVIDED', 'NO_FIELDS_PROVIDED', 'NO_OUTPUTS_PROVIDED', 'NO_MESSAGES_PROVIDED', 'NO_NOTES_PROVIDED', 'NO_CONTACTS_PROVIDED', 'AUDIENCE_NOT_PROVIDED', 'STEP_EXPECTED_MISSING', 'STEP_FIELD_UNDEFINED'];

@@ -1,5 +1,5 @@
 name: sap-diagnose
-version: 0.6.0
+version: 0.7.0
 stage: run
 summary: "基于事件证据快照生成中文只读诊断报告、根因候选与下一步验证建议。"
 description: "只读事件诊断与根因候选；不确认根因、不修复。"

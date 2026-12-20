@@ -1,5 +1,5 @@
 name: smartform-to-adobe
-version: 0.6.0
+version: 0.7.0
 stage: realize
 summary: "基于代表待转换 SmartForm 布局的显式布局快照离线生成 SmartForm → Adobe 映射计划：逐类型规则、逐元素映射、等价/需人工确认状态、人工步骤与启发式工作量、未验证缺口与 ADS 未实现声明。"
 description: "离线 SmartForm → Adobe 布局映射计划；只读布局快照，不执行转换、不调用 ADS、不生成 Adobe 表单模板或 PDF、不连接 SAP，不宣称 1:1 等价；--apply 等写入意图一律拒绝。"

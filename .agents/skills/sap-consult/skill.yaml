@@ -1,5 +1,5 @@
 name: sap-consult
-version: 0.6.0
+version: 0.7.0
 stage: explore
 summary: "基于内置中文模块知识包检索并生成带引用的 SAP 模块咨询简报。"
 description: "模块知识只读咨询；覆盖 MM/SD/FI/CO/WM 与跨模块流程；不连接 SAP。"
@@ -13,7 +13,7 @@ hostRequirements:
 dependsOn:
   - sap-setup
 knowledge:
-  version: 0.6.0
+  version: 0.7.0
   root: "../../sap/knowledge/modules"
   index: index.yaml
   language: zh-CN

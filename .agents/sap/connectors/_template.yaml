@@ -4,7 +4,7 @@ schemaVersion: 1
 id: example-connector
 name: 示例 SAP 连接器
 summary: 说明连接器形态（MCP / 自带 CLI / API / 文件快照）、覆盖的 SAP 版本与限制。
-version: "0.6.0"
+version: "0.7.0"
 modes:
   - host-tool
 requirements:
