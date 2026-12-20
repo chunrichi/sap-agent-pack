@@ -1,5 +1,29 @@
-# 本地只读参考快照与工作笔记，不属于本项目交付
+# 本地检查、研究、演示与私有验证输出（不提交）
 tmp/
 
-.DS_Store
+# SAP 项目本地状态、原始快照与生成产物（使用时位于各自项目内，不入库）
+.sap-workbench/
+sap-artifacts/
+.abap/
+.abap.json
+inputs/
+
+# 凭据与环境配置
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+
+# 依赖、覆盖率、日志与缓存
 node_modules/
+coverage/
+*.log
+.cache/
+
+# 编辑器与操作系统
+.DS_Store
+.idea/
+.vscode/
+*.swp

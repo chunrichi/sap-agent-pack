@@ -1,0 +1,1508 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>采购协同系统 · 全系统逻辑反演（合成演示） · 全系统逻辑反演</title><style>:root{
+  --ink:#0d1a2e;--ink-2:#243650;--muted:#5d6e86;--faint:#8494aa;
+  --line:#e1e8f2;--line-2:#edf1f7;--line-strong:#cfdaeb;--bg:#eef2f8;--card:#ffffff;--card-2:#f7fafd;
+  --brand:#1d4ed8;--brand-soft:#eaf1ff;--navy:#091731;
+  --accent:#2457e6;--accent-soft:#eaf1ff;--accent-ink:#173da8;
+  --green:#0e7a54;--green-soft:#e4f5ed;--amber:#9a5600;--amber-soft:#fff3da;--red:#b3261e;--red-soft:#fdebe9;
+  --purple:#5a36c2;--purple-soft:#efeaff;--teal:#0c6f6a;--teal-soft:#e0f4f3;--rose:#a81d55;--rose-soft:#ffe8f0;--cyan:#0b6a86;--cyan-soft:#e0f3fa;
+  --radius:18px;--radius-sm:12px;--shadow:0 14px 36px rgba(14,34,70,.07);--shadow-sm:0 3px 12px rgba(14,34,70,.05);
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);background-image:radial-gradient(900px 420px at 8% -8%,rgba(36,87,230,.08),transparent 60%),radial-gradient(900px 480px at 100% 0%,rgba(12,111,106,.06),transparent 55%);color:var(--ink);font-family:var(--sans);font-size:14.5px;line-height:1.72;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,h4{margin:0;line-height:1.32;font-weight:750;letter-spacing:-.005em}
+p{margin:0}
+ul,ol{margin:0}
+.skip-link{position:absolute;left:-9999px;top:8px;background:#fff;color:var(--brand);padding:8px 14px;border-radius:8px;z-index:99}
+.skip-link:focus{left:16px}
+.topbar{background:linear-gradient(90deg,#07142b 0%,#0c2145 60%,#102c59 100%);color:#c6d7f0;font-size:12.5px;position:relative;z-index:5}
+.topbar-inner{max-width:1480px;margin:0 auto;padding:11px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:11px;color:#fff;text-decoration:none}
+.brand:hover{text-decoration:none}
+.brand-mark{width:34px;height:34px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#3b82f6,#22d3ee 55%,#818cf8);box-shadow:0 4px 14px rgba(40,120,255,.45)}
+.brand-text{display:flex;flex-direction:column;line-height:1.25}
+.brand-text b{font-size:13.5px;font-weight:700;letter-spacing:.01em;color:#fff}
+.brand-text small{font-size:11px;color:#9db9e2;letter-spacing:.06em}
+.top-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top-links a{color:#d5e3fa;padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);font-size:12px;font-weight:600}
+.top-links a:hover{background:rgba(255,255,255,.12);text-decoration:none}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.03em;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#d9e7fb;white-space:nowrap}
+.pill--synthetic{background:#ffe9ae;color:#5c3a00;border-color:#f4cf73}
+.page-grid{max-width:1480px;margin:0 auto;padding:26px 28px 64px;display:grid;grid-template-columns:274px minmax(0,1fr);gap:30px;align-items:start}
+.sidebar{position:sticky;top:18px;max-height:calc(100vh - 36px);overflow:auto;scrollbar-width:thin}
+.toc-card{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 16px 14px;backdrop-filter:blur(6px)}
+.toc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.toc-kicker{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+.toc-score{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);white-space:nowrap}
+.toc-score.tone-green{background:var(--green-soft);color:var(--green)}.toc-score.tone-amber{background:var(--amber-soft);color:var(--amber)}.toc-score.tone-red{background:var(--red-soft);color:var(--red)}
+.toc-title{font-size:15px;font-weight:750;line-height:1.45;margin-bottom:10px}
+.toc-nav{display:flex;flex-direction:column;gap:1px}
+.toc-nav a{display:flex;align-items:baseline;gap:9px;padding:7px 9px;border-radius:9px;color:var(--ink-2);font-size:12.8px;line-height:1.45;border-left:2px solid transparent}
+.toc-nav a:hover{background:var(--accent-soft);color:var(--accent-ink);text-decoration:none}
+.toc-num{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--faint);min-width:18px}
+.toc-foot{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:11px;color:var(--faint);line-height:1.6}
+.toc-foot code{font-family:var(--mono);font-size:10.5px;color:var(--muted);word-break:break-all}
+.toc-mobile{display:none}
+.main{min-width:0;display:flex;flex-direction:column;gap:18px}
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:38px 42px 32px;color:#fff;background:radial-gradient(720px 360px at 88% -20%,var(--hero-glow,rgba(96,165,250,.45)),transparent 62%),linear-gradient(135deg,#07142a 0%,var(--hero-mid,#102c57) 55%,var(--hero-end,#1a4c93) 100%);box-shadow:0 22px 50px rgba(7,22,52,.26)}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.4px);background-size:22px 22px;mask-image:linear-gradient(115deg,transparent 35%,rgba(0,0,0,.9) 100%);-webkit-mask-image:linear-gradient(115deg,transparent 35%,rgba(0,0,0,.9) 100%);opacity:.55;pointer-events:none}
+.hero::after{content:"";position:absolute;right:-90px;top:-110px;width:340px;height:340px;border-radius:64px;border:1.5px solid rgba(255,255,255,.16);transform:rotate(24deg);box-shadow:0 0 0 44px rgba(255,255,255,.035),0 0 0 96px rgba(255,255,255,.02);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hero-eyebrow{display:flex;align-items:center;gap:10px;font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--hero-eyebrow,#a9c9ff);margin-bottom:12px}
+.hero-eyebrow::before{content:"";width:26px;height:2px;border-radius:2px;background:currentColor;opacity:.8}
+.hero h1{font-size:clamp(27px,3.3vw,40px);font-weight:800;letter-spacing:-.015em;line-height:1.22;max-width:960px;text-wrap:balance}
+.hero-sub{margin-top:10px;font-size:15.5px;color:#dbe8fb;max-width:840px;line-height:1.65}
+.hero-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;font-size:11.5px;font-weight:650;color:#e3edfc;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);white-space:nowrap}
+.chip--mono{font-family:var(--mono);font-size:11px;letter-spacing:.01em}
+.chip--warn{background:#ffe3a3;color:#553400;border-color:#f0c76a}
+.hero-summary{margin-top:18px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.085);border:1px solid rgba(255,255,255,.13);color:#e6effc;font-size:14px;line-height:1.72;max-width:1020px}
+.hero-meta{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:9px}
+.hero-meta-item{padding:9px 12px;border-radius:11px;background:rgba(6,18,40,.34);border:1px solid rgba(255,255,255,.09);min-width:0}
+.hero-meta-label{font-size:10.5px;color:#9db9e0;letter-spacing:.05em;margin-bottom:1px}
+.hero-meta-value{font-size:12.5px;font-weight:650;color:#fff;overflow-wrap:anywhere}
+.hero-meta-value.mono{font-family:var(--mono);font-size:11.5px;font-weight:500}
+.accent-blue{--accent:#2457e6;--accent-soft:#eaf1ff;--accent-ink:#173da8;--hero-mid:#102c57;--hero-end:#1a4c93;--hero-glow:rgba(96,165,250,.46);--hero-eyebrow:#a9c9ff}
+.accent-violet{--accent:#6a3de0;--accent-soft:#f0ebff;--accent-ink:#4a24ad;--hero-mid:#271a5c;--hero-end:#4c31a8;--hero-glow:rgba(167,139,250,.46);--hero-eyebrow:#c9b8ff}
+.accent-teal{--accent:#0b7a74;--accent-soft:#e0f4f3;--accent-ink:#075b56;--hero-mid:#0a2e3c;--hero-end:#0d5560;--hero-glow:rgba(45,212,191,.4);--hero-eyebrow:#9be9e2}
+.accent-amber{--accent:#b45309;--accent-soft:#fff1dd;--accent-ink:#8a3d00;--hero-mid:#3a2410;--hero-end:#744511;--hero-glow:rgba(251,191,36,.38);--hero-eyebrow:#ffd99b}
+.accent-cyan{--accent:#0b6a86;--accent-soft:#e0f3fa;--accent-ink:#084f65;--hero-mid:#0a2b3f;--hero-end:#0d4f6c;--hero-glow:rgba(56,189,248,.4);--hero-eyebrow:#9fdcff}
+.accent-rose{--accent:#b01c5c;--accent-soft:#ffe8f0;--accent-ink:#851443;--hero-mid:#3a1027;--hero-end:#731b44;--hero-glow:rgba(244,114,182,.4);--hero-eyebrow:#ffb8d6}
+.banner{display:flex;gap:11px;align-items:flex-start;padding:13px 16px;border-radius:14px;font-size:13px;line-height:1.65;border:1px solid transparent}
+.banner-icon{flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;margin-top:1px}
+.banner--synthetic{background:#fff4d7;border-color:#f1d182;color:#5c3c00}
+.banner--synthetic .banner-icon{background:#e0a323;color:#fff}
+.banner--boundary{background:#eef4ff;border-color:#cfe0fb;color:#223f70}
+.banner--boundary .banner-icon{background:#3b74e8;color:#fff}
+.banner b{font-weight:750}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px}
+.kpi{position:relative;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px 16px 13px;box-shadow:var(--shadow-sm);overflow:hidden;min-width:0}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);opacity:.85}
+.kpi.tone-green::before{background:var(--green)}.kpi.tone-amber::before{background:#d98a0b}.kpi.tone-red::before{background:var(--red)}.kpi.tone-gray::before{background:#94a3b8}
+.kpi-label{font-size:11.5px;font-weight:650;color:var(--muted);letter-spacing:.02em}
+.kpi-value{margin-top:5px;font-size:25px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.22;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.kpi-value.mono{font-family:var(--mono);font-size:15px;font-weight:650;letter-spacing:0;line-height:1.45;white-space:normal;overflow-wrap:anywhere}
+.kpi-note{margin-top:5px;font-size:11px;color:var(--faint);line-height:1.55}
+.doc-section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px 32px 30px;scroll-margin-top:20px;min-width:0}
+.section-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--line-2)}
+.section-num{flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent-ink);font-family:var(--mono);font-size:13px;font-weight:800;letter-spacing:-.02em}
+.section-head-main{min-width:0;flex:1}
+.section-kicker{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:3px}
+.doc-section h2{font-size:22px;font-weight:780;letter-spacing:-.012em;color:var(--ink)}
+.section-desc{margin-top:6px;color:var(--muted);font-size:13px;line-height:1.65;max-width:960px}
+.blocks{display:flex;flex-direction:column;gap:15px;min-width:0}
+.block-heading{margin-top:6px;color:var(--ink);font-weight:750;letter-spacing:-.008em;scroll-margin-top:18px}
+h3.block-heading{font-size:17.5px;padding-left:12px;border-left:3px solid var(--accent);line-height:1.4}
+h4.block-heading{font-size:15px;color:var(--ink-2)}
+.para{color:#2a3b54;font-size:14px;line-height:1.78;white-space:pre-line;overflow-wrap:anywhere}
+.callout{display:flex;gap:12px;padding:13px 15px;border-radius:13px;border:1px solid transparent;font-size:13.5px;line-height:1.7}
+.callout-icon{flex:0 0 auto;width:24px;height:24px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:12.5px;margin-top:1px}
+.callout-title{font-weight:750;margin-bottom:2px}
+.callout-body{min-width:0;flex:1;color:#2c3d56}
+.callout-ul{margin:6px 0 0;padding-left:19px;display:flex;flex-direction:column;gap:3px}
+.callout--info{background:#eff5ff;border-color:#cfe0fb}.callout--info .callout-icon{background:#2f6be0;color:#fff}.callout--info .callout-title{color:#173c86}
+.callout--warning{background:#fff6e2;border-color:#f1d594}.callout--warning .callout-icon{background:#d18b0d;color:#fff}.callout--warning .callout-title{color:#744500}
+.callout--risk{background:#fdefee;border-color:#f3c4c0}.callout--risk .callout-icon{background:#c0392b;color:#fff}.callout--risk .callout-title{color:#8f1f17}
+.callout--success{background:#eaf7f0;border-color:#bfe4d1}.callout--success .callout-icon{background:#0f8a5f;color:#fff}.callout--success .callout-title{color:#0a5c41}
+.callout--note{background:#f4f1ff;border-color:#d9d0fb}.callout--note .callout-icon{background:#6a4bd6;color:#fff}.callout--note .callout-title{color:#43289e}
+.list{display:flex;flex-direction:column;gap:7px;padding-left:22px;color:#2a3b54;font-size:14px}
+.list li{line-height:1.72;padding-left:2px}
+.list li::marker{color:var(--accent);font-weight:700}
+.list--check{list-style:none;padding-left:0}
+.list--check li{position:relative;padding-left:27px}
+.list--check li::before{content:"✓";position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:6px;background:var(--green-soft);color:var(--green);font-size:10.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.list-rich{display:flex;flex-direction:column;gap:8px;padding-left:0;list-style:none}
+.list-rich li{padding:9px 12px;border-radius:10px;background:var(--card-2);border:1px solid var(--line-2)}
+.list-rich b{font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:13px}
+.cards.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{position:relative;display:flex;flex-direction:column;gap:7px;padding:16px 17px 15px;border-radius:15px;border:1px solid var(--line);background:linear-gradient(180deg,#fff 0%,#fafcff 100%);box-shadow:var(--shadow-sm);min-width:0;transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease}
+.card:hover{border-color:#c3d3ef;box-shadow:0 10px 26px rgba(14,34,70,.09);transform:translateY(-1px)}
+.card-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.card-title{font-size:15px;font-weight:750;line-height:1.42;color:var(--ink);overflow-wrap:anywhere}
+a.card-title{color:var(--ink)}a.card-title:hover{color:var(--accent);text-decoration:none}
+.card-sub{font-size:11.5px;color:var(--faint);font-weight:600;letter-spacing:.01em}
+.card-text{font-size:13px;color:#33455e;line-height:1.68;white-space:pre-line;overflow-wrap:anywhere}
+.card-bullets{margin:1px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:12.8px;color:#33455e;line-height:1.62}
+.card-bullets li::marker{color:var(--accent)}
+.card-tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{display:inline-flex;padding:2px 8px;border-radius:7px;background:#f1f5fb;border:1px solid #e3eaf5;color:#496182;font-size:11px;font-weight:600;font-family:var(--mono);white-space:nowrap}
+.card-meta{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:2px 0 0;font-size:12px}
+.card-meta dt{color:var(--faint);margin:0}.card-meta dd{margin:0;color:var(--ink-2);font-weight:600;overflow-wrap:anywhere}
+.card-stats{display:flex;flex-wrap:wrap;gap:5px 12px;font-size:11.5px;color:var(--faint)}
+.card-stats b{color:var(--ink-2);font-weight:700}
+.card-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:3px}
+.btn-link{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:9px;font-size:12px;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);border:1px solid transparent;white-space:nowrap}
+.btn-link:hover{text-decoration:none;border-color:var(--accent);filter:brightness(.98)}
+.btn-link--ghost{background:transparent;border-color:var(--line-strong);color:var(--ink-2)}
+.btn-link--ghost:hover{border-color:var(--accent);color:var(--accent-ink)}
+.meter{height:8px;border-radius:999px;background:#e8eef7;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),#39b8d6)}
+.meter.tone-green i{background:linear-gradient(90deg,#0f8a5f,#34c48d)}.meter.tone-amber i{background:linear-gradient(90deg,#d18b0d,#f0b23c)}.meter.tone-red i{background:linear-gradient(90deg,#c0392b,#e56a5e)}
+.meter-row{display:flex;flex-direction:column;gap:5px}
+.meter-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:13px}
+.meter-head span{font-weight:650;color:var(--ink-2)}
+.meter-head b{font-family:var(--mono);font-size:12.5px;color:var(--accent-ink)}
+.meter-note{font-size:11.5px;color:var(--faint);line-height:1.55;margin-top:2px}
+.progress-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px 20px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:13px;background:#fff;-webkit-overflow-scrolling:touch}.table-scroll{min-width:0;max-width:100%}
+table.data{width:100%;border-collapse:collapse;font-size:13px;line-height:1.62}table.data.fixed{table-layout:fixed}
+table.data th{background:#f4f7fc;color:#506179;text-align:left;font-size:11.5px;font-weight:750;letter-spacing:.035em;padding:11px 13px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.data td{padding:10px 13px;border-bottom:1px solid var(--line-2);vertical-align:top;color:var(--ink-2);overflow-wrap:anywhere}
+table.data tr:last-child td{border-bottom:0}
+table.data tbody tr:hover td{background:#f8fbff}
+table.data td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+table.data td.center,table.data th.center{text-align:center}
+table.data.dense td{padding:7px 11px;font-size:12.5px}
+.code,.mono{font-family:var(--mono);font-size:12px;color:#16335f;background:#f1f5fb;border:1px solid #e2eaf5;border-radius:6px;padding:1px 6px;white-space:nowrap;line-height:1.6;display:inline-block;max-width:100%}
+.code.wrap{white-space:normal;overflow-wrap:anywhere;display:inline}.mono.wrap{white-space:normal;overflow-wrap:anywhere;display:inline}
+.sub{display:block;font-size:11px;color:var(--faint);margin-top:2px;line-height:1.5;overflow-wrap:anywhere}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:750;padding:2px 9px;border-radius:999px;background:#eef2f8;color:#44597a;white-space:nowrap;line-height:1.6;letter-spacing:.01em}
+.badge--blue{background:#e8efff;color:#1a47b8}.badge--green{background:var(--green-soft);color:var(--green)}.badge--amber{background:var(--amber-soft);color:var(--amber)}.badge--red{background:var(--red-soft);color:var(--red)}.badge--gray{background:#eef1f6;color:#53627b}.badge--purple{background:var(--purple-soft);color:var(--purple)}.badge--teal{background:var(--teal-soft);color:var(--teal)}.badge--rose{background:var(--rose-soft);color:var(--rose)}.badge--cyan{background:var(--cyan-soft);color:var(--cyan)}
+.table-caption{margin-top:7px;font-size:11.5px;color:var(--faint);line-height:1.6}
+.mx-legend{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:11.5px;color:var(--muted);margin-bottom:8px}
+.mx-legend span{display:inline-flex;align-items:center;gap:5px}
+table.matrix{width:100%;border-collapse:collapse;font-size:12.5px}
+table.matrix th{background:#f4f7fc;color:#506179;font-size:11px;font-weight:750;padding:9px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+table.matrix th.mx-rowhead,table.matrix td.mx-rowhead{text-align:left;position:sticky;left:0;background:#fff;z-index:1;border-right:1px solid var(--line);min-width:160px;max-width:280px}
+table.matrix th.mx-rowhead{background:#f4f7fc}
+table.matrix td{padding:8px 8px;border-bottom:1px solid var(--line-2);vertical-align:middle;text-align:center;color:var(--ink-2)}
+table.matrix tbody tr:hover td{background:#f8fbff}table.matrix tbody tr:hover td.mx-rowhead{background:#f8fbff}
+.mx-rowlabel{font-weight:650;font-size:12.5px;color:var(--ink);overflow-wrap:anywhere}
+.mx-cells{display:inline-flex;gap:3px;flex-wrap:wrap;justify-content:center}
+.mx{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 5px;border-radius:7px;font-size:11px;font-weight:750;font-family:var(--mono)}
+.mx--covered{background:var(--green-soft);color:var(--green)}
+.mx--partial{background:var(--amber-soft);color:var(--amber)}
+.mx--gap{background:var(--red-soft);color:var(--red)}
+.mx--none{background:#f1f4f9;color:#93a1b5}
+.mx--na{background:transparent;color:#c2ccda}
+.mx--text{background:#eef3fb;color:#39527a;font-family:var(--sans);white-space:normal}
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.tl-item{position:relative;padding:0 0 16px 46px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:"";position:absolute;left:15px;top:28px;bottom:-2px;width:2px;background:linear-gradient(180deg,#cfddf4,#e8eef7)}
+.tl-item:last-child::before{display:none}
+.tl-marker{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent-ink);font-family:var(--mono);font-size:12px;font-weight:800;border:1px solid #fff;box-shadow:0 0 0 1px var(--line),0 3px 8px rgba(14,34,70,.06)}
+.tl-item.tone-green .tl-marker{background:var(--green-soft);color:var(--green)}.tl-item.tone-amber .tl-marker{background:var(--amber-soft);color:var(--amber)}.tl-item.tone-red .tl-marker{background:var(--red-soft);color:var(--red)}.tl-item.tone-blue .tl-marker{background:#e8efff;color:#1a47b8}
+.tl-title{font-size:14.5px;font-weight:750;color:var(--ink);line-height:1.5;padding-top:3px;overflow-wrap:anywhere}
+.tl-step{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);padding:0 7px;border-radius:6px;margin-right:7px;vertical-align:1px}
+.tl-text{margin-top:4px;font-size:13.3px;color:#33455e;line-height:1.7;white-space:pre-line;overflow-wrap:anywhere}
+.tl-meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.tl-meta span{display:inline-flex;gap:4px;align-items:baseline;font-size:11.5px;color:var(--muted);background:#f6f8fc;border:1px solid var(--line-2);border-radius:7px;padding:1px 8px}
+.tl-meta b{color:var(--ink-2);font-weight:650}
+.tl-bullets{margin:6px 0 0;padding-left:19px;font-size:13px;color:#33455e;display:flex;flex-direction:column;gap:3px}
+.fold{border:1px solid var(--line);border-radius:14px;background:#fdfefe;overflow:hidden;scroll-margin-top:18px}
+.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:13px 16px;font-size:14px;font-weight:700;color:var(--ink);background:linear-gradient(180deg,#fbfdff,#f6f9fe);transition:background .15s ease}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary:hover{background:linear-gradient(180deg,#f4f8ff,#eef4fd)}
+.fold-caret{flex:0 0 auto;width:20px;height:20px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent-ink);font-family:var(--mono);font-size:13px;font-weight:800;line-height:1}
+.fold-caret::before{content:"+"}
+.fold[open]>.fold-caret::before{content:"−"}
+.fold-title{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.5}
+.fold[open]>summary{border-bottom:1px solid var(--line-2)}
+.fold-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:14px}
+.fold-body>.blocks{gap:14px}
+.figure-card{margin:0;padding:16px 16px 13px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,#fbfdff 0%,#f3f7fd 100%);box-shadow:var(--shadow-sm);min-width:0}
+.figure-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.figure-title{font-size:14px;font-weight:750;color:var(--ink)}
+.figure-link{font-size:11.5px;font-weight:650;color:var(--accent-ink);white-space:nowrap}
+.figure-canvas{overflow-x:auto;border-radius:12px;border:1px solid #e0e9f5;background:#f7f9fd;-webkit-overflow-scrolling:touch}
+.figure-canvas svg{display:block;width:100%;height:auto;min-width:740px}
+.figure-legend{display:flex;flex-wrap:wrap;gap:5px 14px;margin-top:10px;font-size:11.5px;color:var(--muted)}
+.figure-legend span{display:inline-flex;align-items:center;gap:5px}
+.figure-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--accent)}
+figcaption.figure-cap{margin-top:8px;font-size:12px;color:var(--muted);line-height:1.62}
+.code-card{margin:0;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#0c1b33}
+.code-card figcaption{padding:8px 13px;font-size:11.5px;font-weight:650;color:#a9c3e8;background:#0a162b;border-bottom:1px solid rgba(255,255,255,.08)}
+.code-block{margin:0;padding:13px 15px;overflow-x:auto;color:#dbe9ff;font-family:var(--mono);font-size:12px;line-height:1.7;tab-size:2}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:9px 16px;margin:0}
+.facts-item{display:flex;gap:10px;align-items:baseline;padding:7px 10px;border-radius:9px;background:var(--card-2);border:1px solid var(--line-2);min-width:0}
+.facts dt{flex:0 0 auto;margin:0;font-size:11.5px;color:var(--faint);font-weight:650;min-width:66px}
+.facts dd{margin:0;font-size:13px;color:var(--ink-2);font-weight:600;overflow-wrap:anywhere;min-width:0}
+.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:24px 18px;border:1px dashed var(--line-strong);border-radius:13px;background:#fbfdff;text-align:center;color:var(--muted);font-size:13px;line-height:1.65}
+.empty-mark{width:34px;height:34px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;background:#eef3fb;color:#8a9bb5;font-family:var(--mono);font-weight:700}
+.cross-nav{margin:4px 0 0;padding:22px 24px;border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(180deg,#ffffff,#f7faff);box-shadow:var(--shadow-sm)}
+.cross-nav h3{font-size:15px;font-weight:750;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.cross-nav h3::before{content:"↗";color:var(--accent);font-weight:800}
+.cross-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.cross-item{display:flex;flex-direction:column;gap:2px;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:#fff;transition:border-color .15s ease,box-shadow .15s ease}
+.cross-item:hover{border-color:#bfd0ee;box-shadow:var(--shadow-sm);text-decoration:none}
+.cross-item b{font-size:13px;color:var(--ink);font-weight:700}
+.cross-item span{font-size:11.5px;color:var(--muted);line-height:1.55}
+.cross-item .cross-links-row{display:flex;gap:10px;margin-top:4px;font-size:11.5px;font-weight:650}
+.prevnext{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pn{display:flex;flex-direction:column;gap:2px;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow-sm);min-width:0}
+.pn:hover{border-color:#bfd0ee;text-decoration:none;box-shadow:0 8px 20px rgba(14,34,70,.08)}
+.pn small{font-size:10.5px;font-weight:750;letter-spacing:.1em;color:var(--faint);text-transform:uppercase}
+.pn b{font-size:13.5px;color:var(--ink);font-weight:700;overflow-wrap:anywhere}
+.pn--next{text-align:right;align-items:flex-end}
+.pn--empty{visibility:hidden}
+.doc-footer{margin-top:6px;padding:18px 4px 0;border-top:1px solid var(--line-strong);color:var(--faint);font-size:11.5px;line-height:1.75;display:flex;flex-direction:column;gap:5px}
+.doc-footer b{color:var(--muted);font-weight:700}
+.doc-footer code{font-family:var(--mono);font-size:10.5px;color:var(--muted);word-break:break-all}
+.scroll-hint{display:none;align-items:center;justify-content:center;gap:6px;padding:6px 10px;margin:0 0 8px;border-radius:9px;border:1px dashed #b9cdee;background:var(--accent-soft);color:var(--accent-ink);font-size:11.5px;font-weight:650;line-height:1.5;letter-spacing:.01em;text-align:center;white-space:normal}@media(max-width:780px){.scroll-hint--table{display:flex}.table-wrap table.data{min-width:680px}.table-wrap table.matrix{min-width:640px}}@media(max-width:860px){.scroll-hint--figure{display:flex}}@media(max-width:1180px){
+  .page-grid{grid-template-columns:1fr;padding:20px 20px 50px;gap:16px}
+  .sidebar{display:none}
+  .toc-mobile{display:block;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow-sm);overflow:hidden}
+  .toc-mobile>summary{cursor:pointer;padding:12px 16px;font-weight:750;font-size:13px;color:var(--ink);list-style:none;display:flex;align-items:center;gap:8px}
+  .toc-mobile>summary::-webkit-details-marker{display:none}
+  .toc-mobile>summary::before{content:"≡";font-size:17px;color:var(--accent);font-weight:700;line-height:1}
+  .toc-mobile .toc-nav{padding:4px 10px 12px}
+  .cards.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards.cols-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+  body{font-size:14px}
+  .topbar-inner{padding:9px 14px}
+  .top-links a{padding:4px 9px}
+  .page-grid{padding:14px 12px 40px}
+  .hero{padding:26px 20px 22px;border-radius:18px}
+  .hero::after{display:none}
+  .hero h1{font-size:26px}
+  .hero-sub{font-size:14px}
+  .doc-section{padding:20px 16px 22px;border-radius:15px}
+  .section-head{gap:11px;margin-bottom:14px;padding-bottom:12px}
+  .section-num{width:32px;height:32px;border-radius:9px;font-size:12px}
+  .doc-section h2{font-size:19px}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .kpi{padding:12px 12px 11px}
+  .kpi-value{font-size:21px}
+  .cards,.cards.cols-2,.cards.cols-3,.cards.cols-4{grid-template-columns:1fr}
+  .prevnext{grid-template-columns:1fr}
+  .pn--empty{display:none}
+  .figure-canvas svg{min-width:680px}
+  .facts{grid-template-columns:1fr}
+  .cross-nav{padding:16px 14px}
+  table.data th,table.data td{padding:8px 10px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media print{
+  @page{margin:13mm}
+  html{scroll-behavior:auto}
+  body{background:#fff;font-size:10.5px;line-height:1.55}
+  .topbar,.sidebar,.toc-mobile,.prevnext,.skip-link,.cross-nav{display:none!important}
+  .page-grid{display:block;max-width:none;padding:0}
+  .main{gap:10px}
+  .hero{border-radius:10px;box-shadow:none;padding:20px 22px;background:#0d2247!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .hero::before,.hero::after{display:none}
+  .doc-section{padding:12px 0 14px;border:0;border-top:1.5px solid #cfdaeb;border-radius:0;box-shadow:none}
+  .doc-section h2{font-size:17px}
+  .section-head{padding-bottom:8px;margin-bottom:10px}
+  .card,.kpi,.figure-card,.fold,.callout,.empty-state,.table-wrap,.timeline .tl-item{box-shadow:none;break-inside:avoid}
+  .card:hover{transform:none}
+  .card,.figure-card,.callout,.kpi{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .badge,.chip,.tl-marker,.section-num,.fold-caret,.meter i{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .figure-canvas{overflow:visible}
+  .figure-canvas svg{min-width:0;width:100%}
+  .table-wrap{overflow:visible}.table-wrap table.data,.table-wrap table.matrix{min-width:0!important}.scroll-hint{display:none!important}
+  table.data{font-size:9.5px}
+  table.data th{font-size:9px;padding:6px 8px}
+  table.data td{padding:6px 8px}
+  h2,h3,h4{break-after:avoid}
+  .doc-footer{font-size:9.5px;break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+}
+/* ==========================================================================
+   Report theme 0.8 — "Editorial Enterprise"
+   Reference principles: SAP Fiori Horizon (restrained semantic color),
+   IBM Carbon (16px reading rhythm, left-flush hierarchy, 1px subtle rules),
+   GOV.UK Design System (clear focus/hierarchy/contrast).
+   ========================================================================== */
+:root{
+  --ink:#172126;--ink-2:#354540;--muted:#66736d;--faint:#8d9791;
+  --line:#dcd8ce;--line-2:#ece8de;--line-strong:#c7c1b4;
+  --bg:#f3f1eb;--card:#fffefb;--card-2:#f8f6f0;
+  --brand:#0f5b5f;--brand-soft:#e9f0ed;--navy:#122b2b;
+  --accent:#0f5b5f;--accent-soft:#e9f0ed;--accent-ink:#0d4b4f;--accent-deep:#0b4245;
+  --green:#27684a;--green-soft:#eaf2ed;--amber:#8f621b;--amber-soft:#f7eedf;--red:#9e4033;--red-soft:#f8eae6;
+  --purple:#66516b;--purple-soft:#f0ebf0;--teal:#2f6a63;--teal-soft:#e9f1ef;--rose:#8e534a;--rose-soft:#f5eae6;--cyan:#3d6372;--cyan-soft:#eaf1f3;
+  --radius:8px;--radius-sm:6px;--shadow:none;--shadow-sm:none;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,"Songti SC","STSong","Noto Serif CJK SC",Georgia,serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);background-image:none;color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.78;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+h1,h2,h3,h4{color:var(--ink)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.skip-link{position:absolute;left:-9999px;top:8px;background:var(--card);color:var(--brand);padding:8px 14px;border:1px solid var(--line-strong);border-radius:3px;z-index:99;font-size:12px}
+.skip-link:focus{left:16px}
+
+/* Accent variants: subtle editorial identification, never gradients */
+.accent-blue{--accent:#0f5b5f;--accent-soft:#e9f0ed;--accent-ink:#0d4b4f;--accent-deep:#0b4245}
+.accent-violet{--accent:#66516b;--accent-soft:#f0ebf0;--accent-ink:#54405a;--accent-deep:#4a374f}
+.accent-teal{--accent:#2f6a63;--accent-soft:#e9f1ef;--accent-ink:#265852;--accent-deep:#214c47}
+.accent-amber{--accent:#8f621b;--accent-soft:#f7eedf;--accent-ink:#775015;--accent-deep:#684412}
+.accent-cyan{--accent:#3d6372;--accent-soft:#eaf1f3;--accent-ink:#315360;--accent-deep:#2a4853}
+.accent-rose{--accent:#8e534a;--accent-soft:#f5eae6;--accent-ink:#76443c;--accent-deep:#653a33}
+
+/* Masthead */
+.topbar{background:rgba(255,254,251,.96);color:var(--ink-2);border-bottom:1px solid var(--line-strong);font-size:12px;position:sticky;top:0;z-index:20;-webkit-backdrop-filter:saturate(140%) blur(8px);backdrop-filter:saturate(140%) blur(8px)}
+.topbar-inner{max-width:1360px;margin:0 auto;padding:11px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;min-width:0}
+.brand:hover{text-decoration:none}
+.brand-mark{width:28px;height:28px;flex:0 0 28px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;background:var(--brand);box-shadow:none}
+.brand-mark svg{width:17px;height:17px}
+.brand-text{display:flex;flex-direction:column;line-height:1.35;min-width:0}
+.brand-text b{font-size:12.5px;font-weight:650;letter-spacing:.005em;color:var(--ink)}
+.brand-text small{font-size:10.5px;color:var(--muted);letter-spacing:.04em}
+.top-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top-links a{color:var(--ink-2);padding:4px 10px;border-radius:3px;border:1px solid var(--line);background:transparent;font-size:11.5px;font-weight:600}
+.top-links a:hover{background:var(--card-2);border-color:var(--line-strong);text-decoration:none}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:3px;font-size:10.5px;font-weight:650;letter-spacing:.02em;border:1px solid var(--line);background:var(--card-2);color:var(--ink-2);white-space:nowrap}
+.pill--synthetic{background:#f7eedf;color:#6f4c12;border-color:#e2d0ae}
+
+/* Reading canvas */
+.page-grid{max-width:1360px;margin:0 auto;padding:30px 28px 72px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:36px;align-items:start}
+.sidebar{position:sticky;top:72px;max-height:calc(100vh - 92px);overflow:auto;scrollbar-width:thin}
+.toc-card{background:var(--card);border:1px solid var(--line);border-radius:6px;box-shadow:none;padding:18px 15px 14px;-webkit-backdrop-filter:none;backdrop-filter:none}
+.toc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.toc-kicker{font-size:9.5px;font-weight:700;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.toc-score{font-size:10.5px;font-weight:650;padding:2px 7px;border-radius:3px;border:1px solid var(--line);background:var(--card-2);color:var(--ink-2);white-space:nowrap}
+.toc-score.tone-green{background:var(--green-soft);color:var(--green);border-color:#cfdfd3}
+.toc-score.tone-amber{background:var(--amber-soft);color:var(--amber);border-color:#e4d5b6}
+.toc-score.tone-red{background:var(--red-soft);color:var(--red);border-color:#e8cfc9}
+.toc-title{font-family:var(--serif);font-size:15.5px;font-weight:600;line-height:1.45;margin-bottom:12px;color:var(--ink)}
+.toc-nav{display:flex;flex-direction:column;gap:1px}
+.toc-nav a{display:flex;align-items:baseline;gap:9px;padding:6px 8px;border-radius:3px;color:var(--ink-2);font-size:12.2px;line-height:1.5;border-left:0}
+.toc-nav a:hover{background:var(--card-2);color:var(--brand);text-decoration:none}
+.toc-num{font-family:var(--mono);font-size:10px;color:var(--faint);min-width:18px}
+.toc-foot{margin-top:14px;padding-top:11px;border-top:1px solid var(--line-2);font-size:10.5px;color:var(--muted);line-height:1.7}
+.toc-foot code{font-family:var(--mono);font-size:10px;color:var(--muted);word-break:break-all}
+.toc-mobile{display:none}
+.main{min-width:0;display:flex;flex-direction:column;gap:22px}
+
+/* Report cover */
+.hero{position:relative;overflow:hidden;border-radius:6px;padding:34px 38px 28px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);box-shadow:none}
+.hero::before,.hero::after{display:none}
+.hero-eyebrow{display:block;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.hero-eyebrow::before{display:none}
+.hero h1{font-family:var(--serif);font-size:clamp(27px,3vw,38px);font-weight:600;letter-spacing:-.012em;line-height:1.3;max-width:1000px;color:var(--ink);text-wrap:balance}
+.hero-sub{margin-top:10px;font-size:13.5px;color:var(--muted);max-width:900px;line-height:1.75}
+.hero-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:2px 7px;border-radius:3px;font-size:10.5px;font-weight:600;color:var(--ink-2);background:var(--card-2);border:1px solid var(--line);white-space:normal;line-height:1.65}
+.chip--mono{font-family:var(--mono);font-size:10px;letter-spacing:0}
+.chip--warn{background:#f7eedf;color:#6f4c12;border-color:#e2d0ae}
+.hero-summary{margin-top:18px;padding:13px 15px;border-radius:0 4px 4px 0;background:var(--card-2);border:1px solid var(--line);border-left:3px solid var(--accent);color:var(--ink-2);font-size:13px;line-height:1.8;max-width:1020px}
+.hero-meta{margin-top:20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line);padding-top:0}
+.hero-meta-item{padding:10px 14px 2px 0;margin-right:14px;border-radius:0;background:transparent;border:0;border-right:1px solid var(--line-2);min-width:0}
+.hero-meta-item:first-child{grid-column:1/-1;border-right:0;margin-right:0;padding-right:0;border-bottom:1px solid var(--line-2);padding-bottom:12px;margin-bottom:6px}
+.hero-meta-item:last-child{border-right:0;margin-right:0;padding-right:0}
+.hero-meta-label{font-size:9.5px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.hero-meta-value{font-size:11.5px;color:var(--ink-2);line-height:1.7;word-break:normal;overflow-wrap:anywhere}
+.hero-meta-item:nth-child(2) .hero-meta-value,.hero-meta-item:nth-child(3) .hero-meta-value{white-space:nowrap;font-size:11px;font-variant-numeric:tabular-nums}
+.hero-meta-value.mono,.hero-meta-value code{background:transparent!important;border:0!important;padding:0!important;border-radius:0!important;font-family:var(--mono);font-size:10.5px;color:var(--ink-2);white-space:normal;overflow-wrap:anywhere}
+
+/* Notices */
+.banner{display:flex;gap:10px;align-items:flex-start;padding:10px 13px;border-radius:4px;font-size:12px;line-height:1.75;border:1px solid var(--line);background:var(--card);color:var(--ink-2);border-left:3px solid var(--line-strong)}
+.banner-icon{flex:0 0 auto;width:18px;height:18px;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;margin-top:2px;background:var(--muted);color:#fff}
+.banner--synthetic{background:#faf4e8;border-color:#e6d7ba;border-left-color:var(--amber);color:#654a17}
+.banner--synthetic .banner-icon{background:var(--amber);color:#fff}
+.banner--boundary{background:var(--card-2);border-color:var(--line);border-left-color:var(--brand);color:var(--ink-2)}
+.banner--boundary .banner-icon{background:var(--brand);color:#fff}
+.banner b{font-weight:650;color:var(--ink)}
+
+/* Metric strip */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:0;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.kpi{position:relative;background:transparent;border:0;border-right:1px solid var(--line-2);border-radius:0;padding:14px 17px 13px;box-shadow:none;overflow:hidden;min-width:0}
+.kpi:last-child{border-right:0}
+.kpi::before{display:none}
+.kpi-label{font-size:9.5px;font-weight:650;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.kpi-value{margin-top:5px;font-size:23px;font-weight:650;letter-spacing:-.015em;color:var(--ink);line-height:1.25;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.kpi-value.mono{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:0;line-height:1.5}
+.kpi-note{margin-top:5px;font-size:10.5px;color:var(--muted);line-height:1.6}
+.kpi.tone-green .kpi-value{color:var(--green)}.kpi.tone-amber .kpi-value{color:var(--amber)}.kpi.tone-red .kpi-value{color:var(--red)}
+
+/* Sections */
+.doc-section{background:var(--card);border:1px solid var(--line);border-radius:6px;box-shadow:none;padding:28px 34px 32px;scroll-margin-top:72px;min-width:0}
+.section-head{display:flex;gap:15px;align-items:baseline;margin-bottom:19px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.section-num{flex:0 0 26px;width:26px;height:auto;background:transparent;border-radius:0;color:var(--accent);font-family:var(--mono);font-size:11px;font-weight:650;letter-spacing:.02em;padding-top:7px;display:inline-block}
+.section-head-main{min-width:0;flex:1}
+.doc-section h2{font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:-.008em;line-height:1.36;color:var(--ink)}
+.section-desc{margin-top:6px;color:var(--muted);font-size:12.2px;line-height:1.75;max-width:980px}
+.block-heading{margin-top:8px;color:var(--ink);font-weight:650;letter-spacing:-.005em;scroll-margin-top:72px}
+h3.block-heading{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-.003em;border-left:0;padding:0 0 6px;border-bottom:1px solid var(--line-2);line-height:1.45}
+h4.block-heading{font-size:14.5px;font-weight:650;color:var(--ink-2)}
+.para{color:var(--ink-2);font-size:14px;line-height:1.85;white-space:pre-line;overflow-wrap:anywhere}
+a{text-underline-offset:3px}
+
+/* Lists and inline facts */
+.list{color:var(--ink-2);font-size:13.5px;line-height:1.8;gap:6px}
+.list li{padding-left:1px}
+.list li::marker{color:var(--accent)}
+.list--check li::before{border-radius:3px;background:var(--green-soft);color:var(--green);font-size:10px;width:17px;height:17px}
+.list-rich{gap:0}
+.list-rich li{padding:9px 0;border-radius:0;background:transparent;border:0;border-bottom:1px solid var(--line-2)}
+.list-rich li:last-child{border-bottom:0}
+.list-rich b{font-weight:650;color:var(--ink)}
+.facts{gap:0 24px}
+.facts-item{padding:7px 0;border-radius:0;background:transparent;border:0;border-bottom:1px solid var(--line-2)}
+
+/* Callouts */
+.callout{display:flex;gap:10px;padding:12px 14px;border-radius:4px;border:1px solid var(--line);border-left-width:3px;background:var(--card-2);font-size:12.5px;line-height:1.8;color:var(--ink-2)}
+.callout-icon{flex:0 0 auto;width:20px;height:20px;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;margin-top:2px;background:var(--muted);color:#fff}
+.callout-title{font-weight:650;margin-bottom:2px;color:var(--ink)}
+.callout-body{color:var(--ink-2)}
+.callout-ul{gap:2px;margin-top:5px;padding-left:18px}
+.callout--info{background:#f4f7f6;border-color:#d7e1df;border-left-color:#3d6372}
+.callout--info .callout-icon{background:#3d6372;color:#fff}.callout--info .callout-title{color:#2f5260}
+.callout--warning{background:#faf4e8;border-color:#e7d9bd;border-left-color:var(--amber)}
+.callout--warning .callout-icon{background:var(--amber);color:#fff}.callout--warning .callout-title{color:#735015}
+.callout--risk{background:#faf0ed;border-color:#ebd3cc;border-left-color:var(--red)}
+.callout--risk .callout-icon{background:var(--red);color:#fff}.callout--risk .callout-title{color:#7e2f24}
+.callout--success{background:#f1f6f2;border-color:#d0e1d6;border-left-color:var(--green)}
+.callout--success .callout-icon{background:var(--green);color:#fff}.callout--success .callout-title{color:#1e563b}
+.callout--note{background:#f6f2f5;border-color:#e2d8de;border-left-color:#66516b}
+.callout--note .callout-icon{background:#66516b;color:#fff}.callout--note .callout-title{color:#55415a}
+
+/* Cards: flat, editorial index entries */
+.cards{gap:12px}
+.card{position:relative;display:flex;flex-direction:column;gap:7px;padding:16px 17px 14px;border-radius:5px;border:1px solid var(--line);background:var(--card);box-shadow:none;min-width:0;transition:border-color .15s ease}
+.card:hover{border-color:var(--line-strong);box-shadow:none;transform:none}
+.card-top{gap:8px}
+.card-title{font-family:var(--serif);font-size:16.5px;font-weight:600;line-height:1.42;color:var(--ink);letter-spacing:-.005em;overflow-wrap:anywhere}
+a.card-title{color:var(--ink)}
+a.card-title:hover{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+.card-text{font-size:12.2px;color:var(--ink-2);line-height:1.75;white-space:pre-line;overflow-wrap:anywhere}
+.card-sub{font-size:11px;color:var(--muted);line-height:1.65}
+.card-bullets{gap:2px;font-size:12px;line-height:1.7}
+.card-stats{font-size:11px;color:var(--muted);border-top:1px solid var(--line-2);padding-top:8px}
+.btn-link{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:3px;font-size:11px;font-weight:600;color:var(--accent-ink);background:var(--card-2);border:1px solid var(--line);white-space:nowrap}
+.btn-link:hover{text-decoration:none;border-color:var(--brand);color:var(--brand);background:var(--card)}
+.btn-link--ghost{background:transparent;border-color:var(--line);color:var(--ink-2)}
+.btn-link--ghost:hover{border-color:var(--brand);color:var(--brand)}
+
+/* Badges and status markers */
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:650;padding:1px 6px;border-radius:3px;background:var(--card-2);border:1px solid var(--line);color:var(--ink-2);white-space:nowrap;line-height:1.65;letter-spacing:.01em}
+.badge--blue{background:#edf3f2;color:#23585b;border-color:#d2e1de}.badge--green{background:var(--green-soft);color:var(--green);border-color:#cfe0d4}.badge--amber{background:var(--amber-soft);color:var(--amber);border-color:#e4d5b6}.badge--red{background:var(--red-soft);color:var(--red);border-color:#e8cfc9}.badge--gray{background:var(--card-2);color:var(--muted);border-color:var(--line)}.badge--purple{background:var(--purple-soft);color:var(--purple);border-color:#ded3df}.badge--teal{background:var(--teal-soft);color:var(--teal);border-color:#cfe0dc}.badge--rose{background:var(--rose-soft);color:var(--rose);border-color:#e6d1cb}.badge--cyan{background:var(--cyan-soft);color:var(--cyan);border-color:#d0dde1}
+
+/* Progress */
+.meter{height:6px;border-radius:2px;background:#e9e5da;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:2px;background:var(--accent)}
+.meter.tone-green i{background:var(--green)}.meter.tone-amber i{background:var(--amber)}.meter.tone-red i{background:var(--red)}
+.meter-head span{font-weight:600;color:var(--ink-2);font-size:12.5px}
+.meter-head b{font-family:var(--mono);font-size:11.5px;color:var(--ink-2);font-weight:600}
+.meter-note{font-size:11px;color:var(--muted);line-height:1.65;margin-top:2px}
+.progress-grid{gap:14px 24px}
+
+/* Tables */
+.table-wrap{border:1px solid var(--line);border-radius:5px;background:var(--card)}
+table.data{font-size:12.5px;line-height:1.7}
+table.data th{background:var(--card-2);color:var(--muted);font-size:10.5px;font-weight:650;letter-spacing:.035em;padding:9px 11px;border-bottom:1px solid var(--line-strong)}
+table.data td{padding:9px 11px;border-bottom:1px solid var(--line-2);vertical-align:top;color:var(--ink-2);overflow-wrap:anywhere}
+table.data tbody tr:hover td{background:#fbfaf6}
+table.data td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+table.data.dense td{padding:7px 10px;font-size:12px}
+table.matrix{font-size:12px}
+table.matrix th{background:var(--card-2);color:var(--muted);font-size:10.5px;font-weight:650;padding:8px 7px;border-bottom:1px solid var(--line-strong)}
+table.matrix th.mx-rowhead,table.matrix td.mx-rowhead{background:var(--card);border-right:1px solid var(--line)}
+table.matrix th.mx-rowhead{background:var(--card-2)}
+table.matrix td{padding:7px 7px;border-bottom:1px solid var(--line-2);color:var(--ink-2)}
+table.matrix tbody tr:hover td{background:#fbfaf6}
+table.matrix tbody tr:hover td.mx-rowhead{background:#fbfaf6}
+
+/* Collapsible appendix */
+.fold{border:1px solid var(--line);border-radius:5px;background:var(--card);overflow:hidden}
+.fold>summary{background:var(--card-2);padding:11px 14px;font-size:12.5px;font-weight:650;color:var(--ink);gap:9px}
+.fold>summary:hover{background:#f4f1e9}
+.fold-caret{width:18px;height:18px;border-radius:3px;background:var(--card);color:var(--muted);border:1px solid var(--line);font-size:12px;font-weight:600}
+.fold[open]>summary{border-bottom:1px solid var(--line-2)}
+.fold-body{padding:16px 18px 18px;gap:13px}
+
+/* Figures */
+.figure-card{margin:0;padding:15px 15px 12px;border-radius:5px;border:1px solid var(--line);background:var(--card);box-shadow:none;min-width:0}
+.figure-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:9px}
+.figure-title{font-family:var(--serif);font-size:16px;font-weight:600;color:var(--ink)}
+.figure-link{font-size:10.5px;font-weight:600;color:var(--brand);white-space:nowrap}
+.figure-canvas{overflow-x:auto;border-radius:4px;border:1px solid var(--line);background:#fbfaf6;-webkit-overflow-scrolling:touch}
+.figure-canvas svg{display:block;width:100%;height:auto;min-width:740px}
+figcaption.figure-cap{margin-top:8px;font-size:11.5px;color:var(--muted);line-height:1.7}
+.doc-svg{max-width:100%;height:auto;display:block}
+
+/* Timeline, cross links, prev/next, footer */
+.timeline{list-style:none;margin:0;padding:0}
+.tl-marker{background:var(--brand-soft);color:var(--brand);border-radius:3px;font-family:var(--mono);font-size:10.5px}
+.tl-text{color:var(--ink-2);font-size:13px;line-height:1.75}
+.cross-nav{background:var(--card-2);border:1px solid var(--line);border-radius:5px;box-shadow:none;padding:16px 18px}
+.cross-nav h3{font-family:var(--serif);font-size:17px;font-weight:600;margin-bottom:8px}
+.cross-grid{gap:8px}
+.cross-item{padding:9px 11px;border:1px solid var(--line);border-radius:4px;background:var(--card);font-size:12px}
+.prevnext{gap:12px}
+.pn{border:1px solid var(--line);border-radius:5px;background:var(--card);box-shadow:none;padding:12px 14px;color:var(--ink-2);font-size:12px;line-height:1.65}
+.pn:hover{border-color:var(--brand);text-decoration:none;background:var(--card-2)}
+.pn b{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--ink)}
+.doc-footer{border-top:1px solid var(--line);margin-top:8px;padding:15px 2px 0;color:var(--muted);font-size:10.5px;line-height:1.75}
+.doc-footer b{font-weight:650;color:var(--ink-2)}
+.empty-state{border:1px dashed var(--line-strong);border-radius:5px;background:var(--card-2);color:var(--muted);font-size:12px;padding:14px}
+.scroll-hint{color:var(--muted);font-size:10.5px;line-height:1.6}
+.scroll-hint--table,.scroll-hint--figure{display:none}
+
+/* Responsive adjustments (override legacy breakpoints) */
+@media(max-width:1180px){
+  .page-grid{grid-template-columns:1fr;padding:20px 20px 50px;gap:16px}
+  .sidebar{display:none;position:static;max-height:none}
+  .toc-mobile{display:block;border:1px solid var(--line);border-radius:5px;background:var(--card);box-shadow:none;overflow:hidden}
+  .toc-mobile>summary{cursor:pointer;padding:11px 14px;font-weight:650;font-size:12.5px;color:var(--ink);list-style:none;display:flex;align-items:center;gap:8px}
+  .toc-mobile>summary::-webkit-details-marker{display:none}
+  .toc-mobile>summary::before{content:"≡";font-size:16px;color:var(--muted);font-weight:500;line-height:1}
+  .toc-mobile .toc-nav{padding:4px 10px 12px}
+  .cards.cols-4,.cards.cols-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:780px){
+  body{font-size:14px}
+  .topbar-inner{padding:9px 14px}
+  .brand-text b{font-size:11.5px}
+  .brand-text small{font-size:10px}
+  .top-links a{padding:3px 8px;font-size:10.5px}
+  .page-grid{padding:14px 12px 42px}
+  .hero{padding:24px 18px 22px;border-radius:5px}
+  .hero h1{font-size:25px}
+  .hero-sub{font-size:12.5px}
+  .hero-summary{font-size:12.5px;padding:11px 12px}
+  .hero-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-meta-item{padding:10px 12px 2px 0;margin-right:10px}
+  .hero-meta-item:nth-child(2) .hero-meta-value,.hero-meta-item:nth-child(3) .hero-meta-value{font-size:10px}
+  .hero-meta-item:first-child{grid-column:1/-1}
+  .hero-meta-item:nth-child(3),.hero-meta-item:nth-child(5){border-right:0;margin-right:0;padding-right:0}
+  .doc-section{padding:20px 16px 22px;border-radius:5px;scroll-margin-top:92px}
+  .block-heading{scroll-margin-top:92px}
+  .section-head{gap:10px;margin-bottom:14px;padding-bottom:12px;align-items:baseline}
+  .section-num{width:22px;flex-basis:22px;font-size:10px;padding-top:6px}
+  .doc-section h2{font-size:21px}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi{padding:12px 13px 11px;border-bottom:1px solid var(--line-2)}
+  .kpi:nth-child(even){border-right:0}
+  .kpi-value{font-size:21px}
+  .cards,.cards.cols-2,.cards.cols-3,.cards.cols-4{grid-template-columns:1fr}
+  .prevnext{grid-template-columns:1fr}.pn--empty{display:none}
+  .figure-canvas svg{min-width:680px}
+  .facts{grid-template-columns:1fr}
+  .cross-nav{padding:14px 12px}
+  table.data th,table.data td{padding:8px 9px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Print: paper-white editorial, never the legacy navy poster */
+@media print{
+  @page{margin:14mm}
+  html{scroll-behavior:auto}
+  body{background:#fff!important;color:#172126!important;font-size:10.5px;line-height:1.6}
+  .topbar,.sidebar,.toc-mobile,.prevnext,.skip-link,.cross-nav,.scroll-hint{display:none!important}
+  .page-grid{display:block;max-width:none;padding:0}
+  .main{gap:12px}
+  .hero{background:#fff!important;color:#172126!important;border:0!important;border-top:2px solid #172126!important;border-bottom:1px solid #c7c1b4!important;border-radius:0!important;padding:10px 0 16px!important;margin-bottom:6px;box-shadow:none!important}
+  .hero::before,.hero::after{display:none!important}
+  .hero-eyebrow{color:#0f5b5f!important}
+  .hero h1{font-size:25px!important;color:#172126!important}
+  .hero-sub,.hero-summary,.hero-meta-value{color:#354540!important}
+  .hero-summary{background:transparent!important;border:0!important;border-left:2px solid #0f5b5f!important;border-radius:0!important;padding:2px 0 2px 12px!important}
+  .hero-meta{grid-template-columns:repeat(4,minmax(0,1fr))!important;border-top:1px solid #dcd8ce!important;padding-top:0!important;margin-top:14px!important}
+  .hero-meta-item{background:transparent!important;border:0!important;border-right:1px solid #ece8de!important;padding:8px 10px 0 0!important;margin-right:10px!important}
+  .hero-meta-item:first-child{grid-column:1/-1!important;border-right:0!important;border-bottom:1px solid #ece8de!important;padding-bottom:8px!important;margin:0 0 5px!important}
+  .chip{color:#172126!important;background:transparent!important;border-color:#c7c1b4!important}
+  .banner{background:#f8f6f0!important;color:#172126!important;border-color:#dcd8ce!important;border-left:2px solid #172126!important;border-radius:0!important}
+  .banner-icon{display:none!important}
+  .kpi-grid{background:#fff!important;border-color:#c7c1b4!important;border-radius:0!important}
+  .kpi{border-right-color:#dcd8ce!important;padding:8px 10px!important}
+  .doc-section{border:0!important;border-top:1px solid #172126!important;border-radius:0!important;padding:12px 0 16px!important;background:transparent!important;box-shadow:none!important}
+  .doc-section h2{font-size:19px!important}
+  .section-head{padding-bottom:8px!important;margin-bottom:10px!important}
+  .section-num{color:#0f5b5f!important}
+  .card,.figure-card,.fold,.callout,.empty-state,.table-wrap,.kpi,.tl-item,.cross-nav,.pn,.banner{box-shadow:none!important;break-inside:avoid}
+  .card,.figure-card,.callout,.kpi,.fold,.table-wrap{background:#fff!important;border-color:#dcd8ce!important;border-radius:0!important}
+  .fold>summary,.card,.figure-canvas{background:#fff!important}
+  .figure-canvas{overflow:visible!important;border-color:#dcd8ce!important}
+  .figure-canvas svg{min-width:0!important;width:100%!important}
+  .table-wrap{overflow:visible!important;border:0!important}
+  .table-wrap table.data,.table-wrap table.matrix{min-width:0!important}
+  table.data{font-size:9.5px}
+  table.data th{font-size:8.5px;background:#f4f2ec!important;color:#354540!important;padding:6px 8px!important}
+  table.data td{padding:6px 8px!important;color:#172126!important}
+  .fold-body{padding:10px 0!important}
+  .doc-footer{font-size:9px;border-top-color:#c7c1b4!important;color:#354540!important}
+  a{color:inherit!important;text-decoration:none!important}
+  h2,h3,h4{break-after:avoid}
+}
+/* ===== solution-docs reading cockpit — tighter layout, visual outline, restrained CSS motion ===== */
+.page-grid{max-width:1500px;grid-template-columns:228px minmax(0,1fr);gap:28px;padding:22px 26px 60px}
+.sidebar{top:64px;max-height:calc(100vh - 84px)}
+.toc-card{padding:15px 13px 12px}
+.toc-title{font-size:14.5px;margin-bottom:9px}
+.toc-nav a{padding:5px 7px;font-size:12px}
+.main{gap:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 348px;gap:0;align-items:stretch;padding:0;overflow:hidden;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:6px;background:var(--card)}
+.hero-copy{padding:24px 26px 20px;min-width:0;animation:docRise .5s cubic-bezier(.2,.7,.2,1) both}
+.hero-eyebrow{margin-bottom:8px;font-size:10px}
+.hero h1{font-size:clamp(25px,2.5vw,33px);line-height:1.28;margin-bottom:7px;letter-spacing:-.012em}
+.hero-sub{font-size:12.8px;line-height:1.72;color:var(--muted);margin-top:0;max-width:720px}
+.hero-chips{margin-top:11px;gap:5px}
+.hero-summary{margin-top:12px;padding:9px 12px;font-size:12px;line-height:1.74;background:var(--card2);border:1px solid var(--line2);border-left:3px solid var(--accent);border-radius:0 3px 3px 0;max-width:none}
+.hero-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.hero-start{display:inline-flex;align-items:center;padding:5px 11px;border-radius:3px;background:var(--accent);color:#fff;font-size:11px;font-weight:650;line-height:1.6}
+.hero-start:hover{background:var(--accent-deep);color:#fff;text-decoration:none}
+.hero-md{display:inline-flex;align-items:center;padding:4px 10px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--ink-2);font-size:11px;font-weight:600;line-height:1.6}
+.hero-md:hover{border-color:var(--brand);color:var(--brand);text-decoration:none}
+.hero-cockpit{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:17px 18px 15px;border-left:1px solid var(--line2);background:var(--card2);min-width:0;animation:docRise .55s .08s cubic-bezier(.2,.7,.2,1) both}
+.cockpit-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;min-width:0}
+.cockpit-kicker{font-family:var(--serif);font-size:14.5px;font-weight:600;color:var(--ink)}
+.cockpit-fingerprint{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap;max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.cockpit-gauge{display:flex;align-items:center;gap:11px}
+.cockpit-gauge svg{width:72px;height:72px;flex:0 0 72px;display:block}
+.cockpit-ring-track{fill:none;stroke:#e9e5da;stroke-width:6}
+.cockpit-ring-val{fill:none;stroke-width:6;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;animation:docRing .9s cubic-bezier(.2,.7,.2,1) both}
+.cockpit-ring-val.tone-green{stroke:var(--green)}.cockpit-ring-val.tone-amber{stroke:var(--amber)}.cockpit-ring-val.tone-red{stroke:var(--red)}.cockpit-ring-val.tone-brand{stroke:var(--accent)}
+.cockpit-ring-num{font-family:var(--sans);font-size:19px;font-weight:650;fill:var(--ink);font-variant-numeric:tabular-nums}
+.cockpit-ring-den{font-family:var(--mono);font-size:8px;fill:var(--muted)}
+.cockpit-gauge-copy span{display:block;font-size:9px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;line-height:1.5}
+.cockpit-gauge-copy b{display:block;font-family:var(--serif);font-size:16px;font-weight:600;color:var(--ink);line-height:1.4}
+.cockpit-gauge-copy small{display:block;font-size:10px;color:var(--muted);line-height:1.5}
+.cockpit-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line2);border-radius:4px;background:var(--card);overflow:hidden}
+.cockpit-facts div{padding:5px 8px 4px;border-right:1px solid var(--line2);min-width:0}
+.cockpit-facts div:last-child{border-right:0}
+.cockpit-facts b{display:block;font-size:17px;line-height:1.25;font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
+.cockpit-facts span{display:block;font-size:9px;color:var(--muted);line-height:1.4}
+.cockpit-map-head{display:flex;justify-content:space-between;gap:8px;font-size:9px;color:var(--muted);margin-bottom:3px;line-height:1.4}
+.cockpit-bars{display:flex;align-items:flex-end;gap:5px;height:58px;padding:0 1px;border-bottom:1px solid var(--line)}
+.cockpit-bar{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:2px}
+.cockpit-bar i{display:block;width:100%;max-width:22px;height:var(--h,8px);background:var(--accent);border-radius:2px 2px 0 0;opacity:.82;transform-origin:center bottom;animation:docBar .65s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(120ms + var(--i) * 35ms)}
+.cockpit-bar:hover i{opacity:1;background:var(--accent-deep)}
+.cockpit-bar span{font-family:var(--mono);font-size:8px;color:var(--faint);line-height:1.3}
+.hero-meta-fold{grid-column:1/-1;border-top:1px solid var(--line2);background:var(--card);padding:0 26px;font-size:10.5px}
+.hero-meta-fold>summary{cursor:pointer;padding:8px 0;color:var(--muted);font-size:10.5px;font-weight:600;list-style:none;display:flex;gap:4px;align-items:center}
+.hero-meta-fold>summary::-webkit-details-marker{display:none}
+.hero-meta-fold>summary::before{content:'+';font-family:var(--mono);color:var(--brand);font-weight:600}
+.hero-meta-fold[open]>summary::before{content:'−'}
+.hero-meta-fold .hero-meta{margin-top:0;padding:10px 0 15px;border-top:1px solid var(--line2);grid-template-columns:repeat(4,minmax(0,1fr))}
+.hero-meta-fold .hero-meta-item{padding-top:2px}
+.boundary-fold{border:1px solid var(--line);border-radius:4px;background:var(--card2);font-size:11px}
+.boundary-fold>summary{cursor:pointer;padding:6px 11px;color:var(--muted);font-size:10.5px;font-weight:600;line-height:1.6;list-style:none;display:flex;gap:4px;align-items:center}
+.boundary-fold>summary::-webkit-details-marker{display:none}
+.boundary-fold>summary::before{content:'+';font-family:var(--mono);color:var(--brand);font-weight:600}
+.boundary-fold[open]>summary::before{content:'−'}
+.boundary-fold .banner{border:0;border-top:1px solid var(--line2);border-radius:0;background:transparent;padding:8px 11px;font-size:11px;line-height:1.7}
+.boundary-fold .banner-icon{display:none}
+.banner{font-size:11.5px;padding:8px 11px}
+.banner-icon{width:16px;height:16px;font-size:9.5px}
+.kpi-grid{margin-top:0}
+.kpi{padding:10px 14px 9px}
+.kpi-label{font-size:9px}
+.kpi-value{font-size:21px;margin-top:2px}
+.kpi-note{font-size:9.8px;margin-top:2px;line-height:1.55}
+.doc-section{padding:20px 24px 22px;scroll-margin-top:66px}
+.section-head{padding-bottom:10px;margin-bottom:13px;gap:11px;align-items:flex-start;flex-wrap:wrap}
+.section-num{flex:0 0 22px;padding-top:4px;font-size:10.5px}
+.doc-section h2{font-size:22px}
+.section-desc{font-size:11.5px;line-height:1.68;margin-top:3px}
+.sec-meta{font-family:var(--mono);font-size:9.5px;color:var(--muted);white-space:nowrap;margin-top:6px;padding:1px 5px;border:1px solid var(--line2);border-radius:2px;background:var(--card2)}
+.doc-section>.blocks{gap:12px}
+h3.block-heading{font-size:17.5px;padding-bottom:4px;margin-top:4px;margin-bottom:6px}
+h4.block-heading{font-size:13.5px}
+.para{font-size:13.2px;line-height:1.8;margin-bottom:4px}
+.list{font-size:12.8px;line-height:1.76;gap:4px}
+.card{padding:13px 14px 12px;gap:5px}
+.card-title{font-size:15.5px}
+.card-text{font-size:11.8px;line-height:1.72}
+.card:hover{transform:translateY(-1px)}
+.card-bullets{font-size:11.5px;line-height:1.65}
+.callout{padding:9px 11px;font-size:11.8px;line-height:1.74;gap:8px}
+.callout-icon{width:18px;height:18px;font-size:10px}
+.table-wrap{margin-top:4px}
+table.data th{padding:7px 9px;font-size:10px}
+table.data td{padding:7px 9px;font-size:11.8px;line-height:1.65}
+table.data.dense td{padding:6px 8px;font-size:11.3px}
+.figure-card{padding:11px 12px 10px}
+.figure-title{font-size:15px}
+.figure-head{margin-bottom:6px}
+figcaption.figure-cap{font-size:11px;margin-top:6px;line-height:1.65}
+.figure-legend{gap:6px 12px;font-size:10.5px}
+.fold>summary{padding:8px 12px;font-size:11.5px}
+.fold-body{padding:12px 14px 14px;gap:11px}
+.facts{gap:0 18px}
+.facts-item{padding:6px 0}
+.cross-nav{padding:13px 15px}
+.cross-nav h3{font-size:16px;margin-bottom:6px}
+.cross-item{padding:7px 9px;font-size:11.5px}
+.pn{padding:10px 12px}
+.pn b{font-size:14px}
+.doc-footer{font-size:10px;margin-top:4px;padding-top:12px}
+.rail? {}
+@keyframes docRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes docRing{from{stroke-dashoffset:var(--circ)}to{stroke-dashoffset:var(--off)}}
+@keyframes docBar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.kpi,.banner,.doc-section{animation:docRise .45s ease-out both}
+.kpi:nth-child(2){animation-delay:25ms}.kpi:nth-child(3){animation-delay:50ms}.kpi:nth-child(4){animation-delay:75ms}.kpi:nth-child(5){animation-delay:100ms}.kpi:nth-child(6){animation-delay:125ms}
+@media(prefers-reduced-motion:reduce){.hero-copy,.hero-cockpit,.cockpit-bar i,.cockpit-ring-val,.kpi,.banner,.doc-section{animation:none!important}.card{transition:none!important}.card:hover{transform:none!important}}
+@media(max-width:1180px){
+  .page-grid{grid-template-columns:1fr;padding:18px 18px 46px;gap:14px}
+  .sidebar{display:none}
+  .hero{grid-template-columns:minmax(0,1fr) 320px}
+}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-copy{padding:20px 18px 16px}
+  .hero-cockpit{border-left:0;border-top:1px solid var(--line2);padding:13px 18px 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px 16px;align-items:center}
+  .cockpit-head{grid-column:1/-1}
+  .cockpit-map{grid-column:1/-1}
+  .cockpit-bars{height:48px}
+}
+@media(max-width:640px){
+  .page-grid{padding:12px 10px 38px}
+  .hero h1{font-size:24px}
+  .hero-copy{padding:18px 14px 14px}
+  .hero-sub{font-size:12px}
+  .hero-summary{font-size:11.5px;padding:8px 10px}
+  .hero-cockpit{padding:12px 14px;grid-template-columns:1fr;gap:8px}
+  .hero-meta-fold{padding:0 14px}
+  .doc-section{padding:15px 13px 17px;scroll-margin-top:88px}
+  .doc-section h2{font-size:20px}
+  .section-head{gap:8px}
+  .sec-meta{margin-left:30px}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi{padding:9px 11px;border-bottom:1px solid var(--line2)}
+  .kpi:nth-child(even){border-right:0}
+  .cards,.cards.cols-2,.cards.cols-3,.cards.cols-4{grid-template-columns:1fr}
+  .toc-mobile{margin-bottom:0}
+  .toc-mobile{border-radius:5px}
+  .para{font-size:12.8px;line-height:1.78}
+  .hero-meta-fold .hero-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media print{
+  .hero{display:block!important;padding:0!important;border:0!important;border-top:2px solid #172126!important;border-bottom:1px solid #c7c1b4!important;border-radius:0!important;grid-template-columns:1fr!important;overflow:visible!important}
+  .hero-copy{padding:8px 0 10px!important}
+  .hero-actions{display:none!important}
+  .hero-cockpit{display:block!important;border:1px solid #dcd8ce!important;margin:8px 0 10px!important;padding:8px 10px!important;background:#fff!important;break-inside:avoid;animation:none!important}
+  .cockpit-head{margin-bottom:4px!important}
+  .cockpit-gauge{display:flex!important;gap:8px!important}
+  .cockpit-gauge svg{width:48px!important;height:48px!important;flex-basis:48px!important}
+  .cockpit-ring-val{animation:none!important;stroke-dashoffset:var(--off)!important}
+  .cockpit-facts{margin:6px 0 0!important;background:#fff!important}
+  .cockpit-map{display:block!important;margin-top:6px!important}
+  .cockpit-bars{height:34px!important}.cockpit-bar i{animation:none!important;height:calc(var(--h) * .5)!important}
+  .hero-meta-fold{display:none!important}
+  .boundary-fold{display:block!important;border:0!important;background:#fff!important}
+  .boundary-fold>summary{display:none!important}
+  .boundary-fold .banner{display:block!important;border:0!important;border-left:2px solid #172126!important;padding:4px 0 4px 8px!important;background:#fff!important}
+  details{display:block!important}summary{display:none!important}.fold-body{display:block!important}
+  .doc-section{animation:none!important;break-inside:auto!important;padding:12px 0 16px!important}
+  .kpi,.banner,.hero-copy,.hero-cockpit,.card,.figure-card,.callout,.table-wrap,.fold{animation:none!important;break-inside:avoid}
+  .card:hover{transform:none!important}
+  .sec-meta{border-color:#c7c1b4!important;background:#fff!important;color:#354540!important}
+  .cockpit-bar i{opacity:1!important;background:#0f5b5f!important}
+}
+
+/* system-logic 报告主题：Editorial Enterprise + 阅读驾驶舱（纸面/墨色/单一石油蓝绿强调与克制语义色；无渐变、无外链）。 */
+body{background:var(--bg);background-image:none;color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.75}
+.lg-top{background:rgba(255,254,251,.96);color:var(--ink-2);font-size:12px;border-bottom:1px solid var(--line-strong);position:sticky;top:0;z-index:30;-webkit-backdrop-filter:saturate(140%) blur(8px);backdrop-filter:saturate(140%) blur(8px)}
+.lg-top-in{max-width:1360px;margin:0 auto;padding:10px 28px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.lg-brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;min-width:0}
+.lg-brand:hover{text-decoration:none}
+.lg-brand b{font-size:13px;font-weight:650;display:block;line-height:1.35;letter-spacing:.002em}
+.lg-brand small{display:block;font-size:10.5px;color:var(--muted);letter-spacing:.02em}
+.lg-mark{width:28px;height:28px;flex:0 0 28px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;background:var(--brand);font-weight:700;font-size:10.5px;color:#fff;letter-spacing:.03em}
+.lg-pills{display:flex;gap:6px;flex-wrap:wrap}
+.lg-pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:3px;background:transparent;border:1px solid var(--line);color:var(--ink-2);font-size:10.5px;font-weight:600;line-height:1.7;white-space:nowrap}
+.lg-pill--green{background:var(--green-soft);color:var(--green);border-color:#cfe0d4}.lg-pill--amber{background:var(--amber-soft);color:var(--amber);border-color:#e4d5b6}.lg-pill--red{background:var(--red-soft);color:var(--red);border-color:#e8cfc9}
+.lg-shell{max-width:1360px;margin:0 auto;display:grid;grid-template-columns:248px minmax(0,1fr);gap:36px;padding:30px 28px 72px;align-items:start}
+.lg-toc{position:sticky;top:72px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px 14px 14px;box-shadow:none;max-height:calc(100vh - 92px);overflow:auto}
+.lg-toc-kicker{font-size:9.5px;letter-spacing:.1em;color:var(--muted);font-weight:700;text-transform:uppercase;margin:0 8px 8px}
+.lg-toc-title{font-family:var(--serif);font-size:15.5px;font-weight:600;margin:0 8px 12px;line-height:1.45;color:var(--ink)}
+.lg-toc a{display:flex;align-items:baseline;gap:9px;padding:6px 8px;border-radius:3px;color:var(--ink-2);text-decoration:none;font-size:12.2px;line-height:1.5}
+.lg-toc a:hover{background:var(--card-2);color:var(--brand);text-decoration:none}
+.lg-toc a b{display:inline-block;min-width:18px;color:var(--faint);font-family:var(--mono);font-weight:500;font-size:10px}
+.lg-toc-meta{border-top:1px solid var(--line-2);margin-top:12px;padding:11px 8px 0;font-size:10.5px;color:var(--muted);line-height:1.75;word-break:normal;overflow-wrap:anywhere}
+.lg-toc-meta a{display:inline;padding:0;font-size:10.5px;color:var(--brand);font-weight:600}
+.lg-main{min-width:0;display:flex;flex-direction:column;gap:22px}
+.lg-hero{background:var(--card);color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--brand);border-radius:6px;padding:34px 38px 30px;box-shadow:none;position:relative;overflow:hidden}
+.lg-hero:after{display:none}
+.lg-eyebrow{font-size:10.5px;letter-spacing:.1em;color:var(--brand);font-weight:700;margin-bottom:12px}
+.lg-hero h1{font-family:var(--serif);font-size:clamp(28px,3vw,38px);line-height:1.28;letter-spacing:-.014em;margin:0 0 10px;font-weight:600;max-width:1000px;color:var(--ink);text-wrap:balance}
+.lg-sub{color:var(--muted);font-size:13.5px;line-height:1.8;margin:0;max-width:960px}
+.lg-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px;position:relative;z-index:1}
+.lg-chip{display:inline-flex;gap:5px;align-items:center;padding:2px 8px;border-radius:3px;background:var(--card-2);border:1px solid var(--line);color:var(--ink-2);font-size:10.5px;font-weight:600;line-height:1.7;white-space:normal}
+.lg-chip b{color:var(--ink);font-weight:650}
+.lg-synth{margin-top:14px;padding:9px 12px;border-radius:4px;background:#f7eedf;border:1px solid #e4d5b6;border-left:3px solid var(--amber);color:#664a16;font-size:12px;font-weight:600;position:relative;z-index:1}
+.lg-card{background:var(--card);border:1px solid var(--line);border-radius:6px;box-shadow:none;padding:28px 34px 32px}
+.lg-card.lg-verdict{border-left:3px solid var(--brand);padding:16px 20px 17px 18px;background:var(--card)}
+.lg-card.lg-verdict--green{border-left-color:var(--green)}.lg-card.lg-verdict--amber{border-left-color:var(--amber)}.lg-card.lg-verdict--red{border-left-color:var(--red)}
+.lg-verdict-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:7px}
+.lg-verdict-head h2{margin:0;font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.4;color:var(--ink)}
+.lg-verdict p{margin:0;color:var(--ink-2);font-size:12.8px;line-height:1.85}
+.lg-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.lg-kpi{background:transparent;border:0;border-right:1px solid var(--line-2);border-radius:0;padding:14px 16px 13px;box-shadow:none;min-width:0}
+.lg-kpi:last-child{border-right:0}
+.lg-kpi .k{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:650;margin-bottom:5px;line-height:1.55}
+.lg-kpi .v{font-size:25px;font-weight:650;letter-spacing:-.015em;color:var(--ink);line-height:1.22;word-break:break-word;font-variant-numeric:tabular-nums}
+.lg-kpi .s{font-size:10.5px;color:var(--muted);margin-top:5px;line-height:1.65}
+.lg-section{scroll-margin-top:70px;padding:28px 34px 32px}
+.lg-sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.lg-sec-num{width:auto;height:auto;border-radius:0;flex:0 0 22px;background:transparent;color:var(--brand);display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:650;line-height:1.8;letter-spacing:.02em;padding-top:3px}
+.lg-sec-head h2{margin:0 0 4px;font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.36;letter-spacing:-.008em;color:var(--ink)}
+.lg-sec-head p{margin:0;color:var(--muted);font-size:12.2px;line-height:1.75;max-width:960px}
+.lg-h3{font-family:var(--serif);font-size:19px;font-weight:600;margin:24px 0 9px;padding-bottom:5px;border-bottom:1px solid var(--line-2);color:var(--ink);line-height:1.45;letter-spacing:-.003em}
+.lg-h3:first-child{margin-top:0}
+.lg-p{font-size:13.5px;color:var(--ink-2);line-height:1.85;margin:0 0 10px}
+.lg-muted{color:var(--muted);font-size:11.5px;line-height:1.75}
+.lg-callout{border-radius:4px;padding:12px 14px;font-size:12.3px;line-height:1.82;background:var(--card-2);border:1px solid var(--line);border-left:3px solid var(--line-strong);color:var(--ink-2);margin:10px 0}
+.lg-callout b{font-weight:650;color:var(--ink)}
+.lg-callout--amber{background:#faf4e8;border-color:#e7d9bd;border-left-color:var(--amber);color:#664a16}
+.lg-callout--blue{background:#f2f6f5;border-color:#d5e1df;border-left-color:var(--brand);color:#2a4747}
+.lg-callout--green{background:#f1f6f2;border-color:#d0e1d6;border-left-color:var(--green);color:#1e563b}
+.lg-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:5px;margin-top:8px;background:var(--card)}
+table.lg-table{border-collapse:collapse;width:100%;font-size:12.2px;line-height:1.7}
+table.lg-table td .lg-badge{vertical-align:middle}
+table.lg-table th{background:var(--card-2);color:var(--muted);text-align:left;font-weight:650;font-size:10.5px;letter-spacing:.035em;padding:9px 11px;border-bottom:1px solid var(--line-strong);white-space:nowrap}
+table.lg-table td{padding:8px 11px;border-bottom:1px solid var(--line-2);vertical-align:top;color:var(--ink-2);overflow-wrap:normal;word-break:normal}
+table.lg-table td .lg-mono,table.lg-table th .lg-mono{white-space:nowrap}
+table.lg-table tr:last-child td{border-bottom:0}
+table.lg-table tbody tr:hover td{background:#fbfaf6}
+table.lg-table td.num,table.lg-table th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.lg-table td.c,table.lg-table th.c{text-align:center;white-space:nowrap}
+.lg-mono{font-family:var(--mono);font-size:11px;color:#1e3b3d;background:#f3f5f2;border:1px solid #e5e9e2;padding:1px 5px;border-radius:2px;word-break:break-word}
+.lg-badge{display:inline-flex;align-items:center;border-radius:3px;padding:1px 6px;font-size:10px;font-weight:650;white-space:nowrap;flex:0 0 auto;line-height:1.7;letter-spacing:.01em;border:1px solid transparent;background:var(--card-2);color:var(--ink-2)}
+.lg-badge--green{background:var(--green-soft);color:var(--green);border-color:#cfe0d4}.lg-badge--amber{background:var(--amber-soft);color:var(--amber);border-color:#e4d5b6}.lg-badge--red{background:var(--red-soft);color:var(--red);border-color:#e8cfc9}.lg-badge--blue{background:#edf3f2;color:#23585b;border-color:#d2e1de}.lg-badge--gray{background:var(--card-2);color:var(--muted);border-color:var(--line)}.lg-badge--teal{background:var(--teal-soft);color:var(--teal);border-color:#cfe0dc}
+.lg-cov-row{display:grid;grid-template-columns:230px minmax(120px,1fr) 170px;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line-2);font-size:12.2px}
+.lg-cov-row:last-child{border-bottom:0}
+.lg-cov-row .name{font-weight:650;color:var(--ink);line-height:1.6}
+.lg-cov-row .name small{display:block;font-weight:400;color:var(--muted);font-size:10.5px;margin-top:1px;line-height:1.6}
+.lg-track{height:6px;border-radius:2px;background:#e9e5da;overflow:hidden}
+.lg-fill{height:100%;border-radius:2px;background:var(--brand);min-width:2px}
+.lg-fill--amber{background:var(--amber)}.lg-fill--green{background:var(--green)}
+.lg-cov-num{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2);font-weight:650;white-space:normal;font-size:11.5px;line-height:1.65}
+.lg-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.lg-grid2>*,.lg-grid3>*{min-width:0}
+.lg-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lg-mini{border:1px solid var(--line);border-radius:4px;padding:13px 14px;background:var(--card-2);min-width:0}
+.lg-mini h4{margin:0 0 5px;font-size:12.5px;font-weight:650;color:var(--ink)}
+.lg-mini p{margin:0;color:var(--muted);font-size:11.5px;line-height:1.75;word-break:break-word}
+.lg-figure{margin:12px 0 4px;border:1px solid var(--line);border-radius:5px;padding:10px;background:var(--card);overflow-x:auto}
+.lg-figure svg{display:block;max-width:100%;height:auto;border-radius:3px}
+.lg-figcap{font-size:11px;color:var(--muted);margin:6px 2px 0;line-height:1.7}
+.lg-matrix{border-collapse:collapse;font-size:11px;min-width:760px;width:100%}
+.lg-matrix th,.lg-matrix td{border:1px solid #e8e3d8;padding:5px 6px;text-align:center;min-width:46px}
+.lg-matrix th{background:var(--card-2);color:var(--muted);font-weight:650;font-size:10px;position:sticky;top:0}
+.lg-matrix th.rowh{text-align:left;min-width:140px;position:static;background:var(--card);white-space:nowrap;font-family:var(--mono);font-size:10px;font-weight:500;color:var(--ink-2);max-width:200px;overflow:hidden;text-overflow:ellipsis}
+.lg-matrix td.diag{background:#f7f5ef;color:#b5aea0}.lg-matrix td.hot1{background:#f0f4f1;color:#386465}.lg-matrix td.hot2{background:#dde9e5;color:#21575a;font-weight:650}.lg-matrix td.hot3{background:#bdd5cf;color:#17484b;font-weight:650}.lg-matrix td.hot4{background:#2f6a63;color:#fff;font-weight:650}
+.lg-chain{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:6px 0 0}
+.lg-step{display:inline-flex;flex-direction:column;padding:4px 7px;border:1px solid var(--line);border-radius:3px;background:var(--card-2);font-size:10px;line-height:1.55;max-width:200px}
+.lg-step b{font-family:var(--mono);font-weight:600;color:var(--ink);font-size:10px;word-break:break-word}
+.lg-step small{color:var(--muted);font-size:9px;line-height:1.5}
+.lg-step--data{border-left:3px solid var(--green);background:#f3f7f4}.lg-step--entry{border-left:3px solid var(--brand);background:#f2f6f5}
+.lg-arrow{color:var(--muted);font-size:10px;white-space:nowrap;font-family:var(--mono)}
+.lg-entry-card{border:0;border-top:1px solid var(--line-2);border-radius:0;padding:12px 0 8px;margin:0;background:transparent}
+.lg-entry-card h4{margin:0 0 3px;font-family:var(--serif);font-size:16px;font-weight:600;word-break:break-word;color:var(--ink);line-height:1.45}
+.lg-entry-card .lg-entry-meta{font-size:11px;color:var(--muted);line-height:1.72;margin-top:3px}
+.lg-empty{border:1px dashed var(--line-strong);border-radius:4px;background:var(--card-2);color:var(--muted);font-size:12px;padding:14px;text-align:center;margin:8px 0}
+.lg-gap-list{display:flex;flex-direction:column;gap:0;margin-top:8px;border-top:1px solid var(--line-2)}
+.lg-gap{display:flex;gap:8px;align-items:flex-start;border:0;border-bottom:1px solid var(--line-2);border-radius:0;padding:8px 0;font-size:12px;line-height:1.78;background:transparent}
+.lg-gap code{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--ink-2);background:var(--card-2);border:1px solid var(--line);border-radius:2px;padding:1px 5px;white-space:nowrap;margin-top:2px}
+.lg-gap>span{min-width:0;flex:1 1 auto;overflow-wrap:anywhere;word-break:normal}
+.lg-pkgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.lg-pkg{border:1px solid var(--line);border-radius:4px;padding:10px 12px;background:var(--card);min-width:0}
+.lg-pkg .p{font-family:var(--mono);font-size:10px;color:var(--ink-2);font-weight:600;word-break:break-word}
+.lg-pkg .n{font-size:22px;font-weight:650;color:var(--ink);margin:3px 0 1px;line-height:1.2;font-variant-numeric:tabular-nums}
+.lg-pkg .m{font-size:10px;color:var(--muted);line-height:1.7}
+.lg-code{font-family:var(--mono);font-size:11px;line-height:1.8;background:#122b2b;color:#e5ece8;border-radius:4px;padding:13px 15px;overflow-x:auto;white-space:pre}
+.lg-footer{font-size:10.5px;color:var(--muted);line-height:1.8;padding:4px 2px 0;overflow-wrap:anywhere;word-break:normal}
+@media(max-width:1150px){
+  .lg-shell{grid-template-columns:210px minmax(0,1fr);gap:24px;padding:20px 18px 50px}
+  .lg-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .lg-kpi:nth-child(3){border-right:0}
+  .lg-kpi:nth-child(-n+3){border-bottom:1px solid var(--line-2)}
+}
+
+.lg-scroll-hint{display:none}
+@media(max-width:820px){
+  .lg-top{position:static}
+  .lg-table-wrap table.lg-table{min-width:720px}
+  table.lg-table td,table.lg-table th{white-space:nowrap}
+  table.lg-table td:last-child:not(.num){white-space:normal;min-width:220px;max-width:320px}
+  .lg-scroll-hint{display:block;position:sticky;left:0;top:0;z-index:3;width:100%;padding:6px 10px;font-size:10px;line-height:1.6;color:var(--muted);background:var(--card-2);border-bottom:1px solid var(--line)}
+  .lg-figure svg{min-width:700px;max-width:none;width:100%}
+  .lg-figure::before{content:"左右滑动查看完整图表 →";display:block;position:sticky;left:0;top:0;z-index:2;width:100%;padding:0 0 7px;font-size:10px;line-height:1.6;color:var(--muted);background:var(--card)}
+  .lg-pills .lg-pill:not([class*="lg-pill--"]){display:none}
+  .lg-shell{display:block;padding:14px 12px 42px}
+  .lg-toc{position:static;max-height:none;margin-bottom:14px;padding:12px 13px}
+  .lg-toc a{display:inline-flex;margin:1px 3px;font-size:11px;padding:3px 6px}
+  .lg-toc-title{margin-bottom:7px}
+  .lg-toc-meta{margin-top:8px;padding-top:8px}
+  .lg-section{scroll-margin-top:10px}
+  .lg-hero{padding:24px 18px 22px;border-radius:5px}
+  .lg-hero h1{font-size:26px}
+  .lg-sub{font-size:12.5px}
+  .lg-card{padding:20px 16px 22px;border-radius:5px}
+  .lg-card.lg-verdict{padding:13px 14px 14px 13px}
+  .lg-verdict-head h2{font-size:16.5px}
+  .lg-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lg-kpi{padding:12px 13px 11px;border-bottom:1px solid var(--line-2)}
+  .lg-kpi:nth-child(3){border-right:1px solid var(--line-2)}
+  .lg-kpi:nth-child(even){border-right:0}
+  .lg-kpi .v{font-size:21px}
+  .lg-sec-head h2{font-size:21px}
+  .lg-sec-head{gap:10px;padding-bottom:11px;margin-bottom:14px}
+  .lg-h3{font-size:17.5px}
+  .lg-grid2,.lg-grid3,.lg-pkgs{grid-template-columns:1fr}
+  .lg-cov-row{grid-template-columns:1fr;gap:4px}
+  .lg-cov-num{text-align:left}
+  .lg-top-in{padding:9px 14px}
+  .lg-toc{position:static}
+  .lg-figure{padding:6px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media print{
+  @page{margin:13mm}
+  body{background:#fff!important;font-size:10.5px;line-height:1.55;color:#172126!important}
+  .lg-top,.lg-toc{display:none!important}
+  .lg-shell{display:block;max-width:none;padding:0}
+  .lg-main{gap:10px}
+  .lg-hero{padding:10px 0 16px!important;border:0!important;border-top:2px solid #172126!important;border-bottom:1px solid #c7c1b4!important;border-radius:0!important;background:#fff!important;break-inside:avoid}
+  .lg-hero h1{font-size:25px!important;color:#172126!important}
+  .lg-sub{color:#354540!important}
+  .lg-eyebrow{color:#0f5b5f!important}
+  .lg-chip{border-color:#c7c1b4!important;background:#fff!important;color:#172126!important}
+  .lg-card{border:0!important;border-top:1px solid #172126!important;border-radius:0!important;padding:12px 0 16px!important;background:#fff!important;box-shadow:none!important;break-inside:avoid}
+  .lg-card.lg-verdict{border:0!important;border-left:2px solid #172126!important;padding:8px 0 8px 12px!important;break-inside:avoid}
+  .lg-kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important;border-color:#c7c1b4!important;border-radius:0!important;break-inside:avoid}
+  .lg-kpi{border-color:#dcd8ce!important;padding:8px 10px!important}
+  .lg-sec-head h2{font-size:19px!important}
+  .lg-table-wrap,.lg-figure{overflow:visible!important;border-color:#dcd8ce!important}
+  .lg-figure svg{min-width:0!important;width:100%!important}
+  .lg-callout,.lg-mini,.lg-entry-card,.lg-gap,.lg-step,.lg-pkg,.lg-empty-state,.lg-empty{break-inside:avoid}
+  .lg-code{background:#f5f3ed!important;color:#172126!important;border:1px solid #dcd8ce}
+  a{color:inherit!important;text-decoration:none!important}
+  h2,h3,h4{break-after:avoid}
+}
+
+
+/* ===== 阅读驾驶舱：紧凑排版、图表与克制动效 ===== */
+.lg-shell{max-width:1500px;grid-template-columns:236px minmax(0,1fr);gap:28px;padding:22px 26px 56px}
+.lg-main{gap:14px}
+.lg-toc{top:68px;padding:16px 12px 12px}
+.lg-toc-title{font-size:15px;margin-bottom:10px}
+.lg-toc a{padding:5px 8px;font-size:12px}
+.lg-toc-meta{margin-top:10px;padding-top:9px;font-size:10px}
+.lg-toc-links a{display:inline-block;margin-top:1px;font-weight:650;color:var(--brand)}
+.lg-toc-m{display:none}
+.lg-hero{padding:24px 26px 14px;border-top:3px solid var(--brand)}
+.lg-cover-grid{display:grid;grid-template-columns:minmax(0,1fr) 352px;gap:24px;align-items:center}
+.lg-hero-copy{animation:lgRise .5s cubic-bezier(.2,.7,.2,1) both;min-width:0}
+.lg-hero .lg-eyebrow{margin-bottom:9px;font-size:10px}
+.lg-hero h1{font-size:clamp(26px,2.6vw,34px);margin-bottom:8px;line-height:1.3;letter-spacing:-.018em}
+.lg-sub{font-size:12.8px;line-height:1.78;margin:0 0 12px;max-width:680px}
+.lg-chips{margin-top:0;gap:5px}
+.lg-chip{font-size:10px;padding:1px 6px}
+.lg-synth{margin-top:10px;padding:6px 10px;font-size:11px}
+.lg-readout{background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:12px 13px 10px;min-width:0;animation:lgRise .55s .08s cubic-bezier(.2,.7,.2,1) both}
+.lg-readout-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:10px;margin-bottom:9px;flex-wrap:wrap}
+.lg-readout-kicker{font-family:var(--serif);font-size:13.5px;font-weight:600;color:var(--ink)}
+.lg-rings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}
+.lg-ring-card{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;align-items:center;min-width:0}
+.lg-ring{width:48px;height:48px;display:block}
+.lg-ring-track{fill:none;stroke:#e9e5da;stroke-width:6}
+.lg-ring-val{fill:none;stroke-width:6;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;animation:lgRing .9s cubic-bezier(.2,.7,.2,1) both}
+.lg-ring-val--brand{stroke:var(--brand)}.lg-ring-val--amber{stroke:var(--amber)}.lg-ring-val--red{stroke:var(--red)}.lg-ring-val--green{stroke:var(--green)}
+.lg-ring-txt{font-family:var(--sans);font-size:12px;font-weight:650;fill:var(--ink);font-variant-numeric:tabular-nums}
+.lg-ring-copy{min-width:0}.lg-ring-copy b{display:block;font-size:11px;font-weight:650;color:var(--ink);line-height:1.45}.lg-ring-copy small{display:block;font-size:9.8px;color:var(--muted);font-family:var(--mono);line-height:1.5;white-space:nowrap}
+.lg-readout-foot{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid var(--line2);font-size:10px;color:var(--muted)}
+.lg-readout-foot b{color:var(--ink);font-weight:650}.lg-readout-foot a{margin-left:auto;color:var(--brand);font-weight:650}
+.lg-hero-meta{margin-top:14px;padding-top:9px;border-top:1px solid var(--line2);font-size:10.5px;color:var(--muted)}
+.lg-hero-meta>summary{cursor:pointer;font-weight:600;color:var(--ink2);font-size:10.5px;display:inline-flex;gap:4px;align-items:center}
+.lg-meta-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px 14px;margin:9px 0 2px}
+.lg-meta-grid div{min-width:0}.lg-meta-grid .lg-meta-wide{grid-column:span 4}.lg-meta-grid dt{font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:1px}.lg-meta-grid dd{margin:0;font-size:10.5px;line-height:1.65;color:var(--ink2);overflow-wrap:anywhere}.lg-meta-grid dd.lg-mono{background:transparent;border:0;padding:0;font-size:10px;display:block;word-break:break-all}
+.lg-card.lg-verdict{padding:13px 18px 13px 16px;border-left:3px solid var(--brand);animation:lgRise .45s .08s ease-out both}
+.lg-verdict-head{margin-bottom:5px;gap:8px}
+.lg-verdict-head h2{font-size:18px}
+.lg-verdict-gaps{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.lg-verdict p{font-size:12.5px;line-height:1.78}
+.lg-kpis{animation:lgRise .45s .12s ease-out both}
+.lg-kpi{padding:10px 14px 9px}
+.lg-kpi .k{font-size:9px;margin-bottom:2px}
+.lg-kpi .v{font-size:21px}
+.lg-kpi .s{font-size:9.8px;margin-top:2px;line-height:1.55}
+.lg-findings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lg-finding{background:var(--card);border:1px solid var(--line);border-top:2px solid var(--brand);border-radius:5px;padding:12px 14px 10px;min-width:0;animation:lgRise .5s var(--delay,150ms) cubic-bezier(.2,.7,.2,1) both;transition:border-color .18s ease,transform .18s ease}
+.lg-finding:hover{border-color:var(--line-strong);transform:translateY(-1px)}
+.lg-finding--amber{border-top-color:var(--amber)}.lg-finding--green{border-top-color:var(--green)}
+.lg-finding-kicker{font-size:9.5px;font-weight:700;letter-spacing:.07em;color:var(--muted);margin-bottom:3px}
+.lg-finding-stat{display:flex;align-items:baseline;gap:5px;margin-bottom:2px}
+.lg-finding-stat b{font-size:22px;line-height:1.2;font-weight:650;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.lg-finding-stat span{font-size:10px;color:var(--muted)}
+.lg-finding h3{font-family:var(--serif);font-size:15.5px;font-weight:600;margin:0 0 4px;line-height:1.42;color:var(--ink);overflow-wrap:anywhere}
+.lg-finding p{margin:0 0 6px;font-size:11.5px;line-height:1.72;color:var(--ink2);overflow-wrap:anywhere}
+.lg-jump{font-size:10.5px;font-weight:650;color:var(--brand)}
+.lg-card{padding:22px 26px 24px}
+.lg-section{scroll-margin-top:62px}
+.lg-sec-head{gap:12px;margin-bottom:13px;padding-bottom:10px}
+.lg-sec-head h2{font-size:22px;margin-bottom:2px}
+.lg-sec-head p{font-size:11.8px;line-height:1.68}
+.lg-h3{font-size:17px;margin:16px 0 6px;padding-bottom:4px}
+.lg-h3:first-child{margin-top:0}
+.lg-h3-note{font-family:var(--sans);font-size:10px;font-weight:400;color:var(--muted);letter-spacing:0;margin-left:4px}
+.lg-h5{font-size:12px;font-weight:650;color:var(--ink);margin:12px 0 5px;line-height:1.5}
+.lg-p{font-size:12.5px;line-height:1.78;margin-bottom:6px}
+.lg-muted{font-size:11px;line-height:1.7}
+.lg-after{margin-top:6px}
+.lg-statline{display:flex;flex-wrap:wrap;gap:0;margin:0 0 10px;border:1px solid var(--line2);border-radius:4px;background:var(--card2);overflow:hidden}
+.lg-statline span{flex:1 1 120px;padding:7px 11px;border-right:1px solid var(--line2);min-width:0;display:flex;flex-direction:column}
+.lg-statline span:last-child{border-right:0}
+.lg-statline small{font-size:9px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;line-height:1.4}
+.lg-statline b{font-size:12px;color:var(--ink);font-weight:650;line-height:1.5;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.lg-figure{margin:6px 0 2px;padding:8px}
+.lg-figcap{margin:5px 2px 4px;font-size:10.5px}
+.lg-fold{margin:9px 0 3px;border:1px solid var(--line);border-radius:5px;background:var(--card2);overflow:hidden}
+.lg-fold>summary{cursor:pointer;padding:8px 12px;font-size:11px;font-weight:600;color:var(--ink2);line-height:1.6;display:flex;gap:5px;align-items:baseline;list-style:none}
+.lg-fold>summary::-webkit-details-marker{display:none}
+.lg-fold>summary::before{content:'+';font-family:var(--mono);font-size:12px;color:var(--brand);font-weight:600;line-height:1.4}
+.lg-fold[open]>summary::before{content:'−'}
+.lg-fold[open]>summary{border-bottom:1px solid var(--line2);color:var(--ink)}
+.lg-fold-body{padding:10px 12px 12px;background:var(--card);min-width:0}
+.lg-fold-body>.lg-h3:first-child,.lg-fold-body>.lg-h5:first-child,.lg-fold-body>.lg-table-wrap:first-child{margin-top:0}
+.lg-ranklist{border-top:1px solid var(--line2);margin-top:4px}
+.lg-rank-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,1.4fr) 76px;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line2)}
+.lg-rank-name{min-width:0}.lg-rank-name .lg-mono{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+.lg-rank-name small{display:block;font-size:9.8px;color:var(--muted);margin-top:2px;line-height:1.5}
+.lg-rank-val{text-align:right;font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}.lg-rank-val b{font-size:13px;color:var(--ink);font-weight:650}
+.lg-table-wrap{margin-top:4px}
+table.lg-table th{padding:7px 10px}
+table.lg-table td{padding:7px 10px}
+.lg-gap-list{margin-top:4px}
+.lg-gap{padding:6px 0;font-size:11.5px;line-height:1.72}
+.lg-entry-card{padding:9px 0 6px}
+.lg-entry-card h4{font-size:14.5px;margin-bottom:2px}
+.lg-entry-card .lg-chain{margin-top:3px}
+.lg-entry-meta{font-size:10.5px;margin-top:4px;color:var(--muted)}
+.lg-funnel{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px;align-items:stretch;margin:0 0 10px}
+.lg-funnel-left{background:var(--card2);border:1px solid var(--line);border-radius:5px;padding:10px 13px 11px;min-width:0}
+.lg-h3-tight{margin:0 0 5px!important;border:0!important;padding:0!important;font-size:14.5px!important}
+.lg-funnel-row{display:grid;grid-template-columns:105px minmax(0,1fr) 118px;gap:10px;align-items:center;font-size:11px;padding:3px 0}
+.lg-funnel-label{color:var(--ink2);font-weight:600}
+.lg-funnel-num{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;font-size:10.5px}.lg-funnel-num b{color:var(--ink);font-size:12px;margin-right:2px}
+.lg-funnel-reach{background:#faf4e8;border:1px solid #e7d9bd;border-left:3px solid var(--amber);border-radius:5px;padding:10px 12px;min-width:0}
+.lg-funnel-reach .lg-funnel-label{display:block;font-size:10px;color:#6f521b;margin-bottom:2px}
+.lg-reach-num{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;margin-bottom:5px}.lg-reach-num b{font-size:20px;color:var(--ink);font-weight:650;line-height:1.2}.lg-reach-num span{font-size:10.5px;color:var(--muted)}.lg-reach-num strong{margin-left:auto;font-size:13px;color:var(--amber);font-weight:650}
+.lg-funnel-reach .lg-track{background:#eadfc9}.lg-funnel-reach p{margin:5px 0 0;font-size:10px;line-height:1.6;color:#6f5c3d}
+.lg-minis{display:grid;gap:6px}.lg-mini{padding:9px 11px;background:var(--card2)}.lg-mini h4{font-size:11.5px;margin:0 0 3px}.lg-mini p{font-size:10.8px;line-height:1.68}
+.lg-code{padding:10px 12px;font-size:10.5px;line-height:1.75}
+.lg-grid2{gap:16px 22px}
+.lg-footer{font-size:10px;padding-top:0}
+@keyframes lgRing{from{stroke-dashoffset:var(--circ)}to{stroke-dashoffset:var(--off)}}
+@keyframes lgRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes lgGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.lg-fill{transform-origin:left center;animation:lgGrow .8s cubic-bezier(.2,.7,.2,1) both}
+@media(prefers-reduced-motion:reduce){.lg-hero-copy,.lg-readout,.lg-verdict,.lg-kpis,.lg-finding,.lg-fill,.lg-ring-val{animation:none!important}.lg-finding{transition:none!important}}
+@media(max-width:1150px){
+  .lg-shell{grid-template-columns:216px minmax(0,1fr);gap:20px;padding:18px 18px 48px}
+  .lg-cover-grid{grid-template-columns:minmax(0,1fr) 324px;gap:18px}
+  .lg-findings{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lg-finding:last-child{grid-column:1/-1}
+}
+@media(max-width:820px){
+  .lg-shell{display:block;padding:12px 10px 40px}
+  .lg-toc{display:none!important}
+  .lg-toc-m{display:block;border:1px solid var(--line);border-radius:5px;background:var(--card);margin:0 0 10px;overflow:hidden}
+  .lg-toc-m>summary{cursor:pointer;padding:9px 12px;font-size:11.5px;font-weight:650;color:var(--ink);list-style:none}
+  .lg-toc-m>summary::-webkit-details-marker{display:none}
+  .lg-toc-m>summary::before{content:"+";font-family:var(--mono);color:var(--brand);margin-right:5px}
+  .lg-toc-m[open]>summary::before{content:"−"}
+  .lg-toc-m[open]>summary{border-bottom:1px solid var(--line2)}
+  .lg-toc-m-nav{padding:6px 8px;display:flex;flex-wrap:wrap;gap:2px 4px}
+  .lg-toc-m-nav a{display:inline-flex;gap:4px;padding:3px 6px;font-size:10.5px;color:var(--ink2);border-radius:3px}
+  .lg-toc-m-nav a b{font-family:var(--mono);font-size:9px;color:var(--faint);font-weight:500}
+  .lg-toc-m-meta{padding:7px 12px 9px;border-top:1px solid var(--line2);font-size:10px;color:var(--muted);line-height:1.65;overflow-wrap:anywhere}
+  .lg-toc-title{margin-bottom:6px;font-size:14px}
+  .lg-toc a{display:inline-flex;margin:1px 3px;padding:3px 6px;font-size:10.5px}
+  .lg-toc-meta{padding:8px 0 0;margin-top:8px;font-size:10px}
+  .lg-hero{padding:20px 15px 12px;border-radius:5px}
+  .lg-cover-grid{grid-template-columns:1fr;gap:12px}
+  .lg-hero h1{font-size:25px}
+  .lg-sub{font-size:12.4px;margin-bottom:10px}
+  .lg-readout{padding:10px 11px}
+  .lg-rings{gap:8px 10px}
+  .lg-card.lg-verdict{padding:11px 12px!important}
+  .lg-verdict-gaps{margin-left:0}
+  .lg-findings{grid-template-columns:1fr}
+  .lg-finding:last-child{grid-column:auto}
+  .lg-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lg-kpi{padding:9px 11px 8px;border-bottom:1px solid var(--line2)}
+  .lg-kpi:nth-child(3){border-right:1px solid var(--line2)}
+  .lg-kpi:nth-child(even){border-right:0}
+  .lg-kpi .v{font-size:19px}
+  .lg-card{padding:16px 13px 18px}
+  .lg-section{scroll-margin-top:10px}
+  .lg-sec-head h2{font-size:20px}
+  .lg-funnel{grid-template-columns:1fr;gap:8px}
+  .lg-funnel-row{grid-template-columns:88px minmax(0,1fr) 102px;gap:7px}
+  .lg-rank-row{grid-template-columns:minmax(0,1fr) 70px;gap:8px}
+  .lg-rank-row .lg-track{display:none}
+  .lg-grid2{grid-template-columns:1fr}
+  .lg-meta-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lg-meta-grid .lg-meta-wide{grid-column:span 2}
+  .lg-table-wrap table.lg-table{min-width:720px}
+  table.lg-table td,table.lg-table th{white-space:nowrap}
+  table.lg-table td:last-child:not(.num){white-space:normal;min-width:220px;max-width:320px}
+  .lg-figure svg{min-width:700px;max-width:none;width:100%}
+}
+@media print{
+  .lg-hero{display:block!important;padding:10px 0 12px!important}
+  .lg-cover-grid{display:block!important}
+  .lg-readout{animation:none!important;border:1px solid #dcd8ce!important;background:#fff!important;margin-top:8px;padding:8px 10px!important;break-inside:avoid}
+  .lg-rings{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .lg-hero-meta{display:block!important}.lg-meta-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .lg-findings{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+  .lg-finding{animation:none!important;border:1px solid #dcd8ce!important;border-radius:0!important;background:#fff!important;padding:8px!important;break-inside:avoid}
+  .lg-finding-stat b{font-size:16px!important}
+  .lg-funnel{display:block!important}.lg-funnel-reach{margin-top:6px!important;break-inside:avoid}
+  .lg-ring-val,.lg-fill,.lg-hero-copy,.lg-readout,.lg-verdict,.lg-kpis{animation:none!important}
+  .lg-ring-val{stroke-dashoffset:var(--off)!important}
+  details{display:block!important}summary{display:none!important}.lg-fold-body{display:block!important;padding:6px 0!important;border:0!important;background:transparent!important}
+  .lg-hero-copy,.lg-readout,.lg-ring-card,.lg-verdict,.lg-finding,.lg-statline,.lg-funnel,.lg-fold{break-inside:avoid}
+  .lg-grid2{display:block!important}.lg-grid2>div{margin-bottom:8px}
+  .lg-finding p{font-size:8.5px!important}.lg-kpi{padding:6px 9px!important}
+}
+</style></head><body>
+<a class="skip-link" href="#main">跳到正文</a><header class="lg-top"><div class="lg-top-in"><a class="lg-brand" href="#main"><span class="lg-mark">SL</span><span><b>全系统逻辑反演</b><small>system-logic v0.8.0 · 离线只读报告</small></span></a><div class="lg-pills"><span class="lg-pill">快照 SL-DEMO-P2P-01</span><span class="lg-pill">24 节点 / 35 关系</span><span class="lg-pill lg-pill--amber">部分覆盖，需补证后复核</span></div></div></header>
+<div class="lg-shell"><aside class="lg-toc"><div class="lg-toc-kicker">报告目录</div><div class="lg-toc-title">采购协同系统 · 全系统逻辑反演（合成演示）</div><a href="#s-overview"><b>01</b>证据覆盖与口径</a><a href="#s-assets"><b>02</b>对象、来源与包</a><a href="#s-packages"><b>03</b>跨包依赖与分层</a><a href="#s-entries"><b>04</b>入口链路与代表链</a><a href="#s-data"><b>05</b>数据重力与共享核心</a><a href="#s-cycles"><b>06</b>循环与架构信号</a><a href="#s-evidence"><b>07</b>来源、限制与缺口</a><a href="#s-repro"><b>08</b>复跑与证据边界</a><div class="lg-toc-meta"><div>报告 ID：SL-DEMO-P2P-01</div><div>快照：SL-DEMO-P2P-01</div><div>指纹：73eaa1ba0bacf8b4ace5…</div><div class="lg-toc-links"><a href="#s-overview">先看结论与关键发现 ↓</a></div><div style="margin-top:7px"><a href="system-logic.json">结构化 JSON</a> · <a href="index.md">Markdown</a></div></div></aside>
+<main class="lg-main" id="main">
+<details class="lg-toc-m"><summary>报告目录与快照信息（8 节）</summary><nav class="lg-toc-m-nav"><a href="#s-overview"><b>01</b>证据覆盖与口径</a><a href="#s-assets"><b>02</b>对象、来源与包</a><a href="#s-packages"><b>03</b>跨包依赖与分层</a><a href="#s-entries"><b>04</b>入口链路与代表链</a><a href="#s-data"><b>05</b>数据重力与共享核心</a><a href="#s-cycles"><b>06</b>循环与架构信号</a><a href="#s-evidence"><b>07</b>来源、限制与缺口</a><a href="#s-repro"><b>08</b>复跑与证据边界</a></nav><div class="lg-toc-m-meta">报告 SL-DEMO-P2P-01 · 快照 SL-DEMO-P2P-01 · 指纹 73eaa1ba0bacf8b4…</div></details>
+<section class="lg-hero"><div class="lg-cover-grid"><div class="lg-hero-copy"><div class="lg-eyebrow">全系统分析 · 结论先行</div><h1>采购协同系统 · 全系统逻辑反演（合成演示）</h1><p class="lg-sub">以一个合成的采购订单—收货协同场景，演示如何从显式证据图反演入口链路、跨包依赖、数据重力与覆盖缺口。所有对象、关系与数字均为合成示例。</p><div class="lg-chips"><span class="lg-chip">快照 <b>SL-DEMO-P2P-01</b></span><span class="lg-chip">版本 <b>demo-1</b></span><span class="lg-chip">生成 <b>2026-12-20T17:30:34.942Z</b></span><span class="lg-chip">系统 <b>S/4HANA 合成示例系统</b></span></div></div><aside class="lg-readout" aria-label="证据覆盖速览"><div class="lg-readout-head"><span class="lg-readout-kicker">证据覆盖速览</span><span class="lg-muted">分子/分母来自显式快照</span></div><div class="lg-rings"><div class="lg-ring-card"><svg class="lg-ring" viewBox="0 0 76 76" role="img" aria-label="自定义节点有边覆盖 91.3%"><circle class="lg-ring-track" cx="38" cy="38" r="30"/><circle class="lg-ring-val lg-ring-val--brand" cx="38" cy="38" r="30" stroke-dasharray="188.5" stroke-dashoffset="16.4" style="--circ:188.5;--off:16.4;animation-delay:80ms"/><text x="38" y="42.5" text-anchor="middle" class="lg-ring-txt">91.3%</text></svg><div class="lg-ring-copy"><b>自定义节点有边覆盖</b><small>21 / 23</small></div></div><div class="lg-ring-card"><svg class="lg-ring" viewBox="0 0 76 76" role="img" aria-label="入口可达自定义 82.6%"><circle class="lg-ring-track" cx="38" cy="38" r="30"/><circle class="lg-ring-val lg-ring-val--brand" cx="38" cy="38" r="30" stroke-dasharray="188.5" stroke-dashoffset="32.8" style="--circ:188.5;--off:32.8;animation-delay:160ms"/><text x="38" y="42.5" text-anchor="middle" class="lg-ring-txt">82.6%</text></svg><div class="lg-ring-copy"><b>入口可达自定义</b><small>19 / 23</small></div></div><div class="lg-ring-card"><svg class="lg-ring" viewBox="0 0 76 76" role="img" aria-label="直接证据边 97.1%"><circle class="lg-ring-track" cx="38" cy="38" r="30"/><circle class="lg-ring-val lg-ring-val--brand" cx="38" cy="38" r="30" stroke-dasharray="188.5" stroke-dashoffset="5.4" style="--circ:188.5;--off:5.4;animation-delay:240ms"/><text x="38" y="42.5" text-anchor="middle" class="lg-ring-txt">97.1%</text></svg><div class="lg-ring-copy"><b>直接证据边</b><small>34 / 35</small></div></div><div class="lg-ring-card"><svg class="lg-ring" viewBox="0 0 76 76" role="img" aria-label="读写语义已知 76.9%"><circle class="lg-ring-track" cx="38" cy="38" r="30"/><circle class="lg-ring-val lg-ring-val--brand" cx="38" cy="38" r="30" stroke-dasharray="188.5" stroke-dashoffset="43.5" style="--circ:188.5;--off:43.5;animation-delay:320ms"/><text x="38" y="42.5" text-anchor="middle" class="lg-ring-txt">76.9%</text></svg><div class="lg-ring-copy"><b>读写语义已知</b><small>10 / 13</small></div></div></div><div class="lg-readout-foot"><span><b>3</b> warning</span><span><b>0</b> blocker</span><span><b>1</b> 未解析入口</span><a href="#s-evidence">缺口明细 →</a></div></aside></div><div class="lg-synth">合成样例：节点、关系与入口来自合成快照，不代表真实系统。</div><details class="lg-hero-meta"><summary>快照、来源与口径（SL-DEMO-P2P-01）</summary><dl class="lg-meta-grid"><div><dt>快照 ID</dt><dd>SL-DEMO-P2P-01</dd></div><div><dt>采集时间</dt><dd>2027-02-01T09:00:00+08:00</dd></div><div><dt>生成时间</dt><dd>2026-12-20T17:30:34.942Z</dd></div><div><dt>版本 / 合成标记</dt><dd>demo-1 · synthetic=true</dd></div><div><dt>系统</dt><dd>S/4HANA 合成示例系统</dd></div><div><dt>快照指纹</dt><dd class="lg-mono">73eaa1ba0bacf8b4ace5e30af6c546065cbbc3431a4077ab4aa13331297d9108</dd></div><div class="lg-meta-wide"><dt>来源</dt><dd>合成演示快照：用于展示 SAP Agent Pack 报告结构与阅读效果，不代表任何真实系统、客户或 SAP 官方结论</dd></div></dl></details></section>
+<section class="lg-card lg-verdict lg-verdict--amber"><div class="lg-verdict-head"><span class="lg-badge lg-badge--amber">证据覆盖结论</span><h2>部分覆盖，需补证后复核</h2><span class="lg-verdict-gaps"><span class="lg-badge lg-badge--amber">warning 3</span><span class="lg-badge lg-badge--gray">blocker 0</span></span></div><p>快照（合成样例）包含 24 个节点、35 条关系、5 个入口；已解析入口 4/5，其中有出边可追踪 4 个；入口可达自定义对象 19/23（82.6%），直接证据边 34/35（97.1%）。结论：部分覆盖，需补证后复核；存在 3 项 warning、0 项 blocker 数据缺口。覆盖指标仅代表证据范围，不代表系统质量、业务正确性或上线资格。</p></section>
+<div class="lg-kpis"><div class="lg-kpi"><div class="k">节点</div><div class="v">24</div><div class="s">自定义 23 · 其他 1</div></div><div class="lg-kpi"><div class="k">关系</div><div class="v">35</div><div class="s">逻辑依赖 22 · 数据 13</div></div><div class="lg-kpi"><div class="k">入口</div><div class="v">5</div><div class="s">已解析 4 · 可追踪 4 · 未解析 1</div></div><div class="lg-kpi"><div class="k">入口可达自定义</div><div class="v">82.6%</div><div class="s">19 / 23 个自定义对象</div></div><div class="lg-kpi"><div class="k">对象循环 / 包循环</div><div class="v">1 / 1</div><div class="s">SCC 总数；是核实线索，不是缺陷判定</div></div><div class="lg-kpi"><div class="k">数据缺口</div><div class="v">7</div><div class="s">warning 3 · blocker 0 · 输入 4 · 规则 3</div></div></div>
+<section class="lg-findings" aria-label="关键发现"><article class="lg-finding lg-finding--brand" style="--delay:120ms"><div class="lg-finding-kicker">跨包耦合</div><div class="lg-finding-stat"><b>5</b><span>条最强跨包关系</span></div><h3>ZP2P_ORDER → ZP2P_DATA</h3><p>跨包依赖共 9 对 / 24 条边；最大对象 SCC 3 个对象，最大包循环 2 个包（ZP2P_ORDER、ZP2P_UTIL）。</p><a class="lg-jump" href="#s-packages">查看证据 →</a></article><article class="lg-finding lg-finding--brand" style="--delay:190ms"><div class="lg-finding-kicker">入口链路</div><div class="lg-finding-stat"><b>4/5</b><span>已解析入口</span></div><h3>TCODE:ZP2P_ORD · 链长 7 步</h3><p>可追踪入口 4 个；入口可达自定义对象 82.6%（19/23）；1 个入口未解析，需补证。</p><a class="lg-jump" href="#s-entries">查看证据 →</a></article><article class="lg-finding lg-finding--amber" style="--delay:260ms"><div class="lg-finding-kicker">数据重力 &amp; 共享核心</div><div class="lg-finding-stat"><b>4</b><span>Top 访问计数</span></div><h3>ZP2P_CONFIG</h3><p>5 个数据存储有访问边；共享核心 12 个，ZCL_P2P_LOG 被 4 个入口可达；读写语义已知 76.9%（10/13），accesses 不当成读或写。</p><a class="lg-jump" href="#s-data">查看证据 →</a></article></section>
+<section class="lg-card lg-section" id="s-overview"><div class="lg-sec-head"><span class="lg-sec-num">01</span><div><h2>证据覆盖与口径</h2><p>覆盖度量只表示快照证据范围与可追溯性，不是系统质量、业务正确性或上线准确率分数。</p></div></div><h3 class="lg-h3">覆盖指标 <span class="lg-h3-note">分子 / 分母均来自显式快照</span></h3><div class="lg-cov-row"><div class="name">全节点有边覆盖<small>至少有一条非 other 关系（含自环）的节点 / 全部节点</small></div><div class="lg-track"><div class="lg-fill " style="width:92%"></div></div><div class="lg-cov-num">91.7% <span class="lg-muted">（22 / 24）</span></div></div><div class="lg-cov-row"><div class="name">自定义节点有边覆盖<small>至少有一条关系的自定义对象 / 自定义对象总数</small></div><div class="lg-track"><div class="lg-fill lg-fill--amber" style="width:91%"></div></div><div class="lg-cov-num">91.3% <span class="lg-muted">（21 / 23）</span></div></div><div class="lg-cov-row"><div class="name">直接证据边<small>confidence=direct / 全部关系边；间接证据单独保留</small></div><div class="lg-track"><div class="lg-fill lg-fill--green" style="width:97%"></div></div><div class="lg-cov-num">97.1% <span class="lg-muted">（34 / 35）</span></div></div><div class="lg-cov-row"><div class="name">入口解析率<small>entries[].node 存在并解析到节点 / 入口总数</small></div><div class="lg-track"><div class="lg-fill " style="width:80%"></div></div><div class="lg-cov-num">80% <span class="lg-muted">（4 / 5）</span></div></div><div class="lg-cov-row"><div class="name">入口有出边率<small>入口节点至少有一条非 other 出边 / 入口总数</small></div><div class="lg-track"><div class="lg-fill " style="width:80%"></div></div><div class="lg-cov-num">80% <span class="lg-muted">（4 / 5）</span></div></div><div class="lg-cov-row"><div class="name">入口可达自定义<small>入口可达闭包包含的自定义对象 / 自定义对象总数</small></div><div class="lg-track"><div class="lg-fill lg-fill--amber" style="width:83%"></div></div><div class="lg-cov-num">82.6% <span class="lg-muted">（19 / 23）</span></div></div><div class="lg-cov-row"><div class="name">数据操作语义已知<small>reads + writes / 全部数据边；accesses 表示未区分读写</small></div><div class="lg-track"><div class="lg-fill lg-fill--amber" style="width:77%"></div></div><div class="lg-cov-num">76.9% <span class="lg-muted">（10 / 13）</span></div></div><h3 class="lg-h3">优先补证：warning / blocker（3）</h3><div class="lg-gap-list"><div class="lg-gap"><span class="lg-badge lg-badge--amber">warning</span><code>UNRESOLVED_ENTRIES</code><span>合成示例：1 个入口未解析到对象，不能据此判断其无逻辑。 <span class="lg-muted">（快照输入）</span></span></div><div class="lg-gap"><span class="lg-badge lg-badge--amber">warning</span><code>WHERE_USED_TRUNCATED</code><span>合成示例：部分 where-used 查询达到返回上限，引用计数可能偏低。 <span class="lg-muted">（快照输入）</span></span></div><div class="lg-gap"><span class="lg-badge lg-badge--amber">warning</span><code>UNRESOLVED_ENTRIES</code><span>有 1 / 5 个入口未解析到节点（入口程序为空或不在快照内）；这些入口未纳入链路。 <span class="lg-muted">（规则推导）</span></span></div></div><p class="lg-muted lg-after">另有 4 项 info 级口径限制（静态引用非运行时、读写未分、未扫描类型等），完整列表见第 07 节。</p><details class="lg-fold"><summary>统计口径、来源与快照说明</summary><div class="lg-fold-body"><p class="lg-p">合成演示：8 个自定义包、24 个节点与 5 个入口，覆盖调用、接口实现、读写与访问关系；包含一个人工核实用的对象循环与一个未解析入口。</p><p class="lg-p"><b>来源：</b>合成演示快照：用于展示 SAP Agent Pack 报告结构与阅读效果，不代表任何真实系统、客户或 SAP 官方结论</p><p class="lg-p"><b>范围：</b>合成演示范围：自定义 Z* 包中的程序、类、接口、函数组、表、结构与视图；不含标准对象运行时调用。</p><p class="lg-muted">覆盖指标只描述快照证据范围与可追溯性，不是系统质量/业务正确性/上线准确率分数。</p></div></details></section>
+<section class="lg-card lg-section" id="s-assets"><div class="lg-sec-head"><span class="lg-sec-num">02</span><div><h2>全系统对象与包</h2><p>快照里的对象类型、来源与包分布；这是盘点事实，不等同于业务重要性或质量排名。</p></div></div><div class="lg-statline"><span><small>自定义包</small><b>5</b></span><span><small>自定义对象</small><b>23</b></span><span><small>标准来源节点</small><b>1</b></span><span><small>外部入口占位</small><b>0</b></span></div><div class="lg-grid2"><div><h3 class="lg-h3">节点类型分布</h3><div class="lg-table-wrap"><table class="lg-table"><thead><tr><th>类型</th><th>含义</th><th class="num">节点数</th></tr></thead><tbody><tr><td><span class="lg-mono">CLAS</span></td><td>类</td><td class="num">9</td></tr><tr><td><span class="lg-mono">TABL</span></td><td>数据库表</td><td class="num">5</td></tr><tr><td><span class="lg-mono">PROG</span></td><td>程序</td><td class="num">4</td></tr><tr><td><span class="lg-mono">INTF</span></td><td>接口</td><td class="num">2</td></tr><tr><td><span class="lg-mono">STRU</span></td><td>结构</td><td class="num">2</td></tr><tr><td><span class="lg-mono">FUGR</span></td><td>函数组</td><td class="num">1</td></tr><tr><td><span class="lg-mono">VIEW</span></td><td>视图</td><td class="num">1</td></tr></tbody></table></div></div><div><h3 class="lg-h3">来源口径</h3><div class="lg-table-wrap"><table class="lg-table"><thead><tr><th>origin</th><th>含义</th><th class="num">节点数</th></tr></thead><tbody><tr><td><span class="lg-mono">custom</span></td><td>自定义范围</td><td class="num">23</td></tr><tr><td><span class="lg-mono">standard</span></td><td>标准/外部系统对象</td><td class="num">1</td></tr></tbody></table></div><p class="lg-muted lg-after">包含类型：CLAS、INTF、PROG、FUGR、TABL、STRU、VIEW</p><p class="lg-muted">明确排除：运行时动态调用；标准对象完整依赖；未扫描的自定义业务对象</p></div></div><h3 class="lg-h3">自定义包规模（对象数 Top 5 / 共 5）</h3><div class="lg-ranklist"><div class="lg-rank-row"><div class="lg-rank-name"><span class="lg-mono">ZP2P_DATA</span><small>内部 1 · 跨包出 0 · 入 16 · 外部出 0 · 内聚 100%</small></div><div class="lg-track"><div class="lg-fill" style="width:100%"></div></div><div class="lg-rank-val"><b>7</b> 对象</div></div><div class="lg-rank-row"><div class="lg-rank-name"><span class="lg-mono">ZP2P_UTIL</span><small>内部 4 · 跨包出 6 · 入 3 · 外部出 0 · 内聚 40%</small></div><div class="lg-track"><div class="lg-fill" style="width:86%"></div></div><div class="lg-rank-val"><b>6</b> 对象</div></div><div class="lg-rank-row"><div class="lg-rank-name"><span class="lg-mono">ZP2P_ORDER</span><small>内部 3 · 跨包出 7 · 入 4 · 外部出 0 · 内聚 30%</small></div><div class="lg-track"><div class="lg-fill" style="width:57%"></div></div><div class="lg-rank-val"><b>4</b> 对象</div></div><div class="lg-rank-row"><div class="lg-rank-name"><span class="lg-mono">ZP2P_WEB</span><small>内部 1 · 跨包出 5 · 入 0 · 外部出 0 · 内聚 16.7%</small></div><div class="lg-track"><div class="lg-fill" style="width:57%"></div></div><div class="lg-rank-val"><b>4</b> 对象</div></div><div class="lg-rank-row"><div class="lg-rank-name"><span class="lg-mono">ZP2P_RECEIPT</span><small>内部 1 · 跨包出 6 · 入 1 · 外部出 1 · 内聚 14.3%</small></div><div class="lg-track"><div class="lg-fill" style="width:29%"></div></div><div class="lg-rank-val"><b>2</b> 对象</div></div></div><details class="lg-fold"><summary>完整包统计表（Top 5，7 列）</summary><div class="lg-fold-body"><div class="lg-table-wrap"><div class="lg-scroll-hint" aria-hidden="true">左右滑动查看完整表格 →</div><table class="lg-table"><thead><tr><th>包</th><th class="num">对象数</th><th class="num">内部关系</th><th class="num">跨包出</th><th class="num">跨包入</th><th class="num">外部出</th><th class="num">内聚度</th></tr></thead><tbody><tr><td><span class="lg-mono">ZP2P_DATA</span></td><td class="num">7</td><td class="num">1</td><td class="num">0</td><td class="num">16</td><td class="num">0</td><td class="num">100%</td></tr><tr><td><span class="lg-mono">ZP2P_UTIL</span></td><td class="num">6</td><td class="num">4</td><td class="num">6</td><td class="num">3</td><td class="num">0</td><td class="num">40%</td></tr><tr><td><span class="lg-mono">ZP2P_ORDER</span></td><td class="num">4</td><td class="num">3</td><td class="num">7</td><td class="num">4</td><td class="num">0</td><td class="num">30%</td></tr><tr><td><span class="lg-mono">ZP2P_WEB</span></td><td class="num">4</td><td class="num">1</td><td class="num">5</td><td class="num">0</td><td class="num">0</td><td class="num">16.7%</td></tr><tr><td><span class="lg-mono">ZP2P_RECEIPT</span></td><td class="num">2</td><td class="num">1</td><td class="num">6</td><td class="num">1</td><td class="num">1</td><td class="num">14.3%</td></tr></tbody></table></div></div></details></section>
+<section class="lg-card lg-section" id="s-packages"><div class="lg-sec-head"><span class="lg-sec-num">03</span><div><h2>跨包依赖与架构分层</h2><p>由快照边确定性聚合：跨包依赖对、最长依赖层、对象枢纽与包级拓扑；不把名称或目录结构冒充真实调用关系。</p></div></div><div class="lg-statline"><span><small>跨包关系对</small><b>9</b></span><span><small>跨包边</small><b>24</b></span><span><small>计算层级</small><b>L0–L6</b></span><span><small>自定义对象枢纽</small><b>ZCL_P2P_ORDER_API</b></span></div><h3 class="lg-h3">包级逻辑拓扑</h3><figure class="lg-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 416" width="1120" height="416" role="img" aria-labelledby="svg-title svg-desc" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif">
+<title id="svg-title">全系统跨包逻辑拓扑（包级聚合）</title>
+<desc id="svg-desc">箭头从调用方/写入方所在包指向被依赖包；边粗细按关系数分级；仅显示跨包度最高的最多 8 个包和 14 条最强跨包边。</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#596c68"/></marker></defs>
+<style>@keyframes slBar{from{transform:scaleY(0)}to{transform:scaleY(1)}}@keyframes slBarX{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes slFade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}.sl-bar{transform-box:fill-box;transform-origin:center bottom;animation:slBar .7s cubic-bezier(.2,.7,.2,1) both}.sl-barx{transform-box:fill-box;transform-origin:left center;animation:slBarX .7s cubic-bezier(.2,.7,.2,1) both}.sl-fade{animation:slFade .5s ease-out both}@media (prefers-reduced-motion:reduce){.sl-bar,.sl-barx,.sl-fade{animation:none}}@media print{.sl-bar,.sl-barx,.sl-fade{animation:none}}</style>
+<rect x="0.5" y="0.5" width="1119" height="415" rx="5" fill="#fbfaf6" stroke="#dcd8ce"/>
+
+<line x1="28" y1="106" x2="1092" y2="106" stroke="#dcd8ce" stroke-width="1"/>
+<text x="36" y="58" font-family="Iowan Old Style,Palatino Linotype,Book Antiqua,Songti SC,STSong,Georgia,serif" font-size="23" font-weight="600" fill="#172126" letter-spacing="-.1">全系统跨包逻辑拓扑（包级聚合）</text>
+<text x="36" y="86" font-size="12.2" fill="#66736d">节点 = 包（按跨包度选取前 5）；边标签 = 跨包关系数；箭头 = 依赖方向（关系源包 → 目标包）。</text>
+<path d="M 311.0 164.0 Q 293.0 188.0 291.0 164.0" fill="none" stroke="#596c68" stroke-opacity="0.55" stroke-width="2.3" marker-end="url(#arr)"/>
+<rect x="281.0" y="179.0" width="24" height="17" rx="2" fill="#fffefb" stroke="#dcd8ce"/>
+<text x="293.0" y="191.0" font-size="10" font-weight="650" fill="#354540" text-anchor="middle">5</text>
+<path d="M 847.0 164.0 Q 561.0 188.0 291.0 164.0" fill="none" stroke="#596c68" stroke-opacity="0.55" stroke-width="2.3" marker-end="url(#arr)"/>
+<rect x="549.0" y="179.0" width="24" height="17" rx="2" fill="#fffefb" stroke="#dcd8ce"/>
+<text x="561.0" y="191.0" font-size="10" font-weight="650" fill="#354540" text-anchor="middle">5</text>
+<path d="M 579.0 164.0 Q 427.0 188.0 291.0 164.0" fill="none" stroke="#596c68" stroke-opacity="0.55" stroke-width="2.3" marker-end="url(#arr)"/>
+<rect x="415.0" y="179.0" width="24" height="17" rx="2" fill="#fffefb" stroke="#dcd8ce"/>
+<text x="427.0" y="191.0" font-size="10" font-weight="650" fill="#354540" text-anchor="middle">5</text>
+<path d="M 268.2 245.2 Q 305.0 212.0 302.7 178.8" fill="none" stroke="#596c68" stroke-opacity="0.55" stroke-width="2.0" marker-end="url(#arr)"/>
+<rect x="293.0" y="203.0" width="24" height="17" rx="2" fill="#fffefb" stroke="#dcd8ce"/>
+<text x="305.0" y="215.0" font-size="10" font-weight="650" fill="#354540" text-anchor="middle">3</text>
+<path d="M 543.0 164.0 Q 561.0 188.0 563.0 164.0" fill="none" stroke="#596c68" stroke-opacity="0.55" stroke-width="1.8" marker-end="url(#arr)"/>
+<rect x="549.0" y="179.0" width="24" height="17" rx="2" fill="#fffefb" stroke="#dcd8ce"/>
+<text x="561.0" y="191.0" font-size="10" font-weight="650" fill="#354540" text-anchor="middle">2</text>
+<path d="M 847.0 164.0 Q 829.0 188.0 827.0 164.0" fill="none" stroke="#596c68" stroke-opacity="0.55" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="817.0" y="179.0" width="24" height="17" rx="2" fill="#fffefb" stroke="#dcd8ce"/>
+<text x="829.0" y="191.0" font-size="10" font-weight="650" fill="#354540" text-anchor="middle">1</text>
+<path d="M 579.0 164.0 Q 561.0 188.0 559.0 164.0" fill="none" stroke="#596c68" stroke-opacity="0.55" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="549.0" y="179.0" width="24" height="17" rx="2" fill="#fffefb" stroke="#dcd8ce"/>
+<text x="561.0" y="191.0" font-size="10" font-weight="650" fill="#354540" text-anchor="middle">1</text>
+<path d="M 159.0 216.0 Q 171.0 212.0 159.0 208.0" fill="none" stroke="#596c68" stroke-opacity="0.55" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="159.0" y="203.0" width="24" height="17" rx="2" fill="#fffefb" stroke="#dcd8ce"/>
+<text x="171.0" y="215.0" font-size="10" font-weight="650" fill="#354540" text-anchor="middle">1</text>
+<path d="M 274.2 254.8 Q 573.0 212.0 831.9 169.2" fill="none" stroke="#596c68" stroke-opacity="0.55" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="561.0" y="203.0" width="24" height="17" rx="2" fill="#fffefb" stroke="#dcd8ce"/>
+<text x="573.0" y="215.0" font-size="10" font-weight="650" fill="#354540" text-anchor="middle">1</text>
+<rect class="sl-fade" x="36" y="132" width="246" height="64" rx="4" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="36" y="132" width="3" height="64" rx="1" fill="#0f5b5f"/>
+<text x="51" y="157" font-size="12.8" fill="#172126" font-weight="650">ZP2P_DATA</text>
+<text x="51" y="177" font-size="10.5" fill="#66736d">7 对象 · 跨包入 16 / 出 0 · 内聚 100%</text>
+<rect class="sl-fade" x="304" y="132" width="246" height="64" rx="4" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="304" y="132" width="3" height="64" rx="1" fill="#8f621b"/>
+<text x="319" y="157" font-size="12.8" fill="#172126" font-weight="650">ZP2P_ORDER</text>
+<text x="319" y="177" font-size="10.5" fill="#66736d">4 对象 · 跨包入 4 / 出 7 · 内聚 30%</text>
+<rect class="sl-fade" x="572" y="132" width="246" height="64" rx="4" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="572" y="132" width="3" height="64" rx="1" fill="#4f6672"/>
+<text x="587" y="157" font-size="12.8" fill="#172126" font-weight="650">ZP2P_UTIL</text>
+<text x="587" y="177" font-size="10.5" fill="#66736d">6 对象 · 跨包入 3 / 出 6 · 内聚 40%</text>
+<rect class="sl-fade" x="840" y="132" width="246" height="64" rx="4" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="840" y="132" width="3" height="64" rx="1" fill="#9a5b3c"/>
+<text x="855" y="157" font-size="12.8" fill="#172126" font-weight="650">ZP2P_RECEIPT</text>
+<text x="855" y="177" font-size="10.5" fill="#66736d">2 对象 · 跨包入 1 / 出 6 · 内聚 14.3%</text>
+<rect class="sl-fade" x="36" y="228" width="246" height="64" rx="4" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="36" y="228" width="3" height="64" rx="1" fill="#6f764c"/>
+<text x="51" y="253" font-size="12.8" fill="#172126" font-weight="650">ZP2P_WEB</text>
+<text x="51" y="273" font-size="10.5" fill="#66736d">4 对象 · 跨包入 0 / 出 5 · 内聚 16.7%</text>
+<text x="1086" y="394" font-size="10.5" fill="#8d9791" text-anchor="end">仅显示最多 8 个包 / 14 条边；完整矩阵与跨包对见 HTML 第 03 节与 JSON。</text>
+</svg>
+</figure><figcaption class="lg-figcap">图 1：跨包聚合拓扑（包为节点，箭头从关系源包指向目标包；按跨包度取前 8，最多 14 条边）。</figcaption><h3 class="lg-h3">最强跨包依赖对（Top 8 / 共 9 对）</h3><div class="lg-table-wrap"><table class="lg-table"><thead><tr><th>从包（依赖方/访问方）</th><th>到包（被依赖/数据）</th><th class="num">关系数</th><th>关系类型</th></tr></thead><tbody><tr><td><span class="lg-mono">ZP2P_ORDER</span></td><td><span class="lg-mono">ZP2P_DATA</span></td><td class="num">5</td><td><span class="lg-badge lg-badge--blue">读取 2</span> <span class="lg-badge lg-badge--blue">访问（读写未分） 1</span> <span class="lg-badge lg-badge--blue">静态引用/使用 1</span> <span class="lg-badge lg-badge--blue">写入 1</span></td></tr><tr><td><span class="lg-mono">ZP2P_RECEIPT</span></td><td><span class="lg-mono">ZP2P_DATA</span></td><td class="num">5</td><td><span class="lg-badge lg-badge--blue">静态引用/使用 2</span> <span class="lg-badge lg-badge--blue">写入 2</span> <span class="lg-badge lg-badge--blue">读取 1</span></td></tr><tr><td><span class="lg-mono">ZP2P_UTIL</span></td><td><span class="lg-mono">ZP2P_DATA</span></td><td class="num">5</td><td><span class="lg-badge lg-badge--blue">访问（读写未分） 2</span> <span class="lg-badge lg-badge--blue">写入 2</span> <span class="lg-badge lg-badge--blue">读取 1</span></td></tr><tr><td><span class="lg-mono">ZP2P_WEB</span></td><td><span class="lg-mono">ZP2P_ORDER</span></td><td class="num">3</td><td><span class="lg-badge lg-badge--blue">调用 3</span></td></tr><tr><td><span class="lg-mono">ZP2P_ORDER</span></td><td><span class="lg-mono">ZP2P_UTIL</span></td><td class="num">2</td><td><span class="lg-badge lg-badge--blue">调用 2</span></td></tr><tr><td><span class="lg-mono">ZP2P_RECEIPT</span></td><td><span class="lg-mono">ZP2P_UTIL</span></td><td class="num">1</td><td><span class="lg-badge lg-badge--blue">调用 1</span></td></tr><tr><td><span class="lg-mono">ZP2P_UTIL</span></td><td><span class="lg-mono">ZP2P_ORDER</span></td><td class="num">1</td><td><span class="lg-badge lg-badge--blue">静态引用/使用 1</span></td></tr><tr><td><span class="lg-mono">ZP2P_WEB</span></td><td><span class="lg-mono">ZP2P_DATA</span></td><td class="num">1</td><td><span class="lg-badge lg-badge--blue">静态引用/使用 1</span></td></tr></tbody></table></div><details class="lg-fold"><summary>展开其余 1 对跨包依赖</summary><div class="lg-fold-body"><div class="lg-table-wrap"><table class="lg-table"><thead><tr><th>从包（依赖方/访问方）</th><th>到包（被依赖/数据）</th><th class="num">关系数</th><th>关系类型</th></tr></thead><tbody><tr><td><span class="lg-mono">ZP2P_WEB</span></td><td><span class="lg-mono">ZP2P_RECEIPT</span></td><td class="num">1</td><td><span class="lg-badge lg-badge--blue">调用 1</span></td></tr></tbody></table></div></div></details><details class="lg-fold"><summary>包依赖矩阵（行=关系源包，列=目标包；5 × 5）</summary><div class="lg-fold-body"><div class="lg-table-wrap"><div class="lg-scroll-hint" aria-hidden="true">左右滑动查看完整矩阵 →</div><table class="lg-matrix"><thead><tr><th class="rowh">从包 → / 到包 ↓</th><th title="ZP2P_DATA">ZP2P_DATA</th><th title="ZP2P_UTIL">ZP2P_UTIL</th><th title="ZP2P_ORDER">ZP2P_ORDER</th><th title="ZP2P_WEB">ZP2P_WEB</th><th title="ZP2P_RECEIPT">ZP2P_RECEIPT</th></tr></thead><tbody><tr><th class="rowh" title="ZP2P_DATA">ZP2P_DATA</th><td class="diag">·</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th class="rowh" title="ZP2P_UTIL">ZP2P_UTIL</th><td class="hot4" title="ZP2P_UTIL → ZP2P_DATA：5">5</td><td class="diag">·</td><td class="hot2" title="ZP2P_UTIL → ZP2P_ORDER：1">1</td><td>0</td><td>0</td></tr><tr><th class="rowh" title="ZP2P_ORDER">ZP2P_ORDER</th><td class="hot4" title="ZP2P_ORDER → ZP2P_DATA：5">5</td><td class="hot3" title="ZP2P_ORDER → ZP2P_UTIL：2">2</td><td class="diag">·</td><td>0</td><td>0</td></tr><tr><th class="rowh" title="ZP2P_WEB">ZP2P_WEB</th><td class="hot2" title="ZP2P_WEB → ZP2P_DATA：1">1</td><td>0</td><td class="hot4" title="ZP2P_WEB → ZP2P_ORDER：3">3</td><td class="diag">·</td><td class="hot2" title="ZP2P_WEB → ZP2P_RECEIPT：1">1</td></tr><tr><th class="rowh" title="ZP2P_RECEIPT">ZP2P_RECEIPT</th><td class="hot4" title="ZP2P_RECEIPT → ZP2P_DATA：5">5</td><td class="hot2" title="ZP2P_RECEIPT → ZP2P_UTIL：1">1</td><td>0</td><td>0</td><td class="diag">·</td></tr></tbody></table></div><p class="lg-muted" style="margin-top:7px">矩阵为跨包关系边计数（非 other、非自环；含逻辑与数据关系）。行=关系源包，列=目标包。按跨包度与对象数选取前 5 个包；完整包清单与跨包对见 JSON。</p></div></details><h3 class="lg-h3">计算分层 <span class="lg-h3-note">从数据/被依赖端到调用方</span></h3><figure class="lg-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 368" width="1120" height="368" role="img" aria-labelledby="svg-title svg-desc" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif">
+<title id="svg-title">计算层级分布（从数据/被依赖端到入口/调用方）</title>
+<desc id="svg-desc">层级由快照关系图确定性推导：出边指向被依赖对象，数据存储/被依赖端为低层；SCC 强连通分量合并到同一层；柱高为自定义对象数。</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#596c68"/></marker></defs>
+<style>@keyframes slBar{from{transform:scaleY(0)}to{transform:scaleY(1)}}@keyframes slBarX{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes slFade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}.sl-bar{transform-box:fill-box;transform-origin:center bottom;animation:slBar .7s cubic-bezier(.2,.7,.2,1) both}.sl-barx{transform-box:fill-box;transform-origin:left center;animation:slBarX .7s cubic-bezier(.2,.7,.2,1) both}.sl-fade{animation:slFade .5s ease-out both}@media (prefers-reduced-motion:reduce){.sl-bar,.sl-barx,.sl-fade{animation:none}}@media print{.sl-bar,.sl-barx,.sl-fade{animation:none}}</style>
+<rect x="0.5" y="0.5" width="1119" height="367" rx="5" fill="#fbfaf6" stroke="#dcd8ce"/>
+
+<line x1="28" y1="86" x2="1092" y2="86" stroke="#dcd8ce" stroke-width="1"/>
+<text x="36" y="56" font-family="Iowan Old Style,Palatino Linotype,Book Antiqua,Songti SC,STSong,Georgia,serif" font-size="22" font-weight="600" fill="#172126" letter-spacing="-.1">计算层级分布（从数据/被依赖端到入口/调用方）</text>
+<text x="36" y="114" font-size="12" fill="#66736d">低层 = 数据存储/被依赖端；高层 = 调用/依赖方；强连通循环合并为同层；仅统计自定义对象。</text>
+<line x1="68" y1="296" x2="1056" y2="296" stroke="#dcd8ce" stroke-width="1"/>
+<rect class="sl-bar" x="68" y="138" width="42" height="158" rx="2" fill="#0f5b5f" style="animation-delay:0ms"/>
+<text x="89" y="132" font-size="10.5" fill="#354540" font-weight="650" text-anchor="middle">7</text>
+<text x="89" y="316" font-size="10" fill="#66736d" font-weight="500" text-anchor="middle">L0</text>
+<rect class="sl-bar" x="118" y="250.85714285714286" width="42" height="45.14285714285714" rx="2" fill="#8f621b" style="animation-delay:25ms"/>
+<text x="139" y="244.85714285714286" font-size="10.5" fill="#354540" font-weight="650" text-anchor="middle">2</text>
+<text x="139" y="316" font-size="10" fill="#66736d" font-weight="500" text-anchor="middle">L1</text>
+<rect class="sl-bar" x="168" y="228.28571428571428" width="42" height="67.71428571428571" rx="2" fill="#4f6672" style="animation-delay:50ms"/>
+<text x="189" y="222.28571428571428" font-size="10.5" fill="#354540" font-weight="650" text-anchor="middle">3</text>
+<text x="189" y="316" font-size="10" fill="#66736d" font-weight="500" text-anchor="middle">L2</text>
+<rect class="sl-bar" x="218" y="250.85714285714286" width="42" height="45.14285714285714" rx="2" fill="#9a5b3c" style="animation-delay:75ms"/>
+<text x="239" y="244.85714285714286" font-size="10.5" fill="#354540" font-weight="650" text-anchor="middle">2</text>
+<text x="239" y="316" font-size="10" fill="#66736d" font-weight="500" text-anchor="middle">L3</text>
+<rect class="sl-bar" x="268" y="228.28571428571428" width="42" height="67.71428571428571" rx="2" fill="#6f764c" style="animation-delay:100ms"/>
+<text x="289" y="222.28571428571428" font-size="10.5" fill="#354540" font-weight="650" text-anchor="middle">3</text>
+<text x="289" y="316" font-size="10" fill="#66736d" font-weight="500" text-anchor="middle">L4</text>
+<rect class="sl-bar" x="318" y="228.28571428571428" width="42" height="67.71428571428571" rx="2" fill="#66516b" style="animation-delay:125ms"/>
+<text x="339" y="222.28571428571428" font-size="10.5" fill="#354540" font-weight="650" text-anchor="middle">3</text>
+<text x="339" y="316" font-size="10" fill="#66736d" font-weight="500" text-anchor="middle">L5</text>
+<rect class="sl-bar" x="368" y="273.42857142857144" width="42" height="22.57142857142857" rx="2" fill="#27684a" style="animation-delay:150ms"/>
+<text x="389" y="267.42857142857144" font-size="10.5" fill="#354540" font-weight="650" text-anchor="middle">1</text>
+<text x="389" y="316" font-size="10" fill="#66736d" font-weight="500" text-anchor="middle">L6</text>
+<text x="36" y="344" font-size="10.5" fill="#8d9791">层级 0–6；已分配 21 个自定义对象；无关系边未分配 2 个节点。</text>
+</svg>
+</figure><figcaption class="lg-figcap">图 2：自定义对象按依赖层分布；强连通循环合并到同一层。层级由快照关系图确定性推导（数据存储/纯被依赖对象在低层，引用方/入口侧在高层；强连通分量合并为同一层）；不等同于 SAP 官方分层或运行时调用深度。</figcaption><details class="lg-fold"><summary>各层代表对象与数量（7 层）</summary><div class="lg-fold-body"><div class="lg-table-wrap"><table class="lg-table"><thead><tr><th class="num">层级</th><th class="num">自定义对象数</th><th>代表对象（按度数）</th></tr></thead><tbody><tr><td class="num">L0</td><td class="num">7</td><td><span class="lg-badge lg-badge--gray">ZP2P_CONFIG · 数据库表 · ZP2P_DATA</span> <span class="lg-badge lg-badge--gray">ZP2P_ORDER_S · 结构 · ZP2P_DATA</span> <span class="lg-badge lg-badge--gray">ZP2P_RECEIPT_LOG · 数据库表 · ZP2P_DATA</span></td></tr><tr><td class="num">L1</td><td class="num">2</td><td><span class="lg-badge lg-badge--gray">ZP2P_ORDER_LOG · 数据库表 · ZP2P_DATA</span> <span class="lg-badge lg-badge--gray">ZCL_P2P_RECEIPT_CALC · 类 · ZP2P_RECEIPT</span></td></tr><tr><td class="num">L2</td><td class="num">3</td><td><span class="lg-badge lg-badge--gray">ZCL_P2P_ORDER_CALC · 类 · ZP2P_ORDER</span> <span class="lg-badge lg-badge--gray">ZCL_P2P_COMMON · 类 · ZP2P_UTIL</span> <span class="lg-badge lg-badge--gray">ZCL_P2P_ORDER_VALIDATOR · 类 · ZP2P_ORDER</span></td></tr><tr><td class="num">L3</td><td class="num">2</td><td><span class="lg-badge lg-badge--gray">ZCL_P2P_LOG · 类 · ZP2P_UTIL</span> <span class="lg-badge lg-badge--gray">ZCL_P2P_LEGACY_SYNC · 类 · ZP2P_UTIL</span></td></tr><tr><td class="num">L4</td><td class="num">3</td><td><span class="lg-badge lg-badge--gray">ZCL_P2P_ORDER_API · 类 · ZP2P_ORDER</span> <span class="lg-badge lg-badge--gray">ZCL_P2P_RECEIPT_SERVICE · 类 · ZP2P_RECEIPT</span> <span class="lg-badge lg-badge--gray">ZP2P_MIGRATION · 程序 · ZP2P_UTIL</span></td></tr><tr><td class="num">L5</td><td class="num">3</td><td><span class="lg-badge lg-badge--gray">ZP2P_REPORT · 程序 · ZP2P_WEB</span> <span class="lg-badge lg-badge--gray">ZP2P_BATCH · 程序 · ZP2P_WEB</span> <span class="lg-badge lg-badge--gray">ZP2P_SERVICE · 函数组 · ZP2P_WEB</span></td></tr><tr><td class="num">L6</td><td class="num">1</td><td><span class="lg-badge lg-badge--gray">ZP2P_ENTRY · 程序 · ZP2P_WEB</span></td></tr></tbody></table></div></div></details><p class="lg-muted lg-after">已分配自定义对象 21 个；未分配（没有任何非 other 关系）2 个节点。层级由快照关系图推导，不是 SAP 官方架构分层，也不代表运行时深度。</p><details class="lg-fold"><summary>对象枢纽（自定义对象按总度数 Top 12）</summary><div class="lg-fold-body"><div class="lg-table-wrap"><div class="lg-scroll-hint" aria-hidden="true">左右滑动查看完整表格 →</div><table class="lg-table"><thead><tr><th>对象</th><th>类型</th><th>包</th><th class="num">入度</th><th class="num">出度</th><th class="num">总度数</th><th class="num">入口可达</th></tr></thead><tbody><tr><td><span class="lg-mono">ZCL_P2P_ORDER_API</span></td><td>类</td><td><span class="lg-mono">ZP2P_ORDER</span></td><td class="num">3</td><td class="num">4</td><td class="num">7</td><td class="num">3</td></tr><tr><td><span class="lg-mono">ZCL_P2P_LOG</span></td><td>类</td><td><span class="lg-mono">ZP2P_UTIL</span></td><td class="num">2</td><td class="num">4</td><td class="num">6</td><td class="num">4</td></tr><tr><td><span class="lg-mono">ZCL_P2P_ORDER_CALC</span></td><td>类</td><td><span class="lg-mono">ZP2P_ORDER</span></td><td class="num">2</td><td class="num">4</td><td class="num">6</td><td class="num">4</td></tr><tr><td><span class="lg-mono">ZCL_P2P_RECEIPT_SERVICE</span></td><td>类</td><td><span class="lg-mono">ZP2P_RECEIPT</span></td><td class="num">1</td><td class="num">5</td><td class="num">6</td><td class="num">1</td></tr><tr><td><span class="lg-mono">ZCL_P2P_COMMON</span></td><td>类</td><td><span class="lg-mono">ZP2P_UTIL</span></td><td class="num">3</td><td class="num">2</td><td class="num">5</td><td class="num">4</td></tr><tr><td><span class="lg-mono">ZP2P_ORDER_LOG</span></td><td>数据库表</td><td><span class="lg-mono">ZP2P_DATA</span></td><td class="num">4</td><td class="num">1</td><td class="num">5</td><td class="num">4</td></tr><tr><td><span class="lg-mono">ZCL_P2P_RECEIPT_CALC</span></td><td>类</td><td><span class="lg-mono">ZP2P_RECEIPT</span></td><td class="num">1</td><td class="num">3</td><td class="num">4</td><td class="num">1</td></tr><tr><td><span class="lg-mono">ZP2P_CONFIG</span></td><td>数据库表</td><td><span class="lg-mono">ZP2P_DATA</span></td><td class="num">4</td><td class="num">0</td><td class="num">4</td><td class="num">4</td></tr><tr><td><span class="lg-mono">ZP2P_ORDER_S</span></td><td>结构</td><td><span class="lg-mono">ZP2P_DATA</span></td><td class="num">4</td><td class="num">0</td><td class="num">4</td><td class="num">4</td></tr><tr><td><span class="lg-mono">ZCL_P2P_LEGACY_SYNC</span></td><td>类</td><td><span class="lg-mono">ZP2P_UTIL</span></td><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">0</td></tr><tr><td><span class="lg-mono">ZCL_P2P_ORDER_VALIDATOR</span></td><td>类</td><td><span class="lg-mono">ZP2P_ORDER</span></td><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">4</td></tr><tr><td><span class="lg-mono">ZP2P_RECEIPT_LOG</span></td><td>数据库表</td><td><span class="lg-mono">ZP2P_DATA</span></td><td class="num">3</td><td class="num">0</td><td class="num">3</td><td class="num">4</td></tr></tbody></table></div></div></details></section>
+<section class="lg-card lg-section" id="s-entries"><div class="lg-sec-head"><span class="lg-sec-num">04</span><div><h2>入口链路与代表链</h2><p>从入口节点按关系边有向遍历；先看漏斗与最长代表链，再看全部入口。代表链是凝聚图上的最长路径（优先以数据存储收尾，循环合并），不是运行时跟踪。</p></div></div><div class="lg-funnel"><div class="lg-funnel-left"><h3 class="lg-h3 lg-h3-tight">入口漏斗：从入口到可追踪链</h3><div class="lg-funnel-row"><span class="lg-funnel-label">全部入口</span><div class="lg-track"><div class="lg-fill" style="width:100%"></div></div><span class="lg-funnel-num"><b>5</b> 100%</span></div><div class="lg-funnel-row"><span class="lg-funnel-label">已解析到节点</span><div class="lg-track"><div class="lg-fill" style="width:80%"></div></div><span class="lg-funnel-num"><b>4</b> 80%</span></div><div class="lg-funnel-row"><span class="lg-funnel-label">有出边链</span><div class="lg-track"><div class="lg-fill" style="width:80%"></div></div><span class="lg-funnel-num"><b>4</b> 80%</span></div></div><div class="lg-funnel-reach"><span class="lg-funnel-label">入口可达自定义对象</span><div class="lg-reach-num"><b>19</b><span>/ 23</span><strong>82.6%</strong></div><div class="lg-track"><div class="lg-fill lg-fill--amber" style="width:83%"></div></div><p class="lg-muted">最长代表链 TCODE:ZP2P_ORD · 7 步；仅从已解析入口计算可达闭包。</p></div></div><figure class="lg-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 608" width="1120" height="608" role="img" aria-labelledby="svg-title svg-desc" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif">
+<title id="svg-title">入口到数据的观测逻辑链（代表链）</title>
+<desc id="svg-desc">最多展示 5 个入口的代表性最长观测链（压缩循环）；每行从左到右为入口节点到后续依赖/数据节点；实际可达数据存储另见报告表。</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#596c68"/></marker></defs>
+<style>@keyframes slBar{from{transform:scaleY(0)}to{transform:scaleY(1)}}@keyframes slBarX{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes slFade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}.sl-bar{transform-box:fill-box;transform-origin:center bottom;animation:slBar .7s cubic-bezier(.2,.7,.2,1) both}.sl-barx{transform-box:fill-box;transform-origin:left center;animation:slBarX .7s cubic-bezier(.2,.7,.2,1) both}.sl-fade{animation:slFade .5s ease-out both}@media (prefers-reduced-motion:reduce){.sl-bar,.sl-barx,.sl-fade{animation:none}}@media print{.sl-bar,.sl-barx,.sl-fade{animation:none}}</style>
+<rect x="0.5" y="0.5" width="1119" height="607" rx="5" fill="#fbfaf6" stroke="#dcd8ce"/>
+
+<line x1="28" y1="106" x2="1092" y2="106" stroke="#dcd8ce" stroke-width="1"/>
+<text x="36" y="58" font-family="Iowan Old Style,Palatino Linotype,Book Antiqua,Songti SC,STSong,Georgia,serif" font-size="23" font-weight="600" fill="#172126" letter-spacing="-.1">入口到数据的观测逻辑链（代表链）</text>
+<text x="36" y="86" font-size="12.2" fill="#66736d">选样：有出边入口按最长链、数据存储数排序取前 4；循环合并为一步，链长超过 6 步标注剩余步数。</text>
+<text x="34" y="166" font-size="13" fill="#172126" font-weight="650">TCODE:ZP2P_ORD</text>
+<text x="34" y="184" font-size="10.5" fill="#66736d">事务码 · 链长 7 · 数据存储 3</text>
+<rect class="sl-fade" style="animation-delay:0ms" x="238" y="134" width="128" height="56" rx="3" fill="#f2f6f5" stroke="#0f5b5f" stroke-width="1"/>
+<rect x="238" y="134" width="3" height="56" rx="1" fill="#0f5b5f"/>
+<text x="248" y="154" font-size="10.5" fill="#172126" font-weight="650">ZP2P_ENTRY</text>
+<text x="248" y="170" font-size="8.5" fill="#66736d">程序 · ZP2P_WEB</text>
+<text x="248" y="183" font-size="8.5" fill="#8d9791">入口</text>
+<line x1="367" y1="162" x2="380" y2="162" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="375" y="152" font-size="8.5" fill="#66736d" text-anchor="middle">调用</text>
+<rect class="sl-fade" style="animation-delay:35ms" x="384" y="134" width="128" height="56" rx="3" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="384" y="134" width="3" height="56" rx="1" fill="#8d9791"/>
+<text x="394" y="154" font-size="10.5" fill="#172126" font-weight="650">ZP2P_REPORT</text>
+<text x="394" y="170" font-size="8.5" fill="#66736d">程序 · ZP2P_WEB</text>
+<text x="394" y="183" font-size="8.5" fill="#8d9791">direct</text>
+<line x1="513" y1="162" x2="526" y2="162" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="521" y="152" font-size="8.5" fill="#66736d" text-anchor="middle">调用</text>
+<rect class="sl-fade" style="animation-delay:70ms" x="530" y="134" width="128" height="56" rx="3" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="530" y="134" width="3" height="56" rx="1" fill="#8d9791"/>
+<text x="540" y="154" font-size="10.5" fill="#172126" font-weight="650">ZCL_P2P_ORDE…</text>
+<text x="540" y="170" font-size="8.5" fill="#66736d">类 · ZP2P_ORDER</text>
+<text x="540" y="183" font-size="8.5" fill="#8d9791">direct</text>
+<line x1="659" y1="162" x2="672" y2="162" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="667" y="152" font-size="8.5" fill="#66736d" text-anchor="middle">调用</text>
+<rect class="sl-fade" style="animation-delay:105ms" x="676" y="134" width="128" height="56" rx="3" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="676" y="134" width="3" height="56" rx="1" fill="#8d9791"/>
+<text x="686" y="154" font-size="10.5" fill="#172126" font-weight="650">ZCL_P2P_LOG</text>
+<text x="686" y="170" font-size="8.5" fill="#66736d">类 · ZP2P_UTIL</text>
+<text x="686" y="183" font-size="8.5" fill="#8d9791">direct</text>
+<line x1="805" y1="162" x2="818" y2="162" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="813" y="152" font-size="8.5" fill="#66736d" text-anchor="middle">静态引用…</text>
+<rect class="sl-fade" style="animation-delay:140ms" x="822" y="134" width="128" height="56" rx="3" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="822" y="134" width="3" height="56" rx="1" fill="#8d9791"/>
+<text x="832" y="154" font-size="10.5" fill="#172126" font-weight="650">ZCL_P2P_ORDE…</text>
+<text x="832" y="170" font-size="8.5" fill="#66736d">类 · ZP2P_ORDER</text>
+<text x="832" y="183" font-size="8.5" fill="#8f621b">循环/同层</text>
+<line x1="951" y1="162" x2="964" y2="162" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="959" y="152" font-size="8.5" fill="#66736d" text-anchor="middle">访问（读…</text>
+<rect class="sl-fade" style="animation-delay:175ms" x="968" y="134" width="128" height="56" rx="3" fill="#f0f5f1" stroke="#27684a" stroke-width="1"/>
+<rect x="968" y="134" width="3" height="56" rx="1" fill="#27684a"/>
+<text x="978" y="154" font-size="10.5" fill="#172126" font-weight="650">ZP2P_ORDER_L…</text>
+<text x="978" y="170" font-size="8.5" fill="#66736d">数据库表 · ZP2P_DATA</text>
+<text x="978" y="183" font-size="8.5" fill="#8d9791">direct</text>
+<text x="1086" y="166" font-size="10.5" fill="#8f621b" font-weight="650" text-anchor="end">+1 步</text>
+<line x1="34" y1="212" x2="1086" y2="212" stroke="#ece8de" stroke-width="1"/>
+<text x="34" y="274" font-size="13" fill="#172126" font-weight="650">JOB:ZP2P_BATCH</text>
+<text x="34" y="292" font-size="10.5" fill="#66736d">后台作业 · 链长 6 · 数据存储 5</text>
+<rect class="sl-fade" style="animation-delay:0ms" x="238" y="242" width="128" height="56" rx="3" fill="#f2f6f5" stroke="#0f5b5f" stroke-width="1"/>
+<rect x="238" y="242" width="3" height="56" rx="1" fill="#0f5b5f"/>
+<text x="248" y="262" font-size="10.5" fill="#172126" font-weight="650">ZP2P_BATCH</text>
+<text x="248" y="278" font-size="8.5" fill="#66736d">程序 · ZP2P_WEB</text>
+<text x="248" y="291" font-size="8.5" fill="#8d9791">入口</text>
+<line x1="367" y1="270" x2="380" y2="270" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="375" y="260" font-size="8.5" fill="#66736d" text-anchor="middle">调用</text>
+<rect class="sl-fade" style="animation-delay:35ms" x="384" y="242" width="128" height="56" rx="3" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="384" y="242" width="3" height="56" rx="1" fill="#8d9791"/>
+<text x="394" y="262" font-size="10.5" fill="#172126" font-weight="650">ZCL_P2P_RECE…</text>
+<text x="394" y="278" font-size="8.5" fill="#66736d">类 · ZP2P_RECEIPT</text>
+<text x="394" y="291" font-size="8.5" fill="#8d9791">direct</text>
+<line x1="513" y1="270" x2="526" y2="270" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="521" y="260" font-size="8.5" fill="#66736d" text-anchor="middle">调用</text>
+<rect class="sl-fade" style="animation-delay:70ms" x="530" y="242" width="128" height="56" rx="3" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="530" y="242" width="3" height="56" rx="1" fill="#8d9791"/>
+<text x="540" y="262" font-size="10.5" fill="#172126" font-weight="650">ZCL_P2P_LOG</text>
+<text x="540" y="278" font-size="8.5" fill="#66736d">类 · ZP2P_UTIL</text>
+<text x="540" y="291" font-size="8.5" fill="#8d9791">direct</text>
+<line x1="659" y1="270" x2="672" y2="270" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="667" y="260" font-size="8.5" fill="#66736d" text-anchor="middle">静态引用…</text>
+<rect class="sl-fade" style="animation-delay:105ms" x="676" y="242" width="128" height="56" rx="3" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="676" y="242" width="3" height="56" rx="1" fill="#8d9791"/>
+<text x="686" y="262" font-size="10.5" fill="#172126" font-weight="650">ZCL_P2P_ORDE…</text>
+<text x="686" y="278" font-size="8.5" fill="#66736d">类 · ZP2P_ORDER</text>
+<text x="686" y="291" font-size="8.5" fill="#8f621b">循环/同层</text>
+<line x1="805" y1="270" x2="818" y2="270" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="813" y="260" font-size="8.5" fill="#66736d" text-anchor="middle">访问（读…</text>
+<rect class="sl-fade" style="animation-delay:140ms" x="822" y="242" width="128" height="56" rx="3" fill="#f0f5f1" stroke="#27684a" stroke-width="1"/>
+<rect x="822" y="242" width="3" height="56" rx="1" fill="#27684a"/>
+<text x="832" y="262" font-size="10.5" fill="#172126" font-weight="650">ZP2P_ORDER_L…</text>
+<text x="832" y="278" font-size="8.5" fill="#66736d">数据库表 · ZP2P_DATA</text>
+<text x="832" y="291" font-size="8.5" fill="#8d9791">direct</text>
+<line x1="951" y1="270" x2="964" y2="270" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="959" y="260" font-size="8.5" fill="#66736d" text-anchor="middle">静态引用…</text>
+<rect class="sl-fade" style="animation-delay:175ms" x="968" y="242" width="128" height="56" rx="3" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="968" y="242" width="3" height="56" rx="1" fill="#8d9791"/>
+<text x="978" y="262" font-size="10.5" fill="#172126" font-weight="650">ZP2P_ORDER_S</text>
+<text x="978" y="278" font-size="8.5" fill="#66736d">结构 · ZP2P_DATA</text>
+<text x="978" y="291" font-size="8.5" fill="#8d9791">direct</text>
+<line x1="34" y1="320" x2="1086" y2="320" stroke="#ece8de" stroke-width="1"/>
+<text x="34" y="382" font-size="13" fill="#172126" font-weight="650">FUGR:ZP2P_SERVICE</text>
+<text x="34" y="400" font-size="10.5" fill="#66736d">服务 · 链长 6 · 数据存储 3</text>
+<rect class="sl-fade" style="animation-delay:0ms" x="238" y="350" width="128" height="56" rx="3" fill="#f2f6f5" stroke="#0f5b5f" stroke-width="1"/>
+<rect x="238" y="350" width="3" height="56" rx="1" fill="#0f5b5f"/>
+<text x="248" y="370" font-size="10.5" fill="#172126" font-weight="650">ZP2P_SERVICE</text>
+<text x="248" y="386" font-size="8.5" fill="#66736d">函数组 · ZP2P_WEB</text>
+<text x="248" y="399" font-size="8.5" fill="#8d9791">入口</text>
+<line x1="367" y1="378" x2="380" y2="378" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="375" y="368" font-size="8.5" fill="#66736d" text-anchor="middle">调用</text>
+<rect class="sl-fade" style="animation-delay:35ms" x="384" y="350" width="128" height="56" rx="3" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="384" y="350" width="3" height="56" rx="1" fill="#8d9791"/>
+<text x="394" y="370" font-size="10.5" fill="#172126" font-weight="650">ZCL_P2P_ORDE…</text>
+<text x="394" y="386" font-size="8.5" fill="#66736d">类 · ZP2P_ORDER</text>
+<text x="394" y="399" font-size="8.5" fill="#8d9791">direct</text>
+<line x1="513" y1="378" x2="526" y2="378" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="521" y="368" font-size="8.5" fill="#66736d" text-anchor="middle">调用</text>
+<rect class="sl-fade" style="animation-delay:70ms" x="530" y="350" width="128" height="56" rx="3" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="530" y="350" width="3" height="56" rx="1" fill="#8d9791"/>
+<text x="540" y="370" font-size="10.5" fill="#172126" font-weight="650">ZCL_P2P_LOG</text>
+<text x="540" y="386" font-size="8.5" fill="#66736d">类 · ZP2P_UTIL</text>
+<text x="540" y="399" font-size="8.5" fill="#8d9791">direct</text>
+<line x1="659" y1="378" x2="672" y2="378" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="667" y="368" font-size="8.5" fill="#66736d" text-anchor="middle">静态引用…</text>
+<rect class="sl-fade" style="animation-delay:105ms" x="676" y="350" width="128" height="56" rx="3" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="676" y="350" width="3" height="56" rx="1" fill="#8d9791"/>
+<text x="686" y="370" font-size="10.5" fill="#172126" font-weight="650">ZCL_P2P_ORDE…</text>
+<text x="686" y="386" font-size="8.5" fill="#66736d">类 · ZP2P_ORDER</text>
+<text x="686" y="399" font-size="8.5" fill="#8f621b">循环/同层</text>
+<line x1="805" y1="378" x2="818" y2="378" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="813" y="368" font-size="8.5" fill="#66736d" text-anchor="middle">访问（读…</text>
+<rect class="sl-fade" style="animation-delay:140ms" x="822" y="350" width="128" height="56" rx="3" fill="#f0f5f1" stroke="#27684a" stroke-width="1"/>
+<rect x="822" y="350" width="3" height="56" rx="1" fill="#27684a"/>
+<text x="832" y="370" font-size="10.5" fill="#172126" font-weight="650">ZP2P_ORDER_L…</text>
+<text x="832" y="386" font-size="8.5" fill="#66736d">数据库表 · ZP2P_DATA</text>
+<text x="832" y="399" font-size="8.5" fill="#8d9791">direct</text>
+<line x1="951" y1="378" x2="964" y2="378" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="959" y="368" font-size="8.5" fill="#66736d" text-anchor="middle">静态引用…</text>
+<rect class="sl-fade" style="animation-delay:175ms" x="968" y="350" width="128" height="56" rx="3" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="968" y="350" width="3" height="56" rx="1" fill="#8d9791"/>
+<text x="978" y="370" font-size="10.5" fill="#172126" font-weight="650">ZP2P_ORDER_S</text>
+<text x="978" y="386" font-size="8.5" fill="#66736d">结构 · ZP2P_DATA</text>
+<text x="978" y="399" font-size="8.5" fill="#8d9791">direct</text>
+<line x1="34" y1="428" x2="1086" y2="428" stroke="#ece8de" stroke-width="1"/>
+<text x="34" y="490" font-size="13" fill="#172126" font-weight="650">TCODE:ZP2P_REP</text>
+<text x="34" y="508" font-size="10.5" fill="#66736d">报表 · 链长 6 · 数据存储 3</text>
+<rect class="sl-fade" style="animation-delay:0ms" x="238" y="458" width="128" height="56" rx="3" fill="#f2f6f5" stroke="#0f5b5f" stroke-width="1"/>
+<rect x="238" y="458" width="3" height="56" rx="1" fill="#0f5b5f"/>
+<text x="248" y="478" font-size="10.5" fill="#172126" font-weight="650">ZP2P_REPORT</text>
+<text x="248" y="494" font-size="8.5" fill="#66736d">程序 · ZP2P_WEB</text>
+<text x="248" y="507" font-size="8.5" fill="#8d9791">入口</text>
+<line x1="367" y1="486" x2="380" y2="486" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="375" y="476" font-size="8.5" fill="#66736d" text-anchor="middle">调用</text>
+<rect class="sl-fade" style="animation-delay:35ms" x="384" y="458" width="128" height="56" rx="3" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="384" y="458" width="3" height="56" rx="1" fill="#8d9791"/>
+<text x="394" y="478" font-size="10.5" fill="#172126" font-weight="650">ZCL_P2P_ORDE…</text>
+<text x="394" y="494" font-size="8.5" fill="#66736d">类 · ZP2P_ORDER</text>
+<text x="394" y="507" font-size="8.5" fill="#8d9791">direct</text>
+<line x1="513" y1="486" x2="526" y2="486" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="521" y="476" font-size="8.5" fill="#66736d" text-anchor="middle">调用</text>
+<rect class="sl-fade" style="animation-delay:70ms" x="530" y="458" width="128" height="56" rx="3" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="530" y="458" width="3" height="56" rx="1" fill="#8d9791"/>
+<text x="540" y="478" font-size="10.5" fill="#172126" font-weight="650">ZCL_P2P_LOG</text>
+<text x="540" y="494" font-size="8.5" fill="#66736d">类 · ZP2P_UTIL</text>
+<text x="540" y="507" font-size="8.5" fill="#8d9791">direct</text>
+<line x1="659" y1="486" x2="672" y2="486" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="667" y="476" font-size="8.5" fill="#66736d" text-anchor="middle">静态引用…</text>
+<rect class="sl-fade" style="animation-delay:105ms" x="676" y="458" width="128" height="56" rx="3" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="676" y="458" width="3" height="56" rx="1" fill="#8d9791"/>
+<text x="686" y="478" font-size="10.5" fill="#172126" font-weight="650">ZCL_P2P_ORDE…</text>
+<text x="686" y="494" font-size="8.5" fill="#66736d">类 · ZP2P_ORDER</text>
+<text x="686" y="507" font-size="8.5" fill="#8f621b">循环/同层</text>
+<line x1="805" y1="486" x2="818" y2="486" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="813" y="476" font-size="8.5" fill="#66736d" text-anchor="middle">访问（读…</text>
+<rect class="sl-fade" style="animation-delay:140ms" x="822" y="458" width="128" height="56" rx="3" fill="#f0f5f1" stroke="#27684a" stroke-width="1"/>
+<rect x="822" y="458" width="3" height="56" rx="1" fill="#27684a"/>
+<text x="832" y="478" font-size="10.5" fill="#172126" font-weight="650">ZP2P_ORDER_L…</text>
+<text x="832" y="494" font-size="8.5" fill="#66736d">数据库表 · ZP2P_DATA</text>
+<text x="832" y="507" font-size="8.5" fill="#8d9791">direct</text>
+<line x1="951" y1="486" x2="964" y2="486" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="959" y="476" font-size="8.5" fill="#66736d" text-anchor="middle">静态引用…</text>
+<rect class="sl-fade" style="animation-delay:175ms" x="968" y="458" width="128" height="56" rx="3" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="968" y="458" width="3" height="56" rx="1" fill="#8d9791"/>
+<text x="978" y="478" font-size="10.5" fill="#172126" font-weight="650">ZP2P_ORDER_S</text>
+<text x="978" y="494" font-size="8.5" fill="#66736d">结构 · ZP2P_DATA</text>
+<text x="978" y="507" font-size="8.5" fill="#8d9791">direct</text>
+<line x1="34" y1="536" x2="1086" y2="536" stroke="#ece8de" stroke-width="1"/>
+<text x="34" y="588" font-size="10.5" fill="#8d9791">链为快照关系的代表性最长路径，不代表唯一/完整执行路径或运行时调用实测；数据访问方向与读写语义须结合边类型与来源。</text>
+</svg>
+</figure><figcaption class="lg-figcap">图 3：代表性入口链（最多 5 个有出边入口；链长超过 6 步标注剩余步数）。代表链不是唯一执行路径。</figcaption><h3 class="lg-h3">代表链明细（按链长 / 数据存储取前 4 / 共 4 个可追踪入口）</h3><div class="lg-entry-card"><h4>TCODE:ZP2P_ORD <span class="lg-muted">· 事务码 · 入口 ENTRY:ZP2P_ORD · 可达 12 节点 / 3 数据存储</span></h4><div class="lg-chain"><span class="lg-step lg-step--entry" title="N_ENTRY"><b>ZP2P_ENTRY</b><small>程序 · ZP2P_WEB</small></span><span class="lg-arrow">→ 调用</span><span class="lg-step " title="N_REPORT"><b>ZP2P_REPORT</b><small>程序 · ZP2P_WEB</small></span><span class="lg-arrow">→ 调用</span><span class="lg-step " title="N_ORDER_API"><b>ZCL_P2P_ORDER_API</b><small>类 · ZP2P_ORDER</small></span><span class="lg-arrow">→ 调用</span><span class="lg-step " title="N_LOG"><b>ZCL_P2P_LOG</b><small>类 · ZP2P_UTIL</small></span><span class="lg-arrow">→ 静态引用/使用</span><span class="lg-step " title="N_ORDER_CALC"><b>ZCL_P2P_ORDER_CALC</b><small>类 · ZP2P_ORDER · 循环/同层</small></span><span class="lg-arrow">→ 访问（读写未分）</span><span class="lg-step lg-step--data" title="N_ORDER_LOG"><b>ZP2P_ORDER_LOG</b><small>数据库表 · ZP2P_DATA</small></span><span class="lg-arrow">→ 静态引用/使用</span><span class="lg-step " title="N_ORDER_S"><b>ZP2P_ORDER_S</b><small>结构 · ZP2P_DATA</small></span></div><div class="lg-entry-meta">链长 7 · 最近数据存储：<span class="lg-mono">ZP2P_ORDER_LOG</span> <span class="lg-badge lg-badge--teal">访问（读写未分）/写入</span> <span class="lg-mono">ZP2P_CONFIG</span> <span class="lg-badge lg-badge--teal">读取</span> <span class="lg-mono">ZP2P_RECEIPT_LOG</span> <span class="lg-badge lg-badge--teal">写入</span></div></div><div class="lg-entry-card"><h4>JOB:ZP2P_BATCH <span class="lg-muted">· 后台作业 · 入口 ENTRY:ZP2P_BATCH · 可达 14 节点 / 5 数据存储</span></h4><div class="lg-chain"><span class="lg-step lg-step--entry" title="N_BATCH"><b>ZP2P_BATCH</b><small>程序 · ZP2P_WEB</small></span><span class="lg-arrow">→ 调用</span><span class="lg-step " title="N_RECEIPT_SVC"><b>ZCL_P2P_RECEIPT_SERVICE</b><small>类 · ZP2P_RECEIPT</small></span><span class="lg-arrow">→ 调用</span><span class="lg-step " title="N_LOG"><b>ZCL_P2P_LOG</b><small>类 · ZP2P_UTIL</small></span><span class="lg-arrow">→ 静态引用/使用</span><span class="lg-step " title="N_ORDER_CALC"><b>ZCL_P2P_ORDER_CALC</b><small>类 · ZP2P_ORDER · 循环/同层</small></span><span class="lg-arrow">→ 访问（读写未分）</span><span class="lg-step lg-step--data" title="N_ORDER_LOG"><b>ZP2P_ORDER_LOG</b><small>数据库表 · ZP2P_DATA</small></span><span class="lg-arrow">→ 静态引用/使用</span><span class="lg-step " title="N_ORDER_S"><b>ZP2P_ORDER_S</b><small>结构 · ZP2P_DATA</small></span></div><div class="lg-entry-meta">链长 6 · 最近数据存储：<span class="lg-mono">ZP2P_QUEUE</span> <span class="lg-badge lg-badge--teal">写入</span> <span class="lg-mono">ZP2P_RECEIPT_LOG</span> <span class="lg-badge lg-badge--teal">写入</span> <span class="lg-mono">EKKO</span> <span class="lg-badge lg-badge--teal">读取</span> <span class="lg-mono">ZP2P_CONFIG</span> <span class="lg-badge lg-badge--teal">读取</span> <span class="lg-mono">ZP2P_ORDER_LOG</span> <span class="lg-badge lg-badge--teal">访问（读写未分）/写入</span></div></div><div class="lg-entry-card"><h4>FUGR:ZP2P_SERVICE <span class="lg-muted">· 服务 · 入口 ENTRY:ZP2P_FUGR · 可达 11 节点 / 3 数据存储</span></h4><div class="lg-chain"><span class="lg-step lg-step--entry" title="N_FUGR"><b>ZP2P_SERVICE</b><small>函数组 · ZP2P_WEB</small></span><span class="lg-arrow">→ 调用</span><span class="lg-step " title="N_ORDER_API"><b>ZCL_P2P_ORDER_API</b><small>类 · ZP2P_ORDER</small></span><span class="lg-arrow">→ 调用</span><span class="lg-step " title="N_LOG"><b>ZCL_P2P_LOG</b><small>类 · ZP2P_UTIL</small></span><span class="lg-arrow">→ 静态引用/使用</span><span class="lg-step " title="N_ORDER_CALC"><b>ZCL_P2P_ORDER_CALC</b><small>类 · ZP2P_ORDER · 循环/同层</small></span><span class="lg-arrow">→ 访问（读写未分）</span><span class="lg-step lg-step--data" title="N_ORDER_LOG"><b>ZP2P_ORDER_LOG</b><small>数据库表 · ZP2P_DATA</small></span><span class="lg-arrow">→ 静态引用/使用</span><span class="lg-step " title="N_ORDER_S"><b>ZP2P_ORDER_S</b><small>结构 · ZP2P_DATA</small></span></div><div class="lg-entry-meta">链长 6 · 最近数据存储：<span class="lg-mono">ZP2P_ORDER_LOG</span> <span class="lg-badge lg-badge--teal">访问（读写未分）/写入</span> <span class="lg-mono">ZP2P_CONFIG</span> <span class="lg-badge lg-badge--teal">读取</span> <span class="lg-mono">ZP2P_RECEIPT_LOG</span> <span class="lg-badge lg-badge--teal">写入</span></div></div><div class="lg-entry-card"><h4>TCODE:ZP2P_REP <span class="lg-muted">· 报表 · 入口 ENTRY:ZP2P_REP · 可达 11 节点 / 3 数据存储</span></h4><div class="lg-chain"><span class="lg-step lg-step--entry" title="N_REPORT"><b>ZP2P_REPORT</b><small>程序 · ZP2P_WEB</small></span><span class="lg-arrow">→ 调用</span><span class="lg-step " title="N_ORDER_API"><b>ZCL_P2P_ORDER_API</b><small>类 · ZP2P_ORDER</small></span><span class="lg-arrow">→ 调用</span><span class="lg-step " title="N_LOG"><b>ZCL_P2P_LOG</b><small>类 · ZP2P_UTIL</small></span><span class="lg-arrow">→ 静态引用/使用</span><span class="lg-step " title="N_ORDER_CALC"><b>ZCL_P2P_ORDER_CALC</b><small>类 · ZP2P_ORDER · 循环/同层</small></span><span class="lg-arrow">→ 访问（读写未分）</span><span class="lg-step lg-step--data" title="N_ORDER_LOG"><b>ZP2P_ORDER_LOG</b><small>数据库表 · ZP2P_DATA</small></span><span class="lg-arrow">→ 静态引用/使用</span><span class="lg-step " title="N_ORDER_S"><b>ZP2P_ORDER_S</b><small>结构 · ZP2P_DATA</small></span></div><div class="lg-entry-meta">链长 6 · 最近数据存储：<span class="lg-mono">ZP2P_ORDER_LOG</span> <span class="lg-badge lg-badge--teal">访问（读写未分）/写入</span> <span class="lg-mono">ZP2P_CONFIG</span> <span class="lg-badge lg-badge--teal">读取</span> <span class="lg-mono">ZP2P_RECEIPT_LOG</span> <span class="lg-badge lg-badge--teal">写入</span></div></div><p class="lg-muted lg-after">未解析入口（1）：<span class="lg-mono">TCODE:ZP2P_OLD</span></p><details class="lg-fold"><summary>全部入口清单（5 项）与未解析 / 无出边说明（1 项）</summary><div class="lg-fold-body"><h4 class="lg-h5">入口清单（显示 5 / 5；完整 JSON）</h4><div class="lg-table-wrap"><div class="lg-scroll-hint" aria-hidden="true">左右滑动查看完整表格 →</div><table class="lg-table"><thead><tr><th>入口</th><th>类型</th><th>状态</th><th>目标节点</th><th class="num">可达自定义</th><th class="num">数据存储</th><th class="num">链长</th><th>说明</th></tr></thead><tbody><tr><td><span class="lg-mono">JOB:ZP2P_BATCH</span></td><td>后台作业</td><td><span class="lg-badge lg-badge--green">可追踪</span></td><td><span class="lg-mono">ZP2P_BATCH</span> <span class="lg-badge lg-badge--gray">程序</span></td><td class="num">13</td><td class="num">5</td><td class="num">6</td><td>夜间收货对账批处理</td></tr><tr><td><span class="lg-mono">FUGR:ZP2P_SERVICE</span></td><td>服务</td><td><span class="lg-badge lg-badge--green">可追踪</span></td><td><span class="lg-mono">ZP2P_SERVICE</span> <span class="lg-badge lg-badge--gray">函数组</span></td><td class="num">11</td><td class="num">3</td><td class="num">6</td><td>采购协同服务函数组</td></tr><tr><td><span class="lg-mono">TCODE:ZP2P_OLD</span></td><td>事务码</td><td><span class="lg-badge lg-badge--red">未解析</span></td><td><span class="lg-muted">合成示例：入口对象不在本次扫描范围（未解析）</span></td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td>合成示例：入口对象不在本次扫描范围（未解析）</td></tr><tr><td><span class="lg-mono">TCODE:ZP2P_ORD</span></td><td>事务码</td><td><span class="lg-badge lg-badge--green">可追踪</span></td><td><span class="lg-mono">ZP2P_ENTRY</span> <span class="lg-badge lg-badge--gray">程序</span></td><td class="num">12</td><td class="num">3</td><td class="num">7</td><td>采购协同报表入口事务</td></tr><tr><td><span class="lg-mono">TCODE:ZP2P_REP</span></td><td>报表</td><td><span class="lg-badge lg-badge--green">可追踪</span></td><td><span class="lg-mono">ZP2P_REPORT</span> <span class="lg-badge lg-badge--gray">程序</span></td><td class="num">11</td><td class="num">3</td><td class="num">6</td><td>采购订单汇总报表</td></tr></tbody></table></div><h4 class="lg-h5">未解析 / 无出边入口（1 个，不视作空实现）</h4><div class="lg-table-wrap"><table class="lg-table"><thead><tr><th>入口</th><th>状态</th><th>说明</th></tr></thead><tbody><tr><td><span class="lg-mono">TCODE:ZP2P_OLD</span></td><td><span class="lg-badge lg-badge--red">未解析</span></td><td>合成示例：入口对象不在本次扫描范围（未解析）</td></tr></tbody></table></div></div></details></section>
+<section class="lg-card lg-section" id="s-data"><div class="lg-sec-head"><span class="lg-sec-num">05</span><div><h2>数据重力与共享核心</h2><p>数据存储按入边访问计数；共享核心是被多个入口共同可达的节点。只有 accesses 时明确读写未分，不推断读或写。</p></div></div><div class="lg-statline"><span><small>被访问数据存储</small><b>5</b></span><span><small>数据访问边</small><b>13</b></span><span><small>共享核心节点</small><b>12</b></span><span><small>读写语义已知</small><b>76.9%</b></span></div><figure class="lg-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 386" width="1120" height="386" role="img" aria-labelledby="svg-title svg-desc" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif">
+<title id="svg-title">数据重力：被依赖的数据存储（入边操作分布）</title>
+<desc id="svg-desc">按 incoming 数据操作计数排序；横向分段条显示 reads/writes/accesses；由于 where-used 可能不区分读写，按实际边类型展示。</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#596c68"/></marker></defs>
+<style>@keyframes slBar{from{transform:scaleY(0)}to{transform:scaleY(1)}}@keyframes slBarX{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes slFade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}.sl-bar{transform-box:fill-box;transform-origin:center bottom;animation:slBar .7s cubic-bezier(.2,.7,.2,1) both}.sl-barx{transform-box:fill-box;transform-origin:left center;animation:slBarX .7s cubic-bezier(.2,.7,.2,1) both}.sl-fade{animation:slFade .5s ease-out both}@media (prefers-reduced-motion:reduce){.sl-bar,.sl-barx,.sl-fade{animation:none}}@media print{.sl-bar,.sl-barx,.sl-fade{animation:none}}</style>
+<rect x="0.5" y="0.5" width="1119" height="385" rx="5" fill="#fbfaf6" stroke="#dcd8ce"/>
+
+<line x1="28" y1="104" x2="1092" y2="104" stroke="#dcd8ce" stroke-width="1"/>
+<text x="36" y="56" font-family="Iowan Old Style,Palatino Linotype,Book Antiqua,Songti SC,STSong,Georgia,serif" font-size="22" font-weight="600" fill="#172126" letter-spacing="-.1">数据重力：被依赖的数据存储（入边操作分布）</text>
+<text x="36" y="84" font-size="12" fill="#66736d">静态引用入边计数，非性能/数据量排位；分段颜色仅表示边类型。</text>
+<text x="34" y="155" font-size="12" fill="#172126" font-weight="650">ZP2P_CONFIG</text>
+<text x="34" y="170" font-size="9.5" fill="#66736d">数据库表 · ZP2P_DATA</text>
+<rect class="sl-barx" x="276" y="142" width="520" height="18" rx="2" fill="#2f6a63" style="animation-delay:0ms"/>
+<text x="808" y="155" font-size="10.5" fill="#354540" font-weight="600">4 条（写 0 / 读 4 / 未分 0）</text>
+<text x="808" y="170" font-size="9.5" fill="#66736d">调用方 4 · 入口覆盖 4</text>
+<text x="34" y="197" font-size="12" fill="#172126" font-weight="650">ZP2P_ORDER_LOG</text>
+<text x="34" y="212" font-size="9.5" fill="#66736d">数据库表 · ZP2P_DATA</text>
+<rect class="sl-barx" x="276" y="184" width="260" height="18" rx="2" fill="#9a5b3c" style="animation-delay:30ms"/>
+<rect class="sl-barx" x="536" y="184" width="260" height="18" rx="2" fill="#4f6672" style="animation-delay:30ms"/>
+<text x="808" y="197" font-size="10.5" fill="#354540" font-weight="600">4 条（写 2 / 读 0 / 未分 2）</text>
+<text x="808" y="212" font-size="9.5" fill="#66736d">调用方 4 · 入口覆盖 4</text>
+<text x="34" y="239" font-size="12" fill="#172126" font-weight="650">ZP2P_RECEIPT_LOG</text>
+<text x="34" y="254" font-size="9.5" fill="#66736d">数据库表 · ZP2P_DATA</text>
+<rect class="sl-barx" x="276" y="226" width="260" height="18" rx="2" fill="#9a5b3c" style="animation-delay:60ms"/>
+<rect class="sl-barx" x="536" y="226" width="130" height="18" rx="2" fill="#4f6672" style="animation-delay:60ms"/>
+<text x="678" y="239" font-size="10.5" fill="#354540" font-weight="600">3 条（写 2 / 读 0 / 未分 1）</text>
+<text x="678" y="254" font-size="9.5" fill="#66736d">调用方 3 · 入口覆盖 4</text>
+<text x="34" y="281" font-size="12" fill="#172126" font-weight="650">EKKO</text>
+<text x="34" y="296" font-size="9.5" fill="#66736d">数据库表 · SAP_STD</text>
+<rect class="sl-barx" x="276" y="268" width="130" height="18" rx="2" fill="#2f6a63" style="animation-delay:90ms"/>
+<text x="418" y="281" font-size="10.5" fill="#354540" font-weight="600">1 条（写 0 / 读 1 / 未分 0）</text>
+<text x="418" y="296" font-size="9.5" fill="#66736d">调用方 1 · 入口覆盖 1</text>
+<text x="34" y="323" font-size="12" fill="#172126" font-weight="650">ZP2P_QUEUE</text>
+<text x="34" y="338" font-size="9.5" fill="#66736d">数据库表 · ZP2P_DATA</text>
+<rect class="sl-barx" x="276" y="310" width="130" height="18" rx="2" fill="#9a5b3c" style="animation-delay:120ms"/>
+<text x="418" y="323" font-size="10.5" fill="#354540" font-weight="600">1 条（写 1 / 读 0 / 未分 0）</text>
+<text x="418" y="338" font-size="9.5" fill="#66736d">调用方 1 · 入口覆盖 1</text>
+<rect x="36" y="358" width="10" height="10" rx="2" fill="#9a5b3c" stroke="none" stroke-width="0"/>
+<text x="52" y="368" font-size="10.5" fill="#66736d">写入</text>
+<rect x="186" y="358" width="10" height="10" rx="2" fill="#2f6a63" stroke="none" stroke-width="0"/>
+<text x="202" y="368" font-size="10.5" fill="#66736d">读取</text>
+<rect x="336" y="358" width="10" height="10" rx="2" fill="#4f6672" stroke="none" stroke-width="0"/>
+<text x="352" y="368" font-size="10.5" fill="#66736d">访问未分</text>
+<text x="1084" y="368" font-size="10.5" fill="#8d9791" text-anchor="end">Top 5；完整见 JSON。</text>
+</svg>
+</figure><figcaption class="lg-figcap">图 4：入边数据操作 Top 数据存储（writes / reads / accesses 堆叠）；静态访问计数，非性能或数据量排位。</figcaption><h3 class="lg-h3">数据存储被访问排行（Top 5）</h3><div class="lg-table-wrap"><div class="lg-scroll-hint" aria-hidden="true">左右滑动查看完整表格 →</div><table class="lg-table"><thead><tr><th>数据存储</th><th>类型</th><th>包</th><th class="num">写</th><th class="num">读</th><th class="num">访问未分</th><th class="num">合计</th><th class="num">调用方</th><th class="num">入口覆盖</th></tr></thead><tbody><tr><td><span class="lg-mono">ZP2P_CONFIG</span></td><td>数据库表</td><td><span class="lg-mono">ZP2P_DATA</span></td><td class="num">0</td><td class="num">4</td><td class="num">0</td><td class="num">4</td><td class="num">4</td><td class="num">4</td></tr><tr><td><span class="lg-mono">ZP2P_ORDER_LOG</span></td><td>数据库表</td><td><span class="lg-mono">ZP2P_DATA</span></td><td class="num">2</td><td class="num">0</td><td class="num">2</td><td class="num">4</td><td class="num">4</td><td class="num">4</td></tr><tr><td><span class="lg-mono">ZP2P_RECEIPT_LOG</span></td><td>数据库表</td><td><span class="lg-mono">ZP2P_DATA</span></td><td class="num">2</td><td class="num">0</td><td class="num">1</td><td class="num">3</td><td class="num">3</td><td class="num">4</td></tr><tr><td><span class="lg-mono">EKKO</span></td><td>数据库表</td><td><span class="lg-mono">SAP_STD</span></td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">1</td></tr><tr><td><span class="lg-mono">ZP2P_QUEUE</span></td><td>数据库表</td><td><span class="lg-mono">ZP2P_DATA</span></td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">1</td></tr></tbody></table></div><p class="lg-muted lg-after">操作合计 = 写 + 读 + 访问未分（边数）；accesses 仅表示 where-used 等证据未区分读写，不等同于读取或写入。</p><div class="lg-grid2"><div><h3 class="lg-h3">共享核心（≥2 入口可达）</h3><div class="lg-table-wrap"><div class="lg-scroll-hint" aria-hidden="true">左右滑动查看完整表格 →</div><table class="lg-table"><thead><tr><th>共享节点</th><th>类型</th><th>包</th><th class="num">可达入口数</th><th>入口示例</th></tr></thead><tbody><tr><td><span class="lg-mono">ZCL_P2P_LOG</span></td><td>类</td><td><span class="lg-mono">ZP2P_UTIL</span></td><td class="num">4</td><td><span class="lg-badge lg-badge--gray">ENTRY:ZP2P_BATCH</span> <span class="lg-badge lg-badge--gray">ENTRY:ZP2P_FUGR</span> <span class="lg-badge lg-badge--gray">ENTRY:ZP2P_ORD</span> <span class="lg-badge lg-badge--gray">ENTRY:ZP2P_REP</span></td></tr><tr><td><span class="lg-mono">ZCL_P2P_ORDER_CALC</span></td><td>类</td><td><span class="lg-mono">ZP2P_ORDER</span></td><td class="num">4</td><td><span class="lg-badge lg-badge--gray">ENTRY:ZP2P_BATCH</span> <span class="lg-badge lg-badge--gray">ENTRY:ZP2P_FUGR</span> <span class="lg-badge lg-badge--gray">ENTRY:ZP2P_ORD</span> <span class="lg-badge lg-badge--gray">ENTRY:ZP2P_REP</span></td></tr><tr><td><span class="lg-mono">ZCL_P2P_COMMON</span></td><td>类</td><td><span class="lg-mono">ZP2P_UTIL</span></td><td class="num">4</td><td><span class="lg-badge lg-badge--gray">ENTRY:ZP2P_BATCH</span> <span class="lg-badge lg-badge--gray">ENTRY:ZP2P_FUGR</span> <span class="lg-badge lg-badge--gray">ENTRY:ZP2P_ORD</span> <span class="lg-badge lg-badge--gray">ENTRY:ZP2P_REP</span></td></tr><tr><td><span class="lg-mono">ZP2P_ORDER_LOG</span></td><td>数据库表</td><td><span class="lg-mono">ZP2P_DATA</span></td><td class="num">4</td><td><span class="lg-badge lg-badge--gray">ENTRY:ZP2P_BATCH</span> <span class="lg-badge lg-badge--gray">ENTRY:ZP2P_FUGR</span> <span class="lg-badge lg-badge--gray">ENTRY:ZP2P_ORD</span> <span class="lg-badge lg-badge--gray">ENTRY:ZP2P_REP</span></td></tr><tr><td><span class="lg-mono">ZP2P_CONFIG</span></td><td>数据库表</td><td><span class="lg-mono">ZP2P_DATA</span></td><td class="num">4</td><td><span class="lg-badge lg-badge--gray">ENTRY:ZP2P_BATCH</span> <span class="lg-badge lg-badge--gray">ENTRY:ZP2P_FUGR</span> <span class="lg-badge lg-badge--gray">ENTRY:ZP2P_ORD</span> <span class="lg-badge lg-badge--gray">ENTRY:ZP2P_REP</span></td></tr><tr><td><span class="lg-mono">ZP2P_ORDER_S</span></td><td>结构</td><td><span class="lg-mono">ZP2P_DATA</span></td><td class="num">4</td><td><span class="lg-badge lg-badge--gray">ENTRY:ZP2P_BATCH</span> <span class="lg-badge lg-badge--gray">ENTRY:ZP2P_FUGR</span> <span class="lg-badge lg-badge--gray">ENTRY:ZP2P_ORD</span> <span class="lg-badge lg-badge--gray">ENTRY:ZP2P_REP</span></td></tr><tr><td><span class="lg-mono">ZCL_P2P_ORDER_VALIDATOR</span></td><td>类</td><td><span class="lg-mono">ZP2P_ORDER</span></td><td class="num">4</td><td><span class="lg-badge lg-badge--gray">ENTRY:ZP2P_BATCH</span> <span class="lg-badge lg-badge--gray">ENTRY:ZP2P_FUGR</span> <span class="lg-badge lg-badge--gray">ENTRY:ZP2P_ORD</span> <span class="lg-badge lg-badge--gray">ENTRY:ZP2P_REP</span></td></tr><tr><td><span class="lg-mono">ZP2P_RECEIPT_LOG</span></td><td>数据库表</td><td><span class="lg-mono">ZP2P_DATA</span></td><td class="num">4</td><td><span class="lg-badge lg-badge--gray">ENTRY:ZP2P_BATCH</span> <span class="lg-badge lg-badge--gray">ENTRY:ZP2P_FUGR</span> <span class="lg-badge lg-badge--gray">ENTRY:ZP2P_ORD</span> <span class="lg-badge lg-badge--gray">ENTRY:ZP2P_REP</span></td></tr></tbody></table></div><details class="lg-fold"><summary>展开其余 4 个共享核心节点</summary><div class="lg-fold-body"><div class="lg-table-wrap"><div class="lg-scroll-hint" aria-hidden="true">左右滑动查看完整表格 →</div><table class="lg-table"><thead><tr><th>共享节点</th><th>类型</th><th>包</th><th class="num">可达入口数</th><th>入口示例</th></tr></thead><tbody><tr><td><span class="lg-mono">ZIF_P2P_LOG</span></td><td>接口</td><td><span class="lg-mono">ZP2P_UTIL</span></td><td class="num">4</td><td><span class="lg-badge lg-badge--gray">ENTRY:ZP2P_BATCH</span> <span class="lg-badge lg-badge--gray">ENTRY:ZP2P_FUGR</span> <span class="lg-badge lg-badge--gray">ENTRY:ZP2P_ORD</span> <span class="lg-badge lg-badge--gray">ENTRY:ZP2P_REP</span></td></tr><tr><td><span class="lg-mono">ZCL_P2P_ORDER_API</span></td><td>类</td><td><span class="lg-mono">ZP2P_ORDER</span></td><td class="num">3</td><td><span class="lg-badge lg-badge--gray">ENTRY:ZP2P_FUGR</span> <span class="lg-badge lg-badge--gray">ENTRY:ZP2P_ORD</span> <span class="lg-badge lg-badge--gray">ENTRY:ZP2P_REP</span></td></tr><tr><td><span class="lg-mono">ZIF_P2P_ORDER</span></td><td>接口</td><td><span class="lg-mono">ZP2P_ORDER</span></td><td class="num">3</td><td><span class="lg-badge lg-badge--gray">ENTRY:ZP2P_FUGR</span> <span class="lg-badge lg-badge--gray">ENTRY:ZP2P_ORD</span> <span class="lg-badge lg-badge--gray">ENTRY:ZP2P_REP</span></td></tr><tr><td><span class="lg-mono">ZP2P_REPORT</span></td><td>程序</td><td><span class="lg-mono">ZP2P_WEB</span></td><td class="num">2</td><td><span class="lg-badge lg-badge--gray">ENTRY:ZP2P_ORD</span> <span class="lg-badge lg-badge--gray">ENTRY:ZP2P_REP</span></td></tr></tbody></table></div></div></details></div><div><h3 class="lg-h3">写入目标（Top 3）</h3><div class="lg-table-wrap"><div class="lg-scroll-hint" aria-hidden="true">左右滑动查看完整表格 →</div><table class="lg-table"><thead><tr><th>表/视图</th><th>包</th><th class="num">写入</th><th class="num">读取</th><th class="num">入口覆盖</th></tr></thead><tbody><tr><td><span class="lg-mono">ZP2P_ORDER_LOG</span></td><td><span class="lg-mono">ZP2P_DATA</span></td><td class="num">2</td><td class="num">0</td><td class="num">4</td></tr><tr><td><span class="lg-mono">ZP2P_RECEIPT_LOG</span></td><td><span class="lg-mono">ZP2P_DATA</span></td><td class="num">2</td><td class="num">0</td><td class="num">4</td></tr><tr><td><span class="lg-mono">ZP2P_QUEUE</span></td><td><span class="lg-mono">ZP2P_DATA</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td></tr></tbody></table></div></div></div><h3 class="lg-h3">入口未覆盖的自定义对象（快照口径）</h3><div class="lg-callout">共 <b>4 / 23</b> 个自定义对象未出现在任何已解析入口的可达闭包中。未出现在任何已解析入口可达闭包中的自定义对象；可能是库/后台被调/服务/未扫描关系，不能直接判定未使用。</div><details class="lg-fold"><summary>入口未覆盖对象示例（4 个）</summary><div class="lg-fold-body"><div class="lg-table-wrap"><table class="lg-table"><thead><tr><th>对象</th><th>类型</th><th>包</th></tr></thead><tbody><tr><td><span class="lg-mono">ZCL_P2P_LEGACY_SYNC</span></td><td>类</td><td><span class="lg-mono">ZP2P_UTIL</span></td></tr><tr><td><span class="lg-mono">ZP2P_OLD_UTIL</span></td><td>类</td><td><span class="lg-mono">ZP2P_UTIL</span></td></tr><tr><td><span class="lg-mono">ZP2P_MIGRATION</span></td><td>程序</td><td><span class="lg-mono">ZP2P_UTIL</span></td></tr><tr><td><span class="lg-mono">ZP2P_ORDER_V</span></td><td>视图</td><td><span class="lg-mono">ZP2P_DATA</span></td></tr></tbody></table></div></div></details></section>
+<section class="lg-card lg-section" id="s-cycles"><div class="lg-sec-head"><span class="lg-sec-num">06</span><div><h2>循环与架构信号</h2><p>强连通分量、孤立对象与枢纽是结构信号，用于人工核实；循环或高耦合并不自动等于缺陷。</p></div></div><div class="lg-statline"><span><small>对象循环 SCC</small><b>1</b></span><span><small>包循环 SCC</small><b>1</b></span><span><small>孤立节点</small><b>2</b></span><span><small>自定义孤立</small><b>2</b></span></div><div class="lg-grid2"><div><h3 class="lg-h3">对象依赖循环（1 个 SCC）</h3><div class="lg-gap-list"><div class="lg-gap"><span class="lg-badge lg-badge--amber">对象循环 3</span><span>ZCL_P2P_COMMON、ZCL_P2P_ORDER_CALC、ZCL_P2P_ORDER_VALIDATOR<br><span class="lg-muted">包：ZP2P_ORDER、ZP2P_UTIL · 跨包</span></span></div></div></div><div><h3 class="lg-h3">包循环（SCC 大小 &gt; 1）</h3><div class="lg-gap-list"><div class="lg-gap"><span class="lg-badge lg-badge--amber">包循环 2</span><span><span class="lg-mono">ZP2P_ORDER</span> → <span class="lg-mono">ZP2P_UTIL</span></span></div></div><div class="lg-callout lg-callout--amber"><b>架构信号摘要：</b>对象循环 1 个、包循环 1 个；跨包依赖 9 对，最强 ZP2P_ORDER → ZP2P_DATA（5 条）；对象枢纽 ZCL_P2P_ORDER_API（总度数 7）；数据存储被访问 5 个，操作语义已知率 76.9%。</div></div></div><details class="lg-fold"><summary>孤立对象（2 个；自定义 2，显示前 2 个）</summary><div class="lg-fold-body"><p class="lg-p">孤立只表示快照内没有任何关系边，不等于未使用；常见于 DDIC 类型、包对象或尚未扫描的关系类型。</p><div class="lg-table-wrap"><table class="lg-table"><thead><tr><th>对象</th><th>类型</th><th>包</th></tr></thead><tbody><tr><td><span class="lg-mono">ZP2P_OLD_UTIL</span></td><td>类</td><td><span class="lg-mono">ZP2P_UTIL</span></td></tr><tr><td><span class="lg-mono">ZP2P_ORDER_V</span></td><td>视图</td><td><span class="lg-mono">ZP2P_DATA</span></td></tr></tbody></table></div></div></details></section>
+<section class="lg-card lg-section" id="s-evidence"><div class="lg-sec-head"><span class="lg-sec-num">07</span><div><h2>来源、限制与缺口</h2><p>每条来源、边类型、置信度与缺口都保留；未读取或未提供按缺口处理，不按 0、无、通过或已确认解释。</p></div></div><div class="lg-statline"><span><small>warning</small><b>3</b></span><span><small>blocker</small><b>0</b></span><span><small>info</small><b>4</b></span><span><small>证据来源</small><b>2</b></span></div><h3 class="lg-h3">需处理的 warning / blocker 缺口（3 项）</h3><div class="lg-gap-list"><div class="lg-gap"><span class="lg-badge lg-badge--amber">warning</span><code>UNRESOLVED_ENTRIES</code><span>合成示例：1 个入口未解析到对象，不能据此判断其无逻辑。 <span class="lg-muted">（快照输入）</span></span></div><div class="lg-gap"><span class="lg-badge lg-badge--amber">warning</span><code>WHERE_USED_TRUNCATED</code><span>合成示例：部分 where-used 查询达到返回上限，引用计数可能偏低。 <span class="lg-muted">（快照输入）</span></span></div><div class="lg-gap"><span class="lg-badge lg-badge--amber">warning</span><code>UNRESOLVED_ENTRIES</code><span>有 1 / 5 个入口未解析到节点（入口程序为空或不在快照内）；这些入口未纳入链路。 <span class="lg-muted">（规则推导）</span></span></div></div><details class="lg-fold"><summary>info 级口径限制（4 项；完整说明）</summary><div class="lg-fold-body"><div class="lg-gap-list"><div class="lg-gap"><span class="lg-badge lg-badge--gray">info</span><code>DATA_READ_WRITE_NOT_DISTINGUISHED</code><span>合成示例：部分数据访问来自 where-used，仅能标为 accesses，未区分读/写。 <span class="lg-muted">（快照输入）</span></span></div><div class="lg-gap"><span class="lg-badge lg-badge--gray">info</span><code>STATIC_WHERE_USED_NOT_RUNTIME</code><span>合成示例：关系来自静态源码/where-used 引用，不等于运行时调用或性能数据。 <span class="lg-muted">（快照输入）</span></span></div><div class="lg-gap"><span class="lg-badge lg-badge--gray">info</span><code>ISOLATED_OBJECTS</code><span>有 2 个自定义对象在快照中没有任何关系边（含自环）；可能是独立 DDIC 对象或尚未采集的关系，不等于未使用。 <span class="lg-muted">（规则推导）</span></span></div><div class="lg-gap"><span class="lg-badge lg-badge--gray">info</span><code>ENTRY_REACHABILITY_PARTIAL</code><span>已解析入口可达 19 / 23 个自定义对象；其余对象未进入入口可达闭包（可能由动态调用、后台/服务或其他未扫描入口进入）。 <span class="lg-muted">（规则推导）</span></span></div></div></div></details><details class="lg-fold"><summary>证据来源（2 项）</summary><div class="lg-fold-body"><div class="lg-table-wrap"><div class="lg-scroll-hint" aria-hidden="true">左右滑动查看完整表格 →</div><table class="lg-table"><thead><tr><th>ID</th><th>标题</th><th>类型</th><th>状态</th><th>路径</th><th>摘要</th></tr></thead><tbody><tr><td><span class="lg-mono">src-arch</span></td><td>合成架构导出</td><td>snapshot</td><td><span class="lg-badge lg-badge--green">provided</span></td><td><span class="lg-mono">demo/architecture.json</span></td><td>合成对象、调用与接口实现关系（direct）</td></tr><tr><td><span class="lg-mono">src-where-used</span></td><td>合成 where-used 导出</td><td>snapshot</td><td><span class="lg-badge lg-badge--green">provided</span></td><td><span class="lg-mono">demo/where-used.json</span></td><td>合成引用与表访问关系；部分查询被截断</td></tr></tbody></table></div></div></details><details class="lg-fold"><summary>关系类型、置信度与 evidenceRef 分布</summary><div class="lg-fold-body"><div class="lg-grid2"><div><h4 class="lg-h5">关系类型</h4><div class="lg-table-wrap"><table class="lg-table"><thead><tr><th>kind</th><th>含义</th><th class="num">边数</th></tr></thead><tbody><tr><td><span class="lg-mono">calls</span></td><td>调用</td><td class="num">13</td></tr><tr><td><span class="lg-mono">uses</span></td><td>静态引用/使用</td><td class="num">7</td></tr><tr><td><span class="lg-mono">reads</span></td><td>读取</td><td class="num">5</td></tr><tr><td><span class="lg-mono">writes</span></td><td>写入</td><td class="num">5</td></tr><tr><td><span class="lg-mono">accesses</span></td><td>访问（读写未分）</td><td class="num">3</td></tr><tr><td><span class="lg-mono">implements</span></td><td>实现接口</td><td class="num">2</td></tr></tbody></table></div></div><div><h4 class="lg-h5">置信度</h4><div class="lg-table-wrap"><table class="lg-table"><thead><tr><th>confidence</th><th>含义</th><th class="num">边数</th></tr></thead><tbody><tr><td><span class="lg-mono">direct</span></td><td>直接证据</td><td class="num">34</td></tr><tr><td><span class="lg-mono">indirect</span></td><td>间接/推导证据</td><td class="num">1</td></tr></tbody></table></div><h4 class="lg-h5">evidenceRef Top 2</h4><div class="lg-table-wrap"><table class="lg-table"><thead><tr><th>evidenceRef</th><th class="num">边数</th></tr></thead><tbody><tr><td><span class="lg-mono">src-arch</span></td><td class="num">20</td></tr><tr><td><span class="lg-mono">src-where-used</span></td><td class="num">15</td></tr></tbody></table></div></div></div></div></details></section>
+<section class="lg-card lg-section" id="s-repro"><div class="lg-sec-head"><span class="lg-sec-num">08</span><div><h2>复跑与证据边界</h2><p>把全系统证据固化为可重复输入；报告只做确定性图分析，不修改任何 SAP 对象、快照或源系统。</p></div></div><div class="lg-grid2"><div><h3 class="lg-h3">复跑命令（离线，只读）</h3><div class="lg-code">node .agents/skills/system-logic/scripts/system-logic.mjs --snapshot &lt;system-scan.json&gt;
+# 可选：--id &lt;报告ID&gt; --root &lt;项目根&gt;</div><p class="lg-muted lg-after">产物：<code>index.html</code> / <code>index.md</code> / <code>system-logic.json</code> / <code>manifest.json</code> + 4 张 SVG；运行证据在 <code>.sap-workbench/runs/</code>。</p></div><div><h3 class="lg-h3">如何解读</h3><div class="lg-minis"><div class="lg-mini"><h4>事实（Observed）</h4><p>节点、边、入口与 sources 来自显式快照；每条边保留 kind、confidence、evidence 与可追溯引用，不按名称猜测边。</p></div><div class="lg-mini"><h4>推导（Derived）</h4><p>跨包聚合、SCC 循环、分层、可达闭包、共享核心、数据重力与代表链由边确定性计算；信号是核实线索，不是缺陷判定。</p></div><div class="lg-mini"><h4>缺口（Gaps）</h4><p>未解析入口、无出边、关系/清单截断、读写未分、未扫描类型、静态引用非运行时等全部显式披露。</p></div></div></div></div><div class="lg-callout lg-callout--amber"><b>边界：</b>本报告不是 SAP 运行时调用跟踪，也不判断业务逻辑/需求正确性、性能/安全/合规或上线资格；静态引用可能漏掉动态调用、接口多态、配置驱动及服务/作业/后台/定时/消息入口，标准对象与未扫描包需继续补证。覆盖结论只反映当前证据覆盖范围。</div><p class="lg-footer">报告生成：2026-12-20T17:30:34.942Z · system-logic v0.8.0 · 快照 SHA-256 73eaa1ba0bacf8b4ace5e30af6c546065cbbc3431a4077ab4aa13331297d9108 · 产物目录 sap-artifacts/logic/SL-DEMO-P2P-01/（路径以项目根为准，运行证据在 .sap-workbench/runs/）。</p></section>
+</main></div></body></html>

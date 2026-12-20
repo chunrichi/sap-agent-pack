@@ -1,12 +1,12 @@
 # ABAP CLI 实机验证（test profile）
 
-本文记录 v0.6.0 通过宿主的外部 `abap` CLI 在 test 连接上对 ABAP 构建/测试能力所做的实机验证与复用步骤。**技能脚本本身仍保持离线默认**：它们不连接 SAP、不读取凭据；`abap-build --apply` 与 `business-assist --execute` 仍按技能契约为 `WRITE_CAPABILITY_UNAVAILABLE`。实机操作由主 Agent 在用户明确要求后、使用宿主提供的 `abap` CLI 按本文件逐次执行。
+本文记录 v0.8.0 通过宿主的外部 `abap` CLI 在 test 连接上对 ABAP 构建/测试能力所做的实机验证与复用步骤。**技能脚本本身仍保持离线默认**：它们不连接 SAP、不读取凭据；`abap-build --apply` 与 `business-assist --execute` 仍按技能契约为 `WRITE_CAPABILITY_UNAVAILABLE`。实机操作由主 Agent 在用户明确要求后、使用宿主提供的 `abap` CLI 按本文件逐次执行。
 
 ## 前置与安全门禁
 
-- 已安装 `abap-cli`（本次 `abap --version` = **2.9.0**）；凭据由 CLI profile 管理，不写入项目或报告。
-- 在隔离工作区（本次 `tmp/stage7-live/`，不提交）执行绑定。**2.9.0 没有 `abap profile use` 子命令**（会报参数数错误）；等价做法是把工作区绑定到既有 profile：`abap init --profile test --yes`。命令会写 `.abap.json`，只含 `system/package/transport` 等非敏感配置。
-- 开始前核对：`abap init --show-config` 显示 `system: test`；`abap --json whoami` 返回 `profile: "test"`（本次为 `S4H`、client 100、ABAP release 757、用户 `SAP103`）；`abap --json deploy status` 为 `current`（ICF 服务 2.9.0）。
+- 已安装 `abap-cli`（验证时 `abap --version` 为 **2.9.0**）；凭据由 CLI profile 管理，不写入项目或报告。
+- 在隔离工作区（不属于仓库、不提交）执行绑定。**2.9.0 没有 `abap profile use` 子命令**（会报参数数错误）；等价做法是把工作区绑定到既有 profile：`abap init --profile test --yes`。命令会写 `.abap.json`，只含 `system/package/transport` 等非敏感配置。
+- 开始前核对：`abap init --show-config` 显示 `system: test`；`abap --json whoami` 返回 `profile: "test"`（验证环境为 S/4HANA、client 100、ABAP release 757；具体系统地址与用户不在仓库记录）；`abap --json deploy status` 为 `current`（ICF 服务 2.9.0）。
 - 仅操作用户授权、本轮专用的 `$TMP` 本地测试对象，不创建传输、不释放/导入传输、不改既有客户对象。写前确认精确对象名与生成的源码；写后必须 `abap pull ... --active` 读回实际激活版本并与本地规范化比较，保留 stdout/stderr JSON 日志。不得读取或记录密码/令牌。
 - 如需重新演练，推荐在全新临时工作区绑定 `test`，避免与别的对象冲突；本文件验证的 `$TMP` 测试对象为 `ZMMR_PO_TRACK`（PROG）与 `ZCL_PO_TRACK_CALC`（CLAS）。
 
@@ -33,7 +33,7 @@
 - `abap test ZCL_PO_TRACK_CALC --all` → `summary: {classes:1, methods:3, passed:3, failed:0, errored:0}`；`abap run ZCL_PO_TRACK_CALC` → 输出 `open_qty(10,4)=6`、`open_qty(6,9)=0`（classrun 路由）。
 - `abap project gate ZCL_PO_TRACK_CALC --type CLAS` → `PASS_WITH_GAPS`：content pass、syntax pass、unit pass（3/3）、ATC gap（未提供变体）。
 
-## 实机测试发现并修复的构建缺陷（随 v0.6.0 修复）
+## 实机测试发现并修复的构建缺陷（随 v0.8.0 修复）
 
 1. **SELECT 字段按位置映射错误**：原模板声明 `DATA GT_PO TYPE STANDARD TABLE OF EKPO WITH EMPTY KEY` 后生成 `SELECT EBELN EBELP MATNR ... FROM EKPO INTO TABLE GT_PO`，实机语法检查在首个 SELECT 报数据组件类型不匹配（`EBELP` vs `MATNR`）。已改为 `INTO CORRESPONDING FIELDS OF TABLE`（按字段名匹配），生成测试断言同步。
 2. **run-report `--param` 不生效**：CLI 的 `--param` 仅回显（服务端静态 SUBMIT 限制）；为 report 模板的 `parameters[]` 增加可选 `default`（仅 `param`、仅 report）：生成 `PARAMETERS P_EBELN TYPE EBELN DEFAULT '0099100000'.`；`select-option` 与 class 模板方法参数若带 `default` 以 `INVALID_SNAPSHOT` 拒绝，默认值表达式沿用自由表达式注入防护。
@@ -43,4 +43,4 @@
 
 - abap CLI 可创建/推送/检查/运行 ABAP 源对象（PROG/CLAS/INTF/FUGR 等）和 ABAP Unit；`push` 会激活 `$TMP` 对象，`project gate` 在无 ATC variant 时按设计记录 gap（不伪造通过）。
 - **不支持** SmartForm/Smart Forms/Adobe 表单/ADS 渲染与部署、业务事务（过账/收货/发货/开票/清账/主数据）接口；这些不能通过本 CLI 做实机写入或运行，相关技能仍为离线布局/映射/规格和只读业务快照预检。未创建/释放任何传输请求，也未执行 ATC（缺变体）。
-- 本次验证的完整命令 stdout/stderr 与产物在 `tmp/stage7-live/logs/`、`tmp/stage7-live/sap-artifacts/builds/abap/BLD-LIVE-PO-*`、`tmp/stage7-live/.abap/reports/`、`tmp/stage7-live/src-active/`；摘要见 `tmp/stage7-handoff.md`。
+- 验证期间的原始命令 stdout/stderr、生成草稿、`.abap/reports` 与激活版本读回证据仅保存在本地私有工作区，不随仓库发布；本文件仅保留脱敏后的流程、结果与支持边界。

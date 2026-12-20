@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 368" width="1120" height="368" role="img" aria-labelledby="svg-title svg-desc" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif">
+<title id="svg-title">计算层级分布（从数据/被依赖端到入口/调用方）</title>
+<desc id="svg-desc">层级由快照关系图确定性推导：出边指向被依赖对象，数据存储/被依赖端为低层；SCC 强连通分量合并到同一层；柱高为自定义对象数。</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#596c68"/></marker></defs>
+<style>@keyframes slBar{from{transform:scaleY(0)}to{transform:scaleY(1)}}@keyframes slBarX{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes slFade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}.sl-bar{transform-box:fill-box;transform-origin:center bottom;animation:slBar .7s cubic-bezier(.2,.7,.2,1) both}.sl-barx{transform-box:fill-box;transform-origin:left center;animation:slBarX .7s cubic-bezier(.2,.7,.2,1) both}.sl-fade{animation:slFade .5s ease-out both}@media (prefers-reduced-motion:reduce){.sl-bar,.sl-barx,.sl-fade{animation:none}}@media print{.sl-bar,.sl-barx,.sl-fade{animation:none}}</style>
+<rect x="0.5" y="0.5" width="1119" height="367" rx="5" fill="#fbfaf6" stroke="#dcd8ce"/>
+
+<line x1="28" y1="86" x2="1092" y2="86" stroke="#dcd8ce" stroke-width="1"/>
+<text x="36" y="56" font-family="Iowan Old Style,Palatino Linotype,Book Antiqua,Songti SC,STSong,Georgia,serif" font-size="22" font-weight="600" fill="#172126" letter-spacing="-.1">计算层级分布（从数据/被依赖端到入口/调用方）</text>
+<text x="36" y="114" font-size="12" fill="#66736d">低层 = 数据存储/被依赖端；高层 = 调用/依赖方；强连通循环合并为同层；仅统计自定义对象。</text>
+<line x1="68" y1="296" x2="1056" y2="296" stroke="#dcd8ce" stroke-width="1"/>
+<rect class="sl-bar" x="68" y="138" width="42" height="158" rx="2" fill="#0f5b5f" style="animation-delay:0ms"/>
+<text x="89" y="132" font-size="10.5" fill="#354540" font-weight="650" text-anchor="middle">7</text>
+<text x="89" y="316" font-size="10" fill="#66736d" font-weight="500" text-anchor="middle">L0</text>
+<rect class="sl-bar" x="118" y="250.85714285714286" width="42" height="45.14285714285714" rx="2" fill="#8f621b" style="animation-delay:25ms"/>
+<text x="139" y="244.85714285714286" font-size="10.5" fill="#354540" font-weight="650" text-anchor="middle">2</text>
+<text x="139" y="316" font-size="10" fill="#66736d" font-weight="500" text-anchor="middle">L1</text>
+<rect class="sl-bar" x="168" y="228.28571428571428" width="42" height="67.71428571428571" rx="2" fill="#4f6672" style="animation-delay:50ms"/>
+<text x="189" y="222.28571428571428" font-size="10.5" fill="#354540" font-weight="650" text-anchor="middle">3</text>
+<text x="189" y="316" font-size="10" fill="#66736d" font-weight="500" text-anchor="middle">L2</text>
+<rect class="sl-bar" x="218" y="250.85714285714286" width="42" height="45.14285714285714" rx="2" fill="#9a5b3c" style="animation-delay:75ms"/>
+<text x="239" y="244.85714285714286" font-size="10.5" fill="#354540" font-weight="650" text-anchor="middle">2</text>
+<text x="239" y="316" font-size="10" fill="#66736d" font-weight="500" text-anchor="middle">L3</text>
+<rect class="sl-bar" x="268" y="228.28571428571428" width="42" height="67.71428571428571" rx="2" fill="#6f764c" style="animation-delay:100ms"/>
+<text x="289" y="222.28571428571428" font-size="10.5" fill="#354540" font-weight="650" text-anchor="middle">3</text>
+<text x="289" y="316" font-size="10" fill="#66736d" font-weight="500" text-anchor="middle">L4</text>
+<rect class="sl-bar" x="318" y="228.28571428571428" width="42" height="67.71428571428571" rx="2" fill="#66516b" style="animation-delay:125ms"/>
+<text x="339" y="222.28571428571428" font-size="10.5" fill="#354540" font-weight="650" text-anchor="middle">3</text>
+<text x="339" y="316" font-size="10" fill="#66736d" font-weight="500" text-anchor="middle">L5</text>
+<rect class="sl-bar" x="368" y="273.42857142857144" width="42" height="22.57142857142857" rx="2" fill="#27684a" style="animation-delay:150ms"/>
+<text x="389" y="267.42857142857144" font-size="10.5" fill="#354540" font-weight="650" text-anchor="middle">1</text>
+<text x="389" y="316" font-size="10" fill="#66736d" font-weight="500" text-anchor="middle">L6</text>
+<text x="36" y="344" font-size="10.5" fill="#8d9791">层级 0–6；已分配 21 个自定义对象；无关系边未分配 2 个节点。</text>
+</svg>

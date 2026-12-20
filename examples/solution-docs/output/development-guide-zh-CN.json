@@ -1,0 +1,1488 @@
+{
+  "kind": "solution-docs-volume",
+  "schemaVersion": 1,
+  "key": "development",
+  "fileKey": "development-guide-zh-CN",
+  "filePrefix": "development-guide-zh-CN",
+  "id": "SOL-DEMO-01-development",
+  "reportId": "SOL-DEMO-01",
+  "language": "zh-CN",
+  "version": "0.8.0",
+  "generatedAt": "2026-12-20T17:31:18.901Z",
+  "title": "开发文档",
+  "docLabel": "开发文档",
+  "accent": "amber",
+  "subtitle": "零售采购订单跟踪项目（合成样例） · 快照 SOL-DEMO-01 · 开发对象、依赖、构建顺序、规范与检查清单",
+  "summary": "本卷列出 6 个开发对象、依赖关系、构建顺序、仓库结构与规范，并映射到功能与模块职责；仅为快照口径的开发指引，不生成、不激活源码。",
+  "snapshot": {
+    "id": "SOL-DEMO-01",
+    "synthetic": true,
+    "capturedAt": "2027-02-01T09:00:00+08:00",
+    "source": "合成样例：方案文档工作底稿（不代表真实客户）",
+    "system": {
+      "sid": "QAS",
+      "client": "200"
+    },
+    "systemText": "QAS · 客户端 200",
+    "asOf": "2027-02-01",
+    "title": "零售采购订单跟踪方案（合成样例）",
+    "subtitle": "采购订单创建、审批、到货与接口监控的解决方案文档",
+    "version": "0.7-demo",
+    "status": "inReview",
+    "statusLabel": "评审中",
+    "sha256": "03b29893103f2ed01c252a381ee2a6c40ef09024a68455207286f1f8d9163e1d",
+    "bytes": 49322
+  },
+  "meta": {
+    "id": "SOL-DEMO-01",
+    "synthetic": true,
+    "capturedAt": "2027-02-01T09:00:00+08:00",
+    "source": "合成样例：方案文档工作底稿（不代表真实客户）",
+    "system": {
+      "sid": "QAS",
+      "client": "200"
+    },
+    "systemText": "QAS · 客户端 200",
+    "asOf": "2027-02-01",
+    "title": "零售采购订单跟踪方案（合成样例）",
+    "subtitle": "采购订单创建、审批、到货与接口监控的解决方案文档",
+    "version": "0.7-demo",
+    "status": "inReview",
+    "statusLabel": "评审中",
+    "sha256": "03b29893103f2ed01c252a381ee2a6c40ef09024a68455207286f1f8d9163e1d",
+    "bytes": 49322
+  },
+  "snapshotHash": "03b29893103f2ed01c252a381ee2a6c40ef09024a68455207286f1f8d9163e1d",
+  "project": {
+    "name": "零售采购订单跟踪项目（合成样例）",
+    "code": "RETAIL-PO",
+    "type": "实施项目",
+    "description": "面向零售采购的订单跟踪与到货协同项目（合成样例）。",
+    "businessContext": "采购员在 OMS 创建并审批采购订单后同步到 SAP S/4HANA，并在统一入口跟踪未交量与到货状态（合成）。",
+    "vision": "让每一张采购订单在统一逻辑链上可查、可追溯（合成）。",
+    "goals": [
+      "统一采购订单入口",
+      "到货状态可追溯",
+      "接口失败可定位"
+    ],
+    "scopeIn": [
+      "采购订单创建与审批",
+      "到货状态协同",
+      "接口日志与监控"
+    ],
+    "scopeOut": [
+      "供应商自助门户",
+      "财务发票校验"
+    ],
+    "constraints": [
+      "不修改 SAP 标准表结构"
+    ],
+    "assumptions": [
+      "OMS 接口由外部团队提供"
+    ],
+    "modules": [
+      "MM",
+      "FI"
+    ],
+    "audiences": [
+      "采购员",
+      "仓库收货员",
+      "接口运维"
+    ],
+    "owner": "采购数字化项目组",
+    "stakeholders": [
+      {
+        "name": "张采购（合成）",
+        "role": "采购经理",
+        "responsibility": "确认采购流程与验收口径",
+        "concern": null
+      },
+      {
+        "name": "李架构（合成）",
+        "role": "架构师",
+        "responsibility": "评审接口与数据方案",
+        "concern": null
+      }
+    ],
+    "timeline": {
+      "start": "2027-02-01",
+      "goLive": "2027-06-01",
+      "milestones": [
+        {
+          "id": "M1",
+          "name": "蓝图确认",
+          "date": "2027-03-01",
+          "status": "完成",
+          "description": "合成里程碑"
+        },
+        {
+          "id": "M2",
+          "name": "集成测试",
+          "date": "2027-05-01",
+          "status": "计划",
+          "description": "合成里程碑"
+        }
+      ]
+    }
+  },
+  "report": {
+    "skill": "solution-docs",
+    "version": "0.8.0",
+    "engine": "solution-docs",
+    "source": "snapshot"
+  },
+  "htmlFile": "development-guide-zh-CN.html",
+  "mdFile": "development-guide-zh-CN.md",
+  "jsonFile": "development-guide-zh-CN.json",
+  "completeness": {
+    "score": 100,
+    "grade": "complete",
+    "gradeLabel": "完整",
+    "checks": [
+      {
+        "key": "objects",
+        "label": "开发对象清单",
+        "weight": 30,
+        "points": 30,
+        "ratio": 1,
+        "gap": null
+      },
+      {
+        "key": "descriptions",
+        "label": "对象说明",
+        "weight": 10,
+        "points": 10,
+        "ratio": 1,
+        "gap": null
+      },
+      {
+        "key": "ownership",
+        "label": "对象负责人/职责",
+        "weight": 10,
+        "points": 10,
+        "ratio": 1,
+        "gap": null
+      },
+      {
+        "key": "metadata",
+        "label": "包/传输/来源引用",
+        "weight": 10,
+        "points": 10,
+        "ratio": 1,
+        "gap": null
+      },
+      {
+        "key": "dependencies",
+        "label": "对象依赖",
+        "weight": 15,
+        "points": 15,
+        "ratio": 1,
+        "gap": null
+      },
+      {
+        "key": "buildSequence",
+        "label": "构建与交付顺序",
+        "weight": 15,
+        "points": 15,
+        "ratio": 1,
+        "gap": null
+      },
+      {
+        "key": "standards",
+        "label": "规范与检查清单",
+        "weight": 10,
+        "points": 10,
+        "ratio": 1,
+        "gap": null
+      }
+    ]
+  },
+  "kpis": [
+    {
+      "label": "本卷完整度",
+      "value": "100",
+      "note": "完整",
+      "tone": "green"
+    },
+    {
+      "label": "开发对象",
+      "value": "6"
+    },
+    {
+      "label": "已声明负责人对象",
+      "value": "6 / 6"
+    },
+    {
+      "label": "含包/传输/来源对象",
+      "value": "6 / 6"
+    },
+    {
+      "label": "依赖边",
+      "value": "5",
+      "note": "5 个对象声明了依赖"
+    },
+    {
+      "label": "构建步骤",
+      "value": "5"
+    }
+  ],
+  "sections": [
+    {
+      "id": "dev-overview",
+      "title": "开发概览",
+      "description": "开发范围概述、对象类型与模块分布；仅为快照口径的开发指引，不生成、不激活、不交付源码。",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "开发对象覆盖入站接口类、接口、跟踪计算类、报表、增强与日志表（合成）。"
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": "只读文档边界",
+          "text": "本卷只整理开发对象、依赖、构建顺序、规范与检查清单，供离线评审；不生成 ABAP 源码、不检查语法、不创建/激活对象或传输、不代表已完成开发或测试。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "对象类型分布"
+        },
+        {
+          "type": "table",
+          "columns": [
+            {
+              "label": "对象类型"
+            },
+            {
+              "label": "数量"
+            },
+            {
+              "label": "占比"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "text": "CLAS"
+              },
+              "2",
+              "33.3%"
+            ],
+            [
+              {
+                "text": "INTF"
+              },
+              "1",
+              "16.7%"
+            ],
+            [
+              {
+                "text": "PROG"
+              },
+              "1",
+              "16.7%"
+            ],
+            [
+              {
+                "text": "ENH"
+              },
+              "1",
+              "16.7%"
+            ],
+            [
+              {
+                "text": "TABL"
+              },
+              "1",
+              "16.7%"
+            ]
+          ],
+          "emptyText": "快照未提供开发对象类型分布。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "模块分布"
+        },
+        {
+          "type": "table",
+          "columns": [
+            {
+              "label": "模块"
+            },
+            {
+              "label": "数量"
+            },
+            {
+              "label": "占比"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "text": "MM"
+              },
+              "6",
+              "100%"
+            ]
+          ],
+          "emptyText": "快照未提供开发对象模块分布。"
+        }
+      ],
+      "kicker": "01"
+    },
+    {
+      "id": "dev-objects",
+      "title": "开发对象清单",
+      "description": "对象名、类型、模块、分层、包、传输请求、状态、负责人、关联功能、依赖数与来源引用；附加说明/职责的对象提供折叠详情。",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            {
+              "label": "对象名"
+            },
+            {
+              "label": "对象类型"
+            },
+            {
+              "label": "模块 / 分层"
+            },
+            {
+              "label": "包 / 传输请求"
+            },
+            {
+              "label": "状态"
+            },
+            {
+              "label": "负责人"
+            },
+            {
+              "label": "关联功能"
+            },
+            {
+              "label": "依赖数"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "text": "ZCL_PO_INBOUND",
+                "mono": true,
+                "sub": "采购订单入站处理类（合成）",
+                "nowrap": false
+              },
+              {
+                "text": "CLAS"
+              },
+              {
+                "text": "MM / 集成层"
+              },
+              {
+                "text": "$TMP",
+                "sub": "传输请求 QASD900101"
+              },
+              {
+                "badge": "designed",
+                "tone": "blue"
+              },
+              {
+                "text": "集成开发组"
+              },
+              {
+                "text": "FN-01 · 创建采购订单；FN-02 · 审批采购订单"
+              },
+              "1"
+            ],
+            [
+              {
+                "text": "ZIF_PO_INBOUND",
+                "mono": true,
+                "sub": "入站处理接口（合成）",
+                "nowrap": false
+              },
+              {
+                "text": "INTF"
+              },
+              {
+                "text": "MM / 集成层"
+              },
+              {
+                "text": "$TMP",
+                "sub": "传输请求 QASD900101"
+              },
+              {
+                "badge": "designed",
+                "tone": "blue"
+              },
+              {
+                "text": "集成开发组"
+              },
+              {
+                "text": "FN-01 · 创建采购订单"
+              },
+              "0"
+            ],
+            [
+              {
+                "text": "ZCL_PO_TRACK_CALC",
+                "mono": true,
+                "sub": "未交量计算类（合成）",
+                "nowrap": false
+              },
+              {
+                "text": "CLAS"
+              },
+              {
+                "text": "MM / 业务层"
+              },
+              {
+                "text": "ZMM_PO",
+                "sub": "传输请求 QASD900104"
+              },
+              {
+                "badge": "designed",
+                "tone": "blue"
+              },
+              {
+                "text": "采购开发组"
+              },
+              {
+                "text": "FN-06 · 未交量查询报表"
+              },
+              "1"
+            ],
+            [
+              {
+                "text": "ZMMR_PO_TRACK",
+                "mono": true,
+                "sub": "未交量查询报表（合成）",
+                "nowrap": false
+              },
+              {
+                "text": "PROG"
+              },
+              {
+                "text": "MM / 业务层"
+              },
+              {
+                "text": "ZMM_PO",
+                "sub": "传输请求 QASD900104"
+              },
+              {
+                "badge": "designed",
+                "tone": "blue"
+              },
+              {
+                "text": "采购开发组"
+              },
+              {
+                "text": "FN-03 · 跟踪到货状态；FN-06 · 未交量查询报表"
+              },
+              "1"
+            ],
+            [
+              {
+                "text": "ZMM_GR_ENH",
+                "mono": true,
+                "sub": "收货过账增强（合成）",
+                "nowrap": false
+              },
+              {
+                "text": "ENH"
+              },
+              {
+                "text": "MM / 业务层"
+              },
+              {
+                "text": "ZMM_PO",
+                "sub": "传输请求 QASD900105"
+              },
+              {
+                "badge": "designed",
+                "tone": "blue"
+              },
+              {
+                "text": "仓储开发组"
+              },
+              {
+                "text": "FN-04 · 收货过账增强"
+              },
+              "1"
+            ],
+            [
+              {
+                "text": "ZMM_INT_LOG",
+                "mono": true,
+                "sub": "接口日志表（合成）",
+                "nowrap": false
+              },
+              {
+                "text": "TABL"
+              },
+              {
+                "text": "MM / 数据层"
+              },
+              {
+                "text": "ZMM_PO",
+                "sub": "传输请求 QASD900101"
+              },
+              {
+                "badge": "designed",
+                "tone": "blue"
+              },
+              {
+                "text": "集成开发组"
+              },
+              {
+                "text": "FN-05 · 接口日志与监控"
+              },
+              "1"
+            ]
+          ],
+          "emptyText": "暂无记录。",
+          "minWidth": 1010,
+          "colWidths": [
+            "190px",
+            "70px",
+            "100px",
+            "140px",
+            "110px",
+            "98px",
+            "184px",
+            "58px"
+          ]
+        },
+        {
+          "type": "details",
+          "id": "dev-ZCL_PO_INBOUND",
+          "summary": "ZCL_PO_INBOUND · CLAS",
+          "badge": "designed",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "采购订单入站处理类（合成）"
+            },
+            {
+              "type": "facts",
+              "items": [
+                {
+                  "label": "职责",
+                  "value": "解析入站消息并调用标准 BAPI 创建采购订单"
+                },
+                {
+                  "label": "源码/来源引用",
+                  "value": "src/zcl_po_inbound.abap",
+                  "mono": true
+                },
+                {
+                  "label": "备注",
+                  "value": "合成开发说明"
+                },
+                {
+                  "label": "依赖对象",
+                  "value": "ZIF_PO_INBOUND"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "dev-ZIF_PO_INBOUND",
+          "summary": "ZIF_PO_INBOUND · INTF",
+          "badge": "designed",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "入站处理接口（合成）"
+            },
+            {
+              "type": "facts",
+              "items": [
+                {
+                  "label": "职责",
+                  "value": "定义入站处理方法签名"
+                },
+                {
+                  "label": "源码/来源引用",
+                  "value": "src/zif_po_inbound.abap",
+                  "mono": true
+                },
+                {
+                  "label": "备注",
+                  "value": "未提供"
+                },
+                {
+                  "label": "依赖对象",
+                  "value": "未提供"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "dev-ZCL_PO_TRACK_CALC",
+          "summary": "ZCL_PO_TRACK_CALC · CLAS",
+          "badge": "designed",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "未交量计算类（合成）"
+            },
+            {
+              "type": "facts",
+              "items": [
+                {
+                  "label": "职责",
+                  "value": "计算已订购量与已到货量差异"
+                },
+                {
+                  "label": "源码/来源引用",
+                  "value": "src/zcl_po_track_calc.abap",
+                  "mono": true
+                },
+                {
+                  "label": "备注",
+                  "value": "未提供"
+                },
+                {
+                  "label": "依赖对象",
+                  "value": "ZCL_PO_INBOUND"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "dev-ZMMR_PO_TRACK",
+          "summary": "ZMMR_PO_TRACK · PROG",
+          "badge": "designed",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "未交量查询报表（合成）"
+            },
+            {
+              "type": "facts",
+              "items": [
+                {
+                  "label": "职责",
+                  "value": "展示采购订单跟踪与未交量"
+                },
+                {
+                  "label": "源码/来源引用",
+                  "value": "src/zmmr_po_track.abap",
+                  "mono": true
+                },
+                {
+                  "label": "备注",
+                  "value": "未提供"
+                },
+                {
+                  "label": "依赖对象",
+                  "value": "ZCL_PO_TRACK_CALC"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "dev-ZMM_GR_ENH",
+          "summary": "ZMM_GR_ENH · ENH",
+          "badge": "designed",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "收货过账增强（合成）"
+            },
+            {
+              "type": "facts",
+              "items": [
+                {
+                  "label": "职责",
+                  "value": "在收货过账后触发状态回写事件"
+                },
+                {
+                  "label": "源码/来源引用",
+                  "value": "src/zmm_gr_enh.abap",
+                  "mono": true
+                },
+                {
+                  "label": "备注",
+                  "value": "未提供"
+                },
+                {
+                  "label": "依赖对象",
+                  "value": "ZCL_PO_TRACK_CALC"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "dev-ZMM_INT_LOG",
+          "summary": "ZMM_INT_LOG · TABL",
+          "badge": "designed",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "接口日志表（合成）"
+            },
+            {
+              "type": "facts",
+              "items": [
+                {
+                  "label": "职责",
+                  "value": "记录接口消息、状态与重试次数"
+                },
+                {
+                  "label": "源码/来源引用",
+                  "value": "src/zmm_int_log.abap",
+                  "mono": true
+                },
+                {
+                  "label": "备注",
+                  "value": "未提供"
+                },
+                {
+                  "label": "依赖对象",
+                  "value": "ZIF_PO_INBOUND"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "kicker": "02"
+    },
+    {
+      "id": "dev-dependencies",
+      "title": "依赖关系",
+      "description": "依赖关系内联 SVG（节点按模块着色、箭头表示声明依赖 A → B）与依赖声明表；未解析依赖标为缺口，依赖环单独提示，均需开发负责人复核。",
+      "blocks": [
+        {
+          "type": "figure",
+          "diagram": "developmentDependencies",
+          "title": "开发对象依赖关系图",
+          "file": "diagrams/development-dependencies.svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1160 286\" width=\"1160\" height=\"286\" class=\"doc-svg doc-svg--dev doc-svg--dependencies\" role=\"img\" aria-label=\"开发依赖图：展示 6 / 6 个对象、5 条依赖\" font-family=\"-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans CJK SC,sans-serif\"><title>开发对象依赖关系图</title><desc>6 个开发对象 · 5 条声明依赖（按关联度选取展示）</desc><defs><linearGradient id=\"dev-bg\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fffefb\"/><stop offset=\"1\" stop-color=\"#f5f2eb\"/></linearGradient><marker id=\"dev-arrow\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 9 5 L 0 9 z\" fill=\"#66736d\"/></marker><marker id=\"dev-arrow-accent\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 9 5 L 0 9 z\" fill=\"#0f5b5f\"/></marker></defs><rect x=\"0\" y=\"0\" width=\"1160\" height=\"286\" rx=\"16\" fill=\"url(#dev-bg)\"/><rect x=\"0.75\" y=\"0.75\" width=\"1158.5\" height=\"284.5\" rx=\"15.5\" fill=\"none\" stroke=\"#e4dfd5\" stroke-width=\"1.5\"/><text x=\"40\" y=\"42\" font-size=\"19\" font-weight=\"800\" fill=\"#172126\">开发对象依赖关系图</text><text x=\"40\" y=\"65\" font-size=\"11.5\" fill=\"#66736d\">6 个开发对象 · 5 条声明依赖（按关联度选取展示）</text><rect x=\"40\" y=\"78\" width=\"1080\" height=\"1\" fill=\"#dcd8ce\"/><g class=\"dev-edge\" data-from=\"ZCL_PO_INBOUND\" data-to=\"ZIF_PO_INBOUND\"><title>ZCL_PO_INBOUND → ZIF_PO_INBOUND · 依赖</title><path d=\"M 294.0 127.0 Q 302.5 160.1 311.0 127.0\" fill=\"none\" stroke=\"#4f6672\" stroke-width=\"1.9\" stroke-linecap=\"round\" opacity=\"0.9\" marker-end=\"url(#dev-arrow)\"/></g><g class=\"dev-edge\" data-from=\"ZCL_PO_TRACK_CALC\" data-to=\"ZCL_PO_INBOUND\"><title>ZCL_PO_TRACK_CALC → ZCL_PO_INBOUND · 依赖</title><path d=\"M 590.0 127.0 Q 443.5 173.0 297.0 127.0\" fill=\"none\" stroke=\"#4f6672\" stroke-width=\"1.9\" stroke-linecap=\"round\" opacity=\"0.9\" marker-end=\"url(#dev-arrow)\"/></g><g class=\"dev-edge\" data-from=\"ZMMR_PO_TRACK\" data-to=\"ZCL_PO_TRACK_CALC\"><title>ZMMR_PO_TRACK → ZCL_PO_TRACK_CALC · 依赖</title><path d=\"M 866.0 127.0 Q 857.5 160.1 849.0 127.0\" fill=\"none\" stroke=\"#4f6672\" stroke-width=\"1.9\" stroke-linecap=\"round\" opacity=\"0.9\" marker-end=\"url(#dev-arrow)\"/></g><g class=\"dev-edge\" data-from=\"ZMM_GR_ENH\" data-to=\"ZCL_PO_TRACK_CALC\"><title>ZMM_GR_ENH → ZCL_PO_TRACK_CALC · 依赖</title><path d=\"M 294.0 182.3 Q 434.6 117.6 587.0 144.1\" fill=\"none\" stroke=\"#4f6672\" stroke-width=\"1.9\" stroke-linecap=\"round\" opacity=\"0.9\" marker-end=\"url(#dev-arrow)\"/></g><g class=\"dev-edge\" data-from=\"ZMM_INT_LOG\" data-to=\"ZIF_PO_INBOUND\"><title>ZMM_INT_LOG → ZIF_PO_INBOUND · 依赖</title><path d=\"M 442.0 172.0 Q 433.4 164.5 442.0 157.0\" fill=\"none\" stroke=\"#4f6672\" stroke-width=\"1.9\" stroke-linecap=\"round\" opacity=\"0.9\" marker-end=\"url(#dev-arrow)\"/></g><g class=\"dev-node\" data-name=\"ZCL_PO_INBOUND\" data-module=\"MM\"><title>ZCL_PO_INBOUND · CLAS · MM · 集成层 · 集成开发组 · 依赖 ZIF_PO_INBOUND</title><rect x=\"40\" y=\"102\" width=\"252\" height=\"50\" rx=\"11\" fill=\"#ffffff\" stroke=\"#e5e0d5\" stroke-width=\"1.4\"/><rect x=\"40\" y=\"102\" width=\"5\" height=\"50\" rx=\"2.5\" fill=\"#0f5b5f\"/><text x=\"54\" y=\"123\" font-size=\"11.8\" font-weight=\"750\" fill=\"#172126\" font-family=\"ui-monospace,SFMono-Regular,Menlo,Consolas,Liberation Mono,monospace\">ZCL_PO_INBOUND</text><text x=\"54\" y=\"141\" font-size=\"9.4\" fill=\"#66736d\">CLAS · MM</text><text x=\"282\" y=\"123\" text-anchor=\"end\" font-size=\"9\" font-weight=\"700\" fill=\"#8d9791\">→1 ←1</text></g><g class=\"dev-node\" data-name=\"ZIF_PO_INBOUND\" data-module=\"MM\"><title>ZIF_PO_INBOUND · INTF · MM · 集成层 · 集成开发组</title><rect x=\"316\" y=\"102\" width=\"252\" height=\"50\" rx=\"11\" fill=\"#ffffff\" stroke=\"#e5e0d5\" stroke-width=\"1.4\"/><rect x=\"316\" y=\"102\" width=\"5\" height=\"50\" rx=\"2.5\" fill=\"#0f5b5f\"/><text x=\"330\" y=\"123\" font-size=\"11.8\" font-weight=\"750\" fill=\"#172126\" font-family=\"ui-monospace,SFMono-Regular,Menlo,Consolas,Liberation Mono,monospace\">ZIF_PO_INBOUND</text><text x=\"330\" y=\"141\" font-size=\"9.4\" fill=\"#66736d\">INTF · MM</text><text x=\"558\" y=\"123\" text-anchor=\"end\" font-size=\"9\" font-weight=\"700\" fill=\"#8d9791\">→0 ←2</text></g><g class=\"dev-node\" data-name=\"ZCL_PO_TRACK_CALC\" data-module=\"MM\"><title>ZCL_PO_TRACK_CALC · CLAS · MM · 业务层 · 采购开发组 · 依赖 ZCL_PO_INBOUND</title><rect x=\"592\" y=\"102\" width=\"252\" height=\"50\" rx=\"11\" fill=\"#ffffff\" stroke=\"#e5e0d5\" stroke-width=\"1.4\"/><rect x=\"592\" y=\"102\" width=\"5\" height=\"50\" rx=\"2.5\" fill=\"#0f5b5f\"/><text x=\"606\" y=\"123\" font-size=\"11.8\" font-weight=\"750\" fill=\"#172126\" font-family=\"ui-monospace,SFMono-Regular,Menlo,Consolas,Liberation Mono,monospace\">ZCL_PO_TRACK_CALC</text><text x=\"606\" y=\"141\" font-size=\"9.4\" fill=\"#66736d\">CLAS · MM</text><text x=\"834\" y=\"123\" text-anchor=\"end\" font-size=\"9\" font-weight=\"700\" fill=\"#8d9791\">→1 ←2</text></g><g class=\"dev-node\" data-name=\"ZMMR_PO_TRACK\" data-module=\"MM\"><title>ZMMR_PO_TRACK · PROG · MM · 业务层 · 采购开发组 · 依赖 ZCL_PO_TRACK_CALC</title><rect x=\"868\" y=\"102\" width=\"252\" height=\"50\" rx=\"11\" fill=\"#ffffff\" stroke=\"#e5e0d5\" stroke-width=\"1.4\"/><rect x=\"868\" y=\"102\" width=\"5\" height=\"50\" rx=\"2.5\" fill=\"#0f5b5f\"/><text x=\"882\" y=\"123\" font-size=\"11.8\" font-weight=\"750\" fill=\"#172126\" font-family=\"ui-monospace,SFMono-Regular,Menlo,Consolas,Liberation Mono,monospace\">ZMMR_PO_TRACK</text><text x=\"882\" y=\"141\" font-size=\"9.4\" fill=\"#66736d\">PROG · MM</text><text x=\"1110\" y=\"123\" text-anchor=\"end\" font-size=\"9\" font-weight=\"700\" fill=\"#8d9791\">→1 ←0</text></g><g class=\"dev-node\" data-name=\"ZMM_GR_ENH\" data-module=\"MM\"><title>ZMM_GR_ENH · ENH · MM · 业务层 · 仓储开发组 · 依赖 ZCL_PO_TRACK_CALC</title><rect x=\"40\" y=\"174\" width=\"252\" height=\"50\" rx=\"11\" fill=\"#ffffff\" stroke=\"#e5e0d5\" stroke-width=\"1.4\"/><rect x=\"40\" y=\"174\" width=\"5\" height=\"50\" rx=\"2.5\" fill=\"#0f5b5f\"/><text x=\"54\" y=\"195\" font-size=\"11.8\" font-weight=\"750\" fill=\"#172126\" font-family=\"ui-monospace,SFMono-Regular,Menlo,Consolas,Liberation Mono,monospace\">ZMM_GR_ENH</text><text x=\"54\" y=\"213\" font-size=\"9.4\" fill=\"#66736d\">ENH · MM</text><text x=\"282\" y=\"195\" text-anchor=\"end\" font-size=\"9\" font-weight=\"700\" fill=\"#8d9791\">→1 ←0</text></g><g class=\"dev-node\" data-name=\"ZMM_INT_LOG\" data-module=\"MM\"><title>ZMM_INT_LOG · TABL · MM · 数据层 · 集成开发组 · 依赖 ZIF_PO_INBOUND</title><rect x=\"316\" y=\"174\" width=\"252\" height=\"50\" rx=\"11\" fill=\"#ffffff\" stroke=\"#e5e0d5\" stroke-width=\"1.4\"/><rect x=\"316\" y=\"174\" width=\"5\" height=\"50\" rx=\"2.5\" fill=\"#0f5b5f\"/><text x=\"330\" y=\"195\" font-size=\"11.8\" font-weight=\"750\" fill=\"#172126\" font-family=\"ui-monospace,SFMono-Regular,Menlo,Consolas,Liberation Mono,monospace\">ZMM_INT_LOG</text><text x=\"330\" y=\"213\" font-size=\"9.4\" fill=\"#66736d\">TABL · MM</text><text x=\"558\" y=\"195\" text-anchor=\"end\" font-size=\"9\" font-weight=\"700\" fill=\"#8d9791\">→1 ←0</text></g><text x=\"40\" y=\"264\" font-size=\"10.5\" fill=\"#8d9791\">展示全部 6 个对象与 5 条依赖。</text><path d=\"M 888.4 261 H 918.4\" fill=\"none\" stroke=\"#4f6672\" stroke-width=\"1.9\" marker-end=\"url(#dev-arrow)\"/><text x=\"1120\" y=\"264\" text-anchor=\"end\" font-size=\"10\" fill=\"#8d9791\">箭头：声明依赖（A → B 表示 A 依赖 B）</text></svg>",
+          "caption": "依赖图展示全部 6 个对象与 5 条已解析依赖。",
+          "legend": [
+            {
+              "color": "#8d9791",
+              "label": "箭头：声明依赖（A → B 表示 A 依赖 B）"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "依赖声明清单"
+        },
+        {
+          "type": "table",
+          "columns": [
+            {
+              "label": "对象名"
+            },
+            {
+              "label": "依赖对象"
+            },
+            {
+              "label": "关系状态"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "text": "ZCL_PO_INBOUND",
+                "mono": true
+              },
+              {
+                "text": "ZIF_PO_INBOUND",
+                "mono": true
+              },
+              {
+                "badge": "已解析",
+                "tone": "green"
+              }
+            ],
+            [
+              {
+                "text": "ZCL_PO_TRACK_CALC",
+                "mono": true
+              },
+              {
+                "text": "ZCL_PO_INBOUND",
+                "mono": true
+              },
+              {
+                "badge": "已解析",
+                "tone": "green"
+              }
+            ],
+            [
+              {
+                "text": "ZMMR_PO_TRACK",
+                "mono": true
+              },
+              {
+                "text": "ZCL_PO_TRACK_CALC",
+                "mono": true
+              },
+              {
+                "badge": "已解析",
+                "tone": "green"
+              }
+            ],
+            [
+              {
+                "text": "ZMM_GR_ENH",
+                "mono": true
+              },
+              {
+                "text": "ZCL_PO_TRACK_CALC",
+                "mono": true
+              },
+              {
+                "badge": "已解析",
+                "tone": "green"
+              }
+            ],
+            [
+              {
+                "text": "ZMM_INT_LOG",
+                "mono": true
+              },
+              {
+                "text": "ZIF_PO_INBOUND",
+                "mono": true
+              },
+              {
+                "badge": "已解析",
+                "tone": "green"
+              }
+            ]
+          ],
+          "emptyText": "快照未声明开发对象依赖（development.objects[].dependencies）。"
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "口径说明",
+          "text": "依赖仅为快照声明（dependencies），不代表真实调用链、传输依赖或已编译通过；箭头 A → B 表示 A 依赖 B。"
+        }
+      ],
+      "kicker": "03"
+    },
+    {
+      "id": "dev-build",
+      "title": "构建与交付顺序",
+      "description": "按快照声明的 buildSequence 展示构建/交付步骤、说明与检查点；未提供时显式标注缺口，不自动排期。",
+      "blocks": [
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "marker": "1",
+              "step": "顺序 1",
+              "title": "ZMM_INT_LOG",
+              "text": "先建接口日志表",
+              "meta": [
+                {
+                  "label": "检查点",
+                  "value": "表结构审查"
+                }
+              ]
+            },
+            {
+              "marker": "2",
+              "step": "顺序 2",
+              "title": "ZIF_PO_INBOUND",
+              "text": "定义入站接口",
+              "meta": [
+                {
+                  "label": "检查点",
+                  "value": "接口签名确认"
+                }
+              ]
+            },
+            {
+              "marker": "3",
+              "step": "顺序 3",
+              "title": "ZCL_PO_INBOUND",
+              "text": "实现入站处理类",
+              "meta": [
+                {
+                  "label": "检查点",
+                  "value": "单元测试"
+                }
+              ]
+            },
+            {
+              "marker": "4",
+              "step": "顺序 4",
+              "title": "ZCL_PO_TRACK_CALC",
+              "text": "实现未交量计算",
+              "meta": [
+                {
+                  "label": "检查点",
+                  "value": "计算口径确认"
+                }
+              ]
+            },
+            {
+              "marker": "5",
+              "step": "顺序 5",
+              "title": "ZMMR_PO_TRACK",
+              "text": "交付查询报表与增强",
+              "meta": [
+                {
+                  "label": "检查点",
+                  "value": "集成测试"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "kicker": "04"
+    },
+    {
+      "id": "dev-standards",
+      "title": "仓库结构、规范与检查清单",
+      "description": "仓库目录结构说明、开发规范、检查清单（checklists）；均为快照声明，不替代团队正式规范。",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "仓库结构（repositoryLayout）"
+        },
+        {
+          "type": "table",
+          "columns": [
+            {
+              "label": "路径"
+            },
+            {
+              "label": "说明"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "text": "src/",
+                "mono": true
+              },
+              {
+                "text": "开发对象源码草稿目录（合成）"
+              }
+            ],
+            [
+              {
+                "text": "docs/",
+                "mono": true
+              },
+              {
+                "text": "设计文档与接口说明（合成）"
+              }
+            ]
+          ],
+          "emptyText": "暂无记录。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "开发规范（standards）"
+        },
+        {
+          "type": "cards",
+          "columns": 2,
+          "items": [
+            {
+              "title": "命名规范",
+              "badge": "STD-01",
+              "text": "自定义对象使用 Z/Y 前缀并按模块归类（合成）。"
+            },
+            {
+              "title": "异常处理规范",
+              "badge": "STD-02",
+              "text": "接口异常必须记录日志并返回可诊断信息（合成）。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "检查清单（checklists）"
+        },
+        {
+          "type": "list",
+          "style": "check",
+          "items": [
+            "对象命名符合 Z/Y 规范",
+            "接口异常写入日志并可诊断",
+            "关键逻辑有对应验收标准与测试记录"
+          ]
+        }
+      ],
+      "kicker": "05"
+    },
+    {
+      "id": "dev-responsibility",
+      "title": "对象 → 功能/模块职责映射",
+      "description": "按模块汇总开发对象、关联功能与负责人，并列出未映射到任何开发对象的功能；映射来自对象 functions 与功能 relates.developmentObjects。",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            {
+              "label": "模块"
+            },
+            {
+              "label": "对象数"
+            },
+            {
+              "label": "对象清单"
+            },
+            {
+              "label": "关联功能"
+            },
+            {
+              "label": "负责人"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "text": "MM"
+              },
+              "6",
+              {
+                "text": "ZCL_PO_INBOUND（CLAS）、ZIF_PO_INBOUND（INTF）、ZCL_PO_TRACK_CALC（CLAS）、ZMMR_PO_TRACK（PROG）、ZMM_GR_ENH（ENH）、ZMM_INT_LOG（TABL）"
+              },
+              {
+                "text": "创建采购订单（FN-01）、审批采购订单（FN-02）、未交量查询报表（FN-06）、跟踪到货状态（FN-03）、收货过账增强（FN-04）、接口日志与监控（FN-05）"
+              },
+              {
+                "text": "集成开发组、采购开发组、仓储开发组"
+              }
+            ]
+          ],
+          "emptyText": "暂无记录。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "未映射到开发对象的功能"
+        },
+        {
+          "type": "callout",
+          "tone": "success",
+          "title": "功能均已映射",
+          "text": "所有功能均已通过对象 functions 或功能 relates.developmentObjects 关联到开发对象。"
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "口径说明",
+          "text": "映射为快照声明的关系，不代表真实调用、包归属或传输对象清单；未映射功能可能由标准功能、配置或未提供对象承担，需人工确认。"
+        }
+      ],
+      "kicker": "06"
+    },
+    {
+      "id": "dev-quality",
+      "title": "测试、验收与代码审查注意",
+      "description": "汇总功能验收标准、异常处理对照、检查清单与规范，作为开发自测与代码审查的快照提示；不执行测试，不代表已通过验收。",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "注意：非测试结果",
+          "text": "以下内容由快照中的验收标准、异常处理、清单与规范整理而来，是待执行的检查提示，不是测试执行结果、不替代单元测试/ATC/SLIN 或正式签收。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "功能验收标准对照"
+        },
+        {
+          "type": "table",
+          "columns": [
+            {
+              "label": "功能"
+            },
+            {
+              "label": "验收标准"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "text": "创建采购订单",
+                "sub": "FN-01"
+              },
+              {
+                "text": "处理完成后状态正确更新并可追溯（合成）"
+              }
+            ],
+            [
+              {
+                "text": "审批采购订单",
+                "sub": "FN-02"
+              },
+              {
+                "text": "处理完成后状态正确更新并可追溯（合成）"
+              }
+            ],
+            [
+              {
+                "text": "跟踪到货状态",
+                "sub": "FN-03"
+              },
+              {
+                "text": "处理完成后状态正确更新并可追溯（合成）"
+              }
+            ],
+            [
+              {
+                "text": "收货过账增强",
+                "sub": "FN-04"
+              },
+              {
+                "text": "处理完成后状态正确更新并可追溯（合成）"
+              }
+            ],
+            [
+              {
+                "text": "接口日志与监控",
+                "sub": "FN-05"
+              },
+              {
+                "text": "处理完成后状态正确更新并可追溯（合成）"
+              }
+            ],
+            [
+              {
+                "text": "未交量查询报表",
+                "sub": "FN-06"
+              },
+              {
+                "text": "处理完成后状态正确更新并可追溯（合成）"
+              }
+            ]
+          ],
+          "emptyText": "快照未提供功能验收标准（functions[].acceptanceCriteria）。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "异常处理对照"
+        },
+        {
+          "type": "table",
+          "columns": [
+            {
+              "label": "功能"
+            },
+            {
+              "label": "异常码"
+            },
+            {
+              "label": "消息"
+            },
+            {
+              "label": "处理建议"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "text": "创建采购订单",
+                "sub": "FN-01"
+              },
+              {
+                "text": "E001",
+                "mono": true
+              },
+              {
+                "text": "输入校验失败（合成）"
+              },
+              {
+                "text": "提示用户修正后重试（合成）"
+              }
+            ],
+            [
+              {
+                "text": "审批采购订单",
+                "sub": "FN-02"
+              },
+              {
+                "text": "E001",
+                "mono": true
+              },
+              {
+                "text": "输入校验失败（合成）"
+              },
+              {
+                "text": "提示用户修正后重试（合成）"
+              }
+            ],
+            [
+              {
+                "text": "跟踪到货状态",
+                "sub": "FN-03"
+              },
+              {
+                "text": "E001",
+                "mono": true
+              },
+              {
+                "text": "输入校验失败（合成）"
+              },
+              {
+                "text": "提示用户修正后重试（合成）"
+              }
+            ],
+            [
+              {
+                "text": "收货过账增强",
+                "sub": "FN-04"
+              },
+              {
+                "text": "E001",
+                "mono": true
+              },
+              {
+                "text": "输入校验失败（合成）"
+              },
+              {
+                "text": "提示用户修正后重试（合成）"
+              }
+            ],
+            [
+              {
+                "text": "接口日志与监控",
+                "sub": "FN-05"
+              },
+              {
+                "text": "E001",
+                "mono": true
+              },
+              {
+                "text": "输入校验失败（合成）"
+              },
+              {
+                "text": "提示用户修正后重试（合成）"
+              }
+            ],
+            [
+              {
+                "text": "未交量查询报表",
+                "sub": "FN-06"
+              },
+              {
+                "text": "E001",
+                "mono": true
+              },
+              {
+                "text": "输入校验失败（合成）"
+              },
+              {
+                "text": "提示用户修正后重试（合成）"
+              }
+            ]
+          ],
+          "emptyText": "快照未声明功能异常处理（functions[].exceptions）。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "开发检查清单"
+        },
+        {
+          "type": "list",
+          "style": "check",
+          "items": [
+            "对象命名符合 Z/Y 规范",
+            "接口异常写入日志并可诊断",
+            "关键逻辑有对应验收标准与测试记录"
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "代码审查关注点（来自规范）"
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "title": "命名规范",
+              "text": "自定义对象使用 Z/Y 前缀并按模块归类（合成）。"
+            },
+            {
+              "title": "异常处理规范",
+              "text": "接口异常必须记录日志并返回可诊断信息（合成）。"
+            }
+          ]
+        }
+      ],
+      "kicker": "07"
+    },
+    {
+      "id": "dev-gaps",
+      "title": "状态与缺口",
+      "description": "开发对象字段缺失统计、未解析依赖/构建引用、依赖环、本卷质量缺口与数据警告；状态均为快照声明。",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "对象字段缺口"
+        },
+        {
+          "type": "callout",
+          "tone": "success",
+          "title": "开发对象字段完整",
+          "text": "开发对象均提供了说明、负责人/职责、包/传输或来源引用。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "未解析依赖与构建引用"
+        },
+        {
+          "type": "empty",
+          "text": "未发现开发对象依赖或构建顺序的引用缺口。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "本卷质量缺口"
+        },
+        {
+          "type": "callout",
+          "tone": "success",
+          "title": "本卷完整性检查全部满足",
+          "text": "本卷所有检查项均已满足；仍请结合证据人工复核，完整度不代表真实系统已验证。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "数据警告（全快照）"
+        },
+        {
+          "type": "empty",
+          "text": "未命中数据警告。"
+        }
+      ],
+      "kicker": "08"
+    }
+  ],
+  "crossLinks": [
+    {
+      "key": "detail",
+      "title": "详细设计文档",
+      "href": "detail-design-zh-CN.html",
+      "mdHref": "detail-design-zh-CN.md",
+      "relation": "接口、数据实体与逻辑链设计依据"
+    },
+    {
+      "key": "functional",
+      "title": "功能设计文档",
+      "href": "functional-design-zh-CN.html",
+      "mdHref": "functional-design-zh-CN.md",
+      "relation": "开发对象支撑的业务功能"
+    },
+    {
+      "key": "architecture",
+      "title": "架构设计文档",
+      "href": "architecture-design-zh-CN.html",
+      "mdHref": "architecture-design-zh-CN.md",
+      "relation": "对象所属分层与组件"
+    },
+    {
+      "key": "configuration",
+      "title": "配置文档",
+      "href": "configuration-guide-zh-CN.html",
+      "mdHref": "configuration-guide-zh-CN.md",
+      "relation": "配置活动与交付顺序衔接"
+    }
+  ],
+  "warnings": [],
+  "qualityGaps": [],
+  "toc": [
+    {
+      "id": "dev-overview",
+      "kicker": "01",
+      "title": "开发概览"
+    },
+    {
+      "id": "dev-objects",
+      "kicker": "02",
+      "title": "开发对象清单"
+    },
+    {
+      "id": "dev-dependencies",
+      "kicker": "03",
+      "title": "依赖关系"
+    },
+    {
+      "id": "dev-build",
+      "kicker": "04",
+      "title": "构建与交付顺序"
+    },
+    {
+      "id": "dev-standards",
+      "kicker": "05",
+      "title": "仓库结构、规范与检查清单"
+    },
+    {
+      "id": "dev-responsibility",
+      "kicker": "06",
+      "title": "对象 → 功能/模块职责映射"
+    },
+    {
+      "id": "dev-quality",
+      "kicker": "07",
+      "title": "测试、验收与代码审查注意"
+    },
+    {
+      "id": "dev-gaps",
+      "kicker": "08",
+      "title": "状态与缺口"
+    }
+  ],
+  "stats": {
+    "sections": 8,
+    "blocks": 57,
+    "tables": 8,
+    "figures": 1,
+    "diagrams": [
+      "developmentDependencies"
+    ],
+    "cards": 2,
+    "lists": 3,
+    "callouts": 7
+  },
+  "nav": {
+    "prev": {
+      "key": "detail",
+      "title": "详细设计文档",
+      "href": "detail-design-zh-CN.html",
+      "mdHref": "detail-design-zh-CN.md"
+    },
+    "next": {
+      "key": "configuration",
+      "title": "配置文档",
+      "href": "configuration-guide-zh-CN.html",
+      "mdHref": "configuration-guide-zh-CN.md"
+    }
+  }
+}

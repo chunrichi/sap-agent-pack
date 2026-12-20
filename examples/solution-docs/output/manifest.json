@@ -1,0 +1,1870 @@
+{
+  "kind": "solution-docs-manifest",
+  "schemaVersion": 1,
+  "version": "0.8.0",
+  "skill": "solution-docs",
+  "reportId": "SOL-DEMO-01",
+  "title": "零售采购订单跟踪项目（合成样例） · 解决方案文档中心",
+  "language": "zh-CN",
+  "generatedAt": "2026-12-20T17:31:18.901Z",
+  "snapshotId": "SOL-DEMO-01",
+  "snapshotHash": "03b29893103f2ed01c252a381ee2a6c40ef09024a68455207286f1f8d9163e1d",
+  "snapshotSynthetic": true,
+  "snapshot": {
+    "id": "SOL-DEMO-01",
+    "synthetic": true,
+    "capturedAt": "2027-02-01T09:00:00+08:00",
+    "source": "合成样例：方案文档工作底稿（不代表真实客户）",
+    "system": {
+      "sid": "QAS",
+      "client": "200"
+    },
+    "systemText": "QAS · 客户端 200",
+    "asOf": "2027-02-01",
+    "title": "零售采购订单跟踪方案（合成样例）",
+    "subtitle": "采购订单创建、审批、到货与接口监控的解决方案文档",
+    "version": "0.7-demo",
+    "status": "inReview",
+    "statusLabel": "评审中",
+    "sha256": "03b29893103f2ed01c252a381ee2a6c40ef09024a68455207286f1f8d9163e1d",
+    "bytes": 49322
+  },
+  "project": {
+    "name": "零售采购订单跟踪项目（合成样例）",
+    "code": "RETAIL-PO",
+    "type": "实施项目",
+    "owner": "采购数字化项目组",
+    "modules": [
+      "MM",
+      "FI"
+    ],
+    "audiences": [
+      "采购员",
+      "仓库收货员",
+      "接口运维"
+    ]
+  },
+  "engine": {
+    "name": "solution-docs",
+    "version": "0.8.0",
+    "documentKit": "0.8.0",
+    "outputRoot": "sap-artifacts/docs/SOL-DEMO-01",
+    "boundary": "本目录全部文件由 solution-docs 离线编译显式输入快照生成：未连接 SAP、未读取实时系统、未修改任何系统或快照，不代表配置已生效、代码已激活、接口已联调或用户已验收。"
+  },
+  "verdict": {
+    "tone": "green",
+    "text": "输入快照完整度良好（100/100 · 完整），未命中数据警告；六卷文档均由同一快照派生。本结论仅表示编译结果与输入完整度，不代表 SAP 已验证、已实施或已上线。",
+    "grade": "complete",
+    "gradeLabel": "完整",
+    "score": 100
+  },
+  "completeness": {
+    "overall": {
+      "score": 100,
+      "grade": "complete",
+      "gradeLabel": "完整"
+    },
+    "volumes": {
+      "architecture": {
+        "score": 100,
+        "grade": "complete",
+        "gradeLabel": "完整"
+      },
+      "functional": {
+        "score": 100,
+        "grade": "complete",
+        "gradeLabel": "完整"
+      },
+      "detail": {
+        "score": 100,
+        "grade": "complete",
+        "gradeLabel": "完整"
+      },
+      "development": {
+        "score": 100,
+        "grade": "complete",
+        "gradeLabel": "完整"
+      },
+      "configuration": {
+        "score": 100,
+        "grade": "complete",
+        "gradeLabel": "完整"
+      },
+      "user": {
+        "score": 100,
+        "grade": "complete",
+        "gradeLabel": "完整"
+      }
+    }
+  },
+  "documentCoverage": {
+    "total": 6,
+    "generated": 6,
+    "substantive": 6,
+    "coverage": 1
+  },
+  "documents": [
+    {
+      "key": "portal",
+      "fileKey": "index",
+      "title": "零售采购订单跟踪项目（合成样例） · 解决方案文档中心",
+      "html": "index.html",
+      "md": "index.md",
+      "json": null,
+      "summary": "本门户汇总快照 SOL-DEMO-01 的解决方案文档：六卷全部生成，其中 6 卷有实质内容；总体完整度 100/100（完整），覆盖 5 条需求、6 项功能与 0 项数据警告。全部内容仅由输入快照离线编译，不代表实时系统或验收结论。",
+      "completeness": null,
+      "stats": {
+        "sections": 7,
+        "blocks": 60,
+        "tables": 15,
+        "figures": 1,
+        "diagrams": [
+          "documentMap"
+        ],
+        "cards": 17,
+        "lists": 1,
+        "callouts": 4
+      },
+      "toc": [
+        {
+          "id": "portal-overview",
+          "kicker": "01",
+          "title": "项目全景"
+        },
+        {
+          "id": "portal-map",
+          "kicker": "02",
+          "title": "文档地图与阅读路线"
+        },
+        {
+          "id": "portal-volumes",
+          "kicker": "03",
+          "title": "六卷文档"
+        },
+        {
+          "id": "portal-coverage",
+          "kicker": "04",
+          "title": "覆盖度量与完整度"
+        },
+        {
+          "id": "portal-gaps",
+          "kicker": "05",
+          "title": "数据缺口、警告与开放问题"
+        },
+        {
+          "id": "portal-guide",
+          "kicker": "06",
+          "title": "阅读指南与文档口径"
+        },
+        {
+          "id": "portal-evidence",
+          "kicker": "07",
+          "title": "来源、版本与证据"
+        }
+      ],
+      "kpis": [
+        {
+          "label": "总体完整度",
+          "value": "100 / 100",
+          "note": "完整",
+          "tone": "green"
+        },
+        {
+          "label": "文档覆盖",
+          "value": "6 / 6",
+          "note": "6 卷均已生成，其中 6 卷有实质快照内容"
+        },
+        {
+          "label": "需求覆盖率",
+          "value": "100%",
+          "note": "已关联功能 5 / 5（无需求时为 —）"
+        },
+        {
+          "label": "功能",
+          "value": "6",
+          "note": "6 项提供逻辑步骤"
+        },
+        {
+          "label": "配置已读取",
+          "value": "4 / 4",
+          "note": "不可用/未提供 0 项单列为缺口"
+        },
+        {
+          "label": "数据警告",
+          "value": "0",
+          "note": "仅表示输入数据完整性/引用问题",
+          "tone": "green"
+        }
+      ],
+      "crossLinks": [
+        {
+          "key": "architecture",
+          "title": "架构设计文档",
+          "href": "architecture-design-zh-CN.html",
+          "mdHref": "architecture-design-zh-CN.md",
+          "relation": "完整度 100 · 完整"
+        },
+        {
+          "key": "functional",
+          "title": "功能设计文档",
+          "href": "functional-design-zh-CN.html",
+          "mdHref": "functional-design-zh-CN.md",
+          "relation": "完整度 100 · 完整"
+        },
+        {
+          "key": "detail",
+          "title": "详细设计文档",
+          "href": "detail-design-zh-CN.html",
+          "mdHref": "detail-design-zh-CN.md",
+          "relation": "完整度 100 · 完整"
+        },
+        {
+          "key": "development",
+          "title": "开发文档",
+          "href": "development-guide-zh-CN.html",
+          "mdHref": "development-guide-zh-CN.md",
+          "relation": "完整度 100 · 完整"
+        },
+        {
+          "key": "configuration",
+          "title": "配置文档",
+          "href": "configuration-guide-zh-CN.html",
+          "mdHref": "configuration-guide-zh-CN.md",
+          "relation": "完整度 100 · 完整"
+        },
+        {
+          "key": "user",
+          "title": "用户使用文档",
+          "href": "user-guide-zh-CN.html",
+          "mdHref": "user-guide-zh-CN.md",
+          "relation": "完整度 100 · 完整"
+        }
+      ],
+      "diagrams": [
+        "documentMap"
+      ]
+    },
+    {
+      "key": "architecture",
+      "fileKey": "architecture-design-zh-CN",
+      "title": "架构设计文档",
+      "html": "architecture-design-zh-CN.html",
+      "md": "architecture-design-zh-CN.md",
+      "json": "architecture-design-zh-CN.json",
+      "summary": "本卷汇总 零售采购订单跟踪项目（合成样例）（快照 SOL-DEMO-01）的架构驱动、2 项原则、4 个上下文系统、2 个分层、2 项架构决策与 2 个接口；内容均为快照声明，不含实时系统验证。",
+      "completeness": {
+        "score": 100,
+        "grade": "complete",
+        "gradeLabel": "完整",
+        "checks": [
+          {
+            "key": "overview",
+            "label": "架构概览/业务背景",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "principles",
+            "label": "架构原则",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "context",
+            "label": "系统上下文与流向",
+            "weight": 20,
+            "points": 20,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "layers",
+            "label": "分层与组件",
+            "weight": 20,
+            "points": 20,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "decisions",
+            "label": "架构决策 ADR",
+            "weight": 15,
+            "points": 15,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "environments",
+            "label": "环境清单",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "nonFunctional",
+            "label": "非功能目标",
+            "weight": 5,
+            "points": 5,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "risks",
+            "label": "架构风险",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          }
+        ]
+      },
+      "stats": {
+        "sections": 9,
+        "blocks": 49,
+        "tables": 15,
+        "figures": 2,
+        "diagrams": [
+          "architectureContext",
+          "architectureLayers"
+        ],
+        "cards": 8,
+        "lists": 0,
+        "callouts": 4
+      },
+      "toc": [
+        {
+          "id": "arch-summary",
+          "kicker": "01",
+          "title": "架构摘要与驱动"
+        },
+        {
+          "id": "arch-principles",
+          "kicker": "02",
+          "title": "架构原则"
+        },
+        {
+          "id": "arch-context",
+          "kicker": "03",
+          "title": "业务与系统上下文"
+        },
+        {
+          "id": "arch-layers",
+          "kicker": "04",
+          "title": "分层与组件"
+        },
+        {
+          "id": "arch-integration",
+          "kicker": "05",
+          "title": "集成与数据流"
+        },
+        {
+          "id": "arch-decisions",
+          "kicker": "06",
+          "title": "架构决策记录（ADR）"
+        },
+        {
+          "id": "arch-environment",
+          "kicker": "07",
+          "title": "环境与非功能目标"
+        },
+        {
+          "id": "arch-risks",
+          "kicker": "08",
+          "title": "风险与开放问题"
+        },
+        {
+          "id": "arch-trace",
+          "kicker": "09",
+          "title": "追溯与相关文档"
+        }
+      ],
+      "kpis": [
+        {
+          "label": "本卷完整度",
+          "value": "100",
+          "note": "完整",
+          "tone": "green"
+        },
+        {
+          "label": "上下文系统",
+          "value": "4"
+        },
+        {
+          "label": "分层 / 组件",
+          "value": "2 / 4"
+        },
+        {
+          "label": "架构决策（ADR）",
+          "value": "2"
+        },
+        {
+          "label": "接口",
+          "value": "2"
+        },
+        {
+          "label": "数据实体",
+          "value": "2"
+        }
+      ],
+      "crossLinks": [
+        {
+          "key": "functional",
+          "title": "功能设计文档",
+          "href": "functional-design-zh-CN.html",
+          "mdHref": "functional-design-zh-CN.md",
+          "relation": "架构能力与系统上下文由功能承接"
+        },
+        {
+          "key": "detail",
+          "title": "详细设计文档",
+          "href": "detail-design-zh-CN.html",
+          "mdHref": "detail-design-zh-CN.md",
+          "relation": "接口与数据实体在详细设计中展开"
+        },
+        {
+          "key": "development",
+          "title": "开发文档",
+          "href": "development-guide-zh-CN.html",
+          "mdHref": "development-guide-zh-CN.md",
+          "relation": "架构分层与组件对应开发对象"
+        },
+        {
+          "key": "configuration",
+          "title": "配置文档",
+          "href": "configuration-guide-zh-CN.html",
+          "mdHref": "configuration-guide-zh-CN.md",
+          "relation": "配置活动支撑业务能力落地"
+        }
+      ],
+      "diagrams": [
+        "architectureContext",
+        "architectureLayers"
+      ]
+    },
+    {
+      "key": "functional",
+      "fileKey": "functional-design-zh-CN",
+      "title": "功能设计文档",
+      "html": "functional-design-zh-CN.html",
+      "md": "functional-design-zh-CN.md",
+      "json": "functional-design-zh-CN.json",
+      "summary": "本卷说明 零售采购订单跟踪项目（合成样例） 的 5 条需求、6 项功能、2 个端到端流程与需求→功能追溯覆盖；逻辑、规则与验收口径均来自快照，未提供项显式标注。",
+      "completeness": {
+        "score": 100,
+        "grade": "complete",
+        "gradeLabel": "完整",
+        "checks": [
+          {
+            "key": "requirements",
+            "label": "需求条目",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "functions",
+            "label": "功能条目",
+            "weight": 15,
+            "points": 15,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "descriptions",
+            "label": "功能职责说明",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "logic",
+            "label": "功能逻辑步骤",
+            "weight": 15,
+            "points": 15,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "rules",
+            "label": "业务规则",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "exceptions",
+            "label": "异常处理",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "acceptance",
+            "label": "验收标准",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "trace",
+            "label": "需求→功能追溯",
+            "weight": 20,
+            "points": 20,
+            "ratio": 1,
+            "gap": null
+          }
+        ]
+      },
+      "stats": {
+        "sections": 6,
+        "blocks": 159,
+        "tables": 32,
+        "figures": 0,
+        "diagrams": [],
+        "cards": 3,
+        "lists": 7,
+        "callouts": 3
+      },
+      "toc": [
+        {
+          "id": "fn-background",
+          "kicker": "01",
+          "title": "背景、目标、范围与相关方"
+        },
+        {
+          "id": "fn-capabilities",
+          "kicker": "02",
+          "title": "能力地图（按模块）"
+        },
+        {
+          "id": "fn-processes",
+          "kicker": "03",
+          "title": "端到端业务流程"
+        },
+        {
+          "id": "fn-functions",
+          "kicker": "04",
+          "title": "功能设计明细"
+        },
+        {
+          "id": "fn-trace",
+          "kicker": "05",
+          "title": "需求 → 功能追溯矩阵"
+        },
+        {
+          "id": "fn-gaps",
+          "kicker": "06",
+          "title": "缺口与待确认"
+        }
+      ],
+      "kpis": [
+        {
+          "label": "本卷完整度",
+          "value": "100",
+          "note": "完整",
+          "tone": "green"
+        },
+        {
+          "label": "需求",
+          "value": "5"
+        },
+        {
+          "label": "功能",
+          "value": "6"
+        },
+        {
+          "label": "需求覆盖率",
+          "value": "100%",
+          "note": "5 / 5 条需求已关联功能"
+        },
+        {
+          "label": "含逻辑步骤的功能",
+          "value": "6 / 6"
+        },
+        {
+          "label": "流程 / 步骤",
+          "value": "2 / 5",
+          "note": "共 2 个流程、5 个步骤"
+        }
+      ],
+      "crossLinks": [
+        {
+          "key": "architecture",
+          "title": "架构设计文档",
+          "href": "architecture-design-zh-CN.html",
+          "mdHref": "architecture-design-zh-CN.md",
+          "relation": "功能受架构原则与系统上下文约束"
+        },
+        {
+          "key": "detail",
+          "title": "详细设计文档",
+          "href": "detail-design-zh-CN.html",
+          "mdHref": "detail-design-zh-CN.md",
+          "relation": "功能逻辑在详细设计中展开为实现级步骤"
+        },
+        {
+          "key": "user",
+          "title": "用户使用文档",
+          "href": "user-guide-zh-CN.html",
+          "mdHref": "user-guide-zh-CN.md",
+          "relation": "面向角色的操作指引来源于功能设计"
+        },
+        {
+          "key": "configuration",
+          "title": "配置文档",
+          "href": "configuration-guide-zh-CN.html",
+          "mdHref": "configuration-guide-zh-CN.md",
+          "relation": "查看功能关联的配置活动与缺口"
+        }
+      ],
+      "diagrams": []
+    },
+    {
+      "key": "detail",
+      "fileKey": "detail-design-zh-CN",
+      "title": "详细设计文档",
+      "html": "detail-design-zh-CN.html",
+      "md": "detail-design-zh-CN.md",
+      "json": "detail-design-zh-CN.json",
+      "summary": "本卷把 6 项功能展开为触发→输入→步骤→规则→输出→异常的实现级逻辑链，并整理 2 个接口的字段映射、2 个数据实体与开发/配置追溯。",
+      "completeness": {
+        "score": 100,
+        "grade": "complete",
+        "gradeLabel": "完整",
+        "checks": [
+          {
+            "key": "logic",
+            "label": "实现级逻辑链",
+            "weight": 25,
+            "points": 25,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "rules",
+            "label": "业务规则",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "exceptions",
+            "label": "异常处理",
+            "weight": 15,
+            "points": 15,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "processes",
+            "label": "流程步骤",
+            "weight": 15,
+            "points": 15,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "interfaces",
+            "label": "接口字段",
+            "weight": 15,
+            "points": 15,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "entityFields",
+            "label": "数据实体字段/关键字段",
+            "weight": 9,
+            "points": 9,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "entityRelationships",
+            "label": "数据实体关系",
+            "weight": 6,
+            "points": 6,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "trace",
+            "label": "到开发/配置追溯",
+            "weight": 5,
+            "points": 5,
+            "ratio": 1,
+            "gap": null
+          }
+        ]
+      },
+      "stats": {
+        "sections": 7,
+        "blocks": 147,
+        "tables": 38,
+        "figures": 0,
+        "diagrams": [],
+        "cards": 4,
+        "lists": 14,
+        "callouts": 3
+      },
+      "toc": [
+        {
+          "id": "detail-overview",
+          "kicker": "01",
+          "title": "详细设计概览"
+        },
+        {
+          "id": "detail-logic",
+          "kicker": "02",
+          "title": "实现级逻辑链（触发 → 输入 → 步骤 → 规则 → 输出 → 异常）"
+        },
+        {
+          "id": "detail-process",
+          "kicker": "03",
+          "title": "流程控制与异常"
+        },
+        {
+          "id": "detail-interfaces",
+          "kicker": "04",
+          "title": "接口字段映射与错误处理"
+        },
+        {
+          "id": "detail-data",
+          "kicker": "05",
+          "title": "数据实体与关系"
+        },
+        {
+          "id": "detail-constraints",
+          "kicker": "06",
+          "title": "约束、假设与待确认"
+        },
+        {
+          "id": "detail-trace",
+          "kicker": "07",
+          "title": "到开发与配置追溯"
+        }
+      ],
+      "kpis": [
+        {
+          "label": "本卷完整度",
+          "value": "100",
+          "note": "完整",
+          "tone": "green"
+        },
+        {
+          "label": "含逻辑步骤的功能",
+          "value": "6 / 6"
+        },
+        {
+          "label": "含业务规则的功能",
+          "value": "6 / 6"
+        },
+        {
+          "label": "含异常处理的功能",
+          "value": "6 / 6"
+        },
+        {
+          "label": "接口字段",
+          "value": "5",
+          "note": "2 个接口（2 个含字段）· 映射线索 4 个"
+        },
+        {
+          "label": "实体字段",
+          "value": "5",
+          "note": "2 个实体 · 2 条关系"
+        }
+      ],
+      "crossLinks": [
+        {
+          "key": "functional",
+          "title": "功能设计文档",
+          "href": "functional-design-zh-CN.html",
+          "mdHref": "functional-design-zh-CN.md",
+          "relation": "功能职责与业务规则来源"
+        },
+        {
+          "key": "development",
+          "title": "开发文档",
+          "href": "development-guide-zh-CN.html",
+          "mdHref": "development-guide-zh-CN.md",
+          "relation": "开发对象、依赖与构建顺序承接详细设计"
+        },
+        {
+          "key": "configuration",
+          "title": "配置文档",
+          "href": "configuration-guide-zh-CN.html",
+          "mdHref": "configuration-guide-zh-CN.md",
+          "relation": "接口与数据相关的配置活动及基线"
+        },
+        {
+          "key": "architecture",
+          "title": "架构设计文档",
+          "href": "architecture-design-zh-CN.html",
+          "mdHref": "architecture-design-zh-CN.md",
+          "relation": "分层、组件与集成上下文"
+        }
+      ],
+      "diagrams": []
+    },
+    {
+      "key": "development",
+      "fileKey": "development-guide-zh-CN",
+      "title": "开发文档",
+      "html": "development-guide-zh-CN.html",
+      "md": "development-guide-zh-CN.md",
+      "json": "development-guide-zh-CN.json",
+      "summary": "本卷列出 6 个开发对象、依赖关系、构建顺序、仓库结构与规范，并映射到功能与模块职责；仅为快照口径的开发指引，不生成、不激活源码。",
+      "completeness": {
+        "score": 100,
+        "grade": "complete",
+        "gradeLabel": "完整",
+        "checks": [
+          {
+            "key": "objects",
+            "label": "开发对象清单",
+            "weight": 30,
+            "points": 30,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "descriptions",
+            "label": "对象说明",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "ownership",
+            "label": "对象负责人/职责",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "metadata",
+            "label": "包/传输/来源引用",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "dependencies",
+            "label": "对象依赖",
+            "weight": 15,
+            "points": 15,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "buildSequence",
+            "label": "构建与交付顺序",
+            "weight": 15,
+            "points": 15,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "standards",
+            "label": "规范与检查清单",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          }
+        ]
+      },
+      "stats": {
+        "sections": 8,
+        "blocks": 57,
+        "tables": 8,
+        "figures": 1,
+        "diagrams": [
+          "developmentDependencies"
+        ],
+        "cards": 2,
+        "lists": 3,
+        "callouts": 7
+      },
+      "toc": [
+        {
+          "id": "dev-overview",
+          "kicker": "01",
+          "title": "开发概览"
+        },
+        {
+          "id": "dev-objects",
+          "kicker": "02",
+          "title": "开发对象清单"
+        },
+        {
+          "id": "dev-dependencies",
+          "kicker": "03",
+          "title": "依赖关系"
+        },
+        {
+          "id": "dev-build",
+          "kicker": "04",
+          "title": "构建与交付顺序"
+        },
+        {
+          "id": "dev-standards",
+          "kicker": "05",
+          "title": "仓库结构、规范与检查清单"
+        },
+        {
+          "id": "dev-responsibility",
+          "kicker": "06",
+          "title": "对象 → 功能/模块职责映射"
+        },
+        {
+          "id": "dev-quality",
+          "kicker": "07",
+          "title": "测试、验收与代码审查注意"
+        },
+        {
+          "id": "dev-gaps",
+          "kicker": "08",
+          "title": "状态与缺口"
+        }
+      ],
+      "kpis": [
+        {
+          "label": "本卷完整度",
+          "value": "100",
+          "note": "完整",
+          "tone": "green"
+        },
+        {
+          "label": "开发对象",
+          "value": "6"
+        },
+        {
+          "label": "已声明负责人对象",
+          "value": "6 / 6"
+        },
+        {
+          "label": "含包/传输/来源对象",
+          "value": "6 / 6"
+        },
+        {
+          "label": "依赖边",
+          "value": "5",
+          "note": "5 个对象声明了依赖"
+        },
+        {
+          "label": "构建步骤",
+          "value": "5"
+        }
+      ],
+      "crossLinks": [
+        {
+          "key": "detail",
+          "title": "详细设计文档",
+          "href": "detail-design-zh-CN.html",
+          "mdHref": "detail-design-zh-CN.md",
+          "relation": "接口、数据实体与逻辑链设计依据"
+        },
+        {
+          "key": "functional",
+          "title": "功能设计文档",
+          "href": "functional-design-zh-CN.html",
+          "mdHref": "functional-design-zh-CN.md",
+          "relation": "开发对象支撑的业务功能"
+        },
+        {
+          "key": "architecture",
+          "title": "架构设计文档",
+          "href": "architecture-design-zh-CN.html",
+          "mdHref": "architecture-design-zh-CN.md",
+          "relation": "对象所属分层与组件"
+        },
+        {
+          "key": "configuration",
+          "title": "配置文档",
+          "href": "configuration-guide-zh-CN.html",
+          "mdHref": "configuration-guide-zh-CN.md",
+          "relation": "配置活动与交付顺序衔接"
+        }
+      ],
+      "diagrams": [
+        "developmentDependencies"
+      ]
+    },
+    {
+      "key": "configuration",
+      "fileKey": "configuration-guide-zh-CN",
+      "title": "配置文档",
+      "html": "configuration-guide-zh-CN.html",
+      "md": "configuration-guide-zh-CN.md",
+      "json": "configuration-guide-zh-CN.json",
+      "summary": "本卷整理 4 个配置活动的读取状态、配置项与表值、基线对比、变更记录与验证步骤；read 与 unavailable/notProvided 严格区分，后者不视为无配置或默认值。",
+      "completeness": {
+        "score": 100,
+        "grade": "complete",
+        "gradeLabel": "完整",
+        "checks": [
+          {
+            "key": "activities",
+            "label": "配置活动",
+            "weight": 25,
+            "points": 25,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "activityDetail",
+            "label": "活动路径/说明/明细",
+            "weight": 15,
+            "points": 15,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "readRate",
+            "label": "已读取比例",
+            "weight": 20,
+            "points": 20,
+            "ratio": 1,
+            "gap": null,
+            "gapByWarning": "CONFIG_NOT_READ"
+          },
+          {
+            "key": "itemsTables",
+            "label": "配置项与表值",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "changes",
+            "label": "变更记录",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "baseline",
+            "label": "基线对比",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "verification",
+            "label": "验证步骤",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          }
+        ]
+      },
+      "stats": {
+        "sections": 7,
+        "blocks": 55,
+        "tables": 13,
+        "figures": 0,
+        "diagrams": [],
+        "cards": 0,
+        "lists": 1,
+        "callouts": 5
+      },
+      "toc": [
+        {
+          "id": "cfg-scope",
+          "kicker": "01",
+          "title": "配置范围与状态口径"
+        },
+        {
+          "id": "cfg-activities",
+          "kicker": "02",
+          "title": "配置活动、入口路径与明细"
+        },
+        {
+          "id": "cfg-baseline",
+          "kicker": "03",
+          "title": "基线对比（标准值 / 客户值）"
+        },
+        {
+          "id": "cfg-changes",
+          "kicker": "04",
+          "title": "变更与传输记录"
+        },
+        {
+          "id": "cfg-verification",
+          "kicker": "05",
+          "title": "验证步骤"
+        },
+        {
+          "id": "cfg-gaps",
+          "kicker": "06",
+          "title": "数据缺口、未读取项与警告"
+        },
+        {
+          "id": "cfg-trace",
+          "kicker": "07",
+          "title": "配置活动 → 功能矩阵"
+        }
+      ],
+      "kpis": [
+        {
+          "label": "本卷完整度",
+          "value": "100",
+          "note": "完整",
+          "tone": "green"
+        },
+        {
+          "label": "配置活动",
+          "value": "4"
+        },
+        {
+          "label": "配置已读取",
+          "value": "4 / 4",
+          "note": "unavailable 0 · notProvided 0；二者不视为无配置",
+          "tone": "green"
+        },
+        {
+          "label": "配置项 / 配置表",
+          "value": "4 / 2",
+          "note": "配置表合计 4 行（仅统计已读取活动）"
+        },
+        {
+          "label": "基线状态",
+          "value": "已提供 (provided)",
+          "note": "基线对比行 2 条；仅 provided 计入完整基线",
+          "tone": "green"
+        },
+        {
+          "label": "变更记录",
+          "value": "3",
+          "note": "验证步骤 3 条"
+        }
+      ],
+      "crossLinks": [
+        {
+          "key": "functional",
+          "title": "功能设计文档",
+          "href": "functional-design-zh-CN.html",
+          "mdHref": "functional-design-zh-CN.md",
+          "relation": "功能关联的配置活动"
+        },
+        {
+          "key": "detail",
+          "title": "详细设计文档",
+          "href": "detail-design-zh-CN.html",
+          "mdHref": "detail-design-zh-CN.md",
+          "relation": "接口、数据实体与配置依赖"
+        },
+        {
+          "key": "development",
+          "title": "开发文档",
+          "href": "development-guide-zh-CN.html",
+          "mdHref": "development-guide-zh-CN.md",
+          "relation": "传输变更与开发交付对象"
+        },
+        {
+          "key": "user",
+          "title": "用户使用文档",
+          "href": "user-guide-zh-CN.html",
+          "mdHref": "user-guide-zh-CN.md",
+          "relation": "配置生效后的用户操作指引"
+        }
+      ],
+      "diagrams": []
+    },
+    {
+      "key": "user",
+      "fileKey": "user-guide-zh-CN",
+      "title": "用户使用文档",
+      "html": "user-guide-zh-CN.html",
+      "md": "user-guide-zh-CN.md",
+      "json": "user-guide-zh-CN.json",
+      "summary": "本卷面向最终用户与业务角色，提供 4 个角色、4 步快速开始、6 项功能操作指引、4 条 FAQ 与 5 条术语；内容为按快照编写的使用指导，不是 SAP 真实界面或已验收操作。",
+      "completeness": {
+        "score": 100,
+        "grade": "complete",
+        "gradeLabel": "完整",
+        "checks": [
+          {
+            "key": "roles",
+            "label": "用户角色",
+            "weight": 20,
+            "points": 20,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "quickStart",
+            "label": "快速开始步骤",
+            "weight": 20,
+            "points": 20,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "faq",
+            "label": "常见问题",
+            "weight": 15,
+            "points": 15,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "glossary",
+            "label": "术语表",
+            "weight": 15,
+            "points": 15,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "operations",
+            "label": "按功能操作指引",
+            "weight": 20,
+            "points": 20,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "support",
+            "label": "支持渠道",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          }
+        ]
+      },
+      "stats": {
+        "sections": 8,
+        "blocks": 136,
+        "tables": 17,
+        "figures": 0,
+        "diagrams": [],
+        "cards": 8,
+        "lists": 24,
+        "callouts": 5
+      },
+      "toc": [
+        {
+          "id": "user-audience",
+          "kicker": "01",
+          "title": "适用对象与角色"
+        },
+        {
+          "id": "user-quickstart",
+          "kicker": "02",
+          "title": "快速开始"
+        },
+        {
+          "id": "user-navigation",
+          "kicker": "03",
+          "title": "角色 / 功能导航矩阵"
+        },
+        {
+          "id": "user-operations",
+          "kicker": "04",
+          "title": "按功能操作指引"
+        },
+        {
+          "id": "user-faq",
+          "kicker": "05",
+          "title": "常见问题（FAQ）"
+        },
+        {
+          "id": "user-glossary",
+          "kicker": "06",
+          "title": "术语表"
+        },
+        {
+          "id": "user-support",
+          "kicker": "07",
+          "title": "支持渠道"
+        },
+        {
+          "id": "user-boundaries",
+          "kicker": "08",
+          "title": "边界与待确认"
+        }
+      ],
+      "kpis": [
+        {
+          "label": "本卷完整度",
+          "value": "100",
+          "note": "完整",
+          "tone": "green"
+        },
+        {
+          "label": "用户角色",
+          "value": "4"
+        },
+        {
+          "label": "快速开始步骤",
+          "value": "4"
+        },
+        {
+          "label": "FAQ / 术语",
+          "value": "4 / 5"
+        },
+        {
+          "label": "含操作步骤的功能",
+          "value": "6 / 6"
+        },
+        {
+          "label": "支持渠道",
+          "value": "2"
+        }
+      ],
+      "crossLinks": [
+        {
+          "key": "functional",
+          "title": "功能设计文档",
+          "href": "functional-design-zh-CN.html",
+          "mdHref": "functional-design-zh-CN.md",
+          "relation": "功能职责与业务规则"
+        },
+        {
+          "key": "configuration",
+          "title": "配置文档",
+          "href": "configuration-guide-zh-CN.html",
+          "mdHref": "configuration-guide-zh-CN.md",
+          "relation": "相关配置活动与验证步骤"
+        },
+        {
+          "key": "detail",
+          "title": "详细设计文档",
+          "href": "detail-design-zh-CN.html",
+          "mdHref": "detail-design-zh-CN.md",
+          "relation": "操作背后的实现逻辑与异常"
+        }
+      ],
+      "diagrams": []
+    }
+  ],
+  "diagrams": [
+    {
+      "key": "architectureContext",
+      "title": "架构上下文图",
+      "file": "diagrams/architecture-context.svg",
+      "width": 1160,
+      "height": 338,
+      "truncated": false,
+      "shown": {
+        "systems": 4,
+        "flows": 2
+      },
+      "total": {
+        "systems": 4,
+        "flows": 2
+      },
+      "limit": {
+        "systems": 24,
+        "flows": 14
+      },
+      "usedIn": [
+        "architecture"
+      ]
+    },
+    {
+      "key": "architectureLayers",
+      "title": "架构分层与组件图",
+      "file": "diagrams/architecture-layers.svg",
+      "width": 1160,
+      "height": 410,
+      "truncated": false,
+      "shown": {
+        "layers": 2,
+        "components": 4
+      },
+      "total": {
+        "layers": 2,
+        "components": 4
+      },
+      "limit": {
+        "layers": 8,
+        "componentsPerBand": 8,
+        "componentsTotal": 36
+      },
+      "usedIn": [
+        "architecture"
+      ]
+    },
+    {
+      "key": "functionalProcess",
+      "title": "功能流程图（端到端流程与步骤）",
+      "file": "diagrams/functional-process.svg",
+      "width": 1160,
+      "height": 450,
+      "truncated": false,
+      "shown": {
+        "processes": 2,
+        "steps": 5
+      },
+      "total": {
+        "processes": 2,
+        "steps": 5
+      },
+      "limit": {
+        "processes": 4,
+        "stepsPerProcess": 10
+      },
+      "usedIn": [
+        "functional"
+      ]
+    },
+    {
+      "key": "developmentDependencies",
+      "title": "开发对象依赖关系图",
+      "file": "diagrams/development-dependencies.svg",
+      "width": 1160,
+      "height": 286,
+      "truncated": false,
+      "shown": {
+        "nodes": 6,
+        "edges": 5
+      },
+      "total": {
+        "nodes": 6,
+        "edges": 5
+      },
+      "limit": {
+        "nodes": 24,
+        "edges": 36
+      },
+      "usedIn": [
+        "development"
+      ]
+    },
+    {
+      "key": "documentMap",
+      "title": "文档地图与阅读路线",
+      "file": "diagrams/document-map.svg",
+      "width": 1160,
+      "height": 672,
+      "truncated": false,
+      "shown": {
+        "volumes": 6
+      },
+      "total": {
+        "volumes": 6
+      },
+      "limit": null,
+      "usedIn": [
+        "portal"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "index.html",
+      "type": "html",
+      "bytes": 135759,
+      "sha256": "0a916a6ab2a2801608ed598eeebb8ba2e266575830a28a5f845a592e79b95d5a"
+    },
+    {
+      "path": "index.md",
+      "type": "markdown",
+      "bytes": 25286,
+      "sha256": "0ede9fe43859740d79d671daa0ec9c5bc4ab89ab8761900d624351e2455824e3"
+    },
+    {
+      "path": "architecture-design-zh-CN.html",
+      "type": "html",
+      "bytes": 119502,
+      "sha256": "1fd1d94991a6363f2291c47bffea6a9b5e375073bdf6add5021882083418402c"
+    },
+    {
+      "path": "architecture-design-zh-CN.md",
+      "type": "markdown",
+      "bytes": 18146,
+      "sha256": "b45b345984cb2b32d5f4dbc30b7edffa08774065a3a7df86517bac9943b899ec"
+    },
+    {
+      "path": "architecture-design-zh-CN.json",
+      "type": "json",
+      "bytes": 59653,
+      "sha256": "7a844e181563b3c8c8fef8255b4cc26616f6e17137af73129e74ab215a6cdccf"
+    },
+    {
+      "path": "functional-design-zh-CN.html",
+      "type": "html",
+      "bytes": 132787,
+      "sha256": "33bc2cd8a050caabe6ceabee1ec70e9da1fca2b3e7bf6bdec28d64f607f8918b"
+    },
+    {
+      "path": "functional-design-zh-CN.md",
+      "type": "markdown",
+      "bytes": 27662,
+      "sha256": "f90b7be51d755c2a731f29e71a9a9e024a431f9c1035b2d3b4bd2a6560c694ce"
+    },
+    {
+      "path": "functional-design-zh-CN.json",
+      "type": "json",
+      "bytes": 92486,
+      "sha256": "051800fbddfe64abb626ef8dcbb89d36dbabe9b9f4131f3817f8d2503923bb50"
+    },
+    {
+      "path": "detail-design-zh-CN.html",
+      "type": "html",
+      "bytes": 125636,
+      "sha256": "766a548548129852f73b96a1a65692460449c7f19838211e05f5e2f9ece77240"
+    },
+    {
+      "path": "detail-design-zh-CN.md",
+      "type": "markdown",
+      "bytes": 25425,
+      "sha256": "a7cf0a053fcff53ab27700582a81fdda9ee2a82c3df091324395b89ae7a891d4"
+    },
+    {
+      "path": "detail-design-zh-CN.json",
+      "type": "json",
+      "bytes": 88205,
+      "sha256": "a274906bb6acb9032721c4b27f248bb2b39a4e48eec99c1ebf7121e7fde600d1"
+    },
+    {
+      "path": "development-guide-zh-CN.html",
+      "type": "html",
+      "bytes": 113179,
+      "sha256": "8933059534354e158f41ccd21444276f6f33d291e4145f0a69242c221b6963eb"
+    },
+    {
+      "path": "development-guide-zh-CN.md",
+      "type": "markdown",
+      "bytes": 17134,
+      "sha256": "e1ca9fc1a88d2f784777005b52f59f827010cdec0dde8c791fdc34791de3597f"
+    },
+    {
+      "path": "development-guide-zh-CN.json",
+      "type": "json",
+      "bytes": 48827,
+      "sha256": "75c190ed4aad217d6817071c2e5577e207cecced575b7b67ec042e27e85b25b7"
+    },
+    {
+      "path": "configuration-guide-zh-CN.html",
+      "type": "html",
+      "bytes": 106213,
+      "sha256": "d648e15c195d4aec44f1edcbcec92b736819ceb5b6e1830e9fe23ae24b7d4a42"
+    },
+    {
+      "path": "configuration-guide-zh-CN.md",
+      "type": "markdown",
+      "bytes": 15498,
+      "sha256": "8e68a07ba21b09df2b7371652d3d7f45b6b3f5686dc38183ff962663e4425f07"
+    },
+    {
+      "path": "configuration-guide-zh-CN.json",
+      "type": "json",
+      "bytes": 42982,
+      "sha256": "dae3766726915a6721bc2ba91fdc5d8b8daba33956e6d96ad70f8856c3154702"
+    },
+    {
+      "path": "user-guide-zh-CN.html",
+      "type": "html",
+      "bytes": 118992,
+      "sha256": "9c2776577b35bce688d5f1450efd0aab811f022baf3b5b5f9f2aee5c9c34703e"
+    },
+    {
+      "path": "user-guide-zh-CN.md",
+      "type": "markdown",
+      "bytes": 22411,
+      "sha256": "ec170f77546f283b403f30d6f227c1a5be0e8057c975a85629262311af6bc830"
+    },
+    {
+      "path": "user-guide-zh-CN.json",
+      "type": "json",
+      "bytes": 65419,
+      "sha256": "32be20abafb89caede15db8a845209ab15511e1e4b1bdabe0947a41894ff0888"
+    },
+    {
+      "path": "manifest.json",
+      "type": "json",
+      "self": true,
+      "note": "manifest.json 为清单自身，无法在序列化前记录自身摘要；其余 26 个文件均含字节数与 SHA-256。"
+    },
+    {
+      "path": "knowledge-model.json",
+      "type": "json",
+      "bytes": 92903,
+      "sha256": "58e9af89af33ce6e9c78fe807d6038e79b491bf7de0a2ba08342c66475c2e7b3"
+    },
+    {
+      "path": "diagrams/document-map.svg",
+      "type": "svg",
+      "bytes": 12840,
+      "sha256": "9c679069e3252b48e94c82607569b556d90e6c5efd49f8ac161e0d3f75c96ab6"
+    },
+    {
+      "path": "diagrams/architecture-context.svg",
+      "type": "svg",
+      "bytes": 6468,
+      "sha256": "2c0009cfde90ceda901923e1526c44f5af16470de5e0e910ce1e77e5765b9181"
+    },
+    {
+      "path": "diagrams/architecture-layers.svg",
+      "type": "svg",
+      "bytes": 5690,
+      "sha256": "b1151ccd5c728eafdd331cd1717908cac76dbf859b802659e7636948ad72c383"
+    },
+    {
+      "path": "diagrams/functional-process.svg",
+      "type": "svg",
+      "bytes": 7953,
+      "sha256": "65bff0024a8cc16edee24f0b1f14c7a4adae630dca458eab5d7bf5ca5e75c964"
+    },
+    {
+      "path": "diagrams/development-dependencies.svg",
+      "type": "svg",
+      "bytes": 7467,
+      "sha256": "8360a9c962f523b2aaa0d54035149cc578bb51929b1c798f24ac9161730563b9"
+    }
+  ],
+  "outputCount": 27,
+  "warnings": [],
+  "warningCodes": [],
+  "qualityGaps": [],
+  "resultSummary": {
+    "documents": {
+      "total": 6,
+      "generated": 6,
+      "substantive": 6,
+      "coverage": 1
+    },
+    "completeness": {
+      "overall": 100,
+      "grade": "complete",
+      "gradeLabel": "完整",
+      "volumes": {
+        "architecture": 100,
+        "functional": 100,
+        "detail": 100,
+        "development": 100,
+        "configuration": 100,
+        "user": 100
+      }
+    },
+    "counts": {
+      "requirements": 5,
+      "functions": 6,
+      "processes": 2,
+      "processSteps": 5,
+      "interfaces": 2,
+      "interfaceFields": 5,
+      "dataEntities": 2,
+      "entityFields": 5,
+      "entityRelationships": 2,
+      "systems": 4,
+      "contextFlows": 2,
+      "layers": 2,
+      "components": 4,
+      "principles": 2,
+      "decisions": 2,
+      "environments": 2,
+      "nonFunctional": 3,
+      "archRisks": 2,
+      "configActivities": 4,
+      "configActivitiesByStatus": {
+        "read": 4,
+        "unavailable": 0,
+        "notProvided": 0
+      },
+      "configItems": 4,
+      "configTables": 2,
+      "configRows": 4,
+      "configChanges": 3,
+      "configVerificationSteps": 3,
+      "baselineStatus": "provided",
+      "baselineRows": 2,
+      "devObjects": 6,
+      "devObjectsByType": {
+        "CLAS": 2,
+        "INTF": 1,
+        "PROG": 1,
+        "ENH": 1,
+        "TABL": 1
+      },
+      "devObjectsByModule": {
+        "MM": 6
+      },
+      "devObjectsByStatus": {
+        "designed": 6
+      },
+      "devStandards": 2,
+      "devBuildSequence": 5,
+      "devRepositoryLayout": 2,
+      "devChecklists": 3,
+      "roles": 4,
+      "quickStart": 4,
+      "faq": 4,
+      "support": 2,
+      "glossary": 5,
+      "evidence": 2,
+      "evidenceByStatus": {
+        "provided": 2,
+        "missing": 0,
+        "unverified": 0,
+        "unspecified": 0
+      },
+      "openIssues": 2,
+      "openIssuesByStatus": {
+        "open": 2
+      },
+      "stakeholders": 2,
+      "milestones": 2
+    },
+    "trace": {
+      "requirements": {
+        "total": 5,
+        "covered": 5,
+        "coverage": 1,
+        "uncoveredIds": []
+      },
+      "functions": {
+        "total": 6,
+        "withRequirements": 6,
+        "withLogic": 6,
+        "withRules": 6,
+        "withExceptions": 6,
+        "withAcceptance": 6,
+        "withDescription": 6,
+        "withRelates": 6
+      },
+      "interfaces": {
+        "total": 2,
+        "withFields": 2,
+        "fields": 5,
+        "requiredFields": 4,
+        "mappedFields": 4
+      },
+      "dataEntities": {
+        "total": 2,
+        "withFields": 2,
+        "fields": 5,
+        "withRelationships": 2,
+        "relationships": 2
+      },
+      "development": {
+        "objects": 6,
+        "withDependencies": 5,
+        "dependencyEdges": 5,
+        "brokenDependencies": 0,
+        "withFunctions": 6,
+        "withOwner": 6,
+        "withPackage": 6,
+        "withTransport": 6,
+        "buildSteps": 5,
+        "dependencyCycles": 0
+      },
+      "configuration": {
+        "activities": 4,
+        "read": 4,
+        "unavailable": 0,
+        "notProvided": 0,
+        "activitiesWithItemsOrTables": 4,
+        "linkedActivities": 4,
+        "baselineStatus": "provided",
+        "changes": 3,
+        "verificationSteps": 3
+      },
+      "users": {
+        "roles": 4,
+        "rolesWithFunctions": 4,
+        "quickStart": 4,
+        "faq": 4,
+        "support": 2,
+        "glossary": 5,
+        "rolesLinked": 4
+      },
+      "brokenReferences": 0
+    },
+    "warnings": {
+      "total": 0,
+      "codes": [],
+      "brokenReferences": 0,
+      "diagramTruncations": 0,
+      "configNotRead": 0,
+      "evidenceGap": 0,
+      "dependencyCycles": 0
+    },
+    "diagrams": {
+      "total": 5,
+      "truncated": []
+    },
+    "outputs": {
+      "total": 27,
+      "html": 7,
+      "markdown": 7,
+      "json": 8,
+      "svg": 5
+    }
+  },
+  "knowledgeModel": {
+    "file": "knowledge-model.json",
+    "kind": "solution-docs-knowledge-model",
+    "schemaVersion": 1
+  },
+  "crossLinks": {
+    "portal": "./index.html",
+    "documents": [
+      {
+        "key": "architecture",
+        "html": "architecture-design-zh-CN.html",
+        "md": "architecture-design-zh-CN.md",
+        "json": "architecture-design-zh-CN.json"
+      },
+      {
+        "key": "functional",
+        "html": "functional-design-zh-CN.html",
+        "md": "functional-design-zh-CN.md",
+        "json": "functional-design-zh-CN.json"
+      },
+      {
+        "key": "detail",
+        "html": "detail-design-zh-CN.html",
+        "md": "detail-design-zh-CN.md",
+        "json": "detail-design-zh-CN.json"
+      },
+      {
+        "key": "development",
+        "html": "development-guide-zh-CN.html",
+        "md": "development-guide-zh-CN.md",
+        "json": "development-guide-zh-CN.json"
+      },
+      {
+        "key": "configuration",
+        "html": "configuration-guide-zh-CN.html",
+        "md": "configuration-guide-zh-CN.md",
+        "json": "configuration-guide-zh-CN.json"
+      },
+      {
+        "key": "user",
+        "html": "user-guide-zh-CN.html",
+        "md": "user-guide-zh-CN.md",
+        "json": "user-guide-zh-CN.json"
+      }
+    ]
+  },
+  "generatedBy": {
+    "tool": "solution-docs",
+    "version": "0.8.0",
+    "package": "sap-agent-pack",
+    "source": "snapshot-only"
+  }
+}

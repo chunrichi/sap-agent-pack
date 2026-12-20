@@ -1,10 +1,56 @@
-# SAP Agent Pack（0.8.0 · 全系统逻辑反演 + 解决方案文档中心 + M1–M4 离线/安全门禁基线）
+# SAP Agent Pack
 
-让支持 `.agents/skills` 的 AI 开发工具成为 SAP 项目实施助手：**同一套 Skills + 宿主自带的同一个主 Agent + 连接器无关的语义能力、知识包与显式快照**，默认交付简体中文。
+**面向 SAP 项目的离线优先 AI 技能包 · v0.8.0**
 
-> **v0.8.0：从单模块/单功能文档升级到全系统逻辑反演。** 在 v0.7 的 29 个技能之上新增 **`system-logic`**，共 **30 个技能**：只读消费显式全系统证据图（节点/证据边/入口/来源/缺口），确定性反演**入口到数据的完整可达链、跨包依赖矩阵与包级循环、对象强连通循环、计算分层、共享核心、数据重力、枢纽与覆盖缺口**；输出 8 文件（自包含中文 HTML/Markdown/JSON/manifest + 4 张 SVG）与运行证据。事实（显式边）→ 推导（图算法）→ 缺口（未解析/无出边/截断/读写未分/未扫描）分层呈现，不把静态引用猜成调用、运行时或业务结论。同时将 `solution-docs` 与 `system-logic` 的共享报告界面升级为 **Editorial Enterprise** 纸面/墨色/克制语义色设计，详见 [报告界面设计系统](docs/report-design-system.md)。
->
-> 既有 M1 只读闭环（14 个）、M2 文档/场景/预览（8 个）、M3–M4 离线构建/测试/表单/业务助手（6 个）、v0.7 `solution-docs`（1 个）继续保留。**所有技能脚本默认不连接 SAP、不收凭据、不写 SAP**；M3–M4 `--apply`/`--execute` 仍以 `WRITE_CAPABILITY_UNAVAILABLE` 拒绝（external abap CLI 实机验证范围见下文与 [实机记录](docs/abap-cli-live-testing.md)）。方案与信息架构见 [docs/solution-docs-blueprint.md](docs/solution-docs-blueprint.md)。
+让支持 `.agents/skills` 的 AI 开发工具成为 SAP 项目的实施助手：**同一套 Skills + 宿主自带的同一个主 Agent + 连接器无关的只读语义能力、内置知识包与显式快照**，默认交付简体中文报告。
+
+> **30 个技能 · 178 项测试 · 零运行时依赖 · 默认离线只读 · 不写 SAP**
+
+[MIT License](LICENSE) · [参与贡献](CONTRIBUTING.md) · [安全策略](SECURITY.md) · [版本记录](CHANGELOG.md) · [架构与边界](docs/architecture.md) · [报告界面设计](docs/report-design-system.md) · [实机验证记录](docs/abap-cli-live-testing.md)
+
+## 这个项目解决什么
+
+SAP 项目的分析、设计、文档与预演往往散落在单个事务、截图和临时文档里，AI 工具也容易越界读取或臆造结果。SAP Agent Pack 把 30 个可复用技能放进 `.agents/skills/`，让宿主主 Agent 按明确的输入快照、确定性规则与诚实边界产出报告：
+
+- **只读分析一眼看懂**：ABAP 审查/对比、运行事件、传输检查、角色矩阵、CBO 盘点与关系图；每个结论都有证据与边界。
+- **从单对象到全系统**：`system-logic` 在显式证据图上反演入口到数据链路、跨包依赖/循环、分层、共享核心、数据重力与覆盖缺口。
+- **六卷方案文档中心**：`solution-docs` 把统一知识快照编译为架构、功能、详细设计、开发、配置、用户六卷文档 + 门户 + 5 张 SVG。
+- **前端到交付的离线工件**：文档/规格/手册、配置文档、流程地图、UAT 报告、SmartForm/Adobe 预览与构建规格、ABAP 草稿/变更 diff 与测试汇总。
+- **阅读优先的报告输出**：自包含离线 HTML、Markdown 与 JSON；结论先行、图表/表格/流程图、折叠证据、打印友好，无脚本、无外链。
+
+**安全边界**：本仓库技能脚本默认不连接 SAP、不读取或保存凭据、不写 SAP；`--apply`/`--execute` 等写入意图返回 `WRITE_CAPABILITY_UNAVAILABLE`。只读采集、宿主工具与写入由外部工作流负责；静态 where-used 关系不等于运行时调用或读写。
+
+## 适合谁
+
+| 角色 | 典型任务 | 从这里开始 |
+|---|---|---|
+| ABAP 开发 / 技术顾问 | 审查与对比源码、生成规格/操作手册、离线生成 ABAP 草稿与 diff、汇总测试结果 | `abap-review` · `abap-compare` · `abap-to-spec` · `abap-to-manual` · `abap-build` · `abap-test` |
+| 功能 / 模块顾问 | 查询内置模块知识、接口映射规格、配置文档、流程地图、UAT 场景与缺陷汇总 | `sap-consult` · `interface-spec` · `config-doc` · `process-map` · `uat-scenarios` |
+| 项目经理 / PMO | 项目基线看板、周报与 Q-gate、基线/实际进度、切换就绪检查、周期运维汇总 | `project-dashboard` · `weekly-status` · `project-actuals` · `cutover-readiness` · `ops-report` |
+| 架构师 / 评审人 | 全系统逻辑、文档中心、CBO 关系、角色权限矩阵、传输检查、只读诊断、业务预检与表单预览 | `system-logic` · `solution-docs` · `cbo-relation-map` · `role-matrix` · `sap-transport-check` · `business-assist` |
+
+## 目录
+
+- [先看效果（合成示例）](#先看效果合成示例)
+- [技能总览（30 个）](#技能总览30-个)
+- [输入与知识来源](#输入与知识来源)
+- [当前明确边界与未实现](#当前明确边界与未实现)
+- [快速开始](#快速开始)
+- [手工运行](#手工运行)
+- [项目结构](#项目结构)
+- [开发与验证](#开发与验证)
+
+## 先看效果（合成示例）
+
+下面两份报告完全由合成快照生成，可直接打开 HTML / Markdown 或查看输入与完整产物：[examples/README.md](examples/README.md)。
+
+| 全系统逻辑反演 · 结论/环图/关键发现 | 解决方案文档中心 · 完整度/章节密度/六卷入口 |
+|---|---|
+| [![系统逻辑报告首屏](examples/system-logic/preview.png)](examples/system-logic/output/index.html) | [![文档中心首屏](examples/solution-docs/preview.png)](examples/solution-docs/output/index.html) |
+| [HTML](examples/system-logic/output/index.html) · [Markdown](examples/system-logic/output/index.md) · [合成输入](examples/system-logic/input.json) | [HTML](examples/solution-docs/output/index.html) · [Markdown](examples/solution-docs/output/index.md) · [合成输入](examples/solution-docs/input.json) |
+
+> **v0.8.0 重点：从单功能文档升级到全系统逻辑反演与阅读驾驶舱。** 新增 `system-logic`，共 30 个技能。`solution-docs` 与 `system-logic` 报告采用 **Editorial Enterprise / Editorial Cockpit** 阅读设计：首屏覆盖环图/完整度与章节密度、关键发现或入口漏斗、折叠口径与长表、CSS-only 微动效；Markdown 同步加入 KPI 表、ASCII 进度条、关键发现、阅读路线、Mermaid 拓扑/代表链/阅读流与 `<details>` 清单。详见 [报告界面设计](docs/report-design-system.md)。
+
 ## 技能总览（30 个）
 
 ### M1 只读闭环（14 个，v0.5 已完成）
@@ -52,7 +98,7 @@
 
 所有报告为自包含离线中文 HTML，并写 Markdown/JSON（UAT 另写 CSV、abap-build 另写源码与 diff、solution-docs 另写结构化文档模型与 SVG）；每次成功在 `.sap-workbench/runs/<runId>/` 写 `run.json` 与 `evidence.jsonl`。合成快照（`meta.synthetic: true`）显示合成声明；真实导出为 `false`。
 
-### 解决方案文档中心（1 个，v0.7 新增）
+### 解决方案文档中心（1 个，v0.7 引入）
 
 | 技能 | 当前能力 | 产物 |
 |---|---|---|
@@ -66,7 +112,7 @@
 |---|---|---|
 | `system-logic` | 只读显式 `--snapshot <system-scan.json>`（schemaVersion 1）：校验节点/关系/入口/来源/缺口与上限；按有向图确定性计算入口可达闭包、代表链、共享核心、跨包依赖矩阵与包级 SCC、对象 SCC 循环、依赖分层、数据重力、枢纽/孤立/覆盖指标；verdict 只表示证据覆盖。**不连接 SAP、不抓源码/运行时、不修改快照；静态 where-used 引用不升级为 calls/reads/writes；未解析入口、无出边、截断、未分读写、未扫描类型等全部显式披露**。 | `sap-artifacts/logic/<id>/index.{html,md}`、`system-logic.json`、`manifest.json`、`diagrams/{system-topology,entry-flow,logic-layers,data-gravity}.svg`（共 8 个文件） |
 
-`system-logic` 使用宿主/团队只读采集并整理的全系统证据快照（实机 `where-used`/TADIR/TSTC 只读导出流程见其 `SKILL.md` 与 `tmp/stage10-live/`）；它取代“只看一个对象或一个模块”的解读方式，把 2,819 个自定义对象、41 个入口、where-used 关系与数据链路放在同一张图上。覆盖/verdict 仅由显式证据与规则计算，不代表系统质量、运行时实测或上线资格。
+`system-logic` 使用宿主/团队只读采集并整理的全系统证据快照（只读导出与采集约定见其 `SKILL.md`）；实际导出数据与演示输出保留在本地私有工作区，不随仓库发布。它把整个系统的对象、入口、where-used 关系与数据链路放在同一张图上；覆盖/verdict 仅由显式证据与规则计算，不代表系统质量、运行时实测或上线资格。
 
 ## 输入与知识来源
 
@@ -81,7 +127,7 @@
 
 - **M2**：全部 8 个文档/场景/预览技能已交付离线快照版本；不做实时 SAP 读取，不生成官方标准文档或正式签核。
 - **v0.8 全系统逻辑反演**：`system-logic` 仅消费显式全系统证据图，不内置实时采集器、不抓源码/运行时/配置/角色，不把静态引用当调用/读写；覆盖结论只反映输入证据范围，未解析入口/无出边/未扫描类型/截断/读写未分必须按缺口补证或复核。
-- **v0.7 文档中心**：`solution-docs` 仅编译显式快照；不自动吸收已有报告、不联网/不连 SAP、不支持页面编辑/在线协同/搜索服务、不导出 XLSX/Word/PDF/PPTX、仅 `zh-CN`；完整度分数只衡量输入结构完整性，不代表业务正确性、真实系统质量或验收通过。
+- **文档中心（v0.7 引入，当前随 v0.8.0 交付）**：`solution-docs` 仅编译显式快照；不自动吸收已有报告、不联网/不连 SAP、不支持页面编辑/在线协同/搜索服务、不导出 XLSX/Word/PDF/PPTX、仅 `zh-CN`；完整度分数只衡量输入结构完整性，不代表业务正确性、真实系统质量或验收通过。
 - **M3/M4**：离线构建工件/计划、测试结果汇总、表单构建规格/映射/未来可行性槽与业务只读预检/动作计划预览均已交付；**ABAP 源对象的 create/push/更新/语法/ABAP Unit/classrun/run-report/读回**已通过外部 abap CLI 在 `test` profile、`$TMP` 专用对象上实机验证（见 [实机记录](docs/abap-cli-live-testing.md)）。仍未实现：技能脚本内置实机写入路径、传输创建/释放/导入、ATC/SLIN（本次 ATC 因无 variant 记录 gap）、真实 SmartForm 创建/打印、ADS 转换、Adobe 表单部署、业务过账/收货/发货/开票/清账/主数据写入。
 - 未交付页面内编辑、导入导出 XLSX/PDF、多语言（仅 `zh-CN`）、实时 SAP 看板或外部数据接入；没有安装连接器或接收凭据的流程。
 - 知识包仅 MM/SD/FI/CO/WM 与跨模块流程 34 条；PP/QM/PM/PS/EWM/TM/LE/HCM/BW/Ariba/TR/BC 无详细包。
@@ -89,7 +135,19 @@
 
 ## 快速开始
 
-前置：Node.js ≥ 20；支持项目 `.agents/skills/` 的 AI 开发工具；无外部 npm 依赖。把 `.agents/` 复制到 SAP 项目根目录（或 `~/.agents/`），不要只复制单个技能目录。
+**前置条件**：Node.js ≥ 20；支持项目 `.agents/skills/` 约定的 AI 开发工具；零外部 npm 依赖。
+
+```bash
+# 1. 获取仓库并运行离线验证（178 项测试）
+git clone https://github.com/chunrichi/sap-agent-pack.git
+cd sap-agent-pack
+npm test
+
+# 2. 把整套 .agents/ 复制到自己的 SAP 项目根目录（不要只复制单个技能目录）
+cp -R .agents /path/to/your-sap-project/
+```
+
+也可在克隆目录内直接试用：生成物默认写入本地 `.sap-workbench/` 与 `sap-artifacts/`（均在 `.gitignore` 中，不会被提交）。 想先看效果，可直接浏览 [examples/](examples/README.md) 中的合成报告。首次使用先让主 Agent 读取 [.agents/sap/agent/AGENT.md](.agents/sap/agent/AGENT.md)，并按目标技能 `SKILL.md` 准备显式输入快照。
 
 常用对话：
 - “准备 SAP 环境并记录本机能力” → `sap-setup`；基线/周报/实际看板/切换就绪 → `project-dashboard` / `weekly-status` / `project-actuals` / `cutover-readiness`
@@ -135,7 +193,7 @@ node .agents/skills/business-assist/scripts/business-assist.mjs --snapshot input
 node .agents/skills/business-assist/scripts/business-assist.mjs --snapshot inputs/business.json --intent document-impact --doc SO-1000
 node .agents/skills/business-assist/scripts/business-assist.mjs --snapshot inputs/business.json --intent action-plan
 
-# v0.7 解决方案文档中心：六卷 + 门户 + 5 SVG + 结构化模型
+# 解决方案文档中心（v0.7 引入）：六卷 + 门户 + 5 SVG + 结构化模型
 node .agents/skills/solution-docs/scripts/solution-docs.mjs --snapshot inputs/solution.json
 
 # v0.8 全系统逻辑反演：入口链 + 跨包矩阵 + 循环/分层/数据重力 + 4 SVG
@@ -144,23 +202,30 @@ node .agents/skills/system-logic/scripts/system-logic.mjs --snapshot inputs/syst
 
 可选 `--id <ID>`、`--root <dir>` 等按各 `SKILL.md`；各快照 schema、规则、错误码与边界以 **30 个 `SKILL.md`** 为准；`solution-docs` 的统一模型 schema、六卷栏目、质量口径与图表截断上限见其 `SKILL.md`。
 
-## 目录
+## 项目结构
 
 ```text
+.github/                         # GitHub Actions CI（Node 20 / 22）与 Issue / PR 模板
 .agents/
 ├── skills/                     # 30 个技能（M1 14 + M2 8 + M3/M4 6 + solution-docs 1 + system-logic 1）
 └── sap/
     ├── agent/AGENT.md          # 唯一主 Agent 行为契约（v0.8）
-    ├── protocol/               # 路由、证据、确认边界（含实机验证与文档中心口径）
+    ├── protocol/               # 路由、证据、确认边界、实机验证约定
     ├── capabilities/           # 14 个只读语义能力 registry + 绑定 Schema（无写入能力）
     ├── connectors/             # 声明式连接器卡片（只读模板、file-snapshot 说明）
     ├── knowledge/modules/      # 34 条中文模块知识包：MM/SD/FI/CO/WM/CROSS
-    ├── authoring/              # zh-CN 语言包（含 solutionDocs）与术语/文风（JSON/YAML）
-    └── toolkit/lib/            # 零依赖工具库：YAML/证据/i18n、doc-* 文档引擎（模型/HTML/PDF 无关页/图表）、业务/流程/表单/构建规则
-docs/architecture.md             # 架构、数据流、技能规则与 v0.8 系统逻辑边界
-docs/solution-docs-blueprint.md  # v0.7 文档中心方案与信息架构设计
-docs/report-design-system.md     # Editorial Enterprise 报告界面设计系统与令牌
+    ├── authoring/              # zh-CN 语言包与术语/文风（JSON/YAML）
+    └── toolkit/lib/            # 零依赖工具库：YAML/证据/i18n、文档/报告渲染、图表与规则
+ examples/                      # 两份合成演示输入、完整产物与首屏预览（不含真实数据）
+docs/
+├── architecture.md             # 架构、数据流、技能规则与 v0.8 边界
+├── solution-docs-blueprint.md  # 文档中心方案与信息架构设计
+├── report-design-system.md     # Editorial Enterprise / Cockpit 报告界面设计系统
+└── abap-cli-live-testing.md    # 宿主外部 abap CLI 实机验证记录与边界
 tests/                           # 178 项 Node 内建测试（25 个测试文件）
+AGENTS.md                        # 开发与文档质量准则
+CONTRIBUTING.md / SECURITY.md / CHANGELOG.md / LICENSE
+package.json                     # 零依赖脚本入口（npm test / npm run check）
 ```
 
 ## 开发与验证
@@ -169,6 +234,6 @@ tests/                           # 178 项 Node 内建测试（25 个测试文�
 npm test
 ```
 
-测试只依赖 Node.js 内置模块与临时夹具，不访问 SAP 或网络；当前 **178 项全部通过**（原有 151 项回归 + `solution-docs` 13 项 + `system-logic` 9 项 + 报告主题 3 项 + 阅读体验契约 2 项；语言包、SVG/HTML/Markdown 转义、质量缺口、移动端提示、图算法与 30 技能契约全部通过）。架构与规则见 [docs/architecture.md](docs/architecture.md)；文档中心方案见 [docs/solution-docs-blueprint.md](docs/solution-docs-blueprint.md)。
+测试只依赖 Node.js 内置模块与临时夹具，不访问 SAP 或网络；当前 **178 项全部通过**（原有 151 项回归 + `solution-docs` 13 项 + `system-logic` 9 项 + 报告主题 3 项 + 阅读体验契约 2 项；语言包、SVG/HTML/Markdown 转义、质量缺口、移动端提示、图算法与 30 技能契约全部通过）。架构与规则见 [docs/architecture.md](docs/architecture.md)；文档中心方案见 [docs/solution-docs-blueprint.md](docs/solution-docs-blueprint.md)；贡献流程、安全策略与开源元数据见 [CONTRIBUTING.md](CONTRIBUTING.md)、[SECURITY.md](SECURITY.md)、[LICENSE](LICENSE)。CI 在 Node.js 20 / 22 上运行同一套 `npm test`。
 
 **实机验证（可选，需用户明确要求）**：宿主提供 `abap` CLI 时，可在隔离工作区用 `abap init --profile test --yes` 绑定 test（CLI 2.9.0 无 `profile use` 子命令）并验证 `abap-build` 生成物的 create/push/syntax/ABAP Unit/run-report/readback；已实机发现并修复 SELECT 对应字段映射和 report 参数默认值问题。步骤与边界见 [docs/abap-cli-live-testing.md](docs/abap-cli-live-testing.md)；技能脚本仍不连接 SAP、`--apply`/`--execute` 仍拒绝，实机命令由主 Agent 逐次确认后执行。

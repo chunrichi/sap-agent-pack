@@ -1,6 +1,6 @@
 # 技能路由与当前阶段范围（v0.8）
 
-宿主按技能 `description` 选技能；本文件说明边界。当前交付 **30 个技能**：M1 只读闭环 14 个、M2 文档/场景/预览 8 个、M3–M4 离线/只读与安全门禁 6 个、v0.7 解决方案文档中心 1 个、v0.8 全系统逻辑反演 1 个。脚本不连接 SAP、不收凭据、不写 SAP；输入来自显式本地快照、项目模型或内置知识包。
+宿主按技能 `description` 选技能；本文件说明边界。当前交付 **30 个技能**：M1 只读闭环 14 个、M2 文档/场景/预览 8 个、M3–M4 离线/只读与安全门禁 6 个、v0.7 引入的解决方案文档中心 1 个、v0.8 全系统逻辑反演 1 个。脚本不连接 SAP、不收凭据、不写 SAP；输入来自显式本地快照、项目模型或内置知识包。
 
 ## M1 只读（14）
 
@@ -34,7 +34,7 @@
 | SmartForm 打印布局离线预览（内联 SVG、越界/缺字段/表格溢出） | `smartform-preview` | 只读布局快照；不解析 SAP Smart Forms 源对象、不调用 SAP 渲染/打印、不产出 PDF |
 | Adobe 打印布局离线预览（内联 SVG、告警） | `adobe-preview` | 只读布局快照；不解析 Adobe 模板、不调用 ADS/SAP 渲染、不产出 PDF；非真实打印件 |
 
-## v0.7 解决方案文档中心（1，只读离线）
+## 解决方案文档中心（v0.7 引入，1，只读离线）
 
 | 请求 | 技能 | 不负责 / 注意 |
 |---|---|---|
@@ -48,7 +48,7 @@
 |---|---|---|
 | 梳理整个系统的逻辑（不是只看一个模块/功能）：入口到数据的全链路、跨包依赖矩阵与包循环、对象循环、计算分层、共享核心、数据重力、枢纽与覆盖缺口 | `system-logic` | 只读显式全系统证据图快照（节点/有证据的边/入口/来源/缺口）；**不连接 SAP、不抓源码/运行时/配置/角色**；静态 where-used 引用不升级为 calls/reads/writes；未解析入口、无出边、截断、读写未分、未扫描类型必须按 gap 披露；覆盖/verdict 不代表系统质量或上线资格 |
 
-模型与流程：宿主/团队用只读导出（TADIR/TSTC/TSTCT、where-used 等）整理 `schemaVersion: 1` 的 system-scan 快照（nodes/edges/entries/sources/gaps，`meta.synthetic` 显式），再运行 `system-logic --snapshot <system-scan.json>`；输出 `index.html`、`index.md`、`system-logic.json`、`manifest.json` 与 4 张 SVG（跨包拓扑、入口代表链、计算分层、数据重力），共 8 文件 + 运行证据。详见技能 `SKILL.md` 与 `tmp/stage10-live/` 实机只读样例。
+模型与流程：宿主/团队用只读导出（TADIR/TSTC/TSTCT、where-used 等）整理 `schemaVersion: 1` 的 system-scan 快照（nodes/edges/entries/sources/gaps，`meta.synthetic` 显式），再运行 `system-logic --snapshot <system-scan.json>`；输出 `index.html`、`index.md`、`system-logic.json`、`manifest.json` 与 4 张 SVG（跨包拓扑、入口代表链、计算分层、数据重力），共 8 文件 + 运行证据。详见技能 `SKILL.md`。
 
 ## M3–M4 构建、测试、表单与业务助手（6，离线/只读 + 门禁）
 

@@ -1,0 +1,584 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "id": "SL-DEMO-P2P-01",
+    "synthetic": true,
+    "source": "合成演示快照：用于展示 SAP Agent Pack 报告结构与阅读效果，不代表任何真实系统、客户或 SAP 官方结论",
+    "title": "采购协同系统 · 全系统逻辑反演（合成演示）",
+    "caption": "以一个合成的采购订单—收货协同场景，演示如何从显式证据图反演入口链路、跨包依赖、数据重力与覆盖缺口。所有对象、关系与数字均为合成示例。",
+    "system": "S/4HANA 合成示例系统",
+    "version": "demo-1",
+    "capturedAt": "2027-02-01T09:00:00+08:00",
+    "asOf": "2027-02-01",
+    "description": "合成演示：8 个自定义包、24 个节点与 5 个入口，覆盖调用、接口实现、读写与访问关系；包含一个人工核实用的对象循环与一个未解析入口。"
+  },
+  "scope": {
+    "description": "合成演示范围：自定义 Z* 包中的程序、类、接口、函数组、表、结构与视图；不含标准对象运行时调用。",
+    "includedTypes": [
+      "CLAS",
+      "INTF",
+      "PROG",
+      "FUGR",
+      "TABL",
+      "STRU",
+      "VIEW"
+    ],
+    "excluded": [
+      "运行时动态调用",
+      "标准对象完整依赖",
+      "未扫描的自定义业务对象"
+    ]
+  },
+  "sources": [
+    {
+      "id": "src-arch",
+      "title": "合成架构导出",
+      "kind": "snapshot",
+      "path": "demo/architecture.json",
+      "summary": "合成对象、调用与接口实现关系（direct）",
+      "status": "provided"
+    },
+    {
+      "id": "src-where-used",
+      "title": "合成 where-used 导出",
+      "kind": "snapshot",
+      "path": "demo/where-used.json",
+      "summary": "合成引用与表访问关系；部分查询被截断",
+      "status": "provided"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "N_ENTRY",
+      "name": "ZP2P_ENTRY",
+      "type": "PROG",
+      "package": "ZP2P_WEB",
+      "origin": "custom",
+      "description": "采购协同入口报表"
+    },
+    {
+      "id": "N_REPORT",
+      "name": "ZP2P_REPORT",
+      "type": "PROG",
+      "package": "ZP2P_WEB",
+      "origin": "custom",
+      "description": "采购订单汇总报表"
+    },
+    {
+      "id": "N_BATCH",
+      "name": "ZP2P_BATCH",
+      "type": "PROG",
+      "package": "ZP2P_WEB",
+      "origin": "custom",
+      "description": "收货对账批处理程序"
+    },
+    {
+      "id": "N_FUGR",
+      "name": "ZP2P_SERVICE",
+      "type": "FUGR",
+      "package": "ZP2P_WEB",
+      "origin": "custom",
+      "description": "采购协同服务函数组"
+    },
+    {
+      "id": "N_ORDER_API",
+      "name": "ZCL_P2P_ORDER_API",
+      "type": "CLAS",
+      "package": "ZP2P_ORDER",
+      "origin": "custom",
+      "description": "采购订单服务入口类"
+    },
+    {
+      "id": "N_ORDER_CALC",
+      "name": "ZCL_P2P_ORDER_CALC",
+      "type": "CLAS",
+      "package": "ZP2P_ORDER",
+      "origin": "custom",
+      "description": "采购订单计算与校验编排"
+    },
+    {
+      "id": "N_ORDER_VALID",
+      "name": "ZCL_P2P_ORDER_VALIDATOR",
+      "type": "CLAS",
+      "package": "ZP2P_ORDER",
+      "origin": "custom",
+      "description": "采购订单业务校验"
+    },
+    {
+      "id": "N_ORDER_INTF",
+      "name": "ZIF_P2P_ORDER",
+      "type": "INTF",
+      "package": "ZP2P_ORDER",
+      "origin": "custom",
+      "description": "采购订单服务接口"
+    },
+    {
+      "id": "N_RECEIPT_SVC",
+      "name": "ZCL_P2P_RECEIPT_SERVICE",
+      "type": "CLAS",
+      "package": "ZP2P_RECEIPT",
+      "origin": "custom",
+      "description": "收货协同服务类"
+    },
+    {
+      "id": "N_RECEIPT_CALC",
+      "name": "ZCL_P2P_RECEIPT_CALC",
+      "type": "CLAS",
+      "package": "ZP2P_RECEIPT",
+      "origin": "custom",
+      "description": "收货数量与差异计算"
+    },
+    {
+      "id": "N_COMMON",
+      "name": "ZCL_P2P_COMMON",
+      "type": "CLAS",
+      "package": "ZP2P_UTIL",
+      "origin": "custom",
+      "description": "公共工具与配置读取"
+    },
+    {
+      "id": "N_LOG",
+      "name": "ZCL_P2P_LOG",
+      "type": "CLAS",
+      "package": "ZP2P_UTIL",
+      "origin": "custom",
+      "description": "业务日志与审计写入"
+    },
+    {
+      "id": "N_LOG_INTF",
+      "name": "ZIF_P2P_LOG",
+      "type": "INTF",
+      "package": "ZP2P_UTIL",
+      "origin": "custom",
+      "description": "日志服务接口"
+    },
+    {
+      "id": "N_MIGRATION",
+      "name": "ZP2P_MIGRATION",
+      "type": "PROG",
+      "package": "ZP2P_UTIL",
+      "origin": "custom",
+      "description": "一次性数据迁移程序"
+    },
+    {
+      "id": "N_LEGACY",
+      "name": "ZCL_P2P_LEGACY_SYNC",
+      "type": "CLAS",
+      "package": "ZP2P_UTIL",
+      "origin": "custom",
+      "description": "旧同步适配类"
+    },
+    {
+      "id": "N_OLD_UTIL",
+      "name": "ZP2P_OLD_UTIL",
+      "type": "CLAS",
+      "package": "ZP2P_UTIL",
+      "origin": "custom",
+      "description": "未观测到关系的旧工具类"
+    },
+    {
+      "id": "N_ORDER_LOG",
+      "name": "ZP2P_ORDER_LOG",
+      "type": "TABL",
+      "package": "ZP2P_DATA",
+      "origin": "custom",
+      "description": "采购订单操作日志表"
+    },
+    {
+      "id": "N_RECEIPT_LOG",
+      "name": "ZP2P_RECEIPT_LOG",
+      "type": "TABL",
+      "package": "ZP2P_DATA",
+      "origin": "custom",
+      "description": "收货差异日志表"
+    },
+    {
+      "id": "N_CONFIG",
+      "name": "ZP2P_CONFIG",
+      "type": "TABL",
+      "package": "ZP2P_DATA",
+      "origin": "custom",
+      "description": "采购协同配置表"
+    },
+    {
+      "id": "N_QUEUE",
+      "name": "ZP2P_QUEUE",
+      "type": "TABL",
+      "package": "ZP2P_DATA",
+      "origin": "custom",
+      "description": "待同步队列"
+    },
+    {
+      "id": "N_ORDER_S",
+      "name": "ZP2P_ORDER_S",
+      "type": "STRU",
+      "package": "ZP2P_DATA",
+      "origin": "custom",
+      "description": "采购订单接口结构"
+    },
+    {
+      "id": "N_RECEIPT_S",
+      "name": "ZP2P_RECEIPT_S",
+      "type": "STRU",
+      "package": "ZP2P_DATA",
+      "origin": "custom",
+      "description": "收货接口结构"
+    },
+    {
+      "id": "N_ORDER_V",
+      "name": "ZP2P_ORDER_V",
+      "type": "VIEW",
+      "package": "ZP2P_DATA",
+      "origin": "custom",
+      "description": "采购订单日志视图"
+    },
+    {
+      "id": "N_STD",
+      "name": "EKKO",
+      "type": "TABL",
+      "package": "SAP_STD",
+      "origin": "standard",
+      "description": "SAP 标准采购订单抬头（未展开标准依赖）"
+    }
+  ],
+  "edges": [
+    {
+      "from": "N_ENTRY",
+      "to": "N_ORDER_API",
+      "kind": "calls",
+      "confidence": "direct",
+      "evidence": "合成入口程序调用服务类",
+      "evidenceRef": "src-arch"
+    },
+    {
+      "from": "N_ENTRY",
+      "to": "N_REPORT",
+      "kind": "calls",
+      "confidence": "direct",
+      "evidence": "入口报表调用汇总报表",
+      "evidenceRef": "src-arch"
+    },
+    {
+      "from": "N_ORDER_API",
+      "to": "N_ORDER_CALC",
+      "kind": "calls",
+      "confidence": "direct",
+      "evidence": "服务类委托计算编排",
+      "evidenceRef": "src-arch"
+    },
+    {
+      "from": "N_ORDER_API",
+      "to": "N_ORDER_INTF",
+      "kind": "implements",
+      "confidence": "direct",
+      "evidence": "服务类实现订单接口",
+      "evidenceRef": "src-arch"
+    },
+    {
+      "from": "N_ORDER_CALC",
+      "to": "N_ORDER_VALID",
+      "kind": "calls",
+      "confidence": "direct",
+      "evidence": "计算后调用校验器",
+      "evidenceRef": "src-arch"
+    },
+    {
+      "from": "N_ORDER_VALID",
+      "to": "N_COMMON",
+      "kind": "calls",
+      "confidence": "direct",
+      "evidence": "校验器读取公共工具配置",
+      "evidenceRef": "src-arch"
+    },
+    {
+      "from": "N_COMMON",
+      "to": "N_ORDER_CALC",
+      "kind": "uses",
+      "confidence": "direct",
+      "evidence": "公共工具回调订单计算（用于演示循环信号）",
+      "evidenceRef": "src-where-used"
+    },
+    {
+      "from": "N_ORDER_CALC",
+      "to": "N_ORDER_S",
+      "kind": "uses",
+      "confidence": "direct",
+      "evidence": "订单结构参数",
+      "evidenceRef": "src-arch"
+    },
+    {
+      "from": "N_ORDER_CALC",
+      "to": "N_CONFIG",
+      "kind": "reads",
+      "confidence": "direct",
+      "evidence": "读取采购协同开关",
+      "evidenceRef": "src-where-used"
+    },
+    {
+      "from": "N_ORDER_VALID",
+      "to": "N_CONFIG",
+      "kind": "reads",
+      "confidence": "direct",
+      "evidence": "读取校验阈值配置",
+      "evidenceRef": "src-where-used"
+    },
+    {
+      "from": "N_ORDER_API",
+      "to": "N_ORDER_LOG",
+      "kind": "writes",
+      "confidence": "direct",
+      "evidence": "记录订单操作日志",
+      "evidenceRef": "src-where-used"
+    },
+    {
+      "from": "N_ORDER_CALC",
+      "to": "N_ORDER_LOG",
+      "kind": "accesses",
+      "confidence": "direct",
+      "evidence": "where-used 未区分读写",
+      "evidenceRef": "src-where-used"
+    },
+    {
+      "from": "N_ORDER_API",
+      "to": "N_LOG",
+      "kind": "calls",
+      "confidence": "direct",
+      "evidence": "调用审计日志服务",
+      "evidenceRef": "src-arch"
+    },
+    {
+      "from": "N_LOG",
+      "to": "N_LOG_INTF",
+      "kind": "implements",
+      "confidence": "direct",
+      "evidence": "日志服务实现接口",
+      "evidenceRef": "src-arch"
+    },
+    {
+      "from": "N_LOG",
+      "to": "N_ORDER_LOG",
+      "kind": "writes",
+      "confidence": "direct",
+      "evidence": "写入审计记录",
+      "evidenceRef": "src-where-used"
+    },
+    {
+      "from": "N_LOG",
+      "to": "N_RECEIPT_LOG",
+      "kind": "writes",
+      "confidence": "direct",
+      "evidence": "写入收货差异日志",
+      "evidenceRef": "src-where-used"
+    },
+    {
+      "from": "N_LOG",
+      "to": "N_COMMON",
+      "kind": "uses",
+      "confidence": "direct",
+      "evidence": "日志需要公共配置",
+      "evidenceRef": "src-arch"
+    },
+    {
+      "from": "N_COMMON",
+      "to": "N_CONFIG",
+      "kind": "reads",
+      "confidence": "direct",
+      "evidence": "读取全局配置",
+      "evidenceRef": "src-where-used"
+    },
+    {
+      "from": "N_BATCH",
+      "to": "N_RECEIPT_SVC",
+      "kind": "calls",
+      "confidence": "direct",
+      "evidence": "夜间批处理调用收货服务",
+      "evidenceRef": "src-arch"
+    },
+    {
+      "from": "N_RECEIPT_SVC",
+      "to": "N_RECEIPT_CALC",
+      "kind": "calls",
+      "confidence": "direct",
+      "evidence": "收货服务委托差异计算",
+      "evidenceRef": "src-arch"
+    },
+    {
+      "from": "N_RECEIPT_SVC",
+      "to": "N_RECEIPT_LOG",
+      "kind": "writes",
+      "confidence": "direct",
+      "evidence": "写入收货结果",
+      "evidenceRef": "src-where-used"
+    },
+    {
+      "from": "N_RECEIPT_SVC",
+      "to": "N_QUEUE",
+      "kind": "writes",
+      "confidence": "direct",
+      "evidence": "异常写入待同步队列",
+      "evidenceRef": "src-where-used"
+    },
+    {
+      "from": "N_RECEIPT_SVC",
+      "to": "N_LOG",
+      "kind": "calls",
+      "confidence": "direct",
+      "evidence": "调用公共日志服务",
+      "evidenceRef": "src-arch"
+    },
+    {
+      "from": "N_RECEIPT_SVC",
+      "to": "N_ORDER_S",
+      "kind": "uses",
+      "confidence": "direct",
+      "evidence": "读取采购订单接口结构",
+      "evidenceRef": "src-arch"
+    },
+    {
+      "from": "N_RECEIPT_CALC",
+      "to": "N_RECEIPT_S",
+      "kind": "uses",
+      "confidence": "direct",
+      "evidence": "收货结构参数",
+      "evidenceRef": "src-arch"
+    },
+    {
+      "from": "N_RECEIPT_CALC",
+      "to": "N_CONFIG",
+      "kind": "reads",
+      "confidence": "direct",
+      "evidence": "读取收货容差配置",
+      "evidenceRef": "src-where-used"
+    },
+    {
+      "from": "N_FUGR",
+      "to": "N_ORDER_API",
+      "kind": "calls",
+      "confidence": "direct",
+      "evidence": "函数组调用订单服务",
+      "evidenceRef": "src-arch"
+    },
+    {
+      "from": "N_REPORT",
+      "to": "N_ORDER_API",
+      "kind": "calls",
+      "confidence": "direct",
+      "evidence": "汇总报表调用订单服务",
+      "evidenceRef": "src-arch"
+    },
+    {
+      "from": "N_REPORT",
+      "to": "N_ORDER_S",
+      "kind": "uses",
+      "confidence": "direct",
+      "evidence": "报表使用订单结构",
+      "evidenceRef": "src-arch"
+    },
+    {
+      "from": "N_MIGRATION",
+      "to": "N_ORDER_LOG",
+      "kind": "accesses",
+      "confidence": "direct",
+      "evidence": "迁移程序访问订单日志",
+      "evidenceRef": "src-where-used"
+    },
+    {
+      "from": "N_MIGRATION",
+      "to": "N_LEGACY",
+      "kind": "calls",
+      "confidence": "direct",
+      "evidence": "迁移调用旧同步适配",
+      "evidenceRef": "src-arch"
+    },
+    {
+      "from": "N_LEGACY",
+      "to": "N_RECEIPT_LOG",
+      "kind": "accesses",
+      "confidence": "direct",
+      "evidence": "旧适配访问收货日志",
+      "evidenceRef": "src-where-used"
+    },
+    {
+      "from": "N_LEGACY",
+      "to": "N_COMMON",
+      "kind": "calls",
+      "confidence": "direct",
+      "evidence": "旧适配调用公共工具",
+      "evidenceRef": "src-arch"
+    },
+    {
+      "from": "N_ORDER_LOG",
+      "to": "N_ORDER_S",
+      "kind": "uses",
+      "confidence": "direct",
+      "evidence": "日志表结构关联",
+      "evidenceRef": "src-where-used"
+    },
+    {
+      "from": "N_RECEIPT_CALC",
+      "to": "N_STD",
+      "kind": "reads",
+      "confidence": "indirect",
+      "evidence": "标准表读取仅记录引用（未展开标准对象依赖）",
+      "evidenceRef": "src-where-used"
+    }
+  ],
+  "entries": [
+    {
+      "id": "ENTRY:ZP2P_ORD",
+      "name": "TCODE:ZP2P_ORD",
+      "kind": "transaction",
+      "node": "N_ENTRY",
+      "description": "采购协同报表入口事务"
+    },
+    {
+      "id": "ENTRY:ZP2P_REP",
+      "name": "TCODE:ZP2P_REP",
+      "kind": "report",
+      "node": "N_REPORT",
+      "description": "采购订单汇总报表"
+    },
+    {
+      "id": "ENTRY:ZP2P_FUGR",
+      "name": "FUGR:ZP2P_SERVICE",
+      "kind": "service",
+      "node": "N_FUGR",
+      "description": "采购协同服务函数组"
+    },
+    {
+      "id": "ENTRY:ZP2P_BATCH",
+      "name": "JOB:ZP2P_BATCH",
+      "kind": "job",
+      "node": "N_BATCH",
+      "description": "夜间收货对账批处理"
+    },
+    {
+      "id": "ENTRY:ZP2P_LEGACY",
+      "name": "TCODE:ZP2P_OLD",
+      "kind": "transaction",
+      "unresolvedReason": "合成示例：入口对象不在本次扫描范围（未解析）"
+    }
+  ],
+  "gaps": [
+    {
+      "code": "WHERE_USED_TRUNCATED",
+      "message": "合成示例：部分 where-used 查询达到返回上限，引用计数可能偏低。",
+      "severity": "warning"
+    },
+    {
+      "code": "UNRESOLVED_ENTRIES",
+      "message": "合成示例：1 个入口未解析到对象，不能据此判断其无逻辑。",
+      "severity": "warning"
+    },
+    {
+      "code": "STATIC_WHERE_USED_NOT_RUNTIME",
+      "message": "合成示例：关系来自静态源码/where-used 引用，不等于运行时调用或性能数据。",
+      "severity": "info"
+    },
+    {
+      "code": "DATA_READ_WRITE_NOT_DISTINGUISHED",
+      "message": "合成示例：部分数据访问来自 where-used，仅能标为 accesses，未区分读/写。",
+      "severity": "info"
+    }
+  ]
+}

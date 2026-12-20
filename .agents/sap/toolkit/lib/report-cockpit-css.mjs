@@ -1,5 +1,5 @@
-// report-cockpit-css.mjs — v0.8.0 Stage13 文档驾驶舱与微动效样式（紧凑、离线、可打印、尊重减少动效）。
-export const REPORT_COCKPIT_CSS = String.raw`/* ===== Stage13: solution-docs reading cockpit — tighter layout, visual outline, restrained CSS motion ===== */
+// report-cockpit-css.mjs — v0.8.0 文档阅读驾驶舱与微动效样式（紧凑、离线、可打印、尊重减少动效）。
+export const REPORT_COCKPIT_CSS = String.raw`/* ===== solution-docs reading cockpit — tighter layout, visual outline, restrained CSS motion ===== */
 .page-grid{max-width:1500px;grid-template-columns:228px minmax(0,1fr);gap:28px;padding:22px 26px 60px}
 .sidebar{top:64px;max-height:calc(100vh - 84px)}
 .toc-card{padding:15px 13px 12px}

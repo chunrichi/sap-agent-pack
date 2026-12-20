@@ -1,9 +1,9 @@
 ---
 name: abap-review
-description: 对 ABAP 源码导出快照做只读静态审查并生成中文规则报告：按 Z/Y 命名、SELECT *、未限制读取、硬编码客户端/凭据/URL、READ TABLE sy-subrc、AUTHORITY-CHECK、TABLES、循环内数据库访问与 FOR ALL ENTRIES 保护等启发式规则列出证据与人工确认建议。用于“审查这段 ABAP / 检查自定义程序风险 / 做只读代码检查”。当前 v0.7 仅基于输入源码快照做确定性文本规则，不做语法树/数据流、不连接 SAP、不修复代码、不替代 ATC/SLIN。
+description: 对 ABAP 源码导出快照做只读静态审查并生成中文规则报告：按 Z/Y 命名、SELECT *、未限制读取、硬编码客户端/凭据/URL、READ TABLE sy-subrc、AUTHORITY-CHECK、TABLES、循环内数据库访问与 FOR ALL ENTRIES 保护等启发式规则列出证据与人工确认建议。用于“审查这段 ABAP / 检查自定义程序风险 / 做只读代码检查”。当前 v0.8.0 仅基于输入源码快照做确定性文本规则，不做语法树/数据流、不连接 SAP、不修复代码、不替代 ATC/SLIN。
 ---
 
-# ABAP 只读静态审查（v0.7）
+# ABAP 只读静态审查（v0.8.0）
 
 > 先读 [AGENT.md](../../sap/agent/AGENT.md)、[routing.md](../../sap/protocol/routing.md)、[evidence.md](../../sap/protocol/evidence.md)。本技能只分析输入源码快照，不连接 SAP、不编辑或激活对象。
 

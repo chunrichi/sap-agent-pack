@@ -1,0 +1,4020 @@
+{
+  "schemaVersion": 1,
+  "kind": "system-logic-analysis",
+  "skill": "system-logic",
+  "version": "0.8.0",
+  "reportId": "SL-DEMO-P2P-01",
+  "generatedAt": "2026-12-20T17:30:34.942Z",
+  "title": "采购协同系统 · 全系统逻辑反演（合成演示）",
+  "snapshot": {
+    "id": "SL-DEMO-P2P-01",
+    "synthetic": true,
+    "source": "合成演示快照：用于展示 SAP Agent Pack 报告结构与阅读效果，不代表任何真实系统、客户或 SAP 官方结论",
+    "title": "采购协同系统 · 全系统逻辑反演（合成演示）",
+    "caption": "以一个合成的采购订单—收货协同场景，演示如何从显式证据图反演入口链路、跨包依赖、数据重力与覆盖缺口。所有对象、关系与数字均为合成示例。",
+    "capturedAt": "2027-02-01T09:00:00+08:00",
+    "asOf": "2027-02-01",
+    "system": "S/4HANA 合成示例系统",
+    "version": "demo-1",
+    "description": "合成演示：8 个自定义包、24 个节点与 5 个入口，覆盖调用、接口实现、读写与访问关系；包含一个人工核实用的对象循环与一个未解析入口。",
+    "sha256": "73eaa1ba0bacf8b4ace5e30af6c546065cbbc3431a4077ab4aa13331297d9108",
+    "rawBytes": 15518
+  },
+  "counts": {
+    "nodesTotal": 24,
+    "customNodes": 23,
+    "standardOriginNodes": 1,
+    "externalOriginNodes": 0,
+    "edgesTotal": 35,
+    "dependencyEdges": 22,
+    "dataEdges": 13,
+    "crossPackageEdges": 24,
+    "selfEdges": 0,
+    "otherEdges": 0,
+    "packagesTotal": 5,
+    "entriesTotal": 5,
+    "resolvedEntries": 4,
+    "tracedEntries": 4,
+    "noOutgoingEntries": 0,
+    "unresolvedEntries": 1,
+    "dataStoresWithEdges": 5,
+    "isolatedCustom": 2,
+    "isolatedTotal": 2,
+    "objectCycles": 1,
+    "packageCycles": 1,
+    "sharedCoreNodes": 12,
+    "gapsTotal": 7,
+    "warningGaps": 3,
+    "blockerGaps": 0,
+    "inputGaps": 4,
+    "engineGaps": 3,
+    "sourcesTotal": 2
+  },
+  "coverage": {
+    "note": "覆盖指标只描述快照证据范围与可追溯性，不是系统质量/业务正确性/上线准确率分数。",
+    "nodeIncident": {
+      "covered": 22,
+      "total": 24,
+      "ratio": 0.9167
+    },
+    "customNodeIncident": {
+      "covered": 21,
+      "total": 23,
+      "ratio": 0.913
+    },
+    "edgeDirect": {
+      "covered": 34,
+      "total": 35,
+      "ratio": 0.9714
+    },
+    "entryResolution": {
+      "covered": 4,
+      "total": 5,
+      "ratio": 0.8
+    },
+    "entryChain": {
+      "covered": 4,
+      "total": 5,
+      "ratio": 0.8
+    },
+    "entryReachCustom": {
+      "covered": 19,
+      "total": 23,
+      "ratio": 0.8261
+    },
+    "dataModeKnown": {
+      "covered": 10,
+      "total": 13,
+      "ratio": 0.7692
+    }
+  },
+  "verdict": {
+    "tone": "amber",
+    "code": "amber",
+    "label": "部分覆盖，需补证后复核",
+    "text": "快照（合成样例）包含 24 个节点、35 条关系、5 个入口；已解析入口 4/5，其中有出边可追踪 4 个；入口可达自定义对象 19/23（82.6%），直接证据边 34/35（97.1%）。结论：部分覆盖，需补证后复核；存在 3 项 warning、0 项 blocker 数据缺口。覆盖指标仅代表证据范围，不代表系统质量、业务正确性或上线资格。"
+  },
+  "scope": {
+    "description": "合成演示范围：自定义 Z* 包中的程序、类、接口、函数组、表、结构与视图；不含标准对象运行时调用。",
+    "includedTypes": [
+      "CLAS",
+      "INTF",
+      "PROG",
+      "FUGR",
+      "TABL",
+      "STRU",
+      "VIEW"
+    ],
+    "excluded": [
+      "运行时动态调用",
+      "标准对象完整依赖",
+      "未扫描的自定义业务对象"
+    ]
+  },
+  "gaps": [
+    {
+      "code": "DATA_READ_WRITE_NOT_DISTINGUISHED",
+      "message": "合成示例：部分数据访问来自 where-used，仅能标为 accesses，未区分读/写。",
+      "severity": "info",
+      "origin": "input"
+    },
+    {
+      "code": "STATIC_WHERE_USED_NOT_RUNTIME",
+      "message": "合成示例：关系来自静态源码/where-used 引用，不等于运行时调用或性能数据。",
+      "severity": "info",
+      "origin": "input"
+    },
+    {
+      "code": "UNRESOLVED_ENTRIES",
+      "message": "合成示例：1 个入口未解析到对象，不能据此判断其无逻辑。",
+      "severity": "warning",
+      "origin": "input"
+    },
+    {
+      "code": "WHERE_USED_TRUNCATED",
+      "message": "合成示例：部分 where-used 查询达到返回上限，引用计数可能偏低。",
+      "severity": "warning",
+      "origin": "input"
+    },
+    {
+      "code": "UNRESOLVED_ENTRIES",
+      "message": "有 1 / 5 个入口未解析到节点（入口程序为空或不在快照内）；这些入口未纳入链路。",
+      "severity": "warning",
+      "origin": "engine"
+    },
+    {
+      "code": "ISOLATED_OBJECTS",
+      "message": "有 2 个自定义对象在快照中没有任何关系边（含自环）；可能是独立 DDIC 对象或尚未采集的关系，不等于未使用。",
+      "severity": "info",
+      "origin": "engine"
+    },
+    {
+      "code": "ENTRY_REACHABILITY_PARTIAL",
+      "message": "已解析入口可达 19 / 23 个自定义对象；其余对象未进入入口可达闭包（可能由动态调用、后台/服务或其他未扫描入口进入）。",
+      "severity": "info",
+      "origin": "engine"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-arch",
+      "title": "合成架构导出",
+      "kind": "snapshot",
+      "path": "demo/architecture.json",
+      "summary": "合成对象、调用与接口实现关系（direct）",
+      "status": "provided"
+    },
+    {
+      "id": "src-where-used",
+      "title": "合成 where-used 导出",
+      "kind": "snapshot",
+      "path": "demo/where-used.json",
+      "summary": "合成引用与表访问关系；部分查询被截断",
+      "status": "provided"
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "N_BATCH",
+        "name": "ZP2P_BATCH",
+        "type": "PROG",
+        "tadirType": "PROG",
+        "package": "ZP2P_WEB",
+        "origin": "custom",
+        "description": "收货对账批处理程序",
+        "sourceRef": "",
+        "tags": []
+      },
+      {
+        "id": "N_COMMON",
+        "name": "ZCL_P2P_COMMON",
+        "type": "CLAS",
+        "tadirType": "CLAS",
+        "package": "ZP2P_UTIL",
+        "origin": "custom",
+        "description": "公共工具与配置读取",
+        "sourceRef": "",
+        "tags": []
+      },
+      {
+        "id": "N_CONFIG",
+        "name": "ZP2P_CONFIG",
+        "type": "TABL",
+        "tadirType": "TABL",
+        "package": "ZP2P_DATA",
+        "origin": "custom",
+        "description": "采购协同配置表",
+        "sourceRef": "",
+        "tags": []
+      },
+      {
+        "id": "N_ENTRY",
+        "name": "ZP2P_ENTRY",
+        "type": "PROG",
+        "tadirType": "PROG",
+        "package": "ZP2P_WEB",
+        "origin": "custom",
+        "description": "采购协同入口报表",
+        "sourceRef": "",
+        "tags": []
+      },
+      {
+        "id": "N_FUGR",
+        "name": "ZP2P_SERVICE",
+        "type": "FUGR",
+        "tadirType": "FUGR",
+        "package": "ZP2P_WEB",
+        "origin": "custom",
+        "description": "采购协同服务函数组",
+        "sourceRef": "",
+        "tags": []
+      },
+      {
+        "id": "N_LEGACY",
+        "name": "ZCL_P2P_LEGACY_SYNC",
+        "type": "CLAS",
+        "tadirType": "CLAS",
+        "package": "ZP2P_UTIL",
+        "origin": "custom",
+        "description": "旧同步适配类",
+        "sourceRef": "",
+        "tags": []
+      },
+      {
+        "id": "N_LOG",
+        "name": "ZCL_P2P_LOG",
+        "type": "CLAS",
+        "tadirType": "CLAS",
+        "package": "ZP2P_UTIL",
+        "origin": "custom",
+        "description": "业务日志与审计写入",
+        "sourceRef": "",
+        "tags": []
+      },
+      {
+        "id": "N_LOG_INTF",
+        "name": "ZIF_P2P_LOG",
+        "type": "INTF",
+        "tadirType": "INTF",
+        "package": "ZP2P_UTIL",
+        "origin": "custom",
+        "description": "日志服务接口",
+        "sourceRef": "",
+        "tags": []
+      },
+      {
+        "id": "N_MIGRATION",
+        "name": "ZP2P_MIGRATION",
+        "type": "PROG",
+        "tadirType": "PROG",
+        "package": "ZP2P_UTIL",
+        "origin": "custom",
+        "description": "一次性数据迁移程序",
+        "sourceRef": "",
+        "tags": []
+      },
+      {
+        "id": "N_OLD_UTIL",
+        "name": "ZP2P_OLD_UTIL",
+        "type": "CLAS",
+        "tadirType": "CLAS",
+        "package": "ZP2P_UTIL",
+        "origin": "custom",
+        "description": "未观测到关系的旧工具类",
+        "sourceRef": "",
+        "tags": []
+      },
+      {
+        "id": "N_ORDER_API",
+        "name": "ZCL_P2P_ORDER_API",
+        "type": "CLAS",
+        "tadirType": "CLAS",
+        "package": "ZP2P_ORDER",
+        "origin": "custom",
+        "description": "采购订单服务入口类",
+        "sourceRef": "",
+        "tags": []
+      },
+      {
+        "id": "N_ORDER_CALC",
+        "name": "ZCL_P2P_ORDER_CALC",
+        "type": "CLAS",
+        "tadirType": "CLAS",
+        "package": "ZP2P_ORDER",
+        "origin": "custom",
+        "description": "采购订单计算与校验编排",
+        "sourceRef": "",
+        "tags": []
+      },
+      {
+        "id": "N_ORDER_INTF",
+        "name": "ZIF_P2P_ORDER",
+        "type": "INTF",
+        "tadirType": "INTF",
+        "package": "ZP2P_ORDER",
+        "origin": "custom",
+        "description": "采购订单服务接口",
+        "sourceRef": "",
+        "tags": []
+      },
+      {
+        "id": "N_ORDER_LOG",
+        "name": "ZP2P_ORDER_LOG",
+        "type": "TABL",
+        "tadirType": "TABL",
+        "package": "ZP2P_DATA",
+        "origin": "custom",
+        "description": "采购订单操作日志表",
+        "sourceRef": "",
+        "tags": []
+      },
+      {
+        "id": "N_ORDER_S",
+        "name": "ZP2P_ORDER_S",
+        "type": "STRU",
+        "tadirType": "STRU",
+        "package": "ZP2P_DATA",
+        "origin": "custom",
+        "description": "采购订单接口结构",
+        "sourceRef": "",
+        "tags": []
+      },
+      {
+        "id": "N_ORDER_V",
+        "name": "ZP2P_ORDER_V",
+        "type": "VIEW",
+        "tadirType": "VIEW",
+        "package": "ZP2P_DATA",
+        "origin": "custom",
+        "description": "采购订单日志视图",
+        "sourceRef": "",
+        "tags": []
+      },
+      {
+        "id": "N_ORDER_VALID",
+        "name": "ZCL_P2P_ORDER_VALIDATOR",
+        "type": "CLAS",
+        "tadirType": "CLAS",
+        "package": "ZP2P_ORDER",
+        "origin": "custom",
+        "description": "采购订单业务校验",
+        "sourceRef": "",
+        "tags": []
+      },
+      {
+        "id": "N_QUEUE",
+        "name": "ZP2P_QUEUE",
+        "type": "TABL",
+        "tadirType": "TABL",
+        "package": "ZP2P_DATA",
+        "origin": "custom",
+        "description": "待同步队列",
+        "sourceRef": "",
+        "tags": []
+      },
+      {
+        "id": "N_RECEIPT_CALC",
+        "name": "ZCL_P2P_RECEIPT_CALC",
+        "type": "CLAS",
+        "tadirType": "CLAS",
+        "package": "ZP2P_RECEIPT",
+        "origin": "custom",
+        "description": "收货数量与差异计算",
+        "sourceRef": "",
+        "tags": []
+      },
+      {
+        "id": "N_RECEIPT_LOG",
+        "name": "ZP2P_RECEIPT_LOG",
+        "type": "TABL",
+        "tadirType": "TABL",
+        "package": "ZP2P_DATA",
+        "origin": "custom",
+        "description": "收货差异日志表",
+        "sourceRef": "",
+        "tags": []
+      },
+      {
+        "id": "N_RECEIPT_S",
+        "name": "ZP2P_RECEIPT_S",
+        "type": "STRU",
+        "tadirType": "STRU",
+        "package": "ZP2P_DATA",
+        "origin": "custom",
+        "description": "收货接口结构",
+        "sourceRef": "",
+        "tags": []
+      },
+      {
+        "id": "N_RECEIPT_SVC",
+        "name": "ZCL_P2P_RECEIPT_SERVICE",
+        "type": "CLAS",
+        "tadirType": "CLAS",
+        "package": "ZP2P_RECEIPT",
+        "origin": "custom",
+        "description": "收货协同服务类",
+        "sourceRef": "",
+        "tags": []
+      },
+      {
+        "id": "N_REPORT",
+        "name": "ZP2P_REPORT",
+        "type": "PROG",
+        "tadirType": "PROG",
+        "package": "ZP2P_WEB",
+        "origin": "custom",
+        "description": "采购订单汇总报表",
+        "sourceRef": "",
+        "tags": []
+      },
+      {
+        "id": "N_STD",
+        "name": "EKKO",
+        "type": "TABL",
+        "tadirType": "TABL",
+        "package": "SAP_STD",
+        "origin": "standard",
+        "description": "SAP 标准采购订单抬头（未展开标准依赖）",
+        "sourceRef": "",
+        "tags": []
+      }
+    ],
+    "edges": [
+      {
+        "from": "N_BATCH",
+        "to": "N_RECEIPT_SVC",
+        "kind": "calls",
+        "confidence": "direct",
+        "evidence": "夜间批处理调用收货服务",
+        "evidenceRef": "src-arch",
+        "occurrences": 1,
+        "locator": ""
+      },
+      {
+        "from": "N_COMMON",
+        "to": "N_CONFIG",
+        "kind": "reads",
+        "confidence": "direct",
+        "evidence": "读取全局配置",
+        "evidenceRef": "src-where-used",
+        "occurrences": 1,
+        "locator": ""
+      },
+      {
+        "from": "N_COMMON",
+        "to": "N_ORDER_CALC",
+        "kind": "uses",
+        "confidence": "direct",
+        "evidence": "公共工具回调订单计算（用于演示循环信号）",
+        "evidenceRef": "src-where-used",
+        "occurrences": 1,
+        "locator": ""
+      },
+      {
+        "from": "N_ENTRY",
+        "to": "N_ORDER_API",
+        "kind": "calls",
+        "confidence": "direct",
+        "evidence": "合成入口程序调用服务类",
+        "evidenceRef": "src-arch",
+        "occurrences": 1,
+        "locator": ""
+      },
+      {
+        "from": "N_ENTRY",
+        "to": "N_REPORT",
+        "kind": "calls",
+        "confidence": "direct",
+        "evidence": "入口报表调用汇总报表",
+        "evidenceRef": "src-arch",
+        "occurrences": 1,
+        "locator": ""
+      },
+      {
+        "from": "N_FUGR",
+        "to": "N_ORDER_API",
+        "kind": "calls",
+        "confidence": "direct",
+        "evidence": "函数组调用订单服务",
+        "evidenceRef": "src-arch",
+        "occurrences": 1,
+        "locator": ""
+      },
+      {
+        "from": "N_LEGACY",
+        "to": "N_COMMON",
+        "kind": "calls",
+        "confidence": "direct",
+        "evidence": "旧适配调用公共工具",
+        "evidenceRef": "src-arch",
+        "occurrences": 1,
+        "locator": ""
+      },
+      {
+        "from": "N_LEGACY",
+        "to": "N_RECEIPT_LOG",
+        "kind": "accesses",
+        "confidence": "direct",
+        "evidence": "旧适配访问收货日志",
+        "evidenceRef": "src-where-used",
+        "occurrences": 1,
+        "locator": ""
+      },
+      {
+        "from": "N_LOG",
+        "to": "N_COMMON",
+        "kind": "uses",
+        "confidence": "direct",
+        "evidence": "日志需要公共配置",
+        "evidenceRef": "src-arch",
+        "occurrences": 1,
+        "locator": ""
+      },
+      {
+        "from": "N_LOG",
+        "to": "N_LOG_INTF",
+        "kind": "implements",
+        "confidence": "direct",
+        "evidence": "日志服务实现接口",
+        "evidenceRef": "src-arch",
+        "occurrences": 1,
+        "locator": ""
+      },
+      {
+        "from": "N_LOG",
+        "to": "N_ORDER_LOG",
+        "kind": "writes",
+        "confidence": "direct",
+        "evidence": "写入审计记录",
+        "evidenceRef": "src-where-used",
+        "occurrences": 1,
+        "locator": ""
+      },
+      {
+        "from": "N_LOG",
+        "to": "N_RECEIPT_LOG",
+        "kind": "writes",
+        "confidence": "direct",
+        "evidence": "写入收货差异日志",
+        "evidenceRef": "src-where-used",
+        "occurrences": 1,
+        "locator": ""
+      },
+      {
+        "from": "N_MIGRATION",
+        "to": "N_LEGACY",
+        "kind": "calls",
+        "confidence": "direct",
+        "evidence": "迁移调用旧同步适配",
+        "evidenceRef": "src-arch",
+        "occurrences": 1,
+        "locator": ""
+      },
+      {
+        "from": "N_MIGRATION",
+        "to": "N_ORDER_LOG",
+        "kind": "accesses",
+        "confidence": "direct",
+        "evidence": "迁移程序访问订单日志",
+        "evidenceRef": "src-where-used",
+        "occurrences": 1,
+        "locator": ""
+      },
+      {
+        "from": "N_ORDER_API",
+        "to": "N_LOG",
+        "kind": "calls",
+        "confidence": "direct",
+        "evidence": "调用审计日志服务",
+        "evidenceRef": "src-arch",
+        "occurrences": 1,
+        "locator": ""
+      },
+      {
+        "from": "N_ORDER_API",
+        "to": "N_ORDER_CALC",
+        "kind": "calls",
+        "confidence": "direct",
+        "evidence": "服务类委托计算编排",
+        "evidenceRef": "src-arch",
+        "occurrences": 1,
+        "locator": ""
+      },
+      {
+        "from": "N_ORDER_API",
+        "to": "N_ORDER_INTF",
+        "kind": "implements",
+        "confidence": "direct",
+        "evidence": "服务类实现订单接口",
+        "evidenceRef": "src-arch",
+        "occurrences": 1,
+        "locator": ""
+      },
+      {
+        "from": "N_ORDER_API",
+        "to": "N_ORDER_LOG",
+        "kind": "writes",
+        "confidence": "direct",
+        "evidence": "记录订单操作日志",
+        "evidenceRef": "src-where-used",
+        "occurrences": 1,
+        "locator": ""
+      },
+      {
+        "from": "N_ORDER_CALC",
+        "to": "N_CONFIG",
+        "kind": "reads",
+        "confidence": "direct",
+        "evidence": "读取采购协同开关",
+        "evidenceRef": "src-where-used",
+        "occurrences": 1,
+        "locator": ""
+      },
+      {
+        "from": "N_ORDER_CALC",
+        "to": "N_ORDER_LOG",
+        "kind": "accesses",
+        "confidence": "direct",
+        "evidence": "where-used 未区分读写",
+        "evidenceRef": "src-where-used",
+        "occurrences": 1,
+        "locator": ""
+      },
+      {
+        "from": "N_ORDER_CALC",
+        "to": "N_ORDER_S",
+        "kind": "uses",
+        "confidence": "direct",
+        "evidence": "订单结构参数",
+        "evidenceRef": "src-arch",
+        "occurrences": 1,
+        "locator": ""
+      },
+      {
+        "from": "N_ORDER_CALC",
+        "to": "N_ORDER_VALID",
+        "kind": "calls",
+        "confidence": "direct",
+        "evidence": "计算后调用校验器",
+        "evidenceRef": "src-arch",
+        "occurrences": 1,
+        "locator": ""
+      },
+      {
+        "from": "N_ORDER_LOG",
+        "to": "N_ORDER_S",
+        "kind": "uses",
+        "confidence": "direct",
+        "evidence": "日志表结构关联",
+        "evidenceRef": "src-where-used",
+        "occurrences": 1,
+        "locator": ""
+      },
+      {
+        "from": "N_ORDER_VALID",
+        "to": "N_COMMON",
+        "kind": "calls",
+        "confidence": "direct",
+        "evidence": "校验器读取公共工具配置",
+        "evidenceRef": "src-arch",
+        "occurrences": 1,
+        "locator": ""
+      },
+      {
+        "from": "N_ORDER_VALID",
+        "to": "N_CONFIG",
+        "kind": "reads",
+        "confidence": "direct",
+        "evidence": "读取校验阈值配置",
+        "evidenceRef": "src-where-used",
+        "occurrences": 1,
+        "locator": ""
+      },
+      {
+        "from": "N_RECEIPT_CALC",
+        "to": "N_CONFIG",
+        "kind": "reads",
+        "confidence": "direct",
+        "evidence": "读取收货容差配置",
+        "evidenceRef": "src-where-used",
+        "occurrences": 1,
+        "locator": ""
+      },
+      {
+        "from": "N_RECEIPT_CALC",
+        "to": "N_RECEIPT_S",
+        "kind": "uses",
+        "confidence": "direct",
+        "evidence": "收货结构参数",
+        "evidenceRef": "src-arch",
+        "occurrences": 1,
+        "locator": ""
+      },
+      {
+        "from": "N_RECEIPT_CALC",
+        "to": "N_STD",
+        "kind": "reads",
+        "confidence": "indirect",
+        "evidence": "标准表读取仅记录引用（未展开标准对象依赖）",
+        "evidenceRef": "src-where-used",
+        "occurrences": 1,
+        "locator": ""
+      },
+      {
+        "from": "N_RECEIPT_SVC",
+        "to": "N_LOG",
+        "kind": "calls",
+        "confidence": "direct",
+        "evidence": "调用公共日志服务",
+        "evidenceRef": "src-arch",
+        "occurrences": 1,
+        "locator": ""
+      },
+      {
+        "from": "N_RECEIPT_SVC",
+        "to": "N_ORDER_S",
+        "kind": "uses",
+        "confidence": "direct",
+        "evidence": "读取采购订单接口结构",
+        "evidenceRef": "src-arch",
+        "occurrences": 1,
+        "locator": ""
+      },
+      {
+        "from": "N_RECEIPT_SVC",
+        "to": "N_QUEUE",
+        "kind": "writes",
+        "confidence": "direct",
+        "evidence": "异常写入待同步队列",
+        "evidenceRef": "src-where-used",
+        "occurrences": 1,
+        "locator": ""
+      },
+      {
+        "from": "N_RECEIPT_SVC",
+        "to": "N_RECEIPT_CALC",
+        "kind": "calls",
+        "confidence": "direct",
+        "evidence": "收货服务委托差异计算",
+        "evidenceRef": "src-arch",
+        "occurrences": 1,
+        "locator": ""
+      },
+      {
+        "from": "N_RECEIPT_SVC",
+        "to": "N_RECEIPT_LOG",
+        "kind": "writes",
+        "confidence": "direct",
+        "evidence": "写入收货结果",
+        "evidenceRef": "src-where-used",
+        "occurrences": 1,
+        "locator": ""
+      },
+      {
+        "from": "N_REPORT",
+        "to": "N_ORDER_API",
+        "kind": "calls",
+        "confidence": "direct",
+        "evidence": "汇总报表调用订单服务",
+        "evidenceRef": "src-arch",
+        "occurrences": 1,
+        "locator": ""
+      },
+      {
+        "from": "N_REPORT",
+        "to": "N_ORDER_S",
+        "kind": "uses",
+        "confidence": "direct",
+        "evidence": "报表使用订单结构",
+        "evidenceRef": "src-arch",
+        "occurrences": 1,
+        "locator": ""
+      }
+    ],
+    "entries": [
+      {
+        "id": "ENTRY:ZP2P_BATCH",
+        "name": "JOB:ZP2P_BATCH",
+        "kind": "job",
+        "node": "N_BATCH",
+        "description": "夜间收货对账批处理",
+        "evidence": "",
+        "unresolvedReason": "",
+        "route": ""
+      },
+      {
+        "id": "ENTRY:ZP2P_FUGR",
+        "name": "FUGR:ZP2P_SERVICE",
+        "kind": "service",
+        "node": "N_FUGR",
+        "description": "采购协同服务函数组",
+        "evidence": "",
+        "unresolvedReason": "",
+        "route": ""
+      },
+      {
+        "id": "ENTRY:ZP2P_LEGACY",
+        "name": "TCODE:ZP2P_OLD",
+        "kind": "transaction",
+        "description": "",
+        "evidence": "",
+        "unresolvedReason": "合成示例：入口对象不在本次扫描范围（未解析）",
+        "route": ""
+      },
+      {
+        "id": "ENTRY:ZP2P_ORD",
+        "name": "TCODE:ZP2P_ORD",
+        "kind": "transaction",
+        "node": "N_ENTRY",
+        "description": "采购协同报表入口事务",
+        "evidence": "",
+        "unresolvedReason": "",
+        "route": ""
+      },
+      {
+        "id": "ENTRY:ZP2P_REP",
+        "name": "TCODE:ZP2P_REP",
+        "kind": "report",
+        "node": "N_REPORT",
+        "description": "采购订单汇总报表",
+        "evidence": "",
+        "unresolvedReason": "",
+        "route": ""
+      }
+    ]
+  },
+  "packages": {
+    "total": 5,
+    "topByObjects": [
+      {
+        "package": "ZP2P_DATA",
+        "nodes": 7,
+        "logicEdges": 1,
+        "dataEdges": 0,
+        "crossEdgeCount": 0,
+        "incomingCrossEdges": 16,
+        "internalEdges": 1,
+        "externalOut": 0,
+        "crossDegree": 16,
+        "cohesion": 1
+      },
+      {
+        "package": "ZP2P_UTIL",
+        "nodes": 6,
+        "logicEdges": 5,
+        "dataEdges": 5,
+        "crossEdgeCount": 6,
+        "incomingCrossEdges": 3,
+        "internalEdges": 4,
+        "externalOut": 0,
+        "crossDegree": 9,
+        "cohesion": 0.4
+      },
+      {
+        "package": "ZP2P_ORDER",
+        "nodes": 4,
+        "logicEdges": 6,
+        "dataEdges": 4,
+        "crossEdgeCount": 7,
+        "incomingCrossEdges": 4,
+        "internalEdges": 3,
+        "externalOut": 0,
+        "crossDegree": 11,
+        "cohesion": 0.3
+      },
+      {
+        "package": "ZP2P_WEB",
+        "nodes": 4,
+        "logicEdges": 6,
+        "dataEdges": 0,
+        "crossEdgeCount": 5,
+        "incomingCrossEdges": 0,
+        "internalEdges": 1,
+        "externalOut": 0,
+        "crossDegree": 5,
+        "cohesion": 0.1667
+      },
+      {
+        "package": "ZP2P_RECEIPT",
+        "nodes": 2,
+        "logicEdges": 4,
+        "dataEdges": 3,
+        "crossEdgeCount": 6,
+        "incomingCrossEdges": 1,
+        "internalEdges": 1,
+        "externalOut": 1,
+        "crossDegree": 7,
+        "cohesion": 0.1429
+      }
+    ],
+    "topByCross": [
+      {
+        "package": "ZP2P_DATA",
+        "nodes": 7,
+        "logicEdges": 1,
+        "dataEdges": 0,
+        "crossEdgeCount": 0,
+        "incomingCrossEdges": 16,
+        "internalEdges": 1,
+        "externalOut": 0,
+        "crossDegree": 16,
+        "cohesion": 1
+      },
+      {
+        "package": "ZP2P_ORDER",
+        "nodes": 4,
+        "logicEdges": 6,
+        "dataEdges": 4,
+        "crossEdgeCount": 7,
+        "incomingCrossEdges": 4,
+        "internalEdges": 3,
+        "externalOut": 0,
+        "crossDegree": 11,
+        "cohesion": 0.3
+      },
+      {
+        "package": "ZP2P_UTIL",
+        "nodes": 6,
+        "logicEdges": 5,
+        "dataEdges": 5,
+        "crossEdgeCount": 6,
+        "incomingCrossEdges": 3,
+        "internalEdges": 4,
+        "externalOut": 0,
+        "crossDegree": 9,
+        "cohesion": 0.4
+      },
+      {
+        "package": "ZP2P_RECEIPT",
+        "nodes": 2,
+        "logicEdges": 4,
+        "dataEdges": 3,
+        "crossEdgeCount": 6,
+        "incomingCrossEdges": 1,
+        "internalEdges": 1,
+        "externalOut": 1,
+        "crossDegree": 7,
+        "cohesion": 0.1429
+      },
+      {
+        "package": "ZP2P_WEB",
+        "nodes": 4,
+        "logicEdges": 6,
+        "dataEdges": 0,
+        "crossEdgeCount": 5,
+        "incomingCrossEdges": 0,
+        "internalEdges": 1,
+        "externalOut": 0,
+        "crossDegree": 5,
+        "cohesion": 0.1667
+      }
+    ],
+    "hubs": [
+      {
+        "package": "ZP2P_DATA",
+        "nodes": 7,
+        "logicEdges": 1,
+        "dataEdges": 0,
+        "crossEdgeCount": 0,
+        "incomingCrossEdges": 16,
+        "internalEdges": 1,
+        "externalOut": 0,
+        "crossDegree": 16,
+        "cohesion": 1
+      },
+      {
+        "package": "ZP2P_ORDER",
+        "nodes": 4,
+        "logicEdges": 6,
+        "dataEdges": 4,
+        "crossEdgeCount": 7,
+        "incomingCrossEdges": 4,
+        "internalEdges": 3,
+        "externalOut": 0,
+        "crossDegree": 11,
+        "cohesion": 0.3
+      },
+      {
+        "package": "ZP2P_UTIL",
+        "nodes": 6,
+        "logicEdges": 5,
+        "dataEdges": 5,
+        "crossEdgeCount": 6,
+        "incomingCrossEdges": 3,
+        "internalEdges": 4,
+        "externalOut": 0,
+        "crossDegree": 9,
+        "cohesion": 0.4
+      },
+      {
+        "package": "ZP2P_RECEIPT",
+        "nodes": 2,
+        "logicEdges": 4,
+        "dataEdges": 3,
+        "crossEdgeCount": 6,
+        "incomingCrossEdges": 1,
+        "internalEdges": 1,
+        "externalOut": 1,
+        "crossDegree": 7,
+        "cohesion": 0.1429
+      },
+      {
+        "package": "ZP2P_WEB",
+        "nodes": 4,
+        "logicEdges": 6,
+        "dataEdges": 0,
+        "crossEdgeCount": 5,
+        "incomingCrossEdges": 0,
+        "internalEdges": 1,
+        "externalOut": 0,
+        "crossDegree": 5,
+        "cohesion": 0.1667
+      }
+    ],
+    "matrix": {
+      "packages": [
+        "ZP2P_DATA",
+        "ZP2P_UTIL",
+        "ZP2P_ORDER",
+        "ZP2P_WEB",
+        "ZP2P_RECEIPT"
+      ],
+      "truncatedPackages": false,
+      "totalPackages": 5,
+      "cells": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          5,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          3,
+          0,
+          1
+        ],
+        [
+          5,
+          1,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "topPairs": [
+      {
+        "from": "ZP2P_ORDER",
+        "to": "ZP2P_DATA",
+        "count": 5,
+        "kinds": [
+          {
+            "kind": "reads",
+            "label": "读取",
+            "count": 2
+          },
+          {
+            "kind": "accesses",
+            "label": "访问（读写未分）",
+            "count": 1
+          },
+          {
+            "kind": "uses",
+            "label": "静态引用/使用",
+            "count": 1
+          },
+          {
+            "kind": "writes",
+            "label": "写入",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "from": "ZP2P_RECEIPT",
+        "to": "ZP2P_DATA",
+        "count": 5,
+        "kinds": [
+          {
+            "kind": "uses",
+            "label": "静态引用/使用",
+            "count": 2
+          },
+          {
+            "kind": "writes",
+            "label": "写入",
+            "count": 2
+          },
+          {
+            "kind": "reads",
+            "label": "读取",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "from": "ZP2P_UTIL",
+        "to": "ZP2P_DATA",
+        "count": 5,
+        "kinds": [
+          {
+            "kind": "accesses",
+            "label": "访问（读写未分）",
+            "count": 2
+          },
+          {
+            "kind": "writes",
+            "label": "写入",
+            "count": 2
+          },
+          {
+            "kind": "reads",
+            "label": "读取",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "from": "ZP2P_WEB",
+        "to": "ZP2P_ORDER",
+        "count": 3,
+        "kinds": [
+          {
+            "kind": "calls",
+            "label": "调用",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "from": "ZP2P_ORDER",
+        "to": "ZP2P_UTIL",
+        "count": 2,
+        "kinds": [
+          {
+            "kind": "calls",
+            "label": "调用",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "from": "ZP2P_RECEIPT",
+        "to": "ZP2P_UTIL",
+        "count": 1,
+        "kinds": [
+          {
+            "kind": "calls",
+            "label": "调用",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "from": "ZP2P_UTIL",
+        "to": "ZP2P_ORDER",
+        "count": 1,
+        "kinds": [
+          {
+            "kind": "uses",
+            "label": "静态引用/使用",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "from": "ZP2P_WEB",
+        "to": "ZP2P_DATA",
+        "count": 1,
+        "kinds": [
+          {
+            "kind": "uses",
+            "label": "静态引用/使用",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "from": "ZP2P_WEB",
+        "to": "ZP2P_RECEIPT",
+        "count": 1,
+        "kinds": [
+          {
+            "kind": "calls",
+            "label": "调用",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "pairsTotal": 9,
+    "pairsTruncated": false,
+    "cycles": [
+      {
+        "packages": [
+          "ZP2P_ORDER",
+          "ZP2P_UTIL"
+        ],
+        "size": 2
+      }
+    ],
+    "cycleCount": 1
+  },
+  "layers": {
+    "assignedCustom": 21,
+    "unassigned": 2,
+    "maxLevel": 6,
+    "truncated": false,
+    "levels": [
+      {
+        "level": 0,
+        "count": 7,
+        "examples": [
+          {
+            "id": "N_CONFIG",
+            "name": "ZP2P_CONFIG",
+            "type": "TABL",
+            "typeLabel": "数据库表",
+            "package": "ZP2P_DATA",
+            "origin": "custom",
+            "description": "采购协同配置表"
+          },
+          {
+            "id": "N_ORDER_S",
+            "name": "ZP2P_ORDER_S",
+            "type": "STRU",
+            "typeLabel": "结构",
+            "package": "ZP2P_DATA",
+            "origin": "custom",
+            "description": "采购订单接口结构"
+          },
+          {
+            "id": "N_RECEIPT_LOG",
+            "name": "ZP2P_RECEIPT_LOG",
+            "type": "TABL",
+            "typeLabel": "数据库表",
+            "package": "ZP2P_DATA",
+            "origin": "custom",
+            "description": "收货差异日志表"
+          }
+        ]
+      },
+      {
+        "level": 1,
+        "count": 2,
+        "examples": [
+          {
+            "id": "N_ORDER_LOG",
+            "name": "ZP2P_ORDER_LOG",
+            "type": "TABL",
+            "typeLabel": "数据库表",
+            "package": "ZP2P_DATA",
+            "origin": "custom",
+            "description": "采购订单操作日志表"
+          },
+          {
+            "id": "N_RECEIPT_CALC",
+            "name": "ZCL_P2P_RECEIPT_CALC",
+            "type": "CLAS",
+            "typeLabel": "类",
+            "package": "ZP2P_RECEIPT",
+            "origin": "custom",
+            "description": "收货数量与差异计算"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "count": 3,
+        "examples": [
+          {
+            "id": "N_ORDER_CALC",
+            "name": "ZCL_P2P_ORDER_CALC",
+            "type": "CLAS",
+            "typeLabel": "类",
+            "package": "ZP2P_ORDER",
+            "origin": "custom",
+            "description": "采购订单计算与校验编排"
+          },
+          {
+            "id": "N_COMMON",
+            "name": "ZCL_P2P_COMMON",
+            "type": "CLAS",
+            "typeLabel": "类",
+            "package": "ZP2P_UTIL",
+            "origin": "custom",
+            "description": "公共工具与配置读取"
+          },
+          {
+            "id": "N_ORDER_VALID",
+            "name": "ZCL_P2P_ORDER_VALIDATOR",
+            "type": "CLAS",
+            "typeLabel": "类",
+            "package": "ZP2P_ORDER",
+            "origin": "custom",
+            "description": "采购订单业务校验"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "count": 2,
+        "examples": [
+          {
+            "id": "N_LOG",
+            "name": "ZCL_P2P_LOG",
+            "type": "CLAS",
+            "typeLabel": "类",
+            "package": "ZP2P_UTIL",
+            "origin": "custom",
+            "description": "业务日志与审计写入"
+          },
+          {
+            "id": "N_LEGACY",
+            "name": "ZCL_P2P_LEGACY_SYNC",
+            "type": "CLAS",
+            "typeLabel": "类",
+            "package": "ZP2P_UTIL",
+            "origin": "custom",
+            "description": "旧同步适配类"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "count": 3,
+        "examples": [
+          {
+            "id": "N_ORDER_API",
+            "name": "ZCL_P2P_ORDER_API",
+            "type": "CLAS",
+            "typeLabel": "类",
+            "package": "ZP2P_ORDER",
+            "origin": "custom",
+            "description": "采购订单服务入口类"
+          },
+          {
+            "id": "N_RECEIPT_SVC",
+            "name": "ZCL_P2P_RECEIPT_SERVICE",
+            "type": "CLAS",
+            "typeLabel": "类",
+            "package": "ZP2P_RECEIPT",
+            "origin": "custom",
+            "description": "收货协同服务类"
+          },
+          {
+            "id": "N_MIGRATION",
+            "name": "ZP2P_MIGRATION",
+            "type": "PROG",
+            "typeLabel": "程序",
+            "package": "ZP2P_UTIL",
+            "origin": "custom",
+            "description": "一次性数据迁移程序"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "count": 3,
+        "examples": [
+          {
+            "id": "N_REPORT",
+            "name": "ZP2P_REPORT",
+            "type": "PROG",
+            "typeLabel": "程序",
+            "package": "ZP2P_WEB",
+            "origin": "custom",
+            "description": "采购订单汇总报表"
+          },
+          {
+            "id": "N_BATCH",
+            "name": "ZP2P_BATCH",
+            "type": "PROG",
+            "typeLabel": "程序",
+            "package": "ZP2P_WEB",
+            "origin": "custom",
+            "description": "收货对账批处理程序"
+          },
+          {
+            "id": "N_FUGR",
+            "name": "ZP2P_SERVICE",
+            "type": "FUGR",
+            "typeLabel": "函数组",
+            "package": "ZP2P_WEB",
+            "origin": "custom",
+            "description": "采购协同服务函数组"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "count": 1,
+        "examples": [
+          {
+            "id": "N_ENTRY",
+            "name": "ZP2P_ENTRY",
+            "type": "PROG",
+            "typeLabel": "程序",
+            "package": "ZP2P_WEB",
+            "origin": "custom",
+            "description": "采购协同入口报表"
+          }
+        ]
+      }
+    ],
+    "note": "层级由快照关系图确定性推导（数据存储/纯被依赖对象在低层，引用方/入口侧在高层；强连通分量合并为同一层）；不等同于 SAP 官方分层或运行时调用深度。"
+  },
+  "objectCycles": {
+    "total": 1,
+    "truncated": false,
+    "cycles": [
+      {
+        "size": 3,
+        "members": [
+          {
+            "id": "N_COMMON",
+            "name": "ZCL_P2P_COMMON",
+            "type": "CLAS",
+            "typeLabel": "类",
+            "package": "ZP2P_UTIL",
+            "origin": "custom",
+            "description": "公共工具与配置读取"
+          },
+          {
+            "id": "N_ORDER_CALC",
+            "name": "ZCL_P2P_ORDER_CALC",
+            "type": "CLAS",
+            "typeLabel": "类",
+            "package": "ZP2P_ORDER",
+            "origin": "custom",
+            "description": "采购订单计算与校验编排"
+          },
+          {
+            "id": "N_ORDER_VALID",
+            "name": "ZCL_P2P_ORDER_VALIDATOR",
+            "type": "CLAS",
+            "typeLabel": "类",
+            "package": "ZP2P_ORDER",
+            "origin": "custom",
+            "description": "采购订单业务校验"
+          }
+        ],
+        "membersTruncated": false,
+        "packages": [
+          "ZP2P_ORDER",
+          "ZP2P_UTIL"
+        ],
+        "crossPackage": true,
+        "selfLoop": false,
+        "names": [
+          "ZCL_P2P_COMMON",
+          "ZCL_P2P_ORDER_CALC",
+          "ZCL_P2P_ORDER_VALIDATOR"
+        ]
+      }
+    ]
+  },
+  "hubs": {
+    "customByDegree": [
+      {
+        "id": "N_ORDER_API",
+        "name": "ZCL_P2P_ORDER_API",
+        "type": "CLAS",
+        "typeLabel": "类",
+        "package": "ZP2P_ORDER",
+        "origin": "custom",
+        "description": "采购订单服务入口类",
+        "inDegree": 3,
+        "outDegree": 4,
+        "totalDegree": 7
+      },
+      {
+        "id": "N_LOG",
+        "name": "ZCL_P2P_LOG",
+        "type": "CLAS",
+        "typeLabel": "类",
+        "package": "ZP2P_UTIL",
+        "origin": "custom",
+        "description": "业务日志与审计写入",
+        "inDegree": 2,
+        "outDegree": 4,
+        "totalDegree": 6
+      },
+      {
+        "id": "N_ORDER_CALC",
+        "name": "ZCL_P2P_ORDER_CALC",
+        "type": "CLAS",
+        "typeLabel": "类",
+        "package": "ZP2P_ORDER",
+        "origin": "custom",
+        "description": "采购订单计算与校验编排",
+        "inDegree": 2,
+        "outDegree": 4,
+        "totalDegree": 6
+      },
+      {
+        "id": "N_RECEIPT_SVC",
+        "name": "ZCL_P2P_RECEIPT_SERVICE",
+        "type": "CLAS",
+        "typeLabel": "类",
+        "package": "ZP2P_RECEIPT",
+        "origin": "custom",
+        "description": "收货协同服务类",
+        "inDegree": 1,
+        "outDegree": 5,
+        "totalDegree": 6
+      },
+      {
+        "id": "N_COMMON",
+        "name": "ZCL_P2P_COMMON",
+        "type": "CLAS",
+        "typeLabel": "类",
+        "package": "ZP2P_UTIL",
+        "origin": "custom",
+        "description": "公共工具与配置读取",
+        "inDegree": 3,
+        "outDegree": 2,
+        "totalDegree": 5
+      },
+      {
+        "id": "N_ORDER_LOG",
+        "name": "ZP2P_ORDER_LOG",
+        "type": "TABL",
+        "typeLabel": "数据库表",
+        "package": "ZP2P_DATA",
+        "origin": "custom",
+        "description": "采购订单操作日志表",
+        "inDegree": 4,
+        "outDegree": 1,
+        "totalDegree": 5
+      },
+      {
+        "id": "N_RECEIPT_CALC",
+        "name": "ZCL_P2P_RECEIPT_CALC",
+        "type": "CLAS",
+        "typeLabel": "类",
+        "package": "ZP2P_RECEIPT",
+        "origin": "custom",
+        "description": "收货数量与差异计算",
+        "inDegree": 1,
+        "outDegree": 3,
+        "totalDegree": 4
+      },
+      {
+        "id": "N_CONFIG",
+        "name": "ZP2P_CONFIG",
+        "type": "TABL",
+        "typeLabel": "数据库表",
+        "package": "ZP2P_DATA",
+        "origin": "custom",
+        "description": "采购协同配置表",
+        "inDegree": 4,
+        "outDegree": 0,
+        "totalDegree": 4
+      },
+      {
+        "id": "N_ORDER_S",
+        "name": "ZP2P_ORDER_S",
+        "type": "STRU",
+        "typeLabel": "结构",
+        "package": "ZP2P_DATA",
+        "origin": "custom",
+        "description": "采购订单接口结构",
+        "inDegree": 4,
+        "outDegree": 0,
+        "totalDegree": 4
+      },
+      {
+        "id": "N_LEGACY",
+        "name": "ZCL_P2P_LEGACY_SYNC",
+        "type": "CLAS",
+        "typeLabel": "类",
+        "package": "ZP2P_UTIL",
+        "origin": "custom",
+        "description": "旧同步适配类",
+        "inDegree": 1,
+        "outDegree": 2,
+        "totalDegree": 3
+      },
+      {
+        "id": "N_ORDER_VALID",
+        "name": "ZCL_P2P_ORDER_VALIDATOR",
+        "type": "CLAS",
+        "typeLabel": "类",
+        "package": "ZP2P_ORDER",
+        "origin": "custom",
+        "description": "采购订单业务校验",
+        "inDegree": 1,
+        "outDegree": 2,
+        "totalDegree": 3
+      },
+      {
+        "id": "N_RECEIPT_LOG",
+        "name": "ZP2P_RECEIPT_LOG",
+        "type": "TABL",
+        "typeLabel": "数据库表",
+        "package": "ZP2P_DATA",
+        "origin": "custom",
+        "description": "收货差异日志表",
+        "inDegree": 3,
+        "outDegree": 0,
+        "totalDegree": 3
+      }
+    ],
+    "isolated": {
+      "total": 2,
+      "customTotal": 2,
+      "sample": [
+        {
+          "id": "N_OLD_UTIL",
+          "name": "ZP2P_OLD_UTIL",
+          "type": "CLAS",
+          "typeLabel": "类",
+          "package": "ZP2P_UTIL",
+          "origin": "custom",
+          "description": "未观测到关系的旧工具类"
+        },
+        {
+          "id": "N_ORDER_V",
+          "name": "ZP2P_ORDER_V",
+          "type": "VIEW",
+          "typeLabel": "视图",
+          "package": "ZP2P_DATA",
+          "origin": "custom",
+          "description": "采购订单日志视图"
+        }
+      ]
+    },
+    "shared": {
+      "totalNodes": 12,
+      "top": [
+        {
+          "id": "N_LOG",
+          "name": "ZCL_P2P_LOG",
+          "type": "CLAS",
+          "typeLabel": "类",
+          "package": "ZP2P_UTIL",
+          "origin": "custom",
+          "description": "业务日志与审计写入",
+          "entryCount": 4,
+          "entries": [
+            "ENTRY:ZP2P_BATCH",
+            "ENTRY:ZP2P_FUGR",
+            "ENTRY:ZP2P_ORD",
+            "ENTRY:ZP2P_REP"
+          ],
+          "inDegree": 2,
+          "outDegree": 4
+        },
+        {
+          "id": "N_ORDER_CALC",
+          "name": "ZCL_P2P_ORDER_CALC",
+          "type": "CLAS",
+          "typeLabel": "类",
+          "package": "ZP2P_ORDER",
+          "origin": "custom",
+          "description": "采购订单计算与校验编排",
+          "entryCount": 4,
+          "entries": [
+            "ENTRY:ZP2P_BATCH",
+            "ENTRY:ZP2P_FUGR",
+            "ENTRY:ZP2P_ORD",
+            "ENTRY:ZP2P_REP"
+          ],
+          "inDegree": 2,
+          "outDegree": 4
+        },
+        {
+          "id": "N_COMMON",
+          "name": "ZCL_P2P_COMMON",
+          "type": "CLAS",
+          "typeLabel": "类",
+          "package": "ZP2P_UTIL",
+          "origin": "custom",
+          "description": "公共工具与配置读取",
+          "entryCount": 4,
+          "entries": [
+            "ENTRY:ZP2P_BATCH",
+            "ENTRY:ZP2P_FUGR",
+            "ENTRY:ZP2P_ORD",
+            "ENTRY:ZP2P_REP"
+          ],
+          "inDegree": 3,
+          "outDegree": 2
+        },
+        {
+          "id": "N_ORDER_LOG",
+          "name": "ZP2P_ORDER_LOG",
+          "type": "TABL",
+          "typeLabel": "数据库表",
+          "package": "ZP2P_DATA",
+          "origin": "custom",
+          "description": "采购订单操作日志表",
+          "entryCount": 4,
+          "entries": [
+            "ENTRY:ZP2P_BATCH",
+            "ENTRY:ZP2P_FUGR",
+            "ENTRY:ZP2P_ORD",
+            "ENTRY:ZP2P_REP"
+          ],
+          "inDegree": 4,
+          "outDegree": 1
+        },
+        {
+          "id": "N_CONFIG",
+          "name": "ZP2P_CONFIG",
+          "type": "TABL",
+          "typeLabel": "数据库表",
+          "package": "ZP2P_DATA",
+          "origin": "custom",
+          "description": "采购协同配置表",
+          "entryCount": 4,
+          "entries": [
+            "ENTRY:ZP2P_BATCH",
+            "ENTRY:ZP2P_FUGR",
+            "ENTRY:ZP2P_ORD",
+            "ENTRY:ZP2P_REP"
+          ],
+          "inDegree": 4,
+          "outDegree": 0
+        },
+        {
+          "id": "N_ORDER_S",
+          "name": "ZP2P_ORDER_S",
+          "type": "STRU",
+          "typeLabel": "结构",
+          "package": "ZP2P_DATA",
+          "origin": "custom",
+          "description": "采购订单接口结构",
+          "entryCount": 4,
+          "entries": [
+            "ENTRY:ZP2P_BATCH",
+            "ENTRY:ZP2P_FUGR",
+            "ENTRY:ZP2P_ORD",
+            "ENTRY:ZP2P_REP"
+          ],
+          "inDegree": 4,
+          "outDegree": 0
+        },
+        {
+          "id": "N_ORDER_VALID",
+          "name": "ZCL_P2P_ORDER_VALIDATOR",
+          "type": "CLAS",
+          "typeLabel": "类",
+          "package": "ZP2P_ORDER",
+          "origin": "custom",
+          "description": "采购订单业务校验",
+          "entryCount": 4,
+          "entries": [
+            "ENTRY:ZP2P_BATCH",
+            "ENTRY:ZP2P_FUGR",
+            "ENTRY:ZP2P_ORD",
+            "ENTRY:ZP2P_REP"
+          ],
+          "inDegree": 1,
+          "outDegree": 2
+        },
+        {
+          "id": "N_RECEIPT_LOG",
+          "name": "ZP2P_RECEIPT_LOG",
+          "type": "TABL",
+          "typeLabel": "数据库表",
+          "package": "ZP2P_DATA",
+          "origin": "custom",
+          "description": "收货差异日志表",
+          "entryCount": 4,
+          "entries": [
+            "ENTRY:ZP2P_BATCH",
+            "ENTRY:ZP2P_FUGR",
+            "ENTRY:ZP2P_ORD",
+            "ENTRY:ZP2P_REP"
+          ],
+          "inDegree": 3,
+          "outDegree": 0
+        },
+        {
+          "id": "N_LOG_INTF",
+          "name": "ZIF_P2P_LOG",
+          "type": "INTF",
+          "typeLabel": "接口",
+          "package": "ZP2P_UTIL",
+          "origin": "custom",
+          "description": "日志服务接口",
+          "entryCount": 4,
+          "entries": [
+            "ENTRY:ZP2P_BATCH",
+            "ENTRY:ZP2P_FUGR",
+            "ENTRY:ZP2P_ORD",
+            "ENTRY:ZP2P_REP"
+          ],
+          "inDegree": 1,
+          "outDegree": 0
+        },
+        {
+          "id": "N_ORDER_API",
+          "name": "ZCL_P2P_ORDER_API",
+          "type": "CLAS",
+          "typeLabel": "类",
+          "package": "ZP2P_ORDER",
+          "origin": "custom",
+          "description": "采购订单服务入口类",
+          "entryCount": 3,
+          "entries": [
+            "ENTRY:ZP2P_FUGR",
+            "ENTRY:ZP2P_ORD",
+            "ENTRY:ZP2P_REP"
+          ],
+          "inDegree": 3,
+          "outDegree": 4
+        },
+        {
+          "id": "N_ORDER_INTF",
+          "name": "ZIF_P2P_ORDER",
+          "type": "INTF",
+          "typeLabel": "接口",
+          "package": "ZP2P_ORDER",
+          "origin": "custom",
+          "description": "采购订单服务接口",
+          "entryCount": 3,
+          "entries": [
+            "ENTRY:ZP2P_FUGR",
+            "ENTRY:ZP2P_ORD",
+            "ENTRY:ZP2P_REP"
+          ],
+          "inDegree": 1,
+          "outDegree": 0
+        },
+        {
+          "id": "N_REPORT",
+          "name": "ZP2P_REPORT",
+          "type": "PROG",
+          "typeLabel": "程序",
+          "package": "ZP2P_WEB",
+          "origin": "custom",
+          "description": "采购订单汇总报表",
+          "entryCount": 2,
+          "entries": [
+            "ENTRY:ZP2P_ORD",
+            "ENTRY:ZP2P_REP"
+          ],
+          "inDegree": 1,
+          "outDegree": 2
+        }
+      ],
+      "custom": [
+        {
+          "id": "N_LOG",
+          "name": "ZCL_P2P_LOG",
+          "type": "CLAS",
+          "typeLabel": "类",
+          "package": "ZP2P_UTIL",
+          "origin": "custom",
+          "description": "业务日志与审计写入",
+          "entryCount": 4,
+          "entries": [
+            "ENTRY:ZP2P_BATCH",
+            "ENTRY:ZP2P_FUGR",
+            "ENTRY:ZP2P_ORD",
+            "ENTRY:ZP2P_REP"
+          ],
+          "inDegree": 2,
+          "outDegree": 4
+        },
+        {
+          "id": "N_ORDER_CALC",
+          "name": "ZCL_P2P_ORDER_CALC",
+          "type": "CLAS",
+          "typeLabel": "类",
+          "package": "ZP2P_ORDER",
+          "origin": "custom",
+          "description": "采购订单计算与校验编排",
+          "entryCount": 4,
+          "entries": [
+            "ENTRY:ZP2P_BATCH",
+            "ENTRY:ZP2P_FUGR",
+            "ENTRY:ZP2P_ORD",
+            "ENTRY:ZP2P_REP"
+          ],
+          "inDegree": 2,
+          "outDegree": 4
+        },
+        {
+          "id": "N_COMMON",
+          "name": "ZCL_P2P_COMMON",
+          "type": "CLAS",
+          "typeLabel": "类",
+          "package": "ZP2P_UTIL",
+          "origin": "custom",
+          "description": "公共工具与配置读取",
+          "entryCount": 4,
+          "entries": [
+            "ENTRY:ZP2P_BATCH",
+            "ENTRY:ZP2P_FUGR",
+            "ENTRY:ZP2P_ORD",
+            "ENTRY:ZP2P_REP"
+          ],
+          "inDegree": 3,
+          "outDegree": 2
+        },
+        {
+          "id": "N_ORDER_LOG",
+          "name": "ZP2P_ORDER_LOG",
+          "type": "TABL",
+          "typeLabel": "数据库表",
+          "package": "ZP2P_DATA",
+          "origin": "custom",
+          "description": "采购订单操作日志表",
+          "entryCount": 4,
+          "entries": [
+            "ENTRY:ZP2P_BATCH",
+            "ENTRY:ZP2P_FUGR",
+            "ENTRY:ZP2P_ORD",
+            "ENTRY:ZP2P_REP"
+          ],
+          "inDegree": 4,
+          "outDegree": 1
+        },
+        {
+          "id": "N_CONFIG",
+          "name": "ZP2P_CONFIG",
+          "type": "TABL",
+          "typeLabel": "数据库表",
+          "package": "ZP2P_DATA",
+          "origin": "custom",
+          "description": "采购协同配置表",
+          "entryCount": 4,
+          "entries": [
+            "ENTRY:ZP2P_BATCH",
+            "ENTRY:ZP2P_FUGR",
+            "ENTRY:ZP2P_ORD",
+            "ENTRY:ZP2P_REP"
+          ],
+          "inDegree": 4,
+          "outDegree": 0
+        },
+        {
+          "id": "N_ORDER_S",
+          "name": "ZP2P_ORDER_S",
+          "type": "STRU",
+          "typeLabel": "结构",
+          "package": "ZP2P_DATA",
+          "origin": "custom",
+          "description": "采购订单接口结构",
+          "entryCount": 4,
+          "entries": [
+            "ENTRY:ZP2P_BATCH",
+            "ENTRY:ZP2P_FUGR",
+            "ENTRY:ZP2P_ORD",
+            "ENTRY:ZP2P_REP"
+          ],
+          "inDegree": 4,
+          "outDegree": 0
+        },
+        {
+          "id": "N_ORDER_VALID",
+          "name": "ZCL_P2P_ORDER_VALIDATOR",
+          "type": "CLAS",
+          "typeLabel": "类",
+          "package": "ZP2P_ORDER",
+          "origin": "custom",
+          "description": "采购订单业务校验",
+          "entryCount": 4,
+          "entries": [
+            "ENTRY:ZP2P_BATCH",
+            "ENTRY:ZP2P_FUGR",
+            "ENTRY:ZP2P_ORD",
+            "ENTRY:ZP2P_REP"
+          ],
+          "inDegree": 1,
+          "outDegree": 2
+        },
+        {
+          "id": "N_RECEIPT_LOG",
+          "name": "ZP2P_RECEIPT_LOG",
+          "type": "TABL",
+          "typeLabel": "数据库表",
+          "package": "ZP2P_DATA",
+          "origin": "custom",
+          "description": "收货差异日志表",
+          "entryCount": 4,
+          "entries": [
+            "ENTRY:ZP2P_BATCH",
+            "ENTRY:ZP2P_FUGR",
+            "ENTRY:ZP2P_ORD",
+            "ENTRY:ZP2P_REP"
+          ],
+          "inDegree": 3,
+          "outDegree": 0
+        },
+        {
+          "id": "N_LOG_INTF",
+          "name": "ZIF_P2P_LOG",
+          "type": "INTF",
+          "typeLabel": "接口",
+          "package": "ZP2P_UTIL",
+          "origin": "custom",
+          "description": "日志服务接口",
+          "entryCount": 4,
+          "entries": [
+            "ENTRY:ZP2P_BATCH",
+            "ENTRY:ZP2P_FUGR",
+            "ENTRY:ZP2P_ORD",
+            "ENTRY:ZP2P_REP"
+          ],
+          "inDegree": 1,
+          "outDegree": 0
+        },
+        {
+          "id": "N_ORDER_API",
+          "name": "ZCL_P2P_ORDER_API",
+          "type": "CLAS",
+          "typeLabel": "类",
+          "package": "ZP2P_ORDER",
+          "origin": "custom",
+          "description": "采购订单服务入口类",
+          "entryCount": 3,
+          "entries": [
+            "ENTRY:ZP2P_FUGR",
+            "ENTRY:ZP2P_ORD",
+            "ENTRY:ZP2P_REP"
+          ],
+          "inDegree": 3,
+          "outDegree": 4
+        },
+        {
+          "id": "N_ORDER_INTF",
+          "name": "ZIF_P2P_ORDER",
+          "type": "INTF",
+          "typeLabel": "接口",
+          "package": "ZP2P_ORDER",
+          "origin": "custom",
+          "description": "采购订单服务接口",
+          "entryCount": 3,
+          "entries": [
+            "ENTRY:ZP2P_FUGR",
+            "ENTRY:ZP2P_ORD",
+            "ENTRY:ZP2P_REP"
+          ],
+          "inDegree": 1,
+          "outDegree": 0
+        },
+        {
+          "id": "N_REPORT",
+          "name": "ZP2P_REPORT",
+          "type": "PROG",
+          "typeLabel": "程序",
+          "package": "ZP2P_WEB",
+          "origin": "custom",
+          "description": "采购订单汇总报表",
+          "entryCount": 2,
+          "entries": [
+            "ENTRY:ZP2P_ORD",
+            "ENTRY:ZP2P_REP"
+          ],
+          "inDegree": 1,
+          "outDegree": 2
+        }
+      ],
+      "dataStores": [
+        {
+          "id": "N_ORDER_LOG",
+          "name": "ZP2P_ORDER_LOG",
+          "type": "TABL",
+          "typeLabel": "数据库表",
+          "package": "ZP2P_DATA",
+          "origin": "custom",
+          "description": "采购订单操作日志表",
+          "entryCount": 4,
+          "entries": [
+            "ENTRY:ZP2P_BATCH",
+            "ENTRY:ZP2P_FUGR",
+            "ENTRY:ZP2P_ORD",
+            "ENTRY:ZP2P_REP"
+          ],
+          "inDegree": 4,
+          "outDegree": 1
+        },
+        {
+          "id": "N_CONFIG",
+          "name": "ZP2P_CONFIG",
+          "type": "TABL",
+          "typeLabel": "数据库表",
+          "package": "ZP2P_DATA",
+          "origin": "custom",
+          "description": "采购协同配置表",
+          "entryCount": 4,
+          "entries": [
+            "ENTRY:ZP2P_BATCH",
+            "ENTRY:ZP2P_FUGR",
+            "ENTRY:ZP2P_ORD",
+            "ENTRY:ZP2P_REP"
+          ],
+          "inDegree": 4,
+          "outDegree": 0
+        },
+        {
+          "id": "N_RECEIPT_LOG",
+          "name": "ZP2P_RECEIPT_LOG",
+          "type": "TABL",
+          "typeLabel": "数据库表",
+          "package": "ZP2P_DATA",
+          "origin": "custom",
+          "description": "收货差异日志表",
+          "entryCount": 4,
+          "entries": [
+            "ENTRY:ZP2P_BATCH",
+            "ENTRY:ZP2P_FUGR",
+            "ENTRY:ZP2P_ORD",
+            "ENTRY:ZP2P_REP"
+          ],
+          "inDegree": 3,
+          "outDegree": 0
+        }
+      ]
+    },
+    "unreachable": {
+      "total": 4,
+      "sample": [
+        {
+          "id": "N_LEGACY",
+          "name": "ZCL_P2P_LEGACY_SYNC",
+          "type": "CLAS",
+          "typeLabel": "类",
+          "package": "ZP2P_UTIL",
+          "origin": "custom",
+          "description": "旧同步适配类"
+        },
+        {
+          "id": "N_OLD_UTIL",
+          "name": "ZP2P_OLD_UTIL",
+          "type": "CLAS",
+          "typeLabel": "类",
+          "package": "ZP2P_UTIL",
+          "origin": "custom",
+          "description": "未观测到关系的旧工具类"
+        },
+        {
+          "id": "N_MIGRATION",
+          "name": "ZP2P_MIGRATION",
+          "type": "PROG",
+          "typeLabel": "程序",
+          "package": "ZP2P_UTIL",
+          "origin": "custom",
+          "description": "一次性数据迁移程序"
+        },
+        {
+          "id": "N_ORDER_V",
+          "name": "ZP2P_ORDER_V",
+          "type": "VIEW",
+          "typeLabel": "视图",
+          "package": "ZP2P_DATA",
+          "origin": "custom",
+          "description": "采购订单日志视图"
+        }
+      ],
+      "note": "未出现在任何已解析入口可达闭包中的自定义对象；可能是库/后台被调/服务/未扫描关系，不能直接判定未使用。"
+    }
+  },
+  "entryResults": [
+    {
+      "id": "ENTRY:ZP2P_BATCH",
+      "name": "JOB:ZP2P_BATCH",
+      "kind": "job",
+      "description": "夜间收货对账批处理",
+      "evidence": "",
+      "route": "",
+      "node": {
+        "id": "N_BATCH",
+        "name": "ZP2P_BATCH",
+        "type": "PROG",
+        "typeLabel": "程序",
+        "package": "ZP2P_WEB",
+        "origin": "custom",
+        "description": "收货对账批处理程序"
+      },
+      "status": "traced",
+      "unresolvedReason": "",
+      "reachableTotal": 14,
+      "reachableCustom": 13,
+      "reachableStandard": 1,
+      "dataSinkCount": 5,
+      "dataSinks": [
+        {
+          "id": "N_QUEUE",
+          "name": "ZP2P_QUEUE",
+          "type": "TABL",
+          "typeLabel": "数据库表",
+          "package": "ZP2P_DATA",
+          "origin": "custom",
+          "description": "待同步队列",
+          "distance": 2,
+          "accessKinds": [
+            "写入"
+          ]
+        },
+        {
+          "id": "N_RECEIPT_LOG",
+          "name": "ZP2P_RECEIPT_LOG",
+          "type": "TABL",
+          "typeLabel": "数据库表",
+          "package": "ZP2P_DATA",
+          "origin": "custom",
+          "description": "收货差异日志表",
+          "distance": 2,
+          "accessKinds": [
+            "写入"
+          ]
+        },
+        {
+          "id": "N_STD",
+          "name": "EKKO",
+          "type": "TABL",
+          "typeLabel": "数据库表",
+          "package": "SAP_STD",
+          "origin": "standard",
+          "description": "SAP 标准采购订单抬头（未展开标准依赖）",
+          "distance": 3,
+          "accessKinds": [
+            "读取"
+          ]
+        },
+        {
+          "id": "N_CONFIG",
+          "name": "ZP2P_CONFIG",
+          "type": "TABL",
+          "typeLabel": "数据库表",
+          "package": "ZP2P_DATA",
+          "origin": "custom",
+          "description": "采购协同配置表",
+          "distance": 3,
+          "accessKinds": [
+            "读取"
+          ]
+        },
+        {
+          "id": "N_ORDER_LOG",
+          "name": "ZP2P_ORDER_LOG",
+          "type": "TABL",
+          "typeLabel": "数据库表",
+          "package": "ZP2P_DATA",
+          "origin": "custom",
+          "description": "采购订单操作日志表",
+          "distance": 3,
+          "accessKinds": [
+            "访问（读写未分）",
+            "写入"
+          ]
+        }
+      ],
+      "maxDistance": 5,
+      "chainLength": 6,
+      "chainTruncated": false,
+      "chain": [
+        {
+          "id": "N_BATCH",
+          "name": "ZP2P_BATCH",
+          "type": "PROG",
+          "typeLabel": "程序",
+          "package": "ZP2P_WEB",
+          "origin": "custom",
+          "description": "收货对账批处理程序",
+          "cycle": false
+        },
+        {
+          "id": "N_RECEIPT_SVC",
+          "name": "ZCL_P2P_RECEIPT_SERVICE",
+          "type": "CLAS",
+          "typeLabel": "类",
+          "package": "ZP2P_RECEIPT",
+          "origin": "custom",
+          "description": "收货协同服务类",
+          "via": {
+            "kind": "calls",
+            "label": "调用",
+            "confidence": "direct",
+            "evidence": "夜间批处理调用收货服务"
+          },
+          "cycle": false
+        },
+        {
+          "id": "N_LOG",
+          "name": "ZCL_P2P_LOG",
+          "type": "CLAS",
+          "typeLabel": "类",
+          "package": "ZP2P_UTIL",
+          "origin": "custom",
+          "description": "业务日志与审计写入",
+          "via": {
+            "kind": "calls",
+            "label": "调用",
+            "confidence": "direct",
+            "evidence": "调用公共日志服务"
+          },
+          "cycle": false
+        },
+        {
+          "id": "N_ORDER_CALC",
+          "name": "ZCL_P2P_ORDER_CALC",
+          "type": "CLAS",
+          "typeLabel": "类",
+          "package": "ZP2P_ORDER",
+          "origin": "custom",
+          "description": "采购订单计算与校验编排",
+          "via": {
+            "kind": "uses",
+            "label": "静态引用/使用",
+            "confidence": "direct",
+            "evidence": "日志需要公共配置"
+          },
+          "cycle": true
+        },
+        {
+          "id": "N_ORDER_LOG",
+          "name": "ZP2P_ORDER_LOG",
+          "type": "TABL",
+          "typeLabel": "数据库表",
+          "package": "ZP2P_DATA",
+          "origin": "custom",
+          "description": "采购订单操作日志表",
+          "via": {
+            "kind": "accesses",
+            "label": "访问（读写未分）",
+            "confidence": "direct",
+            "evidence": "where-used 未区分读写"
+          },
+          "cycle": false
+        },
+        {
+          "id": "N_ORDER_S",
+          "name": "ZP2P_ORDER_S",
+          "type": "STRU",
+          "typeLabel": "结构",
+          "package": "ZP2P_DATA",
+          "origin": "custom",
+          "description": "采购订单接口结构",
+          "via": {
+            "kind": "uses",
+            "label": "静态引用/使用",
+            "confidence": "direct",
+            "evidence": "日志表结构关联"
+          },
+          "cycle": false
+        }
+      ]
+    },
+    {
+      "id": "ENTRY:ZP2P_FUGR",
+      "name": "FUGR:ZP2P_SERVICE",
+      "kind": "service",
+      "description": "采购协同服务函数组",
+      "evidence": "",
+      "route": "",
+      "node": {
+        "id": "N_FUGR",
+        "name": "ZP2P_SERVICE",
+        "type": "FUGR",
+        "typeLabel": "函数组",
+        "package": "ZP2P_WEB",
+        "origin": "custom",
+        "description": "采购协同服务函数组"
+      },
+      "status": "traced",
+      "unresolvedReason": "",
+      "reachableTotal": 11,
+      "reachableCustom": 11,
+      "reachableStandard": 0,
+      "dataSinkCount": 3,
+      "dataSinks": [
+        {
+          "id": "N_ORDER_LOG",
+          "name": "ZP2P_ORDER_LOG",
+          "type": "TABL",
+          "typeLabel": "数据库表",
+          "package": "ZP2P_DATA",
+          "origin": "custom",
+          "description": "采购订单操作日志表",
+          "distance": 2,
+          "accessKinds": [
+            "访问（读写未分）",
+            "写入"
+          ]
+        },
+        {
+          "id": "N_CONFIG",
+          "name": "ZP2P_CONFIG",
+          "type": "TABL",
+          "typeLabel": "数据库表",
+          "package": "ZP2P_DATA",
+          "origin": "custom",
+          "description": "采购协同配置表",
+          "distance": 3,
+          "accessKinds": [
+            "读取"
+          ]
+        },
+        {
+          "id": "N_RECEIPT_LOG",
+          "name": "ZP2P_RECEIPT_LOG",
+          "type": "TABL",
+          "typeLabel": "数据库表",
+          "package": "ZP2P_DATA",
+          "origin": "custom",
+          "description": "收货差异日志表",
+          "distance": 3,
+          "accessKinds": [
+            "写入"
+          ]
+        }
+      ],
+      "maxDistance": 3,
+      "chainLength": 6,
+      "chainTruncated": false,
+      "chain": [
+        {
+          "id": "N_FUGR",
+          "name": "ZP2P_SERVICE",
+          "type": "FUGR",
+          "typeLabel": "函数组",
+          "package": "ZP2P_WEB",
+          "origin": "custom",
+          "description": "采购协同服务函数组",
+          "cycle": false
+        },
+        {
+          "id": "N_ORDER_API",
+          "name": "ZCL_P2P_ORDER_API",
+          "type": "CLAS",
+          "typeLabel": "类",
+          "package": "ZP2P_ORDER",
+          "origin": "custom",
+          "description": "采购订单服务入口类",
+          "via": {
+            "kind": "calls",
+            "label": "调用",
+            "confidence": "direct",
+            "evidence": "函数组调用订单服务"
+          },
+          "cycle": false
+        },
+        {
+          "id": "N_LOG",
+          "name": "ZCL_P2P_LOG",
+          "type": "CLAS",
+          "typeLabel": "类",
+          "package": "ZP2P_UTIL",
+          "origin": "custom",
+          "description": "业务日志与审计写入",
+          "via": {
+            "kind": "calls",
+            "label": "调用",
+            "confidence": "direct",
+            "evidence": "调用审计日志服务"
+          },
+          "cycle": false
+        },
+        {
+          "id": "N_ORDER_CALC",
+          "name": "ZCL_P2P_ORDER_CALC",
+          "type": "CLAS",
+          "typeLabel": "类",
+          "package": "ZP2P_ORDER",
+          "origin": "custom",
+          "description": "采购订单计算与校验编排",
+          "via": {
+            "kind": "uses",
+            "label": "静态引用/使用",
+            "confidence": "direct",
+            "evidence": "日志需要公共配置"
+          },
+          "cycle": true
+        },
+        {
+          "id": "N_ORDER_LOG",
+          "name": "ZP2P_ORDER_LOG",
+          "type": "TABL",
+          "typeLabel": "数据库表",
+          "package": "ZP2P_DATA",
+          "origin": "custom",
+          "description": "采购订单操作日志表",
+          "via": {
+            "kind": "accesses",
+            "label": "访问（读写未分）",
+            "confidence": "direct",
+            "evidence": "where-used 未区分读写"
+          },
+          "cycle": false
+        },
+        {
+          "id": "N_ORDER_S",
+          "name": "ZP2P_ORDER_S",
+          "type": "STRU",
+          "typeLabel": "结构",
+          "package": "ZP2P_DATA",
+          "origin": "custom",
+          "description": "采购订单接口结构",
+          "via": {
+            "kind": "uses",
+            "label": "静态引用/使用",
+            "confidence": "direct",
+            "evidence": "日志表结构关联"
+          },
+          "cycle": false
+        }
+      ]
+    },
+    {
+      "id": "ENTRY:ZP2P_LEGACY",
+      "name": "TCODE:ZP2P_OLD",
+      "kind": "transaction",
+      "node": null,
+      "description": "",
+      "evidence": "",
+      "unresolvedReason": "合成示例：入口对象不在本次扫描范围（未解析）",
+      "route": "",
+      "status": "unresolved",
+      "reachableTotal": 0,
+      "reachableCustom": 0,
+      "reachableStandard": 0,
+      "dataSinkCount": 0,
+      "dataSinks": [],
+      "chainLength": 0,
+      "chainTruncated": false,
+      "chain": []
+    },
+    {
+      "id": "ENTRY:ZP2P_ORD",
+      "name": "TCODE:ZP2P_ORD",
+      "kind": "transaction",
+      "description": "采购协同报表入口事务",
+      "evidence": "",
+      "route": "",
+      "node": {
+        "id": "N_ENTRY",
+        "name": "ZP2P_ENTRY",
+        "type": "PROG",
+        "typeLabel": "程序",
+        "package": "ZP2P_WEB",
+        "origin": "custom",
+        "description": "采购协同入口报表"
+      },
+      "status": "traced",
+      "unresolvedReason": "",
+      "reachableTotal": 12,
+      "reachableCustom": 12,
+      "reachableStandard": 0,
+      "dataSinkCount": 3,
+      "dataSinks": [
+        {
+          "id": "N_ORDER_LOG",
+          "name": "ZP2P_ORDER_LOG",
+          "type": "TABL",
+          "typeLabel": "数据库表",
+          "package": "ZP2P_DATA",
+          "origin": "custom",
+          "description": "采购订单操作日志表",
+          "distance": 2,
+          "accessKinds": [
+            "访问（读写未分）",
+            "写入"
+          ]
+        },
+        {
+          "id": "N_CONFIG",
+          "name": "ZP2P_CONFIG",
+          "type": "TABL",
+          "typeLabel": "数据库表",
+          "package": "ZP2P_DATA",
+          "origin": "custom",
+          "description": "采购协同配置表",
+          "distance": 3,
+          "accessKinds": [
+            "读取"
+          ]
+        },
+        {
+          "id": "N_RECEIPT_LOG",
+          "name": "ZP2P_RECEIPT_LOG",
+          "type": "TABL",
+          "typeLabel": "数据库表",
+          "package": "ZP2P_DATA",
+          "origin": "custom",
+          "description": "收货差异日志表",
+          "distance": 3,
+          "accessKinds": [
+            "写入"
+          ]
+        }
+      ],
+      "maxDistance": 3,
+      "chainLength": 7,
+      "chainTruncated": false,
+      "chain": [
+        {
+          "id": "N_ENTRY",
+          "name": "ZP2P_ENTRY",
+          "type": "PROG",
+          "typeLabel": "程序",
+          "package": "ZP2P_WEB",
+          "origin": "custom",
+          "description": "采购协同入口报表",
+          "cycle": false
+        },
+        {
+          "id": "N_REPORT",
+          "name": "ZP2P_REPORT",
+          "type": "PROG",
+          "typeLabel": "程序",
+          "package": "ZP2P_WEB",
+          "origin": "custom",
+          "description": "采购订单汇总报表",
+          "via": {
+            "kind": "calls",
+            "label": "调用",
+            "confidence": "direct",
+            "evidence": "入口报表调用汇总报表"
+          },
+          "cycle": false
+        },
+        {
+          "id": "N_ORDER_API",
+          "name": "ZCL_P2P_ORDER_API",
+          "type": "CLAS",
+          "typeLabel": "类",
+          "package": "ZP2P_ORDER",
+          "origin": "custom",
+          "description": "采购订单服务入口类",
+          "via": {
+            "kind": "calls",
+            "label": "调用",
+            "confidence": "direct",
+            "evidence": "汇总报表调用订单服务"
+          },
+          "cycle": false
+        },
+        {
+          "id": "N_LOG",
+          "name": "ZCL_P2P_LOG",
+          "type": "CLAS",
+          "typeLabel": "类",
+          "package": "ZP2P_UTIL",
+          "origin": "custom",
+          "description": "业务日志与审计写入",
+          "via": {
+            "kind": "calls",
+            "label": "调用",
+            "confidence": "direct",
+            "evidence": "调用审计日志服务"
+          },
+          "cycle": false
+        },
+        {
+          "id": "N_ORDER_CALC",
+          "name": "ZCL_P2P_ORDER_CALC",
+          "type": "CLAS",
+          "typeLabel": "类",
+          "package": "ZP2P_ORDER",
+          "origin": "custom",
+          "description": "采购订单计算与校验编排",
+          "via": {
+            "kind": "uses",
+            "label": "静态引用/使用",
+            "confidence": "direct",
+            "evidence": "日志需要公共配置"
+          },
+          "cycle": true
+        },
+        {
+          "id": "N_ORDER_LOG",
+          "name": "ZP2P_ORDER_LOG",
+          "type": "TABL",
+          "typeLabel": "数据库表",
+          "package": "ZP2P_DATA",
+          "origin": "custom",
+          "description": "采购订单操作日志表",
+          "via": {
+            "kind": "accesses",
+            "label": "访问（读写未分）",
+            "confidence": "direct",
+            "evidence": "where-used 未区分读写"
+          },
+          "cycle": false
+        },
+        {
+          "id": "N_ORDER_S",
+          "name": "ZP2P_ORDER_S",
+          "type": "STRU",
+          "typeLabel": "结构",
+          "package": "ZP2P_DATA",
+          "origin": "custom",
+          "description": "采购订单接口结构",
+          "via": {
+            "kind": "uses",
+            "label": "静态引用/使用",
+            "confidence": "direct",
+            "evidence": "日志表结构关联"
+          },
+          "cycle": false
+        }
+      ]
+    },
+    {
+      "id": "ENTRY:ZP2P_REP",
+      "name": "TCODE:ZP2P_REP",
+      "kind": "report",
+      "description": "采购订单汇总报表",
+      "evidence": "",
+      "route": "",
+      "node": {
+        "id": "N_REPORT",
+        "name": "ZP2P_REPORT",
+        "type": "PROG",
+        "typeLabel": "程序",
+        "package": "ZP2P_WEB",
+        "origin": "custom",
+        "description": "采购订单汇总报表"
+      },
+      "status": "traced",
+      "unresolvedReason": "",
+      "reachableTotal": 11,
+      "reachableCustom": 11,
+      "reachableStandard": 0,
+      "dataSinkCount": 3,
+      "dataSinks": [
+        {
+          "id": "N_ORDER_LOG",
+          "name": "ZP2P_ORDER_LOG",
+          "type": "TABL",
+          "typeLabel": "数据库表",
+          "package": "ZP2P_DATA",
+          "origin": "custom",
+          "description": "采购订单操作日志表",
+          "distance": 2,
+          "accessKinds": [
+            "访问（读写未分）",
+            "写入"
+          ]
+        },
+        {
+          "id": "N_CONFIG",
+          "name": "ZP2P_CONFIG",
+          "type": "TABL",
+          "typeLabel": "数据库表",
+          "package": "ZP2P_DATA",
+          "origin": "custom",
+          "description": "采购协同配置表",
+          "distance": 3,
+          "accessKinds": [
+            "读取"
+          ]
+        },
+        {
+          "id": "N_RECEIPT_LOG",
+          "name": "ZP2P_RECEIPT_LOG",
+          "type": "TABL",
+          "typeLabel": "数据库表",
+          "package": "ZP2P_DATA",
+          "origin": "custom",
+          "description": "收货差异日志表",
+          "distance": 3,
+          "accessKinds": [
+            "写入"
+          ]
+        }
+      ],
+      "maxDistance": 3,
+      "chainLength": 6,
+      "chainTruncated": false,
+      "chain": [
+        {
+          "id": "N_REPORT",
+          "name": "ZP2P_REPORT",
+          "type": "PROG",
+          "typeLabel": "程序",
+          "package": "ZP2P_WEB",
+          "origin": "custom",
+          "description": "采购订单汇总报表",
+          "cycle": false
+        },
+        {
+          "id": "N_ORDER_API",
+          "name": "ZCL_P2P_ORDER_API",
+          "type": "CLAS",
+          "typeLabel": "类",
+          "package": "ZP2P_ORDER",
+          "origin": "custom",
+          "description": "采购订单服务入口类",
+          "via": {
+            "kind": "calls",
+            "label": "调用",
+            "confidence": "direct",
+            "evidence": "汇总报表调用订单服务"
+          },
+          "cycle": false
+        },
+        {
+          "id": "N_LOG",
+          "name": "ZCL_P2P_LOG",
+          "type": "CLAS",
+          "typeLabel": "类",
+          "package": "ZP2P_UTIL",
+          "origin": "custom",
+          "description": "业务日志与审计写入",
+          "via": {
+            "kind": "calls",
+            "label": "调用",
+            "confidence": "direct",
+            "evidence": "调用审计日志服务"
+          },
+          "cycle": false
+        },
+        {
+          "id": "N_ORDER_CALC",
+          "name": "ZCL_P2P_ORDER_CALC",
+          "type": "CLAS",
+          "typeLabel": "类",
+          "package": "ZP2P_ORDER",
+          "origin": "custom",
+          "description": "采购订单计算与校验编排",
+          "via": {
+            "kind": "uses",
+            "label": "静态引用/使用",
+            "confidence": "direct",
+            "evidence": "日志需要公共配置"
+          },
+          "cycle": true
+        },
+        {
+          "id": "N_ORDER_LOG",
+          "name": "ZP2P_ORDER_LOG",
+          "type": "TABL",
+          "typeLabel": "数据库表",
+          "package": "ZP2P_DATA",
+          "origin": "custom",
+          "description": "采购订单操作日志表",
+          "via": {
+            "kind": "accesses",
+            "label": "访问（读写未分）",
+            "confidence": "direct",
+            "evidence": "where-used 未区分读写"
+          },
+          "cycle": false
+        },
+        {
+          "id": "N_ORDER_S",
+          "name": "ZP2P_ORDER_S",
+          "type": "STRU",
+          "typeLabel": "结构",
+          "package": "ZP2P_DATA",
+          "origin": "custom",
+          "description": "采购订单接口结构",
+          "via": {
+            "kind": "uses",
+            "label": "静态引用/使用",
+            "confidence": "direct",
+            "evidence": "日志表结构关联"
+          },
+          "cycle": false
+        }
+      ]
+    }
+  ],
+  "shared": {
+    "totalNodes": 12,
+    "top": [
+      {
+        "id": "N_LOG",
+        "name": "ZCL_P2P_LOG",
+        "type": "CLAS",
+        "typeLabel": "类",
+        "package": "ZP2P_UTIL",
+        "origin": "custom",
+        "description": "业务日志与审计写入",
+        "entryCount": 4,
+        "entries": [
+          "ENTRY:ZP2P_BATCH",
+          "ENTRY:ZP2P_FUGR",
+          "ENTRY:ZP2P_ORD",
+          "ENTRY:ZP2P_REP"
+        ],
+        "inDegree": 2,
+        "outDegree": 4
+      },
+      {
+        "id": "N_ORDER_CALC",
+        "name": "ZCL_P2P_ORDER_CALC",
+        "type": "CLAS",
+        "typeLabel": "类",
+        "package": "ZP2P_ORDER",
+        "origin": "custom",
+        "description": "采购订单计算与校验编排",
+        "entryCount": 4,
+        "entries": [
+          "ENTRY:ZP2P_BATCH",
+          "ENTRY:ZP2P_FUGR",
+          "ENTRY:ZP2P_ORD",
+          "ENTRY:ZP2P_REP"
+        ],
+        "inDegree": 2,
+        "outDegree": 4
+      },
+      {
+        "id": "N_COMMON",
+        "name": "ZCL_P2P_COMMON",
+        "type": "CLAS",
+        "typeLabel": "类",
+        "package": "ZP2P_UTIL",
+        "origin": "custom",
+        "description": "公共工具与配置读取",
+        "entryCount": 4,
+        "entries": [
+          "ENTRY:ZP2P_BATCH",
+          "ENTRY:ZP2P_FUGR",
+          "ENTRY:ZP2P_ORD",
+          "ENTRY:ZP2P_REP"
+        ],
+        "inDegree": 3,
+        "outDegree": 2
+      },
+      {
+        "id": "N_ORDER_LOG",
+        "name": "ZP2P_ORDER_LOG",
+        "type": "TABL",
+        "typeLabel": "数据库表",
+        "package": "ZP2P_DATA",
+        "origin": "custom",
+        "description": "采购订单操作日志表",
+        "entryCount": 4,
+        "entries": [
+          "ENTRY:ZP2P_BATCH",
+          "ENTRY:ZP2P_FUGR",
+          "ENTRY:ZP2P_ORD",
+          "ENTRY:ZP2P_REP"
+        ],
+        "inDegree": 4,
+        "outDegree": 1
+      },
+      {
+        "id": "N_CONFIG",
+        "name": "ZP2P_CONFIG",
+        "type": "TABL",
+        "typeLabel": "数据库表",
+        "package": "ZP2P_DATA",
+        "origin": "custom",
+        "description": "采购协同配置表",
+        "entryCount": 4,
+        "entries": [
+          "ENTRY:ZP2P_BATCH",
+          "ENTRY:ZP2P_FUGR",
+          "ENTRY:ZP2P_ORD",
+          "ENTRY:ZP2P_REP"
+        ],
+        "inDegree": 4,
+        "outDegree": 0
+      },
+      {
+        "id": "N_ORDER_S",
+        "name": "ZP2P_ORDER_S",
+        "type": "STRU",
+        "typeLabel": "结构",
+        "package": "ZP2P_DATA",
+        "origin": "custom",
+        "description": "采购订单接口结构",
+        "entryCount": 4,
+        "entries": [
+          "ENTRY:ZP2P_BATCH",
+          "ENTRY:ZP2P_FUGR",
+          "ENTRY:ZP2P_ORD",
+          "ENTRY:ZP2P_REP"
+        ],
+        "inDegree": 4,
+        "outDegree": 0
+      },
+      {
+        "id": "N_ORDER_VALID",
+        "name": "ZCL_P2P_ORDER_VALIDATOR",
+        "type": "CLAS",
+        "typeLabel": "类",
+        "package": "ZP2P_ORDER",
+        "origin": "custom",
+        "description": "采购订单业务校验",
+        "entryCount": 4,
+        "entries": [
+          "ENTRY:ZP2P_BATCH",
+          "ENTRY:ZP2P_FUGR",
+          "ENTRY:ZP2P_ORD",
+          "ENTRY:ZP2P_REP"
+        ],
+        "inDegree": 1,
+        "outDegree": 2
+      },
+      {
+        "id": "N_RECEIPT_LOG",
+        "name": "ZP2P_RECEIPT_LOG",
+        "type": "TABL",
+        "typeLabel": "数据库表",
+        "package": "ZP2P_DATA",
+        "origin": "custom",
+        "description": "收货差异日志表",
+        "entryCount": 4,
+        "entries": [
+          "ENTRY:ZP2P_BATCH",
+          "ENTRY:ZP2P_FUGR",
+          "ENTRY:ZP2P_ORD",
+          "ENTRY:ZP2P_REP"
+        ],
+        "inDegree": 3,
+        "outDegree": 0
+      },
+      {
+        "id": "N_LOG_INTF",
+        "name": "ZIF_P2P_LOG",
+        "type": "INTF",
+        "typeLabel": "接口",
+        "package": "ZP2P_UTIL",
+        "origin": "custom",
+        "description": "日志服务接口",
+        "entryCount": 4,
+        "entries": [
+          "ENTRY:ZP2P_BATCH",
+          "ENTRY:ZP2P_FUGR",
+          "ENTRY:ZP2P_ORD",
+          "ENTRY:ZP2P_REP"
+        ],
+        "inDegree": 1,
+        "outDegree": 0
+      },
+      {
+        "id": "N_ORDER_API",
+        "name": "ZCL_P2P_ORDER_API",
+        "type": "CLAS",
+        "typeLabel": "类",
+        "package": "ZP2P_ORDER",
+        "origin": "custom",
+        "description": "采购订单服务入口类",
+        "entryCount": 3,
+        "entries": [
+          "ENTRY:ZP2P_FUGR",
+          "ENTRY:ZP2P_ORD",
+          "ENTRY:ZP2P_REP"
+        ],
+        "inDegree": 3,
+        "outDegree": 4
+      },
+      {
+        "id": "N_ORDER_INTF",
+        "name": "ZIF_P2P_ORDER",
+        "type": "INTF",
+        "typeLabel": "接口",
+        "package": "ZP2P_ORDER",
+        "origin": "custom",
+        "description": "采购订单服务接口",
+        "entryCount": 3,
+        "entries": [
+          "ENTRY:ZP2P_FUGR",
+          "ENTRY:ZP2P_ORD",
+          "ENTRY:ZP2P_REP"
+        ],
+        "inDegree": 1,
+        "outDegree": 0
+      },
+      {
+        "id": "N_REPORT",
+        "name": "ZP2P_REPORT",
+        "type": "PROG",
+        "typeLabel": "程序",
+        "package": "ZP2P_WEB",
+        "origin": "custom",
+        "description": "采购订单汇总报表",
+        "entryCount": 2,
+        "entries": [
+          "ENTRY:ZP2P_ORD",
+          "ENTRY:ZP2P_REP"
+        ],
+        "inDegree": 1,
+        "outDegree": 2
+      }
+    ],
+    "custom": [
+      {
+        "id": "N_LOG",
+        "name": "ZCL_P2P_LOG",
+        "type": "CLAS",
+        "typeLabel": "类",
+        "package": "ZP2P_UTIL",
+        "origin": "custom",
+        "description": "业务日志与审计写入",
+        "entryCount": 4,
+        "entries": [
+          "ENTRY:ZP2P_BATCH",
+          "ENTRY:ZP2P_FUGR",
+          "ENTRY:ZP2P_ORD",
+          "ENTRY:ZP2P_REP"
+        ],
+        "inDegree": 2,
+        "outDegree": 4
+      },
+      {
+        "id": "N_ORDER_CALC",
+        "name": "ZCL_P2P_ORDER_CALC",
+        "type": "CLAS",
+        "typeLabel": "类",
+        "package": "ZP2P_ORDER",
+        "origin": "custom",
+        "description": "采购订单计算与校验编排",
+        "entryCount": 4,
+        "entries": [
+          "ENTRY:ZP2P_BATCH",
+          "ENTRY:ZP2P_FUGR",
+          "ENTRY:ZP2P_ORD",
+          "ENTRY:ZP2P_REP"
+        ],
+        "inDegree": 2,
+        "outDegree": 4
+      },
+      {
+        "id": "N_COMMON",
+        "name": "ZCL_P2P_COMMON",
+        "type": "CLAS",
+        "typeLabel": "类",
+        "package": "ZP2P_UTIL",
+        "origin": "custom",
+        "description": "公共工具与配置读取",
+        "entryCount": 4,
+        "entries": [
+          "ENTRY:ZP2P_BATCH",
+          "ENTRY:ZP2P_FUGR",
+          "ENTRY:ZP2P_ORD",
+          "ENTRY:ZP2P_REP"
+        ],
+        "inDegree": 3,
+        "outDegree": 2
+      },
+      {
+        "id": "N_ORDER_LOG",
+        "name": "ZP2P_ORDER_LOG",
+        "type": "TABL",
+        "typeLabel": "数据库表",
+        "package": "ZP2P_DATA",
+        "origin": "custom",
+        "description": "采购订单操作日志表",
+        "entryCount": 4,
+        "entries": [
+          "ENTRY:ZP2P_BATCH",
+          "ENTRY:ZP2P_FUGR",
+          "ENTRY:ZP2P_ORD",
+          "ENTRY:ZP2P_REP"
+        ],
+        "inDegree": 4,
+        "outDegree": 1
+      },
+      {
+        "id": "N_CONFIG",
+        "name": "ZP2P_CONFIG",
+        "type": "TABL",
+        "typeLabel": "数据库表",
+        "package": "ZP2P_DATA",
+        "origin": "custom",
+        "description": "采购协同配置表",
+        "entryCount": 4,
+        "entries": [
+          "ENTRY:ZP2P_BATCH",
+          "ENTRY:ZP2P_FUGR",
+          "ENTRY:ZP2P_ORD",
+          "ENTRY:ZP2P_REP"
+        ],
+        "inDegree": 4,
+        "outDegree": 0
+      },
+      {
+        "id": "N_ORDER_S",
+        "name": "ZP2P_ORDER_S",
+        "type": "STRU",
+        "typeLabel": "结构",
+        "package": "ZP2P_DATA",
+        "origin": "custom",
+        "description": "采购订单接口结构",
+        "entryCount": 4,
+        "entries": [
+          "ENTRY:ZP2P_BATCH",
+          "ENTRY:ZP2P_FUGR",
+          "ENTRY:ZP2P_ORD",
+          "ENTRY:ZP2P_REP"
+        ],
+        "inDegree": 4,
+        "outDegree": 0
+      },
+      {
+        "id": "N_ORDER_VALID",
+        "name": "ZCL_P2P_ORDER_VALIDATOR",
+        "type": "CLAS",
+        "typeLabel": "类",
+        "package": "ZP2P_ORDER",
+        "origin": "custom",
+        "description": "采购订单业务校验",
+        "entryCount": 4,
+        "entries": [
+          "ENTRY:ZP2P_BATCH",
+          "ENTRY:ZP2P_FUGR",
+          "ENTRY:ZP2P_ORD",
+          "ENTRY:ZP2P_REP"
+        ],
+        "inDegree": 1,
+        "outDegree": 2
+      },
+      {
+        "id": "N_RECEIPT_LOG",
+        "name": "ZP2P_RECEIPT_LOG",
+        "type": "TABL",
+        "typeLabel": "数据库表",
+        "package": "ZP2P_DATA",
+        "origin": "custom",
+        "description": "收货差异日志表",
+        "entryCount": 4,
+        "entries": [
+          "ENTRY:ZP2P_BATCH",
+          "ENTRY:ZP2P_FUGR",
+          "ENTRY:ZP2P_ORD",
+          "ENTRY:ZP2P_REP"
+        ],
+        "inDegree": 3,
+        "outDegree": 0
+      },
+      {
+        "id": "N_LOG_INTF",
+        "name": "ZIF_P2P_LOG",
+        "type": "INTF",
+        "typeLabel": "接口",
+        "package": "ZP2P_UTIL",
+        "origin": "custom",
+        "description": "日志服务接口",
+        "entryCount": 4,
+        "entries": [
+          "ENTRY:ZP2P_BATCH",
+          "ENTRY:ZP2P_FUGR",
+          "ENTRY:ZP2P_ORD",
+          "ENTRY:ZP2P_REP"
+        ],
+        "inDegree": 1,
+        "outDegree": 0
+      },
+      {
+        "id": "N_ORDER_API",
+        "name": "ZCL_P2P_ORDER_API",
+        "type": "CLAS",
+        "typeLabel": "类",
+        "package": "ZP2P_ORDER",
+        "origin": "custom",
+        "description": "采购订单服务入口类",
+        "entryCount": 3,
+        "entries": [
+          "ENTRY:ZP2P_FUGR",
+          "ENTRY:ZP2P_ORD",
+          "ENTRY:ZP2P_REP"
+        ],
+        "inDegree": 3,
+        "outDegree": 4
+      },
+      {
+        "id": "N_ORDER_INTF",
+        "name": "ZIF_P2P_ORDER",
+        "type": "INTF",
+        "typeLabel": "接口",
+        "package": "ZP2P_ORDER",
+        "origin": "custom",
+        "description": "采购订单服务接口",
+        "entryCount": 3,
+        "entries": [
+          "ENTRY:ZP2P_FUGR",
+          "ENTRY:ZP2P_ORD",
+          "ENTRY:ZP2P_REP"
+        ],
+        "inDegree": 1,
+        "outDegree": 0
+      },
+      {
+        "id": "N_REPORT",
+        "name": "ZP2P_REPORT",
+        "type": "PROG",
+        "typeLabel": "程序",
+        "package": "ZP2P_WEB",
+        "origin": "custom",
+        "description": "采购订单汇总报表",
+        "entryCount": 2,
+        "entries": [
+          "ENTRY:ZP2P_ORD",
+          "ENTRY:ZP2P_REP"
+        ],
+        "inDegree": 1,
+        "outDegree": 2
+      }
+    ],
+    "dataStores": [
+      {
+        "id": "N_ORDER_LOG",
+        "name": "ZP2P_ORDER_LOG",
+        "type": "TABL",
+        "typeLabel": "数据库表",
+        "package": "ZP2P_DATA",
+        "origin": "custom",
+        "description": "采购订单操作日志表",
+        "entryCount": 4,
+        "entries": [
+          "ENTRY:ZP2P_BATCH",
+          "ENTRY:ZP2P_FUGR",
+          "ENTRY:ZP2P_ORD",
+          "ENTRY:ZP2P_REP"
+        ],
+        "inDegree": 4,
+        "outDegree": 1
+      },
+      {
+        "id": "N_CONFIG",
+        "name": "ZP2P_CONFIG",
+        "type": "TABL",
+        "typeLabel": "数据库表",
+        "package": "ZP2P_DATA",
+        "origin": "custom",
+        "description": "采购协同配置表",
+        "entryCount": 4,
+        "entries": [
+          "ENTRY:ZP2P_BATCH",
+          "ENTRY:ZP2P_FUGR",
+          "ENTRY:ZP2P_ORD",
+          "ENTRY:ZP2P_REP"
+        ],
+        "inDegree": 4,
+        "outDegree": 0
+      },
+      {
+        "id": "N_RECEIPT_LOG",
+        "name": "ZP2P_RECEIPT_LOG",
+        "type": "TABL",
+        "typeLabel": "数据库表",
+        "package": "ZP2P_DATA",
+        "origin": "custom",
+        "description": "收货差异日志表",
+        "entryCount": 4,
+        "entries": [
+          "ENTRY:ZP2P_BATCH",
+          "ENTRY:ZP2P_FUGR",
+          "ENTRY:ZP2P_ORD",
+          "ENTRY:ZP2P_REP"
+        ],
+        "inDegree": 3,
+        "outDegree": 0
+      }
+    ]
+  },
+  "data": {
+    "stores": [
+      {
+        "id": "N_CONFIG",
+        "name": "ZP2P_CONFIG",
+        "type": "TABL",
+        "typeLabel": "数据库表",
+        "package": "ZP2P_DATA",
+        "origin": "custom",
+        "description": "采购协同配置表",
+        "reads": 4,
+        "writes": 0,
+        "accesses": 0,
+        "operations": 4,
+        "callers": 4,
+        "entryCoverage": 4
+      },
+      {
+        "id": "N_ORDER_LOG",
+        "name": "ZP2P_ORDER_LOG",
+        "type": "TABL",
+        "typeLabel": "数据库表",
+        "package": "ZP2P_DATA",
+        "origin": "custom",
+        "description": "采购订单操作日志表",
+        "reads": 0,
+        "writes": 2,
+        "accesses": 2,
+        "operations": 4,
+        "callers": 4,
+        "entryCoverage": 4
+      },
+      {
+        "id": "N_RECEIPT_LOG",
+        "name": "ZP2P_RECEIPT_LOG",
+        "type": "TABL",
+        "typeLabel": "数据库表",
+        "package": "ZP2P_DATA",
+        "origin": "custom",
+        "description": "收货差异日志表",
+        "reads": 0,
+        "writes": 2,
+        "accesses": 1,
+        "operations": 3,
+        "callers": 3,
+        "entryCoverage": 4
+      },
+      {
+        "id": "N_STD",
+        "name": "EKKO",
+        "type": "TABL",
+        "typeLabel": "数据库表",
+        "package": "SAP_STD",
+        "origin": "standard",
+        "description": "SAP 标准采购订单抬头（未展开标准依赖）",
+        "reads": 1,
+        "writes": 0,
+        "accesses": 0,
+        "operations": 1,
+        "callers": 1,
+        "entryCoverage": 1
+      },
+      {
+        "id": "N_QUEUE",
+        "name": "ZP2P_QUEUE",
+        "type": "TABL",
+        "typeLabel": "数据库表",
+        "package": "ZP2P_DATA",
+        "origin": "custom",
+        "description": "待同步队列",
+        "reads": 0,
+        "writes": 1,
+        "accesses": 0,
+        "operations": 1,
+        "callers": 1,
+        "entryCoverage": 1
+      }
+    ],
+    "writeTargets": [
+      {
+        "id": "N_ORDER_LOG",
+        "name": "ZP2P_ORDER_LOG",
+        "type": "TABL",
+        "typeLabel": "数据库表",
+        "package": "ZP2P_DATA",
+        "origin": "custom",
+        "description": "采购订单操作日志表",
+        "writes": 2,
+        "reads": 0,
+        "accesses": 2,
+        "entryCoverage": 4
+      },
+      {
+        "id": "N_RECEIPT_LOG",
+        "name": "ZP2P_RECEIPT_LOG",
+        "type": "TABL",
+        "typeLabel": "数据库表",
+        "package": "ZP2P_DATA",
+        "origin": "custom",
+        "description": "收货差异日志表",
+        "writes": 2,
+        "reads": 0,
+        "accesses": 1,
+        "entryCoverage": 4
+      },
+      {
+        "id": "N_QUEUE",
+        "name": "ZP2P_QUEUE",
+        "type": "TABL",
+        "typeLabel": "数据库表",
+        "package": "ZP2P_DATA",
+        "origin": "custom",
+        "description": "待同步队列",
+        "writes": 1,
+        "reads": 0,
+        "accesses": 0,
+        "entryCoverage": 1
+      }
+    ],
+    "operations": {
+      "reads": 5,
+      "writes": 5,
+      "accesses": 3,
+      "total": 13
+    },
+    "storesTotal": 5
+  },
+  "provenance": {
+    "edgeByKind": [
+      {
+        "key": "calls",
+        "label": "调用",
+        "count": 13
+      },
+      {
+        "key": "uses",
+        "label": "静态引用/使用",
+        "count": 7
+      },
+      {
+        "key": "reads",
+        "label": "读取",
+        "count": 5
+      },
+      {
+        "key": "writes",
+        "label": "写入",
+        "count": 5
+      },
+      {
+        "key": "accesses",
+        "label": "访问（读写未分）",
+        "count": 3
+      },
+      {
+        "key": "implements",
+        "label": "实现接口",
+        "count": 2
+      }
+    ],
+    "edgeByConfidence": [
+      {
+        "key": "direct",
+        "label": "直接证据",
+        "count": 34
+      },
+      {
+        "key": "indirect",
+        "label": "间接/推导证据",
+        "count": 1
+      }
+    ],
+    "sources": [
+      {
+        "id": "src-arch",
+        "title": "合成架构导出",
+        "kind": "snapshot",
+        "path": "demo/architecture.json",
+        "summary": "合成对象、调用与接口实现关系（direct）",
+        "status": "provided"
+      },
+      {
+        "id": "src-where-used",
+        "title": "合成 where-used 导出",
+        "kind": "snapshot",
+        "path": "demo/where-used.json",
+        "summary": "合成引用与表访问关系；部分查询被截断",
+        "status": "provided"
+      }
+    ],
+    "sourceUsage": [
+      {
+        "key": "src-arch",
+        "count": 20
+      },
+      {
+        "key": "src-where-used",
+        "count": 15
+      }
+    ],
+    "otherEdges": 0,
+    "selfEdges": 0
+  },
+  "nodeMetrics": [
+    {
+      "id": "N_BATCH",
+      "name": "ZP2P_BATCH",
+      "type": "PROG",
+      "tadirType": "PROG",
+      "package": "ZP2P_WEB",
+      "origin": "custom",
+      "inDegree": 0,
+      "outDegree": 1,
+      "selfRefs": 0,
+      "layer": 5,
+      "reachableFromEntries": [
+        "ENTRY:ZP2P_BATCH"
+      ],
+      "isolated": false
+    },
+    {
+      "id": "N_COMMON",
+      "name": "ZCL_P2P_COMMON",
+      "type": "CLAS",
+      "tadirType": "CLAS",
+      "package": "ZP2P_UTIL",
+      "origin": "custom",
+      "inDegree": 3,
+      "outDegree": 2,
+      "selfRefs": 0,
+      "layer": 2,
+      "reachableFromEntries": [
+        "ENTRY:ZP2P_BATCH",
+        "ENTRY:ZP2P_FUGR",
+        "ENTRY:ZP2P_ORD",
+        "ENTRY:ZP2P_REP"
+      ],
+      "isolated": false
+    },
+    {
+      "id": "N_CONFIG",
+      "name": "ZP2P_CONFIG",
+      "type": "TABL",
+      "tadirType": "TABL",
+      "package": "ZP2P_DATA",
+      "origin": "custom",
+      "inDegree": 4,
+      "outDegree": 0,
+      "selfRefs": 0,
+      "layer": 0,
+      "reachableFromEntries": [
+        "ENTRY:ZP2P_BATCH",
+        "ENTRY:ZP2P_FUGR",
+        "ENTRY:ZP2P_ORD",
+        "ENTRY:ZP2P_REP"
+      ],
+      "isolated": false
+    },
+    {
+      "id": "N_ENTRY",
+      "name": "ZP2P_ENTRY",
+      "type": "PROG",
+      "tadirType": "PROG",
+      "package": "ZP2P_WEB",
+      "origin": "custom",
+      "inDegree": 0,
+      "outDegree": 2,
+      "selfRefs": 0,
+      "layer": 6,
+      "reachableFromEntries": [
+        "ENTRY:ZP2P_ORD"
+      ],
+      "isolated": false
+    },
+    {
+      "id": "N_FUGR",
+      "name": "ZP2P_SERVICE",
+      "type": "FUGR",
+      "tadirType": "FUGR",
+      "package": "ZP2P_WEB",
+      "origin": "custom",
+      "inDegree": 0,
+      "outDegree": 1,
+      "selfRefs": 0,
+      "layer": 5,
+      "reachableFromEntries": [
+        "ENTRY:ZP2P_FUGR"
+      ],
+      "isolated": false
+    },
+    {
+      "id": "N_LEGACY",
+      "name": "ZCL_P2P_LEGACY_SYNC",
+      "type": "CLAS",
+      "tadirType": "CLAS",
+      "package": "ZP2P_UTIL",
+      "origin": "custom",
+      "inDegree": 1,
+      "outDegree": 2,
+      "selfRefs": 0,
+      "layer": 3,
+      "reachableFromEntries": [],
+      "isolated": false
+    },
+    {
+      "id": "N_LOG",
+      "name": "ZCL_P2P_LOG",
+      "type": "CLAS",
+      "tadirType": "CLAS",
+      "package": "ZP2P_UTIL",
+      "origin": "custom",
+      "inDegree": 2,
+      "outDegree": 4,
+      "selfRefs": 0,
+      "layer": 3,
+      "reachableFromEntries": [
+        "ENTRY:ZP2P_BATCH",
+        "ENTRY:ZP2P_FUGR",
+        "ENTRY:ZP2P_ORD",
+        "ENTRY:ZP2P_REP"
+      ],
+      "isolated": false
+    },
+    {
+      "id": "N_LOG_INTF",
+      "name": "ZIF_P2P_LOG",
+      "type": "INTF",
+      "tadirType": "INTF",
+      "package": "ZP2P_UTIL",
+      "origin": "custom",
+      "inDegree": 1,
+      "outDegree": 0,
+      "selfRefs": 0,
+      "layer": 0,
+      "reachableFromEntries": [
+        "ENTRY:ZP2P_BATCH",
+        "ENTRY:ZP2P_FUGR",
+        "ENTRY:ZP2P_ORD",
+        "ENTRY:ZP2P_REP"
+      ],
+      "isolated": false
+    },
+    {
+      "id": "N_MIGRATION",
+      "name": "ZP2P_MIGRATION",
+      "type": "PROG",
+      "tadirType": "PROG",
+      "package": "ZP2P_UTIL",
+      "origin": "custom",
+      "inDegree": 0,
+      "outDegree": 2,
+      "selfRefs": 0,
+      "layer": 4,
+      "reachableFromEntries": [],
+      "isolated": false
+    },
+    {
+      "id": "N_OLD_UTIL",
+      "name": "ZP2P_OLD_UTIL",
+      "type": "CLAS",
+      "tadirType": "CLAS",
+      "package": "ZP2P_UTIL",
+      "origin": "custom",
+      "inDegree": 0,
+      "outDegree": 0,
+      "selfRefs": 0,
+      "layer": null,
+      "reachableFromEntries": [],
+      "isolated": true
+    },
+    {
+      "id": "N_ORDER_API",
+      "name": "ZCL_P2P_ORDER_API",
+      "type": "CLAS",
+      "tadirType": "CLAS",
+      "package": "ZP2P_ORDER",
+      "origin": "custom",
+      "inDegree": 3,
+      "outDegree": 4,
+      "selfRefs": 0,
+      "layer": 4,
+      "reachableFromEntries": [
+        "ENTRY:ZP2P_FUGR",
+        "ENTRY:ZP2P_ORD",
+        "ENTRY:ZP2P_REP"
+      ],
+      "isolated": false
+    },
+    {
+      "id": "N_ORDER_CALC",
+      "name": "ZCL_P2P_ORDER_CALC",
+      "type": "CLAS",
+      "tadirType": "CLAS",
+      "package": "ZP2P_ORDER",
+      "origin": "custom",
+      "inDegree": 2,
+      "outDegree": 4,
+      "selfRefs": 0,
+      "layer": 2,
+      "reachableFromEntries": [
+        "ENTRY:ZP2P_BATCH",
+        "ENTRY:ZP2P_FUGR",
+        "ENTRY:ZP2P_ORD",
+        "ENTRY:ZP2P_REP"
+      ],
+      "isolated": false
+    },
+    {
+      "id": "N_ORDER_INTF",
+      "name": "ZIF_P2P_ORDER",
+      "type": "INTF",
+      "tadirType": "INTF",
+      "package": "ZP2P_ORDER",
+      "origin": "custom",
+      "inDegree": 1,
+      "outDegree": 0,
+      "selfRefs": 0,
+      "layer": 0,
+      "reachableFromEntries": [
+        "ENTRY:ZP2P_FUGR",
+        "ENTRY:ZP2P_ORD",
+        "ENTRY:ZP2P_REP"
+      ],
+      "isolated": false
+    },
+    {
+      "id": "N_ORDER_LOG",
+      "name": "ZP2P_ORDER_LOG",
+      "type": "TABL",
+      "tadirType": "TABL",
+      "package": "ZP2P_DATA",
+      "origin": "custom",
+      "inDegree": 4,
+      "outDegree": 1,
+      "selfRefs": 0,
+      "layer": 1,
+      "reachableFromEntries": [
+        "ENTRY:ZP2P_BATCH",
+        "ENTRY:ZP2P_FUGR",
+        "ENTRY:ZP2P_ORD",
+        "ENTRY:ZP2P_REP"
+      ],
+      "isolated": false
+    },
+    {
+      "id": "N_ORDER_S",
+      "name": "ZP2P_ORDER_S",
+      "type": "STRU",
+      "tadirType": "STRU",
+      "package": "ZP2P_DATA",
+      "origin": "custom",
+      "inDegree": 4,
+      "outDegree": 0,
+      "selfRefs": 0,
+      "layer": 0,
+      "reachableFromEntries": [
+        "ENTRY:ZP2P_BATCH",
+        "ENTRY:ZP2P_FUGR",
+        "ENTRY:ZP2P_ORD",
+        "ENTRY:ZP2P_REP"
+      ],
+      "isolated": false
+    },
+    {
+      "id": "N_ORDER_V",
+      "name": "ZP2P_ORDER_V",
+      "type": "VIEW",
+      "tadirType": "VIEW",
+      "package": "ZP2P_DATA",
+      "origin": "custom",
+      "inDegree": 0,
+      "outDegree": 0,
+      "selfRefs": 0,
+      "layer": null,
+      "reachableFromEntries": [],
+      "isolated": true
+    },
+    {
+      "id": "N_ORDER_VALID",
+      "name": "ZCL_P2P_ORDER_VALIDATOR",
+      "type": "CLAS",
+      "tadirType": "CLAS",
+      "package": "ZP2P_ORDER",
+      "origin": "custom",
+      "inDegree": 1,
+      "outDegree": 2,
+      "selfRefs": 0,
+      "layer": 2,
+      "reachableFromEntries": [
+        "ENTRY:ZP2P_BATCH",
+        "ENTRY:ZP2P_FUGR",
+        "ENTRY:ZP2P_ORD",
+        "ENTRY:ZP2P_REP"
+      ],
+      "isolated": false
+    },
+    {
+      "id": "N_QUEUE",
+      "name": "ZP2P_QUEUE",
+      "type": "TABL",
+      "tadirType": "TABL",
+      "package": "ZP2P_DATA",
+      "origin": "custom",
+      "inDegree": 1,
+      "outDegree": 0,
+      "selfRefs": 0,
+      "layer": 0,
+      "reachableFromEntries": [
+        "ENTRY:ZP2P_BATCH"
+      ],
+      "isolated": false
+    },
+    {
+      "id": "N_RECEIPT_CALC",
+      "name": "ZCL_P2P_RECEIPT_CALC",
+      "type": "CLAS",
+      "tadirType": "CLAS",
+      "package": "ZP2P_RECEIPT",
+      "origin": "custom",
+      "inDegree": 1,
+      "outDegree": 3,
+      "selfRefs": 0,
+      "layer": 1,
+      "reachableFromEntries": [
+        "ENTRY:ZP2P_BATCH"
+      ],
+      "isolated": false
+    },
+    {
+      "id": "N_RECEIPT_LOG",
+      "name": "ZP2P_RECEIPT_LOG",
+      "type": "TABL",
+      "tadirType": "TABL",
+      "package": "ZP2P_DATA",
+      "origin": "custom",
+      "inDegree": 3,
+      "outDegree": 0,
+      "selfRefs": 0,
+      "layer": 0,
+      "reachableFromEntries": [
+        "ENTRY:ZP2P_BATCH",
+        "ENTRY:ZP2P_FUGR",
+        "ENTRY:ZP2P_ORD",
+        "ENTRY:ZP2P_REP"
+      ],
+      "isolated": false
+    },
+    {
+      "id": "N_RECEIPT_S",
+      "name": "ZP2P_RECEIPT_S",
+      "type": "STRU",
+      "tadirType": "STRU",
+      "package": "ZP2P_DATA",
+      "origin": "custom",
+      "inDegree": 1,
+      "outDegree": 0,
+      "selfRefs": 0,
+      "layer": 0,
+      "reachableFromEntries": [
+        "ENTRY:ZP2P_BATCH"
+      ],
+      "isolated": false
+    },
+    {
+      "id": "N_RECEIPT_SVC",
+      "name": "ZCL_P2P_RECEIPT_SERVICE",
+      "type": "CLAS",
+      "tadirType": "CLAS",
+      "package": "ZP2P_RECEIPT",
+      "origin": "custom",
+      "inDegree": 1,
+      "outDegree": 5,
+      "selfRefs": 0,
+      "layer": 4,
+      "reachableFromEntries": [
+        "ENTRY:ZP2P_BATCH"
+      ],
+      "isolated": false
+    },
+    {
+      "id": "N_REPORT",
+      "name": "ZP2P_REPORT",
+      "type": "PROG",
+      "tadirType": "PROG",
+      "package": "ZP2P_WEB",
+      "origin": "custom",
+      "inDegree": 1,
+      "outDegree": 2,
+      "selfRefs": 0,
+      "layer": 5,
+      "reachableFromEntries": [
+        "ENTRY:ZP2P_ORD",
+        "ENTRY:ZP2P_REP"
+      ],
+      "isolated": false
+    },
+    {
+      "id": "N_STD",
+      "name": "EKKO",
+      "type": "TABL",
+      "tadirType": "TABL",
+      "package": "SAP_STD",
+      "origin": "standard",
+      "inDegree": 1,
+      "outDegree": 0,
+      "selfRefs": 0,
+      "layer": 0,
+      "reachableFromEntries": [
+        "ENTRY:ZP2P_BATCH"
+      ],
+      "isolated": false
+    }
+  ],
+  "limits": {
+    "nodes": 20000,
+    "edges": 120000,
+    "entries": 3000,
+    "sources": 1000,
+    "inputGaps": 500,
+    "matrixPackages": 12,
+    "topPackages": 12,
+    "topPairs": 20,
+    "topHubs": 12,
+    "topDataStores": 15,
+    "topShared": 15,
+    "topCycles": 30,
+    "cycleMembersShown": 12,
+    "entryChainNodes": 12,
+    "entryDataSinks": 12,
+    "topSources": 12,
+    "unreachableSample": 10,
+    "isolatedSample": 12,
+    "layersShown": 30
+  }
+}

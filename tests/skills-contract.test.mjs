@@ -37,6 +37,8 @@ test('技能包契约：frontmatter 仅通用字段，skill.yaml 与注册表一
     const manifest = parseYaml(read(`.agents/skills/${name}/skill.yaml`));
     assert.equal(manifest.name, name);
     assert.match(manifest.version, /^0\.8\.0$/);
+    const descVersion = fm.description.match(/当前 v([0-9]+\.[0-9]+\.[0-9]+)/); if (descVersion) assert.equal(descVersion[1], manifest.version, `${name}: description 版本与 skill.yaml 一致`);
+    const titleVersion = (skill.match(/^# .*?（[^\n]*?v([0-9]+\.[0-9]+\.[0-9]+)/m) || [])[1]; assert.equal(titleVersion, manifest.version, `${name}: 标题版本与 skill.yaml 一致`);
     assert.ok(manifest.summary.length > 0 && manifest.produces.length > 0);
     for (const cap of [...(manifest.capabilities?.required || []), ...(manifest.capabilities?.optional || [])]) {
       assert.ok(cap in registry.capabilities, `${name}: 未注册能力 ${cap}`);

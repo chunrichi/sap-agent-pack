@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>开发文档 · 零售采购订单跟踪项目（合成样例）</title>
+<meta name="generator" content="solution-docs 0.8.0">
+<meta name="color-scheme" content="light">
+<style>:root{
+  --ink:#0d1a2e;--ink-2:#243650;--muted:#5d6e86;--faint:#8494aa;
+  --line:#e1e8f2;--line-2:#edf1f7;--line-strong:#cfdaeb;--bg:#eef2f8;--card:#ffffff;--card-2:#f7fafd;
+  --brand:#1d4ed8;--brand-soft:#eaf1ff;--navy:#091731;
+  --accent:#2457e6;--accent-soft:#eaf1ff;--accent-ink:#173da8;
+  --green:#0e7a54;--green-soft:#e4f5ed;--amber:#9a5600;--amber-soft:#fff3da;--red:#b3261e;--red-soft:#fdebe9;
+  --purple:#5a36c2;--purple-soft:#efeaff;--teal:#0c6f6a;--teal-soft:#e0f4f3;--rose:#a81d55;--rose-soft:#ffe8f0;--cyan:#0b6a86;--cyan-soft:#e0f3fa;
+  --radius:18px;--radius-sm:12px;--shadow:0 14px 36px rgba(14,34,70,.07);--shadow-sm:0 3px 12px rgba(14,34,70,.05);
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);background-image:radial-gradient(900px 420px at 8% -8%,rgba(36,87,230,.08),transparent 60%),radial-gradient(900px 480px at 100% 0%,rgba(12,111,106,.06),transparent 55%);color:var(--ink);font-family:var(--sans);font-size:14.5px;line-height:1.72;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,h4{margin:0;line-height:1.32;font-weight:750;letter-spacing:-.005em}
+p{margin:0}
+ul,ol{margin:0}
+.skip-link{position:absolute;left:-9999px;top:8px;background:#fff;color:var(--brand);padding:8px 14px;border-radius:8px;z-index:99}
+.skip-link:focus{left:16px}
+.topbar{background:linear-gradient(90deg,#07142b 0%,#0c2145 60%,#102c59 100%);color:#c6d7f0;font-size:12.5px;position:relative;z-index:5}
+.topbar-inner{max-width:1480px;margin:0 auto;padding:11px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:11px;color:#fff;text-decoration:none}
+.brand:hover{text-decoration:none}
+.brand-mark{width:34px;height:34px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#3b82f6,#22d3ee 55%,#818cf8);box-shadow:0 4px 14px rgba(40,120,255,.45)}
+.brand-text{display:flex;flex-direction:column;line-height:1.25}
+.brand-text b{font-size:13.5px;font-weight:700;letter-spacing:.01em;color:#fff}
+.brand-text small{font-size:11px;color:#9db9e2;letter-spacing:.06em}
+.top-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top-links a{color:#d5e3fa;padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);font-size:12px;font-weight:600}
+.top-links a:hover{background:rgba(255,255,255,.12);text-decoration:none}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.03em;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#d9e7fb;white-space:nowrap}
+.pill--synthetic{background:#ffe9ae;color:#5c3a00;border-color:#f4cf73}
+.page-grid{max-width:1480px;margin:0 auto;padding:26px 28px 64px;display:grid;grid-template-columns:274px minmax(0,1fr);gap:30px;align-items:start}
+.sidebar{position:sticky;top:18px;max-height:calc(100vh - 36px);overflow:auto;scrollbar-width:thin}
+.toc-card{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 16px 14px;backdrop-filter:blur(6px)}
+.toc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.toc-kicker{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+.toc-score{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);white-space:nowrap}
+.toc-score.tone-green{background:var(--green-soft);color:var(--green)}.toc-score.tone-amber{background:var(--amber-soft);color:var(--amber)}.toc-score.tone-red{background:var(--red-soft);color:var(--red)}
+.toc-title{font-size:15px;font-weight:750;line-height:1.45;margin-bottom:10px}
+.toc-nav{display:flex;flex-direction:column;gap:1px}
+.toc-nav a{display:flex;align-items:baseline;gap:9px;padding:7px 9px;border-radius:9px;color:var(--ink-2);font-size:12.8px;line-height:1.45;border-left:2px solid transparent}
+.toc-nav a:hover{background:var(--accent-soft);color:var(--accent-ink);text-decoration:none}
+.toc-num{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--faint);min-width:18px}
+.toc-foot{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:11px;color:var(--faint);line-height:1.6}
+.toc-foot code{font-family:var(--mono);font-size:10.5px;color:var(--muted);word-break:break-all}
+.toc-mobile{display:none}
+.main{min-width:0;display:flex;flex-direction:column;gap:18px}
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:38px 42px 32px;color:#fff;background:radial-gradient(720px 360px at 88% -20%,var(--hero-glow,rgba(96,165,250,.45)),transparent 62%),linear-gradient(135deg,#07142a 0%,var(--hero-mid,#102c57) 55%,var(--hero-end,#1a4c93) 100%);box-shadow:0 22px 50px rgba(7,22,52,.26)}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.4px);background-size:22px 22px;mask-image:linear-gradient(115deg,transparent 35%,rgba(0,0,0,.9) 100%);-webkit-mask-image:linear-gradient(115deg,transparent 35%,rgba(0,0,0,.9) 100%);opacity:.55;pointer-events:none}
+.hero::after{content:"";position:absolute;right:-90px;top:-110px;width:340px;height:340px;border-radius:64px;border:1.5px solid rgba(255,255,255,.16);transform:rotate(24deg);box-shadow:0 0 0 44px rgba(255,255,255,.035),0 0 0 96px rgba(255,255,255,.02);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hero-eyebrow{display:flex;align-items:center;gap:10px;font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--hero-eyebrow,#a9c9ff);margin-bottom:12px}
+.hero-eyebrow::before{content:"";width:26px;height:2px;border-radius:2px;background:currentColor;opacity:.8}
+.hero h1{font-size:clamp(27px,3.3vw,40px);font-weight:800;letter-spacing:-.015em;line-height:1.22;max-width:960px;text-wrap:balance}
+.hero-sub{margin-top:10px;font-size:15.5px;color:#dbe8fb;max-width:840px;line-height:1.65}
+.hero-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;font-size:11.5px;font-weight:650;color:#e3edfc;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);white-space:nowrap}
+.chip--mono{font-family:var(--mono);font-size:11px;letter-spacing:.01em}
+.chip--warn{background:#ffe3a3;color:#553400;border-color:#f0c76a}
+.hero-summary{margin-top:18px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.085);border:1px solid rgba(255,255,255,.13);color:#e6effc;font-size:14px;line-height:1.72;max-width:1020px}
+.hero-meta{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:9px}
+.hero-meta-item{padding:9px 12px;border-radius:11px;background:rgba(6,18,40,.34);border:1px solid rgba(255,255,255,.09);min-width:0}
+.hero-meta-label{font-size:10.5px;color:#9db9e0;letter-spacing:.05em;margin-bottom:1px}
+.hero-meta-value{font-size:12.5px;font-weight:650;color:#fff;overflow-wrap:anywhere}
+.hero-meta-value.mono{font-family:var(--mono);font-size:11.5px;font-weight:500}
+.accent-blue{--accent:#2457e6;--accent-soft:#eaf1ff;--accent-ink:#173da8;--hero-mid:#102c57;--hero-end:#1a4c93;--hero-glow:rgba(96,165,250,.46);--hero-eyebrow:#a9c9ff}
+.accent-violet{--accent:#6a3de0;--accent-soft:#f0ebff;--accent-ink:#4a24ad;--hero-mid:#271a5c;--hero-end:#4c31a8;--hero-glow:rgba(167,139,250,.46);--hero-eyebrow:#c9b8ff}
+.accent-teal{--accent:#0b7a74;--accent-soft:#e0f4f3;--accent-ink:#075b56;--hero-mid:#0a2e3c;--hero-end:#0d5560;--hero-glow:rgba(45,212,191,.4);--hero-eyebrow:#9be9e2}
+.accent-amber{--accent:#b45309;--accent-soft:#fff1dd;--accent-ink:#8a3d00;--hero-mid:#3a2410;--hero-end:#744511;--hero-glow:rgba(251,191,36,.38);--hero-eyebrow:#ffd99b}
+.accent-cyan{--accent:#0b6a86;--accent-soft:#e0f3fa;--accent-ink:#084f65;--hero-mid:#0a2b3f;--hero-end:#0d4f6c;--hero-glow:rgba(56,189,248,.4);--hero-eyebrow:#9fdcff}
+.accent-rose{--accent:#b01c5c;--accent-soft:#ffe8f0;--accent-ink:#851443;--hero-mid:#3a1027;--hero-end:#731b44;--hero-glow:rgba(244,114,182,.4);--hero-eyebrow:#ffb8d6}
+.banner{display:flex;gap:11px;align-items:flex-start;padding:13px 16px;border-radius:14px;font-size:13px;line-height:1.65;border:1px solid transparent}
+.banner-icon{flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;margin-top:1px}
+.banner--synthetic{background:#fff4d7;border-color:#f1d182;color:#5c3c00}
+.banner--synthetic .banner-icon{background:#e0a323;color:#fff}
+.banner--boundary{background:#eef4ff;border-color:#cfe0fb;color:#223f70}
+.banner--boundary .banner-icon{background:#3b74e8;color:#fff}
+.banner b{font-weight:750}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px}
+.kpi{position:relative;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px 16px 13px;box-shadow:var(--shadow-sm);overflow:hidden;min-width:0}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);opacity:.85}
+.kpi.tone-green::before{background:var(--green)}.kpi.tone-amber::before{background:#d98a0b}.kpi.tone-red::before{background:var(--red)}.kpi.tone-gray::before{background:#94a3b8}
+.kpi-label{font-size:11.5px;font-weight:650;color:var(--muted);letter-spacing:.02em}
+.kpi-value{margin-top:5px;font-size:25px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.22;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.kpi-value.mono{font-family:var(--mono);font-size:15px;font-weight:650;letter-spacing:0;line-height:1.45;white-space:normal;overflow-wrap:anywhere}
+.kpi-note{margin-top:5px;font-size:11px;color:var(--faint);line-height:1.55}
+.doc-section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px 32px 30px;scroll-margin-top:20px;min-width:0}
+.section-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--line-2)}
+.section-num{flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent-ink);font-family:var(--mono);font-size:13px;font-weight:800;letter-spacing:-.02em}
+.section-head-main{min-width:0;flex:1}
+.section-kicker{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:3px}
+.doc-section h2{font-size:22px;font-weight:780;letter-spacing:-.012em;color:var(--ink)}
+.section-desc{margin-top:6px;color:var(--muted);font-size:13px;line-height:1.65;max-width:960px}
+.blocks{display:flex;flex-direction:column;gap:15px;min-width:0}
+.block-heading{margin-top:6px;color:var(--ink);font-weight:750;letter-spacing:-.008em;scroll-margin-top:18px}
+h3.block-heading{font-size:17.5px;padding-left:12px;border-left:3px solid var(--accent);line-height:1.4}
+h4.block-heading{font-size:15px;color:var(--ink-2)}
+.para{color:#2a3b54;font-size:14px;line-height:1.78;white-space:pre-line;overflow-wrap:anywhere}
+.callout{display:flex;gap:12px;padding:13px 15px;border-radius:13px;border:1px solid transparent;font-size:13.5px;line-height:1.7}
+.callout-icon{flex:0 0 auto;width:24px;height:24px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:12.5px;margin-top:1px}
+.callout-title{font-weight:750;margin-bottom:2px}
+.callout-body{min-width:0;flex:1;color:#2c3d56}
+.callout-ul{margin:6px 0 0;padding-left:19px;display:flex;flex-direction:column;gap:3px}
+.callout--info{background:#eff5ff;border-color:#cfe0fb}.callout--info .callout-icon{background:#2f6be0;color:#fff}.callout--info .callout-title{color:#173c86}
+.callout--warning{background:#fff6e2;border-color:#f1d594}.callout--warning .callout-icon{background:#d18b0d;color:#fff}.callout--warning .callout-title{color:#744500}
+.callout--risk{background:#fdefee;border-color:#f3c4c0}.callout--risk .callout-icon{background:#c0392b;color:#fff}.callout--risk .callout-title{color:#8f1f17}
+.callout--success{background:#eaf7f0;border-color:#bfe4d1}.callout--success .callout-icon{background:#0f8a5f;color:#fff}.callout--success .callout-title{color:#0a5c41}
+.callout--note{background:#f4f1ff;border-color:#d9d0fb}.callout--note .callout-icon{background:#6a4bd6;color:#fff}.callout--note .callout-title{color:#43289e}
+.list{display:flex;flex-direction:column;gap:7px;padding-left:22px;color:#2a3b54;font-size:14px}
+.list li{line-height:1.72;padding-left:2px}
+.list li::marker{color:var(--accent);font-weight:700}
+.list--check{list-style:none;padding-left:0}
+.list--check li{position:relative;padding-left:27px}
+.list--check li::before{content:"✓";position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:6px;background:var(--green-soft);color:var(--green);font-size:10.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.list-rich{display:flex;flex-direction:column;gap:8px;padding-left:0;list-style:none}
+.list-rich li{padding:9px 12px;border-radius:10px;background:var(--card-2);border:1px solid var(--line-2)}
+.list-rich b{font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:13px}
+.cards.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{position:relative;display:flex;flex-direction:column;gap:7px;padding:16px 17px 15px;border-radius:15px;border:1px solid var(--line);background:linear-gradient(180deg,#fff 0%,#fafcff 100%);box-shadow:var(--shadow-sm);min-width:0;transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease}
+.card:hover{border-color:#c3d3ef;box-shadow:0 10px 26px rgba(14,34,70,.09);transform:translateY(-1px)}
+.card-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.card-title{font-size:15px;font-weight:750;line-height:1.42;color:var(--ink);overflow-wrap:anywhere}
+a.card-title{color:var(--ink)}a.card-title:hover{color:var(--accent);text-decoration:none}
+.card-sub{font-size:11.5px;color:var(--faint);font-weight:600;letter-spacing:.01em}
+.card-text{font-size:13px;color:#33455e;line-height:1.68;white-space:pre-line;overflow-wrap:anywhere}
+.card-bullets{margin:1px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:12.8px;color:#33455e;line-height:1.62}
+.card-bullets li::marker{color:var(--accent)}
+.card-tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{display:inline-flex;padding:2px 8px;border-radius:7px;background:#f1f5fb;border:1px solid #e3eaf5;color:#496182;font-size:11px;font-weight:600;font-family:var(--mono);white-space:nowrap}
+.card-meta{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:2px 0 0;font-size:12px}
+.card-meta dt{color:var(--faint);margin:0}.card-meta dd{margin:0;color:var(--ink-2);font-weight:600;overflow-wrap:anywhere}
+.card-stats{display:flex;flex-wrap:wrap;gap:5px 12px;font-size:11.5px;color:var(--faint)}
+.card-stats b{color:var(--ink-2);font-weight:700}
+.card-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:3px}
+.btn-link{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:9px;font-size:12px;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);border:1px solid transparent;white-space:nowrap}
+.btn-link:hover{text-decoration:none;border-color:var(--accent);filter:brightness(.98)}
+.btn-link--ghost{background:transparent;border-color:var(--line-strong);color:var(--ink-2)}
+.btn-link--ghost:hover{border-color:var(--accent);color:var(--accent-ink)}
+.meter{height:8px;border-radius:999px;background:#e8eef7;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),#39b8d6)}
+.meter.tone-green i{background:linear-gradient(90deg,#0f8a5f,#34c48d)}.meter.tone-amber i{background:linear-gradient(90deg,#d18b0d,#f0b23c)}.meter.tone-red i{background:linear-gradient(90deg,#c0392b,#e56a5e)}
+.meter-row{display:flex;flex-direction:column;gap:5px}
+.meter-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:13px}
+.meter-head span{font-weight:650;color:var(--ink-2)}
+.meter-head b{font-family:var(--mono);font-size:12.5px;color:var(--accent-ink)}
+.meter-note{font-size:11.5px;color:var(--faint);line-height:1.55;margin-top:2px}
+.progress-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px 20px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:13px;background:#fff;-webkit-overflow-scrolling:touch}.table-scroll{min-width:0;max-width:100%}
+table.data{width:100%;border-collapse:collapse;font-size:13px;line-height:1.62}table.data.fixed{table-layout:fixed}
+table.data th{background:#f4f7fc;color:#506179;text-align:left;font-size:11.5px;font-weight:750;letter-spacing:.035em;padding:11px 13px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.data td{padding:10px 13px;border-bottom:1px solid var(--line-2);vertical-align:top;color:var(--ink-2);overflow-wrap:anywhere}
+table.data tr:last-child td{border-bottom:0}
+table.data tbody tr:hover td{background:#f8fbff}
+table.data td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+table.data td.center,table.data th.center{text-align:center}
+table.data.dense td{padding:7px 11px;font-size:12.5px}
+.code,.mono{font-family:var(--mono);font-size:12px;color:#16335f;background:#f1f5fb;border:1px solid #e2eaf5;border-radius:6px;padding:1px 6px;white-space:nowrap;line-height:1.6;display:inline-block;max-width:100%}
+.code.wrap{white-space:normal;overflow-wrap:anywhere;display:inline}.mono.wrap{white-space:normal;overflow-wrap:anywhere;display:inline}
+.sub{display:block;font-size:11px;color:var(--faint);margin-top:2px;line-height:1.5;overflow-wrap:anywhere}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:750;padding:2px 9px;border-radius:999px;background:#eef2f8;color:#44597a;white-space:nowrap;line-height:1.6;letter-spacing:.01em}
+.badge--blue{background:#e8efff;color:#1a47b8}.badge--green{background:var(--green-soft);color:var(--green)}.badge--amber{background:var(--amber-soft);color:var(--amber)}.badge--red{background:var(--red-soft);color:var(--red)}.badge--gray{background:#eef1f6;color:#53627b}.badge--purple{background:var(--purple-soft);color:var(--purple)}.badge--teal{background:var(--teal-soft);color:var(--teal)}.badge--rose{background:var(--rose-soft);color:var(--rose)}.badge--cyan{background:var(--cyan-soft);color:var(--cyan)}
+.table-caption{margin-top:7px;font-size:11.5px;color:var(--faint);line-height:1.6}
+.mx-legend{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:11.5px;color:var(--muted);margin-bottom:8px}
+.mx-legend span{display:inline-flex;align-items:center;gap:5px}
+table.matrix{width:100%;border-collapse:collapse;font-size:12.5px}
+table.matrix th{background:#f4f7fc;color:#506179;font-size:11px;font-weight:750;padding:9px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+table.matrix th.mx-rowhead,table.matrix td.mx-rowhead{text-align:left;position:sticky;left:0;background:#fff;z-index:1;border-right:1px solid var(--line);min-width:160px;max-width:280px}
+table.matrix th.mx-rowhead{background:#f4f7fc}
+table.matrix td{padding:8px 8px;border-bottom:1px solid var(--line-2);vertical-align:middle;text-align:center;color:var(--ink-2)}
+table.matrix tbody tr:hover td{background:#f8fbff}table.matrix tbody tr:hover td.mx-rowhead{background:#f8fbff}
+.mx-rowlabel{font-weight:650;font-size:12.5px;color:var(--ink);overflow-wrap:anywhere}
+.mx-cells{display:inline-flex;gap:3px;flex-wrap:wrap;justify-content:center}
+.mx{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 5px;border-radius:7px;font-size:11px;font-weight:750;font-family:var(--mono)}
+.mx--covered{background:var(--green-soft);color:var(--green)}
+.mx--partial{background:var(--amber-soft);color:var(--amber)}
+.mx--gap{background:var(--red-soft);color:var(--red)}
+.mx--none{background:#f1f4f9;color:#93a1b5}
+.mx--na{background:transparent;color:#c2ccda}
+.mx--text{background:#eef3fb;color:#39527a;font-family:var(--sans);white-space:normal}
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.tl-item{position:relative;padding:0 0 16px 46px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:"";position:absolute;left:15px;top:28px;bottom:-2px;width:2px;background:linear-gradient(180deg,#cfddf4,#e8eef7)}
+.tl-item:last-child::before{display:none}
+.tl-marker{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent-ink);font-family:var(--mono);font-size:12px;font-weight:800;border:1px solid #fff;box-shadow:0 0 0 1px var(--line),0 3px 8px rgba(14,34,70,.06)}
+.tl-item.tone-green .tl-marker{background:var(--green-soft);color:var(--green)}.tl-item.tone-amber .tl-marker{background:var(--amber-soft);color:var(--amber)}.tl-item.tone-red .tl-marker{background:var(--red-soft);color:var(--red)}.tl-item.tone-blue .tl-marker{background:#e8efff;color:#1a47b8}
+.tl-title{font-size:14.5px;font-weight:750;color:var(--ink);line-height:1.5;padding-top:3px;overflow-wrap:anywhere}
+.tl-step{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);padding:0 7px;border-radius:6px;margin-right:7px;vertical-align:1px}
+.tl-text{margin-top:4px;font-size:13.3px;color:#33455e;line-height:1.7;white-space:pre-line;overflow-wrap:anywhere}
+.tl-meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.tl-meta span{display:inline-flex;gap:4px;align-items:baseline;font-size:11.5px;color:var(--muted);background:#f6f8fc;border:1px solid var(--line-2);border-radius:7px;padding:1px 8px}
+.tl-meta b{color:var(--ink-2);font-weight:650}
+.tl-bullets{margin:6px 0 0;padding-left:19px;font-size:13px;color:#33455e;display:flex;flex-direction:column;gap:3px}
+.fold{border:1px solid var(--line);border-radius:14px;background:#fdfefe;overflow:hidden;scroll-margin-top:18px}
+.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:13px 16px;font-size:14px;font-weight:700;color:var(--ink);background:linear-gradient(180deg,#fbfdff,#f6f9fe);transition:background .15s ease}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary:hover{background:linear-gradient(180deg,#f4f8ff,#eef4fd)}
+.fold-caret{flex:0 0 auto;width:20px;height:20px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent-ink);font-family:var(--mono);font-size:13px;font-weight:800;line-height:1}
+.fold-caret::before{content:"+"}
+.fold[open]>.fold-caret::before{content:"−"}
+.fold-title{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.5}
+.fold[open]>summary{border-bottom:1px solid var(--line-2)}
+.fold-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:14px}
+.fold-body>.blocks{gap:14px}
+.figure-card{margin:0;padding:16px 16px 13px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,#fbfdff 0%,#f3f7fd 100%);box-shadow:var(--shadow-sm);min-width:0}
+.figure-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.figure-title{font-size:14px;font-weight:750;color:var(--ink)}
+.figure-link{font-size:11.5px;font-weight:650;color:var(--accent-ink);white-space:nowrap}
+.figure-canvas{overflow-x:auto;border-radius:12px;border:1px solid #e0e9f5;background:#f7f9fd;-webkit-overflow-scrolling:touch}
+.figure-canvas svg{display:block;width:100%;height:auto;min-width:740px}
+.figure-legend{display:flex;flex-wrap:wrap;gap:5px 14px;margin-top:10px;font-size:11.5px;color:var(--muted)}
+.figure-legend span{display:inline-flex;align-items:center;gap:5px}
+.figure-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--accent)}
+figcaption.figure-cap{margin-top:8px;font-size:12px;color:var(--muted);line-height:1.62}
+.code-card{margin:0;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#0c1b33}
+.code-card figcaption{padding:8px 13px;font-size:11.5px;font-weight:650;color:#a9c3e8;background:#0a162b;border-bottom:1px solid rgba(255,255,255,.08)}
+.code-block{margin:0;padding:13px 15px;overflow-x:auto;color:#dbe9ff;font-family:var(--mono);font-size:12px;line-height:1.7;tab-size:2}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:9px 16px;margin:0}
+.facts-item{display:flex;gap:10px;align-items:baseline;padding:7px 10px;border-radius:9px;background:var(--card-2);border:1px solid var(--line-2);min-width:0}
+.facts dt{flex:0 0 auto;margin:0;font-size:11.5px;color:var(--faint);font-weight:650;min-width:66px}
+.facts dd{margin:0;font-size:13px;color:var(--ink-2);font-weight:600;overflow-wrap:anywhere;min-width:0}
+.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:24px 18px;border:1px dashed var(--line-strong);border-radius:13px;background:#fbfdff;text-align:center;color:var(--muted);font-size:13px;line-height:1.65}
+.empty-mark{width:34px;height:34px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;background:#eef3fb;color:#8a9bb5;font-family:var(--mono);font-weight:700}
+.cross-nav{margin:4px 0 0;padding:22px 24px;border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(180deg,#ffffff,#f7faff);box-shadow:var(--shadow-sm)}
+.cross-nav h3{font-size:15px;font-weight:750;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.cross-nav h3::before{content:"↗";color:var(--accent);font-weight:800}
+.cross-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.cross-item{display:flex;flex-direction:column;gap:2px;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:#fff;transition:border-color .15s ease,box-shadow .15s ease}
+.cross-item:hover{border-color:#bfd0ee;box-shadow:var(--shadow-sm);text-decoration:none}
+.cross-item b{font-size:13px;color:var(--ink);font-weight:700}
+.cross-item span{font-size:11.5px;color:var(--muted);line-height:1.55}
+.cross-item .cross-links-row{display:flex;gap:10px;margin-top:4px;font-size:11.5px;font-weight:650}
+.prevnext{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pn{display:flex;flex-direction:column;gap:2px;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow-sm);min-width:0}
+.pn:hover{border-color:#bfd0ee;text-decoration:none;box-shadow:0 8px 20px rgba(14,34,70,.08)}
+.pn small{font-size:10.5px;font-weight:750;letter-spacing:.1em;color:var(--faint);text-transform:uppercase}
+.pn b{font-size:13.5px;color:var(--ink);font-weight:700;overflow-wrap:anywhere}
+.pn--next{text-align:right;align-items:flex-end}
+.pn--empty{visibility:hidden}
+.doc-footer{margin-top:6px;padding:18px 4px 0;border-top:1px solid var(--line-strong);color:var(--faint);font-size:11.5px;line-height:1.75;display:flex;flex-direction:column;gap:5px}
+.doc-footer b{color:var(--muted);font-weight:700}
+.doc-footer code{font-family:var(--mono);font-size:10.5px;color:var(--muted);word-break:break-all}
+.scroll-hint{display:none;align-items:center;justify-content:center;gap:6px;padding:6px 10px;margin:0 0 8px;border-radius:9px;border:1px dashed #b9cdee;background:var(--accent-soft);color:var(--accent-ink);font-size:11.5px;font-weight:650;line-height:1.5;letter-spacing:.01em;text-align:center;white-space:normal}@media(max-width:780px){.scroll-hint--table{display:flex}.table-wrap table.data{min-width:680px}.table-wrap table.matrix{min-width:640px}}@media(max-width:860px){.scroll-hint--figure{display:flex}}@media(max-width:1180px){
+  .page-grid{grid-template-columns:1fr;padding:20px 20px 50px;gap:16px}
+  .sidebar{display:none}
+  .toc-mobile{display:block;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow-sm);overflow:hidden}
+  .toc-mobile>summary{cursor:pointer;padding:12px 16px;font-weight:750;font-size:13px;color:var(--ink);list-style:none;display:flex;align-items:center;gap:8px}
+  .toc-mobile>summary::-webkit-details-marker{display:none}
+  .toc-mobile>summary::before{content:"≡";font-size:17px;color:var(--accent);font-weight:700;line-height:1}
+  .toc-mobile .toc-nav{padding:4px 10px 12px}
+  .cards.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards.cols-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+  body{font-size:14px}
+  .topbar-inner{padding:9px 14px}
+  .top-links a{padding:4px 9px}
+  .page-grid{padding:14px 12px 40px}
+  .hero{padding:26px 20px 22px;border-radius:18px}
+  .hero::after{display:none}
+  .hero h1{font-size:26px}
+  .hero-sub{font-size:14px}
+  .doc-section{padding:20px 16px 22px;border-radius:15px}
+  .section-head{gap:11px;margin-bottom:14px;padding-bottom:12px}
+  .section-num{width:32px;height:32px;border-radius:9px;font-size:12px}
+  .doc-section h2{font-size:19px}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .kpi{padding:12px 12px 11px}
+  .kpi-value{font-size:21px}
+  .cards,.cards.cols-2,.cards.cols-3,.cards.cols-4{grid-template-columns:1fr}
+  .prevnext{grid-template-columns:1fr}
+  .pn--empty{display:none}
+  .figure-canvas svg{min-width:680px}
+  .facts{grid-template-columns:1fr}
+  .cross-nav{padding:16px 14px}
+  table.data th,table.data td{padding:8px 10px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media print{
+  @page{margin:13mm}
+  html{scroll-behavior:auto}
+  body{background:#fff;font-size:10.5px;line-height:1.55}
+  .topbar,.sidebar,.toc-mobile,.prevnext,.skip-link,.cross-nav{display:none!important}
+  .page-grid{display:block;max-width:none;padding:0}
+  .main{gap:10px}
+  .hero{border-radius:10px;box-shadow:none;padding:20px 22px;background:#0d2247!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .hero::before,.hero::after{display:none}
+  .doc-section{padding:12px 0 14px;border:0;border-top:1.5px solid #cfdaeb;border-radius:0;box-shadow:none}
+  .doc-section h2{font-size:17px}
+  .section-head{padding-bottom:8px;margin-bottom:10px}
+  .card,.kpi,.figure-card,.fold,.callout,.empty-state,.table-wrap,.timeline .tl-item{box-shadow:none;break-inside:avoid}
+  .card:hover{transform:none}
+  .card,.figure-card,.callout,.kpi{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .badge,.chip,.tl-marker,.section-num,.fold-caret,.meter i{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .figure-canvas{overflow:visible}
+  .figure-canvas svg{min-width:0;width:100%}
+  .table-wrap{overflow:visible}.table-wrap table.data,.table-wrap table.matrix{min-width:0!important}.scroll-hint{display:none!important}
+  table.data{font-size:9.5px}
+  table.data th{font-size:9px;padding:6px 8px}
+  table.data td{padding:6px 8px}
+  h2,h3,h4{break-after:avoid}
+  .doc-footer{font-size:9.5px;break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+}
+/* ==========================================================================
+   Report theme 0.8 — "Editorial Enterprise"
+   Reference principles: SAP Fiori Horizon (restrained semantic color),
+   IBM Carbon (16px reading rhythm, left-flush hierarchy, 1px subtle rules),
+   GOV.UK Design System (clear focus/hierarchy/contrast).
+   ========================================================================== */
+:root{
+  --ink:#172126;--ink-2:#354540;--muted:#66736d;--faint:#8d9791;
+  --line:#dcd8ce;--line-2:#ece8de;--line-strong:#c7c1b4;
+  --bg:#f3f1eb;--card:#fffefb;--card-2:#f8f6f0;
+  --brand:#0f5b5f;--brand-soft:#e9f0ed;--navy:#122b2b;
+  --accent:#0f5b5f;--accent-soft:#e9f0ed;--accent-ink:#0d4b4f;--accent-deep:#0b4245;
+  --green:#27684a;--green-soft:#eaf2ed;--amber:#8f621b;--amber-soft:#f7eedf;--red:#9e4033;--red-soft:#f8eae6;
+  --purple:#66516b;--purple-soft:#f0ebf0;--teal:#2f6a63;--teal-soft:#e9f1ef;--rose:#8e534a;--rose-soft:#f5eae6;--cyan:#3d6372;--cyan-soft:#eaf1f3;
+  --radius:8px;--radius-sm:6px;--shadow:none;--shadow-sm:none;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,"Songti SC","STSong","Noto Serif CJK SC",Georgia,serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);background-image:none;color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.78;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+h1,h2,h3,h4{color:var(--ink)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.skip-link{position:absolute;left:-9999px;top:8px;background:var(--card);color:var(--brand);padding:8px 14px;border:1px solid var(--line-strong);border-radius:3px;z-index:99;font-size:12px}
+.skip-link:focus{left:16px}
+
+/* Accent variants: subtle editorial identification, never gradients */
+.accent-blue{--accent:#0f5b5f;--accent-soft:#e9f0ed;--accent-ink:#0d4b4f;--accent-deep:#0b4245}
+.accent-violet{--accent:#66516b;--accent-soft:#f0ebf0;--accent-ink:#54405a;--accent-deep:#4a374f}
+.accent-teal{--accent:#2f6a63;--accent-soft:#e9f1ef;--accent-ink:#265852;--accent-deep:#214c47}
+.accent-amber{--accent:#8f621b;--accent-soft:#f7eedf;--accent-ink:#775015;--accent-deep:#684412}
+.accent-cyan{--accent:#3d6372;--accent-soft:#eaf1f3;--accent-ink:#315360;--accent-deep:#2a4853}
+.accent-rose{--accent:#8e534a;--accent-soft:#f5eae6;--accent-ink:#76443c;--accent-deep:#653a33}
+
+/* Masthead */
+.topbar{background:rgba(255,254,251,.96);color:var(--ink-2);border-bottom:1px solid var(--line-strong);font-size:12px;position:sticky;top:0;z-index:20;-webkit-backdrop-filter:saturate(140%) blur(8px);backdrop-filter:saturate(140%) blur(8px)}
+.topbar-inner{max-width:1360px;margin:0 auto;padding:11px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;min-width:0}
+.brand:hover{text-decoration:none}
+.brand-mark{width:28px;height:28px;flex:0 0 28px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;background:var(--brand);box-shadow:none}
+.brand-mark svg{width:17px;height:17px}
+.brand-text{display:flex;flex-direction:column;line-height:1.35;min-width:0}
+.brand-text b{font-size:12.5px;font-weight:650;letter-spacing:.005em;color:var(--ink)}
+.brand-text small{font-size:10.5px;color:var(--muted);letter-spacing:.04em}
+.top-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top-links a{color:var(--ink-2);padding:4px 10px;border-radius:3px;border:1px solid var(--line);background:transparent;font-size:11.5px;font-weight:600}
+.top-links a:hover{background:var(--card-2);border-color:var(--line-strong);text-decoration:none}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:3px;font-size:10.5px;font-weight:650;letter-spacing:.02em;border:1px solid var(--line);background:var(--card-2);color:var(--ink-2);white-space:nowrap}
+.pill--synthetic{background:#f7eedf;color:#6f4c12;border-color:#e2d0ae}
+
+/* Reading canvas */
+.page-grid{max-width:1360px;margin:0 auto;padding:30px 28px 72px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:36px;align-items:start}
+.sidebar{position:sticky;top:72px;max-height:calc(100vh - 92px);overflow:auto;scrollbar-width:thin}
+.toc-card{background:var(--card);border:1px solid var(--line);border-radius:6px;box-shadow:none;padding:18px 15px 14px;-webkit-backdrop-filter:none;backdrop-filter:none}
+.toc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.toc-kicker{font-size:9.5px;font-weight:700;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.toc-score{font-size:10.5px;font-weight:650;padding:2px 7px;border-radius:3px;border:1px solid var(--line);background:var(--card-2);color:var(--ink-2);white-space:nowrap}
+.toc-score.tone-green{background:var(--green-soft);color:var(--green);border-color:#cfdfd3}
+.toc-score.tone-amber{background:var(--amber-soft);color:var(--amber);border-color:#e4d5b6}
+.toc-score.tone-red{background:var(--red-soft);color:var(--red);border-color:#e8cfc9}
+.toc-title{font-family:var(--serif);font-size:15.5px;font-weight:600;line-height:1.45;margin-bottom:12px;color:var(--ink)}
+.toc-nav{display:flex;flex-direction:column;gap:1px}
+.toc-nav a{display:flex;align-items:baseline;gap:9px;padding:6px 8px;border-radius:3px;color:var(--ink-2);font-size:12.2px;line-height:1.5;border-left:0}
+.toc-nav a:hover{background:var(--card-2);color:var(--brand);text-decoration:none}
+.toc-num{font-family:var(--mono);font-size:10px;color:var(--faint);min-width:18px}
+.toc-foot{margin-top:14px;padding-top:11px;border-top:1px solid var(--line-2);font-size:10.5px;color:var(--muted);line-height:1.7}
+.toc-foot code{font-family:var(--mono);font-size:10px;color:var(--muted);word-break:break-all}
+.toc-mobile{display:none}
+.main{min-width:0;display:flex;flex-direction:column;gap:22px}
+
+/* Report cover */
+.hero{position:relative;overflow:hidden;border-radius:6px;padding:34px 38px 28px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);box-shadow:none}
+.hero::before,.hero::after{display:none}
+.hero-eyebrow{display:block;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.hero-eyebrow::before{display:none}
+.hero h1{font-family:var(--serif);font-size:clamp(27px,3vw,38px);font-weight:600;letter-spacing:-.012em;line-height:1.3;max-width:1000px;color:var(--ink);text-wrap:balance}
+.hero-sub{margin-top:10px;font-size:13.5px;color:var(--muted);max-width:900px;line-height:1.75}
+.hero-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:2px 7px;border-radius:3px;font-size:10.5px;font-weight:600;color:var(--ink-2);background:var(--card-2);border:1px solid var(--line);white-space:normal;line-height:1.65}
+.chip--mono{font-family:var(--mono);font-size:10px;letter-spacing:0}
+.chip--warn{background:#f7eedf;color:#6f4c12;border-color:#e2d0ae}
+.hero-summary{margin-top:18px;padding:13px 15px;border-radius:0 4px 4px 0;background:var(--card-2);border:1px solid var(--line);border-left:3px solid var(--accent);color:var(--ink-2);font-size:13px;line-height:1.8;max-width:1020px}
+.hero-meta{margin-top:20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line);padding-top:0}
+.hero-meta-item{padding:10px 14px 2px 0;margin-right:14px;border-radius:0;background:transparent;border:0;border-right:1px solid var(--line-2);min-width:0}
+.hero-meta-item:first-child{grid-column:1/-1;border-right:0;margin-right:0;padding-right:0;border-bottom:1px solid var(--line-2);padding-bottom:12px;margin-bottom:6px}
+.hero-meta-item:last-child{border-right:0;margin-right:0;padding-right:0}
+.hero-meta-label{font-size:9.5px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.hero-meta-value{font-size:11.5px;color:var(--ink-2);line-height:1.7;word-break:normal;overflow-wrap:anywhere}
+.hero-meta-item:nth-child(2) .hero-meta-value,.hero-meta-item:nth-child(3) .hero-meta-value{white-space:nowrap;font-size:11px;font-variant-numeric:tabular-nums}
+.hero-meta-value.mono,.hero-meta-value code{background:transparent!important;border:0!important;padding:0!important;border-radius:0!important;font-family:var(--mono);font-size:10.5px;color:var(--ink-2);white-space:normal;overflow-wrap:anywhere}
+
+/* Notices */
+.banner{display:flex;gap:10px;align-items:flex-start;padding:10px 13px;border-radius:4px;font-size:12px;line-height:1.75;border:1px solid var(--line);background:var(--card);color:var(--ink-2);border-left:3px solid var(--line-strong)}
+.banner-icon{flex:0 0 auto;width:18px;height:18px;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;margin-top:2px;background:var(--muted);color:#fff}
+.banner--synthetic{background:#faf4e8;border-color:#e6d7ba;border-left-color:var(--amber);color:#654a17}
+.banner--synthetic .banner-icon{background:var(--amber);color:#fff}
+.banner--boundary{background:var(--card-2);border-color:var(--line);border-left-color:var(--brand);color:var(--ink-2)}
+.banner--boundary .banner-icon{background:var(--brand);color:#fff}
+.banner b{font-weight:650;color:var(--ink)}
+
+/* Metric strip */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:0;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.kpi{position:relative;background:transparent;border:0;border-right:1px solid var(--line-2);border-radius:0;padding:14px 17px 13px;box-shadow:none;overflow:hidden;min-width:0}
+.kpi:last-child{border-right:0}
+.kpi::before{display:none}
+.kpi-label{font-size:9.5px;font-weight:650;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.kpi-value{margin-top:5px;font-size:23px;font-weight:650;letter-spacing:-.015em;color:var(--ink);line-height:1.25;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.kpi-value.mono{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:0;line-height:1.5}
+.kpi-note{margin-top:5px;font-size:10.5px;color:var(--muted);line-height:1.6}
+.kpi.tone-green .kpi-value{color:var(--green)}.kpi.tone-amber .kpi-value{color:var(--amber)}.kpi.tone-red .kpi-value{color:var(--red)}
+
+/* Sections */
+.doc-section{background:var(--card);border:1px solid var(--line);border-radius:6px;box-shadow:none;padding:28px 34px 32px;scroll-margin-top:72px;min-width:0}
+.section-head{display:flex;gap:15px;align-items:baseline;margin-bottom:19px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.section-num{flex:0 0 26px;width:26px;height:auto;background:transparent;border-radius:0;color:var(--accent);font-family:var(--mono);font-size:11px;font-weight:650;letter-spacing:.02em;padding-top:7px;display:inline-block}
+.section-head-main{min-width:0;flex:1}
+.doc-section h2{font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:-.008em;line-height:1.36;color:var(--ink)}
+.section-desc{margin-top:6px;color:var(--muted);font-size:12.2px;line-height:1.75;max-width:980px}
+.block-heading{margin-top:8px;color:var(--ink);font-weight:650;letter-spacing:-.005em;scroll-margin-top:72px}
+h3.block-heading{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-.003em;border-left:0;padding:0 0 6px;border-bottom:1px solid var(--line-2);line-height:1.45}
+h4.block-heading{font-size:14.5px;font-weight:650;color:var(--ink-2)}
+.para{color:var(--ink-2);font-size:14px;line-height:1.85;white-space:pre-line;overflow-wrap:anywhere}
+a{text-underline-offset:3px}
+
+/* Lists and inline facts */
+.list{color:var(--ink-2);font-size:13.5px;line-height:1.8;gap:6px}
+.list li{padding-left:1px}
+.list li::marker{color:var(--accent)}
+.list--check li::before{border-radius:3px;background:var(--green-soft);color:var(--green);font-size:10px;width:17px;height:17px}
+.list-rich{gap:0}
+.list-rich li{padding:9px 0;border-radius:0;background:transparent;border:0;border-bottom:1px solid var(--line-2)}
+.list-rich li:last-child{border-bottom:0}
+.list-rich b{font-weight:650;color:var(--ink)}
+.facts{gap:0 24px}
+.facts-item{padding:7px 0;border-radius:0;background:transparent;border:0;border-bottom:1px solid var(--line-2)}
+
+/* Callouts */
+.callout{display:flex;gap:10px;padding:12px 14px;border-radius:4px;border:1px solid var(--line);border-left-width:3px;background:var(--card-2);font-size:12.5px;line-height:1.8;color:var(--ink-2)}
+.callout-icon{flex:0 0 auto;width:20px;height:20px;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;margin-top:2px;background:var(--muted);color:#fff}
+.callout-title{font-weight:650;margin-bottom:2px;color:var(--ink)}
+.callout-body{color:var(--ink-2)}
+.callout-ul{gap:2px;margin-top:5px;padding-left:18px}
+.callout--info{background:#f4f7f6;border-color:#d7e1df;border-left-color:#3d6372}
+.callout--info .callout-icon{background:#3d6372;color:#fff}.callout--info .callout-title{color:#2f5260}
+.callout--warning{background:#faf4e8;border-color:#e7d9bd;border-left-color:var(--amber)}
+.callout--warning .callout-icon{background:var(--amber);color:#fff}.callout--warning .callout-title{color:#735015}
+.callout--risk{background:#faf0ed;border-color:#ebd3cc;border-left-color:var(--red)}
+.callout--risk .callout-icon{background:var(--red);color:#fff}.callout--risk .callout-title{color:#7e2f24}
+.callout--success{background:#f1f6f2;border-color:#d0e1d6;border-left-color:var(--green)}
+.callout--success .callout-icon{background:var(--green);color:#fff}.callout--success .callout-title{color:#1e563b}
+.callout--note{background:#f6f2f5;border-color:#e2d8de;border-left-color:#66516b}
+.callout--note .callout-icon{background:#66516b;color:#fff}.callout--note .callout-title{color:#55415a}
+
+/* Cards: flat, editorial index entries */
+.cards{gap:12px}
+.card{position:relative;display:flex;flex-direction:column;gap:7px;padding:16px 17px 14px;border-radius:5px;border:1px solid var(--line);background:var(--card);box-shadow:none;min-width:0;transition:border-color .15s ease}
+.card:hover{border-color:var(--line-strong);box-shadow:none;transform:none}
+.card-top{gap:8px}
+.card-title{font-family:var(--serif);font-size:16.5px;font-weight:600;line-height:1.42;color:var(--ink);letter-spacing:-.005em;overflow-wrap:anywhere}
+a.card-title{color:var(--ink)}
+a.card-title:hover{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+.card-text{font-size:12.2px;color:var(--ink-2);line-height:1.75;white-space:pre-line;overflow-wrap:anywhere}
+.card-sub{font-size:11px;color:var(--muted);line-height:1.65}
+.card-bullets{gap:2px;font-size:12px;line-height:1.7}
+.card-stats{font-size:11px;color:var(--muted);border-top:1px solid var(--line-2);padding-top:8px}
+.btn-link{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:3px;font-size:11px;font-weight:600;color:var(--accent-ink);background:var(--card-2);border:1px solid var(--line);white-space:nowrap}
+.btn-link:hover{text-decoration:none;border-color:var(--brand);color:var(--brand);background:var(--card)}
+.btn-link--ghost{background:transparent;border-color:var(--line);color:var(--ink-2)}
+.btn-link--ghost:hover{border-color:var(--brand);color:var(--brand)}
+
+/* Badges and status markers */
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:650;padding:1px 6px;border-radius:3px;background:var(--card-2);border:1px solid var(--line);color:var(--ink-2);white-space:nowrap;line-height:1.65;letter-spacing:.01em}
+.badge--blue{background:#edf3f2;color:#23585b;border-color:#d2e1de}.badge--green{background:var(--green-soft);color:var(--green);border-color:#cfe0d4}.badge--amber{background:var(--amber-soft);color:var(--amber);border-color:#e4d5b6}.badge--red{background:var(--red-soft);color:var(--red);border-color:#e8cfc9}.badge--gray{background:var(--card-2);color:var(--muted);border-color:var(--line)}.badge--purple{background:var(--purple-soft);color:var(--purple);border-color:#ded3df}.badge--teal{background:var(--teal-soft);color:var(--teal);border-color:#cfe0dc}.badge--rose{background:var(--rose-soft);color:var(--rose);border-color:#e6d1cb}.badge--cyan{background:var(--cyan-soft);color:var(--cyan);border-color:#d0dde1}
+
+/* Progress */
+.meter{height:6px;border-radius:2px;background:#e9e5da;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:2px;background:var(--accent)}
+.meter.tone-green i{background:var(--green)}.meter.tone-amber i{background:var(--amber)}.meter.tone-red i{background:var(--red)}
+.meter-head span{font-weight:600;color:var(--ink-2);font-size:12.5px}
+.meter-head b{font-family:var(--mono);font-size:11.5px;color:var(--ink-2);font-weight:600}
+.meter-note{font-size:11px;color:var(--muted);line-height:1.65;margin-top:2px}
+.progress-grid{gap:14px 24px}
+
+/* Tables */
+.table-wrap{border:1px solid var(--line);border-radius:5px;background:var(--card)}
+table.data{font-size:12.5px;line-height:1.7}
+table.data th{background:var(--card-2);color:var(--muted);font-size:10.5px;font-weight:650;letter-spacing:.035em;padding:9px 11px;border-bottom:1px solid var(--line-strong)}
+table.data td{padding:9px 11px;border-bottom:1px solid var(--line-2);vertical-align:top;color:var(--ink-2);overflow-wrap:anywhere}
+table.data tbody tr:hover td{background:#fbfaf6}
+table.data td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+table.data.dense td{padding:7px 10px;font-size:12px}
+table.matrix{font-size:12px}
+table.matrix th{background:var(--card-2);color:var(--muted);font-size:10.5px;font-weight:650;padding:8px 7px;border-bottom:1px solid var(--line-strong)}
+table.matrix th.mx-rowhead,table.matrix td.mx-rowhead{background:var(--card);border-right:1px solid var(--line)}
+table.matrix th.mx-rowhead{background:var(--card-2)}
+table.matrix td{padding:7px 7px;border-bottom:1px solid var(--line-2);color:var(--ink-2)}
+table.matrix tbody tr:hover td{background:#fbfaf6}
+table.matrix tbody tr:hover td.mx-rowhead{background:#fbfaf6}
+
+/* Collapsible appendix */
+.fold{border:1px solid var(--line);border-radius:5px;background:var(--card);overflow:hidden}
+.fold>summary{background:var(--card-2);padding:11px 14px;font-size:12.5px;font-weight:650;color:var(--ink);gap:9px}
+.fold>summary:hover{background:#f4f1e9}
+.fold-caret{width:18px;height:18px;border-radius:3px;background:var(--card);color:var(--muted);border:1px solid var(--line);font-size:12px;font-weight:600}
+.fold[open]>summary{border-bottom:1px solid var(--line-2)}
+.fold-body{padding:16px 18px 18px;gap:13px}
+
+/* Figures */
+.figure-card{margin:0;padding:15px 15px 12px;border-radius:5px;border:1px solid var(--line);background:var(--card);box-shadow:none;min-width:0}
+.figure-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:9px}
+.figure-title{font-family:var(--serif);font-size:16px;font-weight:600;color:var(--ink)}
+.figure-link{font-size:10.5px;font-weight:600;color:var(--brand);white-space:nowrap}
+.figure-canvas{overflow-x:auto;border-radius:4px;border:1px solid var(--line);background:#fbfaf6;-webkit-overflow-scrolling:touch}
+.figure-canvas svg{display:block;width:100%;height:auto;min-width:740px}
+figcaption.figure-cap{margin-top:8px;font-size:11.5px;color:var(--muted);line-height:1.7}
+.doc-svg{max-width:100%;height:auto;display:block}
+
+/* Timeline, cross links, prev/next, footer */
+.timeline{list-style:none;margin:0;padding:0}
+.tl-marker{background:var(--brand-soft);color:var(--brand);border-radius:3px;font-family:var(--mono);font-size:10.5px}
+.tl-text{color:var(--ink-2);font-size:13px;line-height:1.75}
+.cross-nav{background:var(--card-2);border:1px solid var(--line);border-radius:5px;box-shadow:none;padding:16px 18px}
+.cross-nav h3{font-family:var(--serif);font-size:17px;font-weight:600;margin-bottom:8px}
+.cross-grid{gap:8px}
+.cross-item{padding:9px 11px;border:1px solid var(--line);border-radius:4px;background:var(--card);font-size:12px}
+.prevnext{gap:12px}
+.pn{border:1px solid var(--line);border-radius:5px;background:var(--card);box-shadow:none;padding:12px 14px;color:var(--ink-2);font-size:12px;line-height:1.65}
+.pn:hover{border-color:var(--brand);text-decoration:none;background:var(--card-2)}
+.pn b{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--ink)}
+.doc-footer{border-top:1px solid var(--line);margin-top:8px;padding:15px 2px 0;color:var(--muted);font-size:10.5px;line-height:1.75}
+.doc-footer b{font-weight:650;color:var(--ink-2)}
+.empty-state{border:1px dashed var(--line-strong);border-radius:5px;background:var(--card-2);color:var(--muted);font-size:12px;padding:14px}
+.scroll-hint{color:var(--muted);font-size:10.5px;line-height:1.6}
+.scroll-hint--table,.scroll-hint--figure{display:none}
+
+/* Responsive adjustments (override legacy breakpoints) */
+@media(max-width:1180px){
+  .page-grid{grid-template-columns:1fr;padding:20px 20px 50px;gap:16px}
+  .sidebar{display:none;position:static;max-height:none}
+  .toc-mobile{display:block;border:1px solid var(--line);border-radius:5px;background:var(--card);box-shadow:none;overflow:hidden}
+  .toc-mobile>summary{cursor:pointer;padding:11px 14px;font-weight:650;font-size:12.5px;color:var(--ink);list-style:none;display:flex;align-items:center;gap:8px}
+  .toc-mobile>summary::-webkit-details-marker{display:none}
+  .toc-mobile>summary::before{content:"≡";font-size:16px;color:var(--muted);font-weight:500;line-height:1}
+  .toc-mobile .toc-nav{padding:4px 10px 12px}
+  .cards.cols-4,.cards.cols-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:780px){
+  body{font-size:14px}
+  .topbar-inner{padding:9px 14px}
+  .brand-text b{font-size:11.5px}
+  .brand-text small{font-size:10px}
+  .top-links a{padding:3px 8px;font-size:10.5px}
+  .page-grid{padding:14px 12px 42px}
+  .hero{padding:24px 18px 22px;border-radius:5px}
+  .hero h1{font-size:25px}
+  .hero-sub{font-size:12.5px}
+  .hero-summary{font-size:12.5px;padding:11px 12px}
+  .hero-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-meta-item{padding:10px 12px 2px 0;margin-right:10px}
+  .hero-meta-item:nth-child(2) .hero-meta-value,.hero-meta-item:nth-child(3) .hero-meta-value{font-size:10px}
+  .hero-meta-item:first-child{grid-column:1/-1}
+  .hero-meta-item:nth-child(3),.hero-meta-item:nth-child(5){border-right:0;margin-right:0;padding-right:0}
+  .doc-section{padding:20px 16px 22px;border-radius:5px;scroll-margin-top:92px}
+  .block-heading{scroll-margin-top:92px}
+  .section-head{gap:10px;margin-bottom:14px;padding-bottom:12px;align-items:baseline}
+  .section-num{width:22px;flex-basis:22px;font-size:10px;padding-top:6px}
+  .doc-section h2{font-size:21px}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi{padding:12px 13px 11px;border-bottom:1px solid var(--line-2)}
+  .kpi:nth-child(even){border-right:0}
+  .kpi-value{font-size:21px}
+  .cards,.cards.cols-2,.cards.cols-3,.cards.cols-4{grid-template-columns:1fr}
+  .prevnext{grid-template-columns:1fr}.pn--empty{display:none}
+  .figure-canvas svg{min-width:680px}
+  .facts{grid-template-columns:1fr}
+  .cross-nav{padding:14px 12px}
+  table.data th,table.data td{padding:8px 9px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Print: paper-white editorial, never the legacy navy poster */
+@media print{
+  @page{margin:14mm}
+  html{scroll-behavior:auto}
+  body{background:#fff!important;color:#172126!important;font-size:10.5px;line-height:1.6}
+  .topbar,.sidebar,.toc-mobile,.prevnext,.skip-link,.cross-nav,.scroll-hint{display:none!important}
+  .page-grid{display:block;max-width:none;padding:0}
+  .main{gap:12px}
+  .hero{background:#fff!important;color:#172126!important;border:0!important;border-top:2px solid #172126!important;border-bottom:1px solid #c7c1b4!important;border-radius:0!important;padding:10px 0 16px!important;margin-bottom:6px;box-shadow:none!important}
+  .hero::before,.hero::after{display:none!important}
+  .hero-eyebrow{color:#0f5b5f!important}
+  .hero h1{font-size:25px!important;color:#172126!important}
+  .hero-sub,.hero-summary,.hero-meta-value{color:#354540!important}
+  .hero-summary{background:transparent!important;border:0!important;border-left:2px solid #0f5b5f!important;border-radius:0!important;padding:2px 0 2px 12px!important}
+  .hero-meta{grid-template-columns:repeat(4,minmax(0,1fr))!important;border-top:1px solid #dcd8ce!important;padding-top:0!important;margin-top:14px!important}
+  .hero-meta-item{background:transparent!important;border:0!important;border-right:1px solid #ece8de!important;padding:8px 10px 0 0!important;margin-right:10px!important}
+  .hero-meta-item:first-child{grid-column:1/-1!important;border-right:0!important;border-bottom:1px solid #ece8de!important;padding-bottom:8px!important;margin:0 0 5px!important}
+  .chip{color:#172126!important;background:transparent!important;border-color:#c7c1b4!important}
+  .banner{background:#f8f6f0!important;color:#172126!important;border-color:#dcd8ce!important;border-left:2px solid #172126!important;border-radius:0!important}
+  .banner-icon{display:none!important}
+  .kpi-grid{background:#fff!important;border-color:#c7c1b4!important;border-radius:0!important}
+  .kpi{border-right-color:#dcd8ce!important;padding:8px 10px!important}
+  .doc-section{border:0!important;border-top:1px solid #172126!important;border-radius:0!important;padding:12px 0 16px!important;background:transparent!important;box-shadow:none!important}
+  .doc-section h2{font-size:19px!important}
+  .section-head{padding-bottom:8px!important;margin-bottom:10px!important}
+  .section-num{color:#0f5b5f!important}
+  .card,.figure-card,.fold,.callout,.empty-state,.table-wrap,.kpi,.tl-item,.cross-nav,.pn,.banner{box-shadow:none!important;break-inside:avoid}
+  .card,.figure-card,.callout,.kpi,.fold,.table-wrap{background:#fff!important;border-color:#dcd8ce!important;border-radius:0!important}
+  .fold>summary,.card,.figure-canvas{background:#fff!important}
+  .figure-canvas{overflow:visible!important;border-color:#dcd8ce!important}
+  .figure-canvas svg{min-width:0!important;width:100%!important}
+  .table-wrap{overflow:visible!important;border:0!important}
+  .table-wrap table.data,.table-wrap table.matrix{min-width:0!important}
+  table.data{font-size:9.5px}
+  table.data th{font-size:8.5px;background:#f4f2ec!important;color:#354540!important;padding:6px 8px!important}
+  table.data td{padding:6px 8px!important;color:#172126!important}
+  .fold-body{padding:10px 0!important}
+  .doc-footer{font-size:9px;border-top-color:#c7c1b4!important;color:#354540!important}
+  a{color:inherit!important;text-decoration:none!important}
+  h2,h3,h4{break-after:avoid}
+}
+/* ===== solution-docs reading cockpit — tighter layout, visual outline, restrained CSS motion ===== */
+.page-grid{max-width:1500px;grid-template-columns:228px minmax(0,1fr);gap:28px;padding:22px 26px 60px}
+.sidebar{top:64px;max-height:calc(100vh - 84px)}
+.toc-card{padding:15px 13px 12px}
+.toc-title{font-size:14.5px;margin-bottom:9px}
+.toc-nav a{padding:5px 7px;font-size:12px}
+.main{gap:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 348px;gap:0;align-items:stretch;padding:0;overflow:hidden;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:6px;background:var(--card)}
+.hero-copy{padding:24px 26px 20px;min-width:0;animation:docRise .5s cubic-bezier(.2,.7,.2,1) both}
+.hero-eyebrow{margin-bottom:8px;font-size:10px}
+.hero h1{font-size:clamp(25px,2.5vw,33px);line-height:1.28;margin-bottom:7px;letter-spacing:-.012em}
+.hero-sub{font-size:12.8px;line-height:1.72;color:var(--muted);margin-top:0;max-width:720px}
+.hero-chips{margin-top:11px;gap:5px}
+.hero-summary{margin-top:12px;padding:9px 12px;font-size:12px;line-height:1.74;background:var(--card2);border:1px solid var(--line2);border-left:3px solid var(--accent);border-radius:0 3px 3px 0;max-width:none}
+.hero-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.hero-start{display:inline-flex;align-items:center;padding:5px 11px;border-radius:3px;background:var(--accent);color:#fff;font-size:11px;font-weight:650;line-height:1.6}
+.hero-start:hover{background:var(--accent-deep);color:#fff;text-decoration:none}
+.hero-md{display:inline-flex;align-items:center;padding:4px 10px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--ink-2);font-size:11px;font-weight:600;line-height:1.6}
+.hero-md:hover{border-color:var(--brand);color:var(--brand);text-decoration:none}
+.hero-cockpit{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:17px 18px 15px;border-left:1px solid var(--line2);background:var(--card2);min-width:0;animation:docRise .55s .08s cubic-bezier(.2,.7,.2,1) both}
+.cockpit-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;min-width:0}
+.cockpit-kicker{font-family:var(--serif);font-size:14.5px;font-weight:600;color:var(--ink)}
+.cockpit-fingerprint{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap;max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.cockpit-gauge{display:flex;align-items:center;gap:11px}
+.cockpit-gauge svg{width:72px;height:72px;flex:0 0 72px;display:block}
+.cockpit-ring-track{fill:none;stroke:#e9e5da;stroke-width:6}
+.cockpit-ring-val{fill:none;stroke-width:6;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;animation:docRing .9s cubic-bezier(.2,.7,.2,1) both}
+.cockpit-ring-val.tone-green{stroke:var(--green)}.cockpit-ring-val.tone-amber{stroke:var(--amber)}.cockpit-ring-val.tone-red{stroke:var(--red)}.cockpit-ring-val.tone-brand{stroke:var(--accent)}
+.cockpit-ring-num{font-family:var(--sans);font-size:19px;font-weight:650;fill:var(--ink);font-variant-numeric:tabular-nums}
+.cockpit-ring-den{font-family:var(--mono);font-size:8px;fill:var(--muted)}
+.cockpit-gauge-copy span{display:block;font-size:9px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;line-height:1.5}
+.cockpit-gauge-copy b{display:block;font-family:var(--serif);font-size:16px;font-weight:600;color:var(--ink);line-height:1.4}
+.cockpit-gauge-copy small{display:block;font-size:10px;color:var(--muted);line-height:1.5}
+.cockpit-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line2);border-radius:4px;background:var(--card);overflow:hidden}
+.cockpit-facts div{padding:5px 8px 4px;border-right:1px solid var(--line2);min-width:0}
+.cockpit-facts div:last-child{border-right:0}
+.cockpit-facts b{display:block;font-size:17px;line-height:1.25;font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
+.cockpit-facts span{display:block;font-size:9px;color:var(--muted);line-height:1.4}
+.cockpit-map-head{display:flex;justify-content:space-between;gap:8px;font-size:9px;color:var(--muted);margin-bottom:3px;line-height:1.4}
+.cockpit-bars{display:flex;align-items:flex-end;gap:5px;height:58px;padding:0 1px;border-bottom:1px solid var(--line)}
+.cockpit-bar{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:2px}
+.cockpit-bar i{display:block;width:100%;max-width:22px;height:var(--h,8px);background:var(--accent);border-radius:2px 2px 0 0;opacity:.82;transform-origin:center bottom;animation:docBar .65s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(120ms + var(--i) * 35ms)}
+.cockpit-bar:hover i{opacity:1;background:var(--accent-deep)}
+.cockpit-bar span{font-family:var(--mono);font-size:8px;color:var(--faint);line-height:1.3}
+.hero-meta-fold{grid-column:1/-1;border-top:1px solid var(--line2);background:var(--card);padding:0 26px;font-size:10.5px}
+.hero-meta-fold>summary{cursor:pointer;padding:8px 0;color:var(--muted);font-size:10.5px;font-weight:600;list-style:none;display:flex;gap:4px;align-items:center}
+.hero-meta-fold>summary::-webkit-details-marker{display:none}
+.hero-meta-fold>summary::before{content:'+';font-family:var(--mono);color:var(--brand);font-weight:600}
+.hero-meta-fold[open]>summary::before{content:'−'}
+.hero-meta-fold .hero-meta{margin-top:0;padding:10px 0 15px;border-top:1px solid var(--line2);grid-template-columns:repeat(4,minmax(0,1fr))}
+.hero-meta-fold .hero-meta-item{padding-top:2px}
+.boundary-fold{border:1px solid var(--line);border-radius:4px;background:var(--card2);font-size:11px}
+.boundary-fold>summary{cursor:pointer;padding:6px 11px;color:var(--muted);font-size:10.5px;font-weight:600;line-height:1.6;list-style:none;display:flex;gap:4px;align-items:center}
+.boundary-fold>summary::-webkit-details-marker{display:none}
+.boundary-fold>summary::before{content:'+';font-family:var(--mono);color:var(--brand);font-weight:600}
+.boundary-fold[open]>summary::before{content:'−'}
+.boundary-fold .banner{border:0;border-top:1px solid var(--line2);border-radius:0;background:transparent;padding:8px 11px;font-size:11px;line-height:1.7}
+.boundary-fold .banner-icon{display:none}
+.banner{font-size:11.5px;padding:8px 11px}
+.banner-icon{width:16px;height:16px;font-size:9.5px}
+.kpi-grid{margin-top:0}
+.kpi{padding:10px 14px 9px}
+.kpi-label{font-size:9px}
+.kpi-value{font-size:21px;margin-top:2px}
+.kpi-note{font-size:9.8px;margin-top:2px;line-height:1.55}
+.doc-section{padding:20px 24px 22px;scroll-margin-top:66px}
+.section-head{padding-bottom:10px;margin-bottom:13px;gap:11px;align-items:flex-start;flex-wrap:wrap}
+.section-num{flex:0 0 22px;padding-top:4px;font-size:10.5px}
+.doc-section h2{font-size:22px}
+.section-desc{font-size:11.5px;line-height:1.68;margin-top:3px}
+.sec-meta{font-family:var(--mono);font-size:9.5px;color:var(--muted);white-space:nowrap;margin-top:6px;padding:1px 5px;border:1px solid var(--line2);border-radius:2px;background:var(--card2)}
+.doc-section>.blocks{gap:12px}
+h3.block-heading{font-size:17.5px;padding-bottom:4px;margin-top:4px;margin-bottom:6px}
+h4.block-heading{font-size:13.5px}
+.para{font-size:13.2px;line-height:1.8;margin-bottom:4px}
+.list{font-size:12.8px;line-height:1.76;gap:4px}
+.card{padding:13px 14px 12px;gap:5px}
+.card-title{font-size:15.5px}
+.card-text{font-size:11.8px;line-height:1.72}
+.card:hover{transform:translateY(-1px)}
+.card-bullets{font-size:11.5px;line-height:1.65}
+.callout{padding:9px 11px;font-size:11.8px;line-height:1.74;gap:8px}
+.callout-icon{width:18px;height:18px;font-size:10px}
+.table-wrap{margin-top:4px}
+table.data th{padding:7px 9px;font-size:10px}
+table.data td{padding:7px 9px;font-size:11.8px;line-height:1.65}
+table.data.dense td{padding:6px 8px;font-size:11.3px}
+.figure-card{padding:11px 12px 10px}
+.figure-title{font-size:15px}
+.figure-head{margin-bottom:6px}
+figcaption.figure-cap{font-size:11px;margin-top:6px;line-height:1.65}
+.figure-legend{gap:6px 12px;font-size:10.5px}
+.fold>summary{padding:8px 12px;font-size:11.5px}
+.fold-body{padding:12px 14px 14px;gap:11px}
+.facts{gap:0 18px}
+.facts-item{padding:6px 0}
+.cross-nav{padding:13px 15px}
+.cross-nav h3{font-size:16px;margin-bottom:6px}
+.cross-item{padding:7px 9px;font-size:11.5px}
+.pn{padding:10px 12px}
+.pn b{font-size:14px}
+.doc-footer{font-size:10px;margin-top:4px;padding-top:12px}
+.rail? {}
+@keyframes docRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes docRing{from{stroke-dashoffset:var(--circ)}to{stroke-dashoffset:var(--off)}}
+@keyframes docBar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.kpi,.banner,.doc-section{animation:docRise .45s ease-out both}
+.kpi:nth-child(2){animation-delay:25ms}.kpi:nth-child(3){animation-delay:50ms}.kpi:nth-child(4){animation-delay:75ms}.kpi:nth-child(5){animation-delay:100ms}.kpi:nth-child(6){animation-delay:125ms}
+@media(prefers-reduced-motion:reduce){.hero-copy,.hero-cockpit,.cockpit-bar i,.cockpit-ring-val,.kpi,.banner,.doc-section{animation:none!important}.card{transition:none!important}.card:hover{transform:none!important}}
+@media(max-width:1180px){
+  .page-grid{grid-template-columns:1fr;padding:18px 18px 46px;gap:14px}
+  .sidebar{display:none}
+  .hero{grid-template-columns:minmax(0,1fr) 320px}
+}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-copy{padding:20px 18px 16px}
+  .hero-cockpit{border-left:0;border-top:1px solid var(--line2);padding:13px 18px 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px 16px;align-items:center}
+  .cockpit-head{grid-column:1/-1}
+  .cockpit-map{grid-column:1/-1}
+  .cockpit-bars{height:48px}
+}
+@media(max-width:640px){
+  .page-grid{padding:12px 10px 38px}
+  .hero h1{font-size:24px}
+  .hero-copy{padding:18px 14px 14px}
+  .hero-sub{font-size:12px}
+  .hero-summary{font-size:11.5px;padding:8px 10px}
+  .hero-cockpit{padding:12px 14px;grid-template-columns:1fr;gap:8px}
+  .hero-meta-fold{padding:0 14px}
+  .doc-section{padding:15px 13px 17px;scroll-margin-top:88px}
+  .doc-section h2{font-size:20px}
+  .section-head{gap:8px}
+  .sec-meta{margin-left:30px}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi{padding:9px 11px;border-bottom:1px solid var(--line2)}
+  .kpi:nth-child(even){border-right:0}
+  .cards,.cards.cols-2,.cards.cols-3,.cards.cols-4{grid-template-columns:1fr}
+  .toc-mobile{margin-bottom:0}
+  .toc-mobile{border-radius:5px}
+  .para{font-size:12.8px;line-height:1.78}
+  .hero-meta-fold .hero-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media print{
+  .hero{display:block!important;padding:0!important;border:0!important;border-top:2px solid #172126!important;border-bottom:1px solid #c7c1b4!important;border-radius:0!important;grid-template-columns:1fr!important;overflow:visible!important}
+  .hero-copy{padding:8px 0 10px!important}
+  .hero-actions{display:none!important}
+  .hero-cockpit{display:block!important;border:1px solid #dcd8ce!important;margin:8px 0 10px!important;padding:8px 10px!important;background:#fff!important;break-inside:avoid;animation:none!important}
+  .cockpit-head{margin-bottom:4px!important}
+  .cockpit-gauge{display:flex!important;gap:8px!important}
+  .cockpit-gauge svg{width:48px!important;height:48px!important;flex-basis:48px!important}
+  .cockpit-ring-val{animation:none!important;stroke-dashoffset:var(--off)!important}
+  .cockpit-facts{margin:6px 0 0!important;background:#fff!important}
+  .cockpit-map{display:block!important;margin-top:6px!important}
+  .cockpit-bars{height:34px!important}.cockpit-bar i{animation:none!important;height:calc(var(--h) * .5)!important}
+  .hero-meta-fold{display:none!important}
+  .boundary-fold{display:block!important;border:0!important;background:#fff!important}
+  .boundary-fold>summary{display:none!important}
+  .boundary-fold .banner{display:block!important;border:0!important;border-left:2px solid #172126!important;padding:4px 0 4px 8px!important;background:#fff!important}
+  details{display:block!important}summary{display:none!important}.fold-body{display:block!important}
+  .doc-section{animation:none!important;break-inside:auto!important;padding:12px 0 16px!important}
+  .kpi,.banner,.hero-copy,.hero-cockpit,.card,.figure-card,.callout,.table-wrap,.fold{animation:none!important;break-inside:avoid}
+  .card:hover{transform:none!important}
+  .sec-meta{border-color:#c7c1b4!important;background:#fff!important;color:#354540!important}
+  .cockpit-bar i{opacity:1!important;background:#0f5b5f!important}
+}
+</style>
+</head>
+<body class="accent-amber">
+<a class="skip-link" href="#content">跳到正文</a>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2.2" y="2.2" width="6.4" height="6.4" rx="1.8" fill="#fff" fill-opacity=".95"/><rect x="11.4" y="2.2" width="6.4" height="6.4" rx="1.8" fill="#fff" fill-opacity=".55"/><rect x="2.2" y="11.4" width="6.4" height="6.4" rx="1.8" fill="#fff" fill-opacity=".55"/><rect x="11.4" y="11.4" width="6.4" height="6.4" rx="1.8" fill="#fff" fill-opacity=".95"/></svg></span><span class="brand-text"><b>零售采购订单跟踪项目（合成样例）</b><small>开发文档 · 离线文档中心</small></span></a><nav class="top-links" aria-label="顶部导航"><a href="index.html">门户</a><a href="development-guide-zh-CN.md">Markdown</a><a href="development-guide-zh-CN.json">JSON</a><span class="pill pill--synthetic">合成样例</span><span class="pill">评审中</span></nav></div></header>
+<div class="page-grid">
+<aside class="sidebar" aria-label="本卷目录">
+<div class="toc-card"><div class="toc-head"><span class="toc-kicker">开发文档</span><span class="toc-score tone-green">完整度 100</span></div><div class="toc-title">开发文档</div><nav class="toc-nav" aria-label="本卷目录"><a href="#dev-overview"><span class="toc-num">01</span><span>开发概览</span></a><a href="#dev-objects"><span class="toc-num">02</span><span>开发对象清单</span></a><a href="#dev-dependencies"><span class="toc-num">03</span><span>依赖关系</span></a><a href="#dev-build"><span class="toc-num">04</span><span>构建与交付顺序</span></a><a href="#dev-standards"><span class="toc-num">05</span><span>仓库结构、规范与检查清单</span></a><a href="#dev-responsibility"><span class="toc-num">06</span><span>对象 → 功能/模块职责映射</span></a><a href="#dev-quality"><span class="toc-num">07</span><span>测试、验收与代码审查注意</span></a><a href="#dev-gaps"><span class="toc-num">08</span><span>状态与缺口</span></a></nav><div class="toc-foot">SOL-DEMO-01<br>solution-docs v0.8.0<br><code>03b29893103f2ed01c252a38</code></div></div>
+</aside>
+<main class="main" id="content">
+<details class="toc-mobile"><summary>本卷目录（点击展开）</summary><nav class="toc-nav"><a href="#dev-overview"><span class="toc-num">01</span><span>开发概览</span></a><a href="#dev-objects"><span class="toc-num">02</span><span>开发对象清单</span></a><a href="#dev-dependencies"><span class="toc-num">03</span><span>依赖关系</span></a><a href="#dev-build"><span class="toc-num">04</span><span>构建与交付顺序</span></a><a href="#dev-standards"><span class="toc-num">05</span><span>仓库结构、规范与检查清单</span></a><a href="#dev-responsibility"><span class="toc-num">06</span><span>对象 → 功能/模块职责映射</span></a><a href="#dev-quality"><span class="toc-num">07</span><span>测试、验收与代码审查注意</span></a><a href="#dev-gaps"><span class="toc-num">08</span><span>状态与缺口</span></a></nav></details>
+<section class="hero" aria-label="开发文档"><div class="hero-copy"><div class="hero-eyebrow">零售采购订单跟踪项目（合成样例） · 开发文档</div><h1>开发文档</h1><p class="hero-sub">零售采购订单跟踪项目（合成样例） · 快照 SOL-DEMO-01 · 开发对象、依赖、构建顺序、规范与检查清单</p><div class="hero-chips"><span class="chip">开发文档</span><span class="chip chip--mono">SOL-DEMO-01</span><span class="chip">快照版本 0.7-demo</span><span class="chip">评审中</span><span class="chip">完整度 100 · 完整</span><span class="chip chip--warn">合成样例 · 不代表真实系统</span></div><div class="hero-summary">本卷列出 6 个开发对象、依赖关系、构建顺序、仓库结构与规范，并映射到功能与模块职责；仅为快照口径的开发指引，不生成、不激活源码。</div><div class="hero-actions"><a class="hero-start" href="#dev-overview">开始阅读 →</a><a class="hero-md" href="development-guide-zh-CN.md">Markdown 版</a></div></div><aside class="hero-cockpit" aria-label="本卷速览"><div class="cockpit-head"><span class="cockpit-kicker">本卷速览</span><span class="cockpit-fingerprint">开发文档</span></div><div class="cockpit-gauge"><svg viewBox="0 0 84 84" role="img" aria-label="完整度 100 / 100"><circle class="cockpit-ring-track" cx="42" cy="42" r="32"/><circle class="cockpit-ring-val tone-green" cx="42" cy="42" r="32" stroke-dasharray="201.1" stroke-dashoffset="0.0" style="--circ:201.1;--off:0.0"/><text x="42" y="41" text-anchor="middle" class="cockpit-ring-num">100</text><text x="42" y="53" text-anchor="middle" class="cockpit-ring-den">/ 100</text></svg><div class="cockpit-gauge-copy"><span>本卷完整度</span><b>完整</b><small>7 个检查项</small></div></div><div class="cockpit-facts"><div><b>8</b><span>章节</span></div><div><b>57</b><span>内容块</span></div><div><b>8</b><span>表格</span></div><div><b>1</b><span>图表</span></div></div><div class="cockpit-map"><div class="cockpit-map-head"><span>各章节内容密度</span><span>柱高 = 内容块数</span></div><div class="cockpit-bars"><div class="cockpit-bar" style="--h:11px;--i:0" title="01 开发概览：6 块 · 2 表 · 0 图"><i></i><span>1</span></div><div class="cockpit-bar" style="--h:34px;--i:1" title="02 开发对象清单：19 块 · 7 表 · 0 图"><i></i><span>2</span></div><div class="cockpit-bar" style="--h:7px;--i:2" title="03 依赖关系：4 块 · 1 表 · 1 图"><i></i><span>3</span></div><div class="cockpit-bar" style="--h:6px;--i:3" title="04 构建与交付顺序：1 块 · 0 表 · 0 图"><i></i><span>4</span></div><div class="cockpit-bar" style="--h:11px;--i:4" title="05 仓库结构、规范与检查清单：6 块 · 1 表 · 0 图"><i></i><span>5</span></div><div class="cockpit-bar" style="--h:7px;--i:5" title="06 对象 → 功能/模块职责映射：4 块 · 1 表 · 0 图"><i></i><span>6</span></div><div class="cockpit-bar" style="--h:16px;--i:6" title="07 测试、验收与代码审查注意：9 块 · 2 表 · 0 图"><i></i><span>7</span></div><div class="cockpit-bar" style="--h:14px;--i:7" title="08 状态与缺口：8 块 · 0 表 · 0 图"><i></i><span>8</span></div></div></div></aside><details class="hero-meta-fold"><summary>快照来源、版本与指纹</summary><div class="hero-meta"><div class="hero-meta-item"><div class="hero-meta-label">快照来源</div><div class="hero-meta-value">合成样例：方案文档工作底稿（不代表真实客户）</div></div><div class="hero-meta-item"><div class="hero-meta-label">采集时间</div><div class="hero-meta-value">2027-02-01T09:00:00+08:00</div></div><div class="hero-meta-item"><div class="hero-meta-label">生成时间</div><div class="hero-meta-value">2026-12-20T17:31:18.901Z</div></div><div class="hero-meta-item"><div class="hero-meta-label">快照 ID</div><div class="hero-meta-value mono">SOL-DEMO-01</div></div><div class="hero-meta-item"><div class="hero-meta-label">快照指纹</div><div class="hero-meta-value mono">03b29893103f2ed0…</div></div></div></details></section>
+<div class="banner banner--synthetic" role="note"><span class="banner-icon" aria-hidden="true">!</span><div><b>合成样例声明：</b> 本快照标记为合成样例（meta.synthetic=true）：用于功能验证，不代表任何真实客户系统、配置、代码或业务数据。</div></div>
+<details class="boundary-fold"><summary>只读快照编译 · 边界声明：</summary><div class="banner banner--boundary" role="note"><div><b>只读快照编译 · 边界声明：</b> 本卷由 solution-docs 离线编译显式输入快照生成：未连接 SAP、未读取实时系统、未修改任何系统或输入快照；不构成配置已生效、代码已激活、接口已联调或用户已验收的证明。</div></div></details>
+<div class="kpi-grid"><div class="kpi tone-green"><div class="kpi-label">本卷完整度</div><div class="kpi-value">100</div><div class="kpi-note">完整</div></div><div class="kpi"><div class="kpi-label">开发对象</div><div class="kpi-value">6</div></div><div class="kpi"><div class="kpi-label">已声明负责人对象</div><div class="kpi-value">6 / 6</div></div><div class="kpi"><div class="kpi-label">含包/传输/来源对象</div><div class="kpi-value">6 / 6</div></div><div class="kpi"><div class="kpi-label">依赖边</div><div class="kpi-value">5</div><div class="kpi-note">5 个对象声明了依赖</div></div><div class="kpi"><div class="kpi-label">构建步骤</div><div class="kpi-value">5</div></div></div>
+<section class="doc-section" id="dev-overview" aria-labelledby="h-dev-overview"><header class="section-head"><span class="section-num" aria-hidden="true">01</span><div class="section-head-main"><h2 id="h-dev-overview">开发概览</h2><p class="section-desc">开发范围概述、对象类型与模块分布；仅为快照口径的开发指引，不生成、不激活、不交付源码。</p></div><span class="sec-meta" aria-hidden="true">6 块 · 2 表</span></header><div class="blocks"><p class="para">开发对象覆盖入站接口类、接口、跟踪计算类、报表、增强与日志表（合成）。</p><div class="callout callout--info"><span class="callout-icon" aria-hidden="true">i</span><div class="callout-body"><div class="callout-title">只读文档边界</div><div>本卷只整理开发对象、依赖、构建顺序、规范与检查清单，供离线评审；不生成 ABAP 源码、不检查语法、不创建/激活对象或传输、不代表已完成开发或测试。</div></div></div><h3 class="block-heading">对象类型分布</h3><div class="table-scroll"><div class="scroll-hint scroll-hint--table">← 左右滑动查看完整表格 →</div><div class="table-wrap"><table class="data"><thead><tr><th>对象类型</th><th>数量</th><th>占比</th></tr></thead><tbody><tr><td>CLAS</td><td>2</td><td>33.3%</td></tr><tr><td>INTF</td><td>1</td><td>16.7%</td></tr><tr><td>PROG</td><td>1</td><td>16.7%</td></tr><tr><td>ENH</td><td>1</td><td>16.7%</td></tr><tr><td>TABL</td><td>1</td><td>16.7%</td></tr></tbody></table></div></div><h3 class="block-heading">模块分布</h3><div class="table-scroll"><div class="scroll-hint scroll-hint--table">← 左右滑动查看完整表格 →</div><div class="table-wrap"><table class="data"><thead><tr><th>模块</th><th>数量</th><th>占比</th></tr></thead><tbody><tr><td>MM</td><td>6</td><td>100%</td></tr></tbody></table></div></div></div></section>
+<section class="doc-section" id="dev-objects" aria-labelledby="h-dev-objects"><header class="section-head"><span class="section-num" aria-hidden="true">02</span><div class="section-head-main"><h2 id="h-dev-objects">开发对象清单</h2><p class="section-desc">对象名、类型、模块、分层、包、传输请求、状态、负责人、关联功能、依赖数与来源引用；附加说明/职责的对象提供折叠详情。</p></div><span class="sec-meta" aria-hidden="true">19 块 · 7 表</span></header><div class="blocks"><div class="table-scroll"><div class="scroll-hint scroll-hint--table">← 左右滑动查看完整表格 →</div><div class="table-wrap"><table class="data fixed" style="min-width:1010px"><colgroup><col style="width:190px"><col style="width:70px"><col style="width:100px"><col style="width:140px"><col style="width:110px"><col style="width:98px"><col style="width:184px"><col style="width:58px"></colgroup><thead><tr><th>对象名</th><th>对象类型</th><th>模块 / 分层</th><th>包 / 传输请求</th><th>状态</th><th>负责人</th><th>关联功能</th><th>依赖数</th></tr></thead><tbody><tr><td><code class="mono wrap">ZCL_PO_INBOUND</code><span class="sub">采购订单入站处理类（合成）</span></td><td>CLAS</td><td>MM / 集成层</td><td>$TMP<span class="sub">传输请求 QASD900101</span></td><td><span class="badge badge--blue">designed</span></td><td>集成开发组</td><td>FN-01 · 创建采购订单；FN-02 · 审批采购订单</td><td>1</td></tr><tr><td><code class="mono wrap">ZIF_PO_INBOUND</code><span class="sub">入站处理接口（合成）</span></td><td>INTF</td><td>MM / 集成层</td><td>$TMP<span class="sub">传输请求 QASD900101</span></td><td><span class="badge badge--blue">designed</span></td><td>集成开发组</td><td>FN-01 · 创建采购订单</td><td>0</td></tr><tr><td><code class="mono wrap">ZCL_PO_TRACK_CALC</code><span class="sub">未交量计算类（合成）</span></td><td>CLAS</td><td>MM / 业务层</td><td>ZMM_PO<span class="sub">传输请求 QASD900104</span></td><td><span class="badge badge--blue">designed</span></td><td>采购开发组</td><td>FN-06 · 未交量查询报表</td><td>1</td></tr><tr><td><code class="mono wrap">ZMMR_PO_TRACK</code><span class="sub">未交量查询报表（合成）</span></td><td>PROG</td><td>MM / 业务层</td><td>ZMM_PO<span class="sub">传输请求 QASD900104</span></td><td><span class="badge badge--blue">designed</span></td><td>采购开发组</td><td>FN-03 · 跟踪到货状态；FN-06 · 未交量查询报表</td><td>1</td></tr><tr><td><code class="mono wrap">ZMM_GR_ENH</code><span class="sub">收货过账增强（合成）</span></td><td>ENH</td><td>MM / 业务层</td><td>ZMM_PO<span class="sub">传输请求 QASD900105</span></td><td><span class="badge badge--blue">designed</span></td><td>仓储开发组</td><td>FN-04 · 收货过账增强</td><td>1</td></tr><tr><td><code class="mono wrap">ZMM_INT_LOG</code><span class="sub">接口日志表（合成）</span></td><td>TABL</td><td>MM / 数据层</td><td>ZMM_PO<span class="sub">传输请求 QASD900101</span></td><td><span class="badge badge--blue">designed</span></td><td>集成开发组</td><td>FN-05 · 接口日志与监控</td><td>1</td></tr></tbody></table></div></div><details class="fold" id="dev-ZCL_PO_INBOUND"><summary><span class="fold-caret" aria-hidden="true"></span><span class="fold-title">ZCL_PO_INBOUND · CLAS</span><span class="badge">designed</span></summary><div class="fold-body"><div class="blocks"><p class="para">采购订单入站处理类（合成）</p><dl class="facts"><div class="facts-item"><dt>职责</dt><dd>解析入站消息并调用标准 BAPI 创建采购订单</dd></div><div class="facts-item"><dt>源码/来源引用</dt><dd><code class="mono wrap">src/zcl_po_inbound.abap</code></dd></div><div class="facts-item"><dt>备注</dt><dd>合成开发说明</dd></div><div class="facts-item"><dt>依赖对象</dt><dd>ZIF_PO_INBOUND</dd></div></dl></div></div></details><details class="fold" id="dev-ZIF_PO_INBOUND"><summary><span class="fold-caret" aria-hidden="true"></span><span class="fold-title">ZIF_PO_INBOUND · INTF</span><span class="badge">designed</span></summary><div class="fold-body"><div class="blocks"><p class="para">入站处理接口（合成）</p><dl class="facts"><div class="facts-item"><dt>职责</dt><dd>定义入站处理方法签名</dd></div><div class="facts-item"><dt>源码/来源引用</dt><dd><code class="mono wrap">src/zif_po_inbound.abap</code></dd></div><div class="facts-item"><dt>备注</dt><dd>未提供</dd></div><div class="facts-item"><dt>依赖对象</dt><dd>未提供</dd></div></dl></div></div></details><details class="fold" id="dev-ZCL_PO_TRACK_CALC"><summary><span class="fold-caret" aria-hidden="true"></span><span class="fold-title">ZCL_PO_TRACK_CALC · CLAS</span><span class="badge">designed</span></summary><div class="fold-body"><div class="blocks"><p class="para">未交量计算类（合成）</p><dl class="facts"><div class="facts-item"><dt>职责</dt><dd>计算已订购量与已到货量差异</dd></div><div class="facts-item"><dt>源码/来源引用</dt><dd><code class="mono wrap">src/zcl_po_track_calc.abap</code></dd></div><div class="facts-item"><dt>备注</dt><dd>未提供</dd></div><div class="facts-item"><dt>依赖对象</dt><dd>ZCL_PO_INBOUND</dd></div></dl></div></div></details><details class="fold" id="dev-ZMMR_PO_TRACK"><summary><span class="fold-caret" aria-hidden="true"></span><span class="fold-title">ZMMR_PO_TRACK · PROG</span><span class="badge">designed</span></summary><div class="fold-body"><div class="blocks"><p class="para">未交量查询报表（合成）</p><dl class="facts"><div class="facts-item"><dt>职责</dt><dd>展示采购订单跟踪与未交量</dd></div><div class="facts-item"><dt>源码/来源引用</dt><dd><code class="mono wrap">src/zmmr_po_track.abap</code></dd></div><div class="facts-item"><dt>备注</dt><dd>未提供</dd></div><div class="facts-item"><dt>依赖对象</dt><dd>ZCL_PO_TRACK_CALC</dd></div></dl></div></div></details><details class="fold" id="dev-ZMM_GR_ENH"><summary><span class="fold-caret" aria-hidden="true"></span><span class="fold-title">ZMM_GR_ENH · ENH</span><span class="badge">designed</span></summary><div class="fold-body"><div class="blocks"><p class="para">收货过账增强（合成）</p><dl class="facts"><div class="facts-item"><dt>职责</dt><dd>在收货过账后触发状态回写事件</dd></div><div class="facts-item"><dt>源码/来源引用</dt><dd><code class="mono wrap">src/zmm_gr_enh.abap</code></dd></div><div class="facts-item"><dt>备注</dt><dd>未提供</dd></div><div class="facts-item"><dt>依赖对象</dt><dd>ZCL_PO_TRACK_CALC</dd></div></dl></div></div></details><details class="fold" id="dev-ZMM_INT_LOG"><summary><span class="fold-caret" aria-hidden="true"></span><span class="fold-title">ZMM_INT_LOG · TABL</span><span class="badge">designed</span></summary><div class="fold-body"><div class="blocks"><p class="para">接口日志表（合成）</p><dl class="facts"><div class="facts-item"><dt>职责</dt><dd>记录接口消息、状态与重试次数</dd></div><div class="facts-item"><dt>源码/来源引用</dt><dd><code class="mono wrap">src/zmm_int_log.abap</code></dd></div><div class="facts-item"><dt>备注</dt><dd>未提供</dd></div><div class="facts-item"><dt>依赖对象</dt><dd>ZIF_PO_INBOUND</dd></div></dl></div></div></details></div></section>
+<section class="doc-section" id="dev-dependencies" aria-labelledby="h-dev-dependencies"><header class="section-head"><span class="section-num" aria-hidden="true">03</span><div class="section-head-main"><h2 id="h-dev-dependencies">依赖关系</h2><p class="section-desc">依赖关系内联 SVG（节点按模块着色、箭头表示声明依赖 A → B）与依赖声明表；未解析依赖标为缺口，依赖环单独提示，均需开发负责人复核。</p></div><span class="sec-meta" aria-hidden="true">4 块 · 1 表 · 1 图</span></header><div class="blocks"><figure class="figure-card" id="fig-developmentDependencies"><div class="figure-head"><div class="figure-title">开发对象依赖关系图</div><a class="figure-link" href="diagrams/development-dependencies.svg">SVG 原图 ↗</a></div><div class="scroll-hint scroll-hint--figure">← 左右滑动查看完整图表 →</div><div class="figure-canvas"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 286" width="1160" height="286" class="doc-svg doc-svg--dev doc-svg--dependencies" role="img" aria-label="开发依赖图：展示 6 / 6 个对象、5 条依赖" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans CJK SC,sans-serif"><title>开发对象依赖关系图</title><desc>6 个开发对象 · 5 条声明依赖（按关联度选取展示）</desc><defs><linearGradient id="dev-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffefb"/><stop offset="1" stop-color="#f5f2eb"/></linearGradient><marker id="dev-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#66736d"/></marker><marker id="dev-arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#0f5b5f"/></marker></defs><rect x="0" y="0" width="1160" height="286" rx="16" fill="url(#dev-bg)"/><rect x="0.75" y="0.75" width="1158.5" height="284.5" rx="15.5" fill="none" stroke="#e4dfd5" stroke-width="1.5"/><text x="40" y="42" font-size="19" font-weight="800" fill="#172126">开发对象依赖关系图</text><text x="40" y="65" font-size="11.5" fill="#66736d">6 个开发对象 · 5 条声明依赖（按关联度选取展示）</text><rect x="40" y="78" width="1080" height="1" fill="#dcd8ce"/><g class="dev-edge" data-from="ZCL_PO_INBOUND" data-to="ZIF_PO_INBOUND"><title>ZCL_PO_INBOUND → ZIF_PO_INBOUND · 依赖</title><path d="M 294.0 127.0 Q 302.5 160.1 311.0 127.0" fill="none" stroke="#4f6672" stroke-width="1.9" stroke-linecap="round" opacity="0.9" marker-end="url(#dev-arrow)"/></g><g class="dev-edge" data-from="ZCL_PO_TRACK_CALC" data-to="ZCL_PO_INBOUND"><title>ZCL_PO_TRACK_CALC → ZCL_PO_INBOUND · 依赖</title><path d="M 590.0 127.0 Q 443.5 173.0 297.0 127.0" fill="none" stroke="#4f6672" stroke-width="1.9" stroke-linecap="round" opacity="0.9" marker-end="url(#dev-arrow)"/></g><g class="dev-edge" data-from="ZMMR_PO_TRACK" data-to="ZCL_PO_TRACK_CALC"><title>ZMMR_PO_TRACK → ZCL_PO_TRACK_CALC · 依赖</title><path d="M 866.0 127.0 Q 857.5 160.1 849.0 127.0" fill="none" stroke="#4f6672" stroke-width="1.9" stroke-linecap="round" opacity="0.9" marker-end="url(#dev-arrow)"/></g><g class="dev-edge" data-from="ZMM_GR_ENH" data-to="ZCL_PO_TRACK_CALC"><title>ZMM_GR_ENH → ZCL_PO_TRACK_CALC · 依赖</title><path d="M 294.0 182.3 Q 434.6 117.6 587.0 144.1" fill="none" stroke="#4f6672" stroke-width="1.9" stroke-linecap="round" opacity="0.9" marker-end="url(#dev-arrow)"/></g><g class="dev-edge" data-from="ZMM_INT_LOG" data-to="ZIF_PO_INBOUND"><title>ZMM_INT_LOG → ZIF_PO_INBOUND · 依赖</title><path d="M 442.0 172.0 Q 433.4 164.5 442.0 157.0" fill="none" stroke="#4f6672" stroke-width="1.9" stroke-linecap="round" opacity="0.9" marker-end="url(#dev-arrow)"/></g><g class="dev-node" data-name="ZCL_PO_INBOUND" data-module="MM"><title>ZCL_PO_INBOUND · CLAS · MM · 集成层 · 集成开发组 · 依赖 ZIF_PO_INBOUND</title><rect x="40" y="102" width="252" height="50" rx="11" fill="#ffffff" stroke="#e5e0d5" stroke-width="1.4"/><rect x="40" y="102" width="5" height="50" rx="2.5" fill="#0f5b5f"/><text x="54" y="123" font-size="11.8" font-weight="750" fill="#172126" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,Liberation Mono,monospace">ZCL_PO_INBOUND</text><text x="54" y="141" font-size="9.4" fill="#66736d">CLAS · MM</text><text x="282" y="123" text-anchor="end" font-size="9" font-weight="700" fill="#8d9791">→1 ←1</text></g><g class="dev-node" data-name="ZIF_PO_INBOUND" data-module="MM"><title>ZIF_PO_INBOUND · INTF · MM · 集成层 · 集成开发组</title><rect x="316" y="102" width="252" height="50" rx="11" fill="#ffffff" stroke="#e5e0d5" stroke-width="1.4"/><rect x="316" y="102" width="5" height="50" rx="2.5" fill="#0f5b5f"/><text x="330" y="123" font-size="11.8" font-weight="750" fill="#172126" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,Liberation Mono,monospace">ZIF_PO_INBOUND</text><text x="330" y="141" font-size="9.4" fill="#66736d">INTF · MM</text><text x="558" y="123" text-anchor="end" font-size="9" font-weight="700" fill="#8d9791">→0 ←2</text></g><g class="dev-node" data-name="ZCL_PO_TRACK_CALC" data-module="MM"><title>ZCL_PO_TRACK_CALC · CLAS · MM · 业务层 · 采购开发组 · 依赖 ZCL_PO_INBOUND</title><rect x="592" y="102" width="252" height="50" rx="11" fill="#ffffff" stroke="#e5e0d5" stroke-width="1.4"/><rect x="592" y="102" width="5" height="50" rx="2.5" fill="#0f5b5f"/><text x="606" y="123" font-size="11.8" font-weight="750" fill="#172126" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,Liberation Mono,monospace">ZCL_PO_TRACK_CALC</text><text x="606" y="141" font-size="9.4" fill="#66736d">CLAS · MM</text><text x="834" y="123" text-anchor="end" font-size="9" font-weight="700" fill="#8d9791">→1 ←2</text></g><g class="dev-node" data-name="ZMMR_PO_TRACK" data-module="MM"><title>ZMMR_PO_TRACK · PROG · MM · 业务层 · 采购开发组 · 依赖 ZCL_PO_TRACK_CALC</title><rect x="868" y="102" width="252" height="50" rx="11" fill="#ffffff" stroke="#e5e0d5" stroke-width="1.4"/><rect x="868" y="102" width="5" height="50" rx="2.5" fill="#0f5b5f"/><text x="882" y="123" font-size="11.8" font-weight="750" fill="#172126" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,Liberation Mono,monospace">ZMMR_PO_TRACK</text><text x="882" y="141" font-size="9.4" fill="#66736d">PROG · MM</text><text x="1110" y="123" text-anchor="end" font-size="9" font-weight="700" fill="#8d9791">→1 ←0</text></g><g class="dev-node" data-name="ZMM_GR_ENH" data-module="MM"><title>ZMM_GR_ENH · ENH · MM · 业务层 · 仓储开发组 · 依赖 ZCL_PO_TRACK_CALC</title><rect x="40" y="174" width="252" height="50" rx="11" fill="#ffffff" stroke="#e5e0d5" stroke-width="1.4"/><rect x="40" y="174" width="5" height="50" rx="2.5" fill="#0f5b5f"/><text x="54" y="195" font-size="11.8" font-weight="750" fill="#172126" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,Liberation Mono,monospace">ZMM_GR_ENH</text><text x="54" y="213" font-size="9.4" fill="#66736d">ENH · MM</text><text x="282" y="195" text-anchor="end" font-size="9" font-weight="700" fill="#8d9791">→1 ←0</text></g><g class="dev-node" data-name="ZMM_INT_LOG" data-module="MM"><title>ZMM_INT_LOG · TABL · MM · 数据层 · 集成开发组 · 依赖 ZIF_PO_INBOUND</title><rect x="316" y="174" width="252" height="50" rx="11" fill="#ffffff" stroke="#e5e0d5" stroke-width="1.4"/><rect x="316" y="174" width="5" height="50" rx="2.5" fill="#0f5b5f"/><text x="330" y="195" font-size="11.8" font-weight="750" fill="#172126" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,Liberation Mono,monospace">ZMM_INT_LOG</text><text x="330" y="213" font-size="9.4" fill="#66736d">TABL · MM</text><text x="558" y="195" text-anchor="end" font-size="9" font-weight="700" fill="#8d9791">→1 ←0</text></g><text x="40" y="264" font-size="10.5" fill="#8d9791">展示全部 6 个对象与 5 条依赖。</text><path d="M 888.4 261 H 918.4" fill="none" stroke="#4f6672" stroke-width="1.9" marker-end="url(#dev-arrow)"/><text x="1120" y="264" text-anchor="end" font-size="10" fill="#8d9791">箭头：声明依赖（A → B 表示 A 依赖 B）</text></svg></div><div class="figure-legend"><span><i style="background:#8d9791"></i>箭头：声明依赖（A → B 表示 A 依赖 B）</span></div><figcaption class="figure-cap">依赖图展示全部 6 个对象与 5 条已解析依赖。</figcaption></figure><h3 class="block-heading">依赖声明清单</h3><div class="table-scroll"><div class="scroll-hint scroll-hint--table">← 左右滑动查看完整表格 →</div><div class="table-wrap"><table class="data"><thead><tr><th>对象名</th><th>依赖对象</th><th>关系状态</th></tr></thead><tbody><tr><td><code class="mono">ZCL_PO_INBOUND</code></td><td><code class="mono">ZIF_PO_INBOUND</code></td><td><span class="badge badge--green">已解析</span></td></tr><tr><td><code class="mono">ZCL_PO_TRACK_CALC</code></td><td><code class="mono">ZCL_PO_INBOUND</code></td><td><span class="badge badge--green">已解析</span></td></tr><tr><td><code class="mono">ZMMR_PO_TRACK</code></td><td><code class="mono">ZCL_PO_TRACK_CALC</code></td><td><span class="badge badge--green">已解析</span></td></tr><tr><td><code class="mono">ZMM_GR_ENH</code></td><td><code class="mono">ZCL_PO_TRACK_CALC</code></td><td><span class="badge badge--green">已解析</span></td></tr><tr><td><code class="mono">ZMM_INT_LOG</code></td><td><code class="mono">ZIF_PO_INBOUND</code></td><td><span class="badge badge--green">已解析</span></td></tr></tbody></table></div></div><div class="callout callout--note"><span class="callout-icon" aria-hidden="true">✎</span><div class="callout-body"><div class="callout-title">口径说明</div><div>依赖仅为快照声明（dependencies），不代表真实调用链、传输依赖或已编译通过；箭头 A → B 表示 A 依赖 B。</div></div></div></div></section>
+<section class="doc-section" id="dev-build" aria-labelledby="h-dev-build"><header class="section-head"><span class="section-num" aria-hidden="true">04</span><div class="section-head-main"><h2 id="h-dev-build">构建与交付顺序</h2><p class="section-desc">按快照声明的 buildSequence 展示构建/交付步骤、说明与检查点；未提供时显式标注缺口，不自动排期。</p></div><span class="sec-meta" aria-hidden="true">1 块</span></header><div class="blocks"><ol class="timeline"><li class="tl-item"><span class="tl-marker">1</span><div class="tl-title"><span class="tl-step">顺序 1</span>ZMM_INT_LOG</div><div class="tl-text">先建接口日志表</div><div class="tl-meta"><span>检查点 <b>表结构审查</b></span></div></li><li class="tl-item"><span class="tl-marker">2</span><div class="tl-title"><span class="tl-step">顺序 2</span>ZIF_PO_INBOUND</div><div class="tl-text">定义入站接口</div><div class="tl-meta"><span>检查点 <b>接口签名确认</b></span></div></li><li class="tl-item"><span class="tl-marker">3</span><div class="tl-title"><span class="tl-step">顺序 3</span>ZCL_PO_INBOUND</div><div class="tl-text">实现入站处理类</div><div class="tl-meta"><span>检查点 <b>单元测试</b></span></div></li><li class="tl-item"><span class="tl-marker">4</span><div class="tl-title"><span class="tl-step">顺序 4</span>ZCL_PO_TRACK_CALC</div><div class="tl-text">实现未交量计算</div><div class="tl-meta"><span>检查点 <b>计算口径确认</b></span></div></li><li class="tl-item"><span class="tl-marker">5</span><div class="tl-title"><span class="tl-step">顺序 5</span>ZMMR_PO_TRACK</div><div class="tl-text">交付查询报表与增强</div><div class="tl-meta"><span>检查点 <b>集成测试</b></span></div></li></ol></div></section>
+<section class="doc-section" id="dev-standards" aria-labelledby="h-dev-standards"><header class="section-head"><span class="section-num" aria-hidden="true">05</span><div class="section-head-main"><h2 id="h-dev-standards">仓库结构、规范与检查清单</h2><p class="section-desc">仓库目录结构说明、开发规范、检查清单（checklists）；均为快照声明，不替代团队正式规范。</p></div><span class="sec-meta" aria-hidden="true">6 块 · 1 表</span></header><div class="blocks"><h3 class="block-heading">仓库结构（repositoryLayout）</h3><div class="table-scroll"><div class="scroll-hint scroll-hint--table">← 左右滑动查看完整表格 →</div><div class="table-wrap"><table class="data"><thead><tr><th>路径</th><th>说明</th></tr></thead><tbody><tr><td><code class="mono">src/</code></td><td>开发对象源码草稿目录（合成）</td></tr><tr><td><code class="mono">docs/</code></td><td>设计文档与接口说明（合成）</td></tr></tbody></table></div></div><h3 class="block-heading">开发规范（standards）</h3><div class="cards cols-2"><article class="card"><div class="card-top"><div class="card-title">命名规范</div><span class="badge">STD-01</span></div><div class="card-text">自定义对象使用 Z/Y 前缀并按模块归类（合成）。</div></article><article class="card"><div class="card-top"><div class="card-title">异常处理规范</div><span class="badge">STD-02</span></div><div class="card-text">接口异常必须记录日志并返回可诊断信息（合成）。</div></article></div><h3 class="block-heading">检查清单（checklists）</h3><ul class="list list--check"><li>对象命名符合 Z/Y 规范</li><li>接口异常写入日志并可诊断</li><li>关键逻辑有对应验收标准与测试记录</li></ul></div></section>
+<section class="doc-section" id="dev-responsibility" aria-labelledby="h-dev-responsibility"><header class="section-head"><span class="section-num" aria-hidden="true">06</span><div class="section-head-main"><h2 id="h-dev-responsibility">对象 → 功能/模块职责映射</h2><p class="section-desc">按模块汇总开发对象、关联功能与负责人，并列出未映射到任何开发对象的功能；映射来自对象 functions 与功能 relates.developmentObjects。</p></div><span class="sec-meta" aria-hidden="true">4 块 · 1 表</span></header><div class="blocks"><div class="table-scroll"><div class="scroll-hint scroll-hint--table">← 左右滑动查看完整表格 →</div><div class="table-wrap"><table class="data"><thead><tr><th>模块</th><th>对象数</th><th>对象清单</th><th>关联功能</th><th>负责人</th></tr></thead><tbody><tr><td>MM</td><td>6</td><td>ZCL_PO_INBOUND（CLAS）、ZIF_PO_INBOUND（INTF）、ZCL_PO_TRACK_CALC（CLAS）、ZMMR_PO_TRACK（PROG）、ZMM_GR_ENH（ENH）、ZMM_INT_LOG（TABL）</td><td>创建采购订单（FN-01）、审批采购订单（FN-02）、未交量查询报表（FN-06）、跟踪到货状态（FN-03）、收货过账增强（FN-04）、接口日志与监控（FN-05）</td><td>集成开发组、采购开发组、仓储开发组</td></tr></tbody></table></div></div><h3 class="block-heading">未映射到开发对象的功能</h3><div class="callout callout--success"><span class="callout-icon" aria-hidden="true">✓</span><div class="callout-body"><div class="callout-title">功能均已映射</div><div>所有功能均已通过对象 functions 或功能 relates.developmentObjects 关联到开发对象。</div></div></div><div class="callout callout--note"><span class="callout-icon" aria-hidden="true">✎</span><div class="callout-body"><div class="callout-title">口径说明</div><div>映射为快照声明的关系，不代表真实调用、包归属或传输对象清单；未映射功能可能由标准功能、配置或未提供对象承担，需人工确认。</div></div></div></div></section>
+<section class="doc-section" id="dev-quality" aria-labelledby="h-dev-quality"><header class="section-head"><span class="section-num" aria-hidden="true">07</span><div class="section-head-main"><h2 id="h-dev-quality">测试、验收与代码审查注意</h2><p class="section-desc">汇总功能验收标准、异常处理对照、检查清单与规范，作为开发自测与代码审查的快照提示；不执行测试，不代表已通过验收。</p></div><span class="sec-meta" aria-hidden="true">9 块 · 2 表</span></header><div class="blocks"><div class="callout callout--note"><span class="callout-icon" aria-hidden="true">✎</span><div class="callout-body"><div class="callout-title">注意：非测试结果</div><div>以下内容由快照中的验收标准、异常处理、清单与规范整理而来，是待执行的检查提示，不是测试执行结果、不替代单元测试/ATC/SLIN 或正式签收。</div></div></div><h3 class="block-heading">功能验收标准对照</h3><div class="table-scroll"><div class="scroll-hint scroll-hint--table">← 左右滑动查看完整表格 →</div><div class="table-wrap"><table class="data"><thead><tr><th>功能</th><th>验收标准</th></tr></thead><tbody><tr><td>创建采购订单<span class="sub">FN-01</span></td><td>处理完成后状态正确更新并可追溯（合成）</td></tr><tr><td>审批采购订单<span class="sub">FN-02</span></td><td>处理完成后状态正确更新并可追溯（合成）</td></tr><tr><td>跟踪到货状态<span class="sub">FN-03</span></td><td>处理完成后状态正确更新并可追溯（合成）</td></tr><tr><td>收货过账增强<span class="sub">FN-04</span></td><td>处理完成后状态正确更新并可追溯（合成）</td></tr><tr><td>接口日志与监控<span class="sub">FN-05</span></td><td>处理完成后状态正确更新并可追溯（合成）</td></tr><tr><td>未交量查询报表<span class="sub">FN-06</span></td><td>处理完成后状态正确更新并可追溯（合成）</td></tr></tbody></table></div></div><h3 class="block-heading">异常处理对照</h3><div class="table-scroll"><div class="scroll-hint scroll-hint--table">← 左右滑动查看完整表格 →</div><div class="table-wrap"><table class="data"><thead><tr><th>功能</th><th>异常码</th><th>消息</th><th>处理建议</th></tr></thead><tbody><tr><td>创建采购订单<span class="sub">FN-01</span></td><td><code class="mono">E001</code></td><td>输入校验失败（合成）</td><td>提示用户修正后重试（合成）</td></tr><tr><td>审批采购订单<span class="sub">FN-02</span></td><td><code class="mono">E001</code></td><td>输入校验失败（合成）</td><td>提示用户修正后重试（合成）</td></tr><tr><td>跟踪到货状态<span class="sub">FN-03</span></td><td><code class="mono">E001</code></td><td>输入校验失败（合成）</td><td>提示用户修正后重试（合成）</td></tr><tr><td>收货过账增强<span class="sub">FN-04</span></td><td><code class="mono">E001</code></td><td>输入校验失败（合成）</td><td>提示用户修正后重试（合成）</td></tr><tr><td>接口日志与监控<span class="sub">FN-05</span></td><td><code class="mono">E001</code></td><td>输入校验失败（合成）</td><td>提示用户修正后重试（合成）</td></tr><tr><td>未交量查询报表<span class="sub">FN-06</span></td><td><code class="mono">E001</code></td><td>输入校验失败（合成）</td><td>提示用户修正后重试（合成）</td></tr></tbody></table></div></div><h3 class="block-heading">开发检查清单</h3><ul class="list list--check"><li>对象命名符合 Z/Y 规范</li><li>接口异常写入日志并可诊断</li><li>关键逻辑有对应验收标准与测试记录</li></ul><h3 class="block-heading">代码审查关注点（来自规范）</h3><ul class="list-rich"><li><b>命名规范</b> — 自定义对象使用 Z/Y 前缀并按模块归类（合成）。</li><li><b>异常处理规范</b> — 接口异常必须记录日志并返回可诊断信息（合成）。</li></ul></div></section>
+<section class="doc-section" id="dev-gaps" aria-labelledby="h-dev-gaps"><header class="section-head"><span class="section-num" aria-hidden="true">08</span><div class="section-head-main"><h2 id="h-dev-gaps">状态与缺口</h2><p class="section-desc">开发对象字段缺失统计、未解析依赖/构建引用、依赖环、本卷质量缺口与数据警告；状态均为快照声明。</p></div><span class="sec-meta" aria-hidden="true">8 块</span></header><div class="blocks"><h3 class="block-heading">对象字段缺口</h3><div class="callout callout--success"><span class="callout-icon" aria-hidden="true">✓</span><div class="callout-body"><div class="callout-title">开发对象字段完整</div><div>开发对象均提供了说明、负责人/职责、包/传输或来源引用。</div></div></div><h3 class="block-heading">未解析依赖与构建引用</h3><div class="empty-state"><span class="empty-mark">∅</span><span>未发现开发对象依赖或构建顺序的引用缺口。</span></div><h3 class="block-heading">本卷质量缺口</h3><div class="callout callout--success"><span class="callout-icon" aria-hidden="true">✓</span><div class="callout-body"><div class="callout-title">本卷完整性检查全部满足</div><div>本卷所有检查项均已满足；仍请结合证据人工复核，完整度不代表真实系统已验证。</div></div></div><h3 class="block-heading">数据警告（全快照）</h3><div class="empty-state"><span class="empty-mark">∅</span><span>未命中数据警告。</span></div></div></section>
+<nav class="cross-nav" aria-label="相关文档与跨卷链接"><h3>相关文档与跨卷链接</h3><div class="cross-grid"><div class="cross-item"><b>详细设计文档</b><span>接口、数据实体与逻辑链设计依据</span><span class="cross-links-row"><a href="detail-design-zh-CN.html">阅读 HTML</a><a href="detail-design-zh-CN.md">Markdown</a></span></div><div class="cross-item"><b>功能设计文档</b><span>开发对象支撑的业务功能</span><span class="cross-links-row"><a href="functional-design-zh-CN.html">阅读 HTML</a><a href="functional-design-zh-CN.md">Markdown</a></span></div><div class="cross-item"><b>架构设计文档</b><span>对象所属分层与组件</span><span class="cross-links-row"><a href="architecture-design-zh-CN.html">阅读 HTML</a><a href="architecture-design-zh-CN.md">Markdown</a></span></div><div class="cross-item"><b>配置文档</b><span>配置活动与交付顺序衔接</span><span class="cross-links-row"><a href="configuration-guide-zh-CN.html">阅读 HTML</a><a href="configuration-guide-zh-CN.md">Markdown</a></span></div></div></nav>
+<nav class="prevnext" aria-label="文档导航"><a class="pn pn--prev" href="detail-design-zh-CN.html"><small>上一卷</small><b>← 详细设计文档</b></a><a class="pn pn--next" href="configuration-guide-zh-CN.html"><small>下一卷</small><b>配置文档 →</b></a></nav>
+<footer class="doc-footer"><div><b>solution-docs v0.8.0 · 离线编译</b> 仅离线编译输入快照，未连接 SAP、未修改系统、未验证实时配置或执行结果。</div><div>快照 SOL-DEMO-01 · 生成时间 2026-12-20T17:31:18.901Z · 来源：合成样例：方案文档工作底稿（不代表真实客户）</div><div>输入快照 SHA-256： <code>03b29893103f2ed01c252a381ee2a6c40ef09024a68455207286f1f8d9163e1d</code></div></footer>
+</main>
+</div>
+</body>
+</html>

@@ -86,10 +86,9 @@ v0.7：团队/技能事实整理为统一解决方案知识快照 ─► solutio
 ## 语言包与测试
 
 - `authoring/lang/zh-CN/` 共 25 个语言/术语文件（JSON/YAML）：既有的 setup、projectDashboard、readonly/共享报告壳、weeklyStatus、consult、abapReview、ops-report、transport-check、diagnose、cbo、roleMatrix、abapCompare、projectActuals、cutoverReadiness，加上 `abapDocs`（spec/manual）、`interfaceSpec`、`configDoc`、`processMap`、`uatScenarios`、`formPreview`（两预览技能）、`abapBuild`、`abapTest`、`formBuild`（三表单构建/转换技能）、`businessAssist`，以及 v0.7 `solutionDocs`（文档中心，唯一顶层键）。全部用户可见文案由语言包提供，测试覆盖动态键与缺键扫描。
-- 运行时零外部依赖；测试 `tests/*.test.mjs` 共 22 个文件、164 项，覆盖既有回归 + `solution-docs` 13 项（27 文件/门户/六卷/5 SVG、质量缺口与警告、跨转义的 HTML/Markdown/SVG、移动端样式/契约等），含成功/边界/错误码/不写产物不建 run/输入哈希不变/XSS/CSV/写入门禁/语言键动态范围与 29 技能契约。`npm test` 当前 164/164 通过。
+- 运行时零外部依赖；测试 `tests/*.test.mjs` 共 25 个文件、178 项，覆盖既有回归（151 项）+ `solution-docs` 13 项 + `system-logic` 9 项 + 报告主题 3 项 + 阅读体验契约 2 项，含成功/边界/错误码/不写产物不建 run/输入哈希不变/XSS/CSV/写入门禁/语言键动态范围与 30 技能契约。`npm test` 当前 178/178 通过。
 - **实机验证加固**：通过宿主 `abap` CLI 2.9.0 绑定 `test` profile、`$TMP` 专属对象，实机完成 PROG 创建/推送/语法/更新运行与 CLAS+ABAP Unit/classrun/质量门禁/读回；修复 report SELECT 字段须按名称对应的缺陷（`INTO CORRESPONDING FIELDS OF TABLE`）并为 report 参数增加 `default` 支持以适配 `run-report` 静态 SUBMIT。步骤、实际结果和 CLI 支持边界见 [abap-cli-live-testing.md](abap-cli-live-testing.md)。技能脚本仍不连接 SAP，写入门禁保持；实机验证由主 Agent 在用户明确要求下执行外部 CLI。
-- 合成演示见 `tmp/stage6-opencode/`（gitignored）：setup + M2 8 + M3 6 + M4 4 = 19 个成功 run；opencode 驱动产物、证据与 10 张浏览器 QA 截图。
-- v0.7 文档中心演示见 `tmp/stage8-demo/`（gitignored 合成样例）：合成解决方案快照 `inputs/solution.json` 生成 27 文件（99/100 完整，0 卷级质量缺口；2 项数据警告：配置未读取、证据缺口）；Chrome 逐张 QA 六卷+门户 + SVG + 桌面/移动/打印检查截图。方案说明见 [solution-docs-blueprint.md](solution-docs-blueprint.md)。
+- 开发过程中的内部验证（不随仓库发布）：在本地隔离工作区对 30 个技能、40 个场景进行重跑（40/40 成功），包含合成样例与 test profile 只读整理；仓库仅保留显式合成测试夹具与脱敏后的边界说明。方案说明见 [solution-docs-blueprint.md](solution-docs-blueprint.md)。
 
 ## 路线状态
 
@@ -101,8 +100,9 @@ v0.7：团队/技能事实整理为统一解决方案知识快照 ─► solutio
 | v0.4 · 模块知识咨询 | 已交付：`sap-consult` 与 34 条中文知识包 |
 | v0.5 · M1 只读闭环 | 已交付：`cbo-inventory`、`cbo-relation-map`、`role-matrix`、`abap-compare`、`project-actuals`、`cutover-readiness`；14 技能、66 项测试 |
 | v0.6 · M2 + M3–M4 离线/门禁基线（历史交付） | 已交付 14 新技能（28 总数、151 项测试）：M2 8 个离线文档/场景/预览；M3–M4 6 个离线构建/测试汇总/表单规格/映射计划/实验槽/业务只读助手与动作门禁；实机 test-profile 验证后加固 abap-build 的 SELECT 映射与 report 参数默认值 |
-| v0.7 · 解决方案文档中心（当前） | 已交付 `solution-docs`（29 总数、164 项测试）：统一知识模型、六卷 HTML/MD/JSON、门户、5 SVG 与可复用文档引擎；浏览器视觉 QA 和桌面/移动/打印验证；方案文档 `solution-docs-blueprint.md` |
-| 实机写入/执行（技能脚本未实现） | 传输释放/导入、真实 ABAP 测试由技能自动执行、SmartForm 创建/打印、ADS 转换、Adobe 表单部署、业务过账/开票/清账、技能内写连接器/绑定/确认执行器；页面编辑、XLSX/PDF/DOCX/PPTX 导出、多语言、更多模块知识包；外部 abap CLI 对 ABAP 源对象的有限实机验证见 `abap-cli-live-testing.md` |
+| v0.7 · 解决方案文档中心（历史交付） | 已交付 `solution-docs`：统一知识模型、六卷 HTML/MD/JSON、门户、5 SVG 与可复用文档引擎；方案文档 `solution-docs-blueprint.md` |
+| v0.8 · 全系统逻辑反演与阅读驾驶舱（当前） | 新增 `system-logic`（30 技能、178 项测试）：全系统证据图反演、8 文件 + 4 SVG、Editorial Cockpit 报告与 Markdown 图形；完整度/覆盖度与缺口显式披露 |
+| 未实现范围（技能脚本不提供） | 传输释放/导入、由技能自动执行真实 ABAP 测试、创建/打印 SmartForm、ADS 转换/Adobe 表单部署、业务过账/开票/清账、技能内置写连接器/绑定/确认执行器；页面编辑、XLSX/PDF/DOCX/PPTX 导出、多语言、更多模块知识包。宿主外部 `abap` CLI 的有限 ABAP 源对象实机验证见 [abap-cli-live-testing.md](abap-cli-live-testing.md)，不属于技能脚本能力 |
 
 未实现领域不放进当前技能或伪装为可用；全部快照驱动的分析与离线工件不替代人工决策、正式审批或真实 SAP 验证。
 
@@ -113,6 +113,6 @@ v0.7：团队/技能事实整理为统一解决方案知识快照 ─► solutio
 - **确定性推导**：入口可达闭包与数据存储（TABL/VIEW/DDLS）；SCC 凝聚 DAG 上的最长代表链（≤12 步展示并标截断）；共享核心（≥2 入口）；跨包依赖矩阵/内聚度/包级 SCC；依赖类边（calls/uses/implements/inherits/service-binding/exposes）对象 SCC（含依赖自环）；数据+逻辑边凝聚分层（最多30）；数据重力（reads/writes/accesses，不同调用方与入口覆盖）；度数枢纽；孤立/未可达对象；证据覆盖指标。
 - **缺口与 verdict**：输入 gaps 原样保留 + 引擎规则 gap（NO_ENTRIES/UNRESOLVED_ENTRIES/ENTRY_NO_OUTGOING/NO_DEPENDENCY_EDGES/NO_DATA_EDGES/DATA_OPERATION_UNKNOWN/ISOLATED_OBJECTS/ENTRY_REACHABILITY_PARTIAL/OTHER_RELATIONS_IGNORED/SELF_REFERENCES/ENTRY_CHAIN_TRUNCATED/CYCLE_LIST_TRUNCATED/NO_CUSTOM_NODES）。verdict（green/amber/red）只反映证据覆盖与规则缺口，不是系统质量/业务正确性分数。
 - **产物**：`<artifactsDir>/logic/<id>/` 固定 8 文件（`index.html`、`index.md`、`system-logic.json`、`manifest.json`、`diagrams/{system-topology,entry-flow,logic-layers,data-gravity}.svg`）+ `.sap-workbench/runs/<runId>/` 证据。
-- **边界**：不连接 SAP、不抓源码/运行时/配置/角色；必须有显式只读证据；静态 where-used 引用只能标 `uses`/`accesses`，不得升级成运行时 `calls` 或读写操作；未读取/未扫描/失败/截断必须披露。实机只读采集约定和 test profile 样例见 `tmp/stage10-live/`（gitignored；只读 1,480 个 where-used 目标、2,819 节点、4,891 边、41 入口），不是技能自动抓取或运行时实测。
+- **边界**：不连接 SAP、不抓源码/运行时/配置/角色；必须有显式只读证据；静态 where-used 引用只能标 `uses`/`accesses`，不得升级成运行时 `calls` 或读写操作；未读取/未扫描/失败/截断必须披露。实机只读采集约定见 `system-logic` 的 `SKILL.md`；采集样本与报告保留在本地私有工作区，不随仓库发布，也不是技能自动抓取或运行时实测。
 - **测试基线**：`tests/system-logic.test.mjs` 9 项（契约、图算法、规则缺口、校验错误码、输入顺序确定性、长链/矩阵/层级截断、XSS、CLI/证据/失败不写入、快照不可变）；`tests/report-theme.test.mjs` 3 项（共享主题令牌/无渐变与无外链、渲染产物主题加载、SVG 调色板迁移）；`tests/reading-experience.test.mjs` 2 项（system-logic 驾驶舱/环图/关键发现/漏斗/折叠与 Markdown Mermaid；solution-docs 完整度环图/章节密度/章节 meta 与 Markdown 速览/Mermaid 阅读流）；全套 178 项通过（30 技能契约）。
 - **报告界面主题（Editorial Enterprise）**：`report-theme.mjs` 以覆盖层追加到 `DOC_CSS`，统一 `solution-docs` 门户/六卷与 SVG 调色板；`system-logic-css.mjs` / `system-logic-svg.mjs` 采用同一纸面/墨色/石油蓝绿令牌，去渐变/发光/满屏胶囊；390px 移动端无横向溢出，宽表/图在容器内滑动并提示，打印为白底报告。原则、令牌与覆盖范围见 [report-design-system.md](report-design-system.md)。

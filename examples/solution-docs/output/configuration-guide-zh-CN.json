@@ -1,0 +1,1542 @@
+{
+  "kind": "solution-docs-volume",
+  "schemaVersion": 1,
+  "key": "configuration",
+  "fileKey": "configuration-guide-zh-CN",
+  "filePrefix": "configuration-guide-zh-CN",
+  "id": "SOL-DEMO-01-configuration",
+  "reportId": "SOL-DEMO-01",
+  "language": "zh-CN",
+  "version": "0.8.0",
+  "generatedAt": "2026-12-20T17:31:18.901Z",
+  "title": "配置文档",
+  "docLabel": "配置文档",
+  "accent": "cyan",
+  "subtitle": "零售采购订单跟踪项目（合成样例） · 快照 SOL-DEMO-01 · 配置活动、配置项与表值、基线对比、变更与验证",
+  "summary": "本卷整理 4 个配置活动的读取状态、配置项与表值、基线对比、变更记录与验证步骤；read 与 unavailable/notProvided 严格区分，后者不视为无配置或默认值。",
+  "snapshot": {
+    "id": "SOL-DEMO-01",
+    "synthetic": true,
+    "capturedAt": "2027-02-01T09:00:00+08:00",
+    "source": "合成样例：方案文档工作底稿（不代表真实客户）",
+    "system": {
+      "sid": "QAS",
+      "client": "200"
+    },
+    "systemText": "QAS · 客户端 200",
+    "asOf": "2027-02-01",
+    "title": "零售采购订单跟踪方案（合成样例）",
+    "subtitle": "采购订单创建、审批、到货与接口监控的解决方案文档",
+    "version": "0.7-demo",
+    "status": "inReview",
+    "statusLabel": "评审中",
+    "sha256": "03b29893103f2ed01c252a381ee2a6c40ef09024a68455207286f1f8d9163e1d",
+    "bytes": 49322
+  },
+  "meta": {
+    "id": "SOL-DEMO-01",
+    "synthetic": true,
+    "capturedAt": "2027-02-01T09:00:00+08:00",
+    "source": "合成样例：方案文档工作底稿（不代表真实客户）",
+    "system": {
+      "sid": "QAS",
+      "client": "200"
+    },
+    "systemText": "QAS · 客户端 200",
+    "asOf": "2027-02-01",
+    "title": "零售采购订单跟踪方案（合成样例）",
+    "subtitle": "采购订单创建、审批、到货与接口监控的解决方案文档",
+    "version": "0.7-demo",
+    "status": "inReview",
+    "statusLabel": "评审中",
+    "sha256": "03b29893103f2ed01c252a381ee2a6c40ef09024a68455207286f1f8d9163e1d",
+    "bytes": 49322
+  },
+  "snapshotHash": "03b29893103f2ed01c252a381ee2a6c40ef09024a68455207286f1f8d9163e1d",
+  "project": {
+    "name": "零售采购订单跟踪项目（合成样例）",
+    "code": "RETAIL-PO",
+    "type": "实施项目",
+    "description": "面向零售采购的订单跟踪与到货协同项目（合成样例）。",
+    "businessContext": "采购员在 OMS 创建并审批采购订单后同步到 SAP S/4HANA，并在统一入口跟踪未交量与到货状态（合成）。",
+    "vision": "让每一张采购订单在统一逻辑链上可查、可追溯（合成）。",
+    "goals": [
+      "统一采购订单入口",
+      "到货状态可追溯",
+      "接口失败可定位"
+    ],
+    "scopeIn": [
+      "采购订单创建与审批",
+      "到货状态协同",
+      "接口日志与监控"
+    ],
+    "scopeOut": [
+      "供应商自助门户",
+      "财务发票校验"
+    ],
+    "constraints": [
+      "不修改 SAP 标准表结构"
+    ],
+    "assumptions": [
+      "OMS 接口由外部团队提供"
+    ],
+    "modules": [
+      "MM",
+      "FI"
+    ],
+    "audiences": [
+      "采购员",
+      "仓库收货员",
+      "接口运维"
+    ],
+    "owner": "采购数字化项目组",
+    "stakeholders": [
+      {
+        "name": "张采购（合成）",
+        "role": "采购经理",
+        "responsibility": "确认采购流程与验收口径",
+        "concern": null
+      },
+      {
+        "name": "李架构（合成）",
+        "role": "架构师",
+        "responsibility": "评审接口与数据方案",
+        "concern": null
+      }
+    ],
+    "timeline": {
+      "start": "2027-02-01",
+      "goLive": "2027-06-01",
+      "milestones": [
+        {
+          "id": "M1",
+          "name": "蓝图确认",
+          "date": "2027-03-01",
+          "status": "完成",
+          "description": "合成里程碑"
+        },
+        {
+          "id": "M2",
+          "name": "集成测试",
+          "date": "2027-05-01",
+          "status": "计划",
+          "description": "合成里程碑"
+        }
+      ]
+    }
+  },
+  "report": {
+    "skill": "solution-docs",
+    "version": "0.8.0",
+    "engine": "solution-docs",
+    "source": "snapshot"
+  },
+  "htmlFile": "configuration-guide-zh-CN.html",
+  "mdFile": "configuration-guide-zh-CN.md",
+  "jsonFile": "configuration-guide-zh-CN.json",
+  "completeness": {
+    "score": 100,
+    "grade": "complete",
+    "gradeLabel": "完整",
+    "checks": [
+      {
+        "key": "activities",
+        "label": "配置活动",
+        "weight": 25,
+        "points": 25,
+        "ratio": 1,
+        "gap": null
+      },
+      {
+        "key": "activityDetail",
+        "label": "活动路径/说明/明细",
+        "weight": 15,
+        "points": 15,
+        "ratio": 1,
+        "gap": null
+      },
+      {
+        "key": "readRate",
+        "label": "已读取比例",
+        "weight": 20,
+        "points": 20,
+        "ratio": 1,
+        "gap": null,
+        "gapByWarning": "CONFIG_NOT_READ"
+      },
+      {
+        "key": "itemsTables",
+        "label": "配置项与表值",
+        "weight": 10,
+        "points": 10,
+        "ratio": 1,
+        "gap": null
+      },
+      {
+        "key": "changes",
+        "label": "变更记录",
+        "weight": 10,
+        "points": 10,
+        "ratio": 1,
+        "gap": null
+      },
+      {
+        "key": "baseline",
+        "label": "基线对比",
+        "weight": 10,
+        "points": 10,
+        "ratio": 1,
+        "gap": null
+      },
+      {
+        "key": "verification",
+        "label": "验证步骤",
+        "weight": 10,
+        "points": 10,
+        "ratio": 1,
+        "gap": null
+      }
+    ]
+  },
+  "kpis": [
+    {
+      "label": "本卷完整度",
+      "value": "100",
+      "note": "完整",
+      "tone": "green"
+    },
+    {
+      "label": "配置活动",
+      "value": "4"
+    },
+    {
+      "label": "配置已读取",
+      "value": "4 / 4",
+      "note": "unavailable 0 · notProvided 0；二者不视为无配置",
+      "tone": "green"
+    },
+    {
+      "label": "配置项 / 配置表",
+      "value": "4 / 2",
+      "note": "配置表合计 4 行（仅统计已读取活动）"
+    },
+    {
+      "label": "基线状态",
+      "value": "已提供 (provided)",
+      "note": "基线对比行 2 条；仅 provided 计入完整基线",
+      "tone": "green"
+    },
+    {
+      "label": "变更记录",
+      "value": "3",
+      "note": "验证步骤 3 条"
+    }
+  ],
+  "sections": [
+    {
+      "id": "cfg-scope",
+      "title": "配置范围与状态口径",
+      "description": "配置范围说明、活动状态口径（read/unavailable/notProvided）与关键提醒；unavailable/notProvided 不按无配置、默认值或通过处理。",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "MM 采购订单与到货协同相关配置（合成样例）"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "活动状态分布"
+        },
+        {
+          "type": "table",
+          "columns": [
+            {
+              "label": "活动状态"
+            },
+            {
+              "label": "数量"
+            },
+            {
+              "label": "统计口径"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "badge": "已读取 (read)",
+                "tone": "green"
+              },
+              "4",
+              {
+                "text": "已读取：配置项/表值可纳入文档口径，但仍为快照声明。"
+              }
+            ],
+            [
+              {
+                "badge": "不可用 (unavailable)",
+                "tone": "red"
+              },
+              "0",
+              {
+                "text": "不可用/未读取：单列缺口，不视为无配置或默认值。"
+              }
+            ],
+            [
+              {
+                "badge": "未提供 (notProvided)",
+                "tone": "gray"
+              },
+              "0",
+              {
+                "text": "未提供：单列缺口，不视为无配置或默认值。"
+              }
+            ]
+          ],
+          "emptyText": "快照未提供配置活动（configuration.activities）。"
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "严格口径提醒",
+          "text": "unavailable 与 notProvided 均表示本快照没有可用的读取结果：不能推断为“无配置”“标准默认值”或“通过”，其配置明细不进入已读取章节，仅在缺口清单中列出。"
+        }
+      ],
+      "kicker": "01"
+    },
+    {
+      "id": "cfg-activities",
+      "title": "配置活动、入口路径与明细",
+      "description": "活动清单（ID、名称、路径、状态、配置项/表/行数）与逐活动折叠卡：read 活动展示配置项与配置表行；unavailable/notProvided 仅列状态与缺口提醒。",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            {
+              "label": "活动 ID"
+            },
+            {
+              "label": "配置活动"
+            },
+            {
+              "label": "路径"
+            },
+            {
+              "label": "状态"
+            },
+            {
+              "label": "配置明细"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "text": "CFG-01",
+                "mono": true
+              },
+              {
+                "text": "采购订单凭证类型配置",
+                "sub": "定义标准与委外采购订单凭证类型（合成）。"
+              },
+              {
+                "text": "SPRO → 物料管理 → 采购 → 采购订单 → 定义凭证类型",
+                "mono": true,
+                "nowrap": false
+              },
+              {
+                "badge": "已读取 (read)",
+                "tone": "green"
+              },
+              {
+                "text": "配置项 1 · 配置表 1 · 数据行 2"
+              }
+            ],
+            [
+              {
+                "text": "CFG-02",
+                "mono": true
+              },
+              {
+                "text": "采购订单审批策略",
+                "sub": "配置两级金额审批策略（合成）。"
+              },
+              {
+                "text": "SPRO → 物料管理 → 采购 → 采购订单 → 审批策略",
+                "mono": true,
+                "nowrap": false
+              },
+              {
+                "badge": "已读取 (read)",
+                "tone": "green"
+              },
+              {
+                "text": "配置项 1 · 配置表 1 · 数据行 2"
+              }
+            ],
+            [
+              {
+                "text": "CFG-03",
+                "mono": true
+              },
+              {
+                "text": "到货状态回写开关",
+                "sub": "控制到货状态回写 OMS 的开关（合成）。"
+              },
+              {
+                "text": "SPRO → 物料管理 → 采购 → 收货 → 状态回写",
+                "mono": true,
+                "nowrap": false
+              },
+              {
+                "badge": "已读取 (read)",
+                "tone": "green"
+              },
+              {
+                "text": "配置项 1 · 配置表 0 · 数据行 0"
+              }
+            ],
+            [
+              {
+                "text": "CFG-04",
+                "mono": true
+              },
+              {
+                "text": "接口日志保留期",
+                "sub": "配置接口日志保留天数（合成）。"
+              },
+              {
+                "text": "SPRO → 物料管理 → 采购 → 接口监控 → 日志保留期",
+                "mono": true,
+                "nowrap": false
+              },
+              {
+                "badge": "已读取 (read)",
+                "tone": "green"
+              },
+              {
+                "text": "配置项 1 · 配置表 0 · 数据行 0"
+              }
+            ]
+          ],
+          "emptyText": "暂无记录。",
+          "minWidth": 940,
+          "colWidths": [
+            "100px",
+            "220px",
+            "300px",
+            "160px",
+            "160px"
+          ]
+        },
+        {
+          "type": "details",
+          "id": "cfg-CFG-01",
+          "summary": "CFG-01 · 采购订单凭证类型配置",
+          "badge": "已读取 (read)",
+          "tone": "green",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "定义标准与委外采购订单凭证类型（合成）。"
+            },
+            {
+              "type": "facts",
+              "items": [
+                {
+                  "label": "路径",
+                  "value": "SPRO → 物料管理 → 采购 → 采购订单 → 定义凭证类型",
+                  "mono": true
+                },
+                {
+                  "label": "备注",
+                  "value": "未提供"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "配置项"
+            },
+            {
+              "type": "table",
+              "columns": [
+                {
+                  "label": "配置项"
+                },
+                {
+                  "label": "配置值"
+                },
+                {
+                  "label": "说明"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "text": "凭证类型",
+                    "mono": true
+                  },
+                  {
+                    "text": "ZNB",
+                    "mono": true,
+                    "nowrap": false
+                  },
+                  {
+                    "text": "标准采购订单（合成）"
+                  }
+                ]
+              ],
+              "emptyText": "暂无记录。"
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "配置表与表值"
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "配置表 T161（2 行）"
+            },
+            {
+              "type": "paragraph",
+              "text": "采购凭证类型"
+            },
+            {
+              "type": "table",
+              "dense": true,
+              "columns": [
+                {
+                  "label": "EBTYP",
+                  "mono": false
+                },
+                {
+                  "label": "BSART",
+                  "mono": false
+                },
+                {
+                  "label": "BATXT",
+                  "mono": false
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "text": "F",
+                    "mono": true,
+                    "nowrap": false
+                  },
+                  {
+                    "text": "ZNB",
+                    "mono": true,
+                    "nowrap": false
+                  },
+                  {
+                    "text": "标准采购订单（合成）",
+                    "mono": true,
+                    "nowrap": false
+                  }
+                ],
+                [
+                  {
+                    "text": "F",
+                    "mono": true,
+                    "nowrap": false
+                  },
+                  {
+                    "text": "ZNB2",
+                    "mono": true,
+                    "nowrap": false
+                  },
+                  {
+                    "text": "委外采购订单（合成）",
+                    "mono": true,
+                    "nowrap": false
+                  }
+                ]
+              ],
+              "emptyText": "该配置表未提供数据行（rows 为空）。"
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "cfg-CFG-02",
+          "summary": "CFG-02 · 采购订单审批策略",
+          "badge": "已读取 (read)",
+          "tone": "green",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "配置两级金额审批策略（合成）。"
+            },
+            {
+              "type": "facts",
+              "items": [
+                {
+                  "label": "路径",
+                  "value": "SPRO → 物料管理 → 采购 → 采购订单 → 审批策略",
+                  "mono": true
+                },
+                {
+                  "label": "备注",
+                  "value": "未提供"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "配置项"
+            },
+            {
+              "type": "table",
+              "columns": [
+                {
+                  "label": "配置项"
+                },
+                {
+                  "label": "配置值"
+                },
+                {
+                  "label": "说明"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "text": "审批层级",
+                    "mono": true
+                  },
+                  {
+                    "text": "2",
+                    "mono": true,
+                    "nowrap": false
+                  },
+                  {
+                    "text": "两级审批（合成）"
+                  }
+                ]
+              ],
+              "emptyText": "暂无记录。"
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "配置表与表值"
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "配置表 ZMM_PO_APPR_CFG（2 行）"
+            },
+            {
+              "type": "paragraph",
+              "text": "采购订单审批配置表（合成）"
+            },
+            {
+              "type": "table",
+              "dense": true,
+              "columns": [
+                {
+                  "label": "LEVEL",
+                  "mono": false
+                },
+                {
+                  "label": "AMOUNT",
+                  "mono": false
+                },
+                {
+                  "label": "APPROVER",
+                  "mono": false
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "text": "1",
+                    "mono": true,
+                    "nowrap": false
+                  },
+                  {
+                    "text": "0-100000",
+                    "mono": true,
+                    "nowrap": false
+                  },
+                  {
+                    "text": "采购经理",
+                    "mono": true,
+                    "nowrap": false
+                  }
+                ],
+                [
+                  {
+                    "text": "2",
+                    "mono": true,
+                    "nowrap": false
+                  },
+                  {
+                    "text": ">100000",
+                    "mono": true,
+                    "nowrap": false
+                  },
+                  {
+                    "text": "采购总监",
+                    "mono": true,
+                    "nowrap": false
+                  }
+                ]
+              ],
+              "emptyText": "该配置表未提供数据行（rows 为空）。"
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "cfg-CFG-03",
+          "summary": "CFG-03 · 到货状态回写开关",
+          "badge": "已读取 (read)",
+          "tone": "green",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "控制到货状态回写 OMS 的开关（合成）。"
+            },
+            {
+              "type": "facts",
+              "items": [
+                {
+                  "label": "路径",
+                  "value": "SPRO → 物料管理 → 采购 → 收货 → 状态回写",
+                  "mono": true
+                },
+                {
+                  "label": "备注",
+                  "value": "未提供"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "配置项"
+            },
+            {
+              "type": "table",
+              "columns": [
+                {
+                  "label": "配置项"
+                },
+                {
+                  "label": "配置值"
+                },
+                {
+                  "label": "说明"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "text": "回写开关",
+                    "mono": true
+                  },
+                  {
+                    "text": "是",
+                    "mono": true,
+                    "nowrap": false
+                  },
+                  {
+                    "text": "启用回写（合成）"
+                  }
+                ]
+              ],
+              "emptyText": "暂无记录。"
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "配置表与表值"
+            },
+            {
+              "type": "empty",
+              "text": "该活动状态为 read，但快照未提供配置表（tables）。"
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "cfg-CFG-04",
+          "summary": "CFG-04 · 接口日志保留期",
+          "badge": "已读取 (read)",
+          "tone": "green",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "配置接口日志保留天数（合成）。"
+            },
+            {
+              "type": "facts",
+              "items": [
+                {
+                  "label": "路径",
+                  "value": "SPRO → 物料管理 → 采购 → 接口监控 → 日志保留期",
+                  "mono": true
+                },
+                {
+                  "label": "备注",
+                  "value": "未提供"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "配置项"
+            },
+            {
+              "type": "table",
+              "columns": [
+                {
+                  "label": "配置项"
+                },
+                {
+                  "label": "配置值"
+                },
+                {
+                  "label": "说明"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "text": "保留天数",
+                    "mono": true
+                  },
+                  {
+                    "text": "90",
+                    "mono": true,
+                    "nowrap": false
+                  },
+                  {
+                    "text": "保留 90 天（合成）"
+                  }
+                ]
+              ],
+              "emptyText": "暂无记录。"
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "配置表与表值"
+            },
+            {
+              "type": "empty",
+              "text": "该活动状态为 read，但快照未提供配置表（tables）。"
+            }
+          ]
+        }
+      ],
+      "kicker": "02"
+    },
+    {
+      "id": "cfg-baseline",
+      "title": "基线对比（标准值 / 客户值）",
+      "description": "基线的提供状态、来源、说明与逐对象标准值/客户值对比；仅 status=provided 才展示对比，notProvided/unavailable 单列为缺口，不推断与标准一致。",
+      "blocks": [
+        {
+          "type": "facts",
+          "items": [
+            {
+              "label": "基线状态",
+              "value": "已提供 (provided)"
+            },
+            {
+              "label": "来源",
+              "value": "标准配置基线 v1（合成）"
+            },
+            {
+              "label": "说明",
+              "value": "标准值与客户值对比基线（合成）。"
+            },
+            {
+              "label": "行数",
+              "value": "2"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": "基线对比摘要",
+          "text": "共 2 行对比中 2 行标准值与客户值不同；差异仅按快照字符串比较，需配置负责人确认业务含义。"
+        },
+        {
+          "type": "table",
+          "columns": [
+            {
+              "label": "配置对象"
+            },
+            {
+              "label": "标准值"
+            },
+            {
+              "label": "客户值"
+            },
+            {
+              "label": "备注"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "text": "T161-ZNB"
+              },
+              {
+                "text": "NB",
+                "mono": true,
+                "nowrap": false
+              },
+              {
+                "text": "ZNB",
+                "mono": true,
+                "nowrap": false
+              },
+              {
+                "text": "客户自定义凭证类型（合成）"
+              }
+            ],
+            [
+              {
+                "text": "日志保留天数"
+              },
+              {
+                "text": "30",
+                "mono": true,
+                "nowrap": false
+              },
+              {
+                "text": "90",
+                "mono": true,
+                "nowrap": false
+              },
+              {
+                "text": "客户调整保留期（合成）"
+              }
+            ]
+          ],
+          "emptyText": "暂无记录。"
+        }
+      ],
+      "kicker": "03"
+    },
+    {
+      "id": "cfg-changes",
+      "title": "变更与传输记录",
+      "description": "配置变更/传输记录（传输请求、负责人、日期、对象、原值、新值、备注）；为空不代表无变更，只表示快照未提供。",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            {
+              "label": "传输请求"
+            },
+            {
+              "label": "负责人"
+            },
+            {
+              "label": "日期"
+            },
+            {
+              "label": "对象"
+            },
+            {
+              "label": "原值"
+            },
+            {
+              "label": "新值"
+            },
+            {
+              "label": "备注"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "text": "QASD900101",
+                "mono": true
+              },
+              {
+                "text": "配置顾问（合成）"
+              },
+              {
+                "text": "2027-03-01",
+                "mono": true
+              },
+              {
+                "text": "T161"
+              },
+              {
+                "text": "NB"
+              },
+              {
+                "text": "ZNB"
+              },
+              {
+                "text": "新增标准采购订单凭证类型（合成）"
+              }
+            ],
+            [
+              {
+                "text": "QASD900102",
+                "mono": true
+              },
+              {
+                "text": "配置顾问（合成）"
+              },
+              {
+                "text": "2027-03-05",
+                "mono": true
+              },
+              {
+                "text": "ZMM_PO_APPR_CFG"
+              },
+              {
+                "text": "单级审批"
+              },
+              {
+                "text": "两级审批"
+              },
+              {
+                "text": "调整审批层级（合成）"
+              }
+            ],
+            [
+              {
+                "text": "QASD900103",
+                "mono": true
+              },
+              {
+                "text": "接口运维（合成）"
+              },
+              {
+                "text": "2027-03-08",
+                "mono": true
+              },
+              {
+                "text": "日志保留天数"
+              },
+              {
+                "text": "30"
+              },
+              {
+                "text": "90"
+              },
+              {
+                "text": "延长日志保留（合成）"
+              }
+            ]
+          ],
+          "emptyText": "暂无记录。"
+        }
+      ],
+      "kicker": "04"
+    },
+    {
+      "id": "cfg-verification",
+      "title": "验证步骤",
+      "description": "按快照声明的配置验证步骤顺序列出；未提供时显式标注缺口，不补造验证结论。",
+      "blocks": [
+        {
+          "type": "list",
+          "style": "numbered",
+          "items": [
+            "在测试客户端检查凭证类型 ZNB 与 ZNB2 已配置（合成）",
+            "提交不同金额的采购订单验证两级审批触发（合成）",
+            "触发接口失败并核对接口日志保留与重试状态（合成）"
+          ]
+        }
+      ],
+      "kicker": "05"
+    },
+    {
+      "id": "cfg-gaps",
+      "title": "数据缺口、未读取项与警告",
+      "description": "未读取/未提供活动、read 但无明细的活动、未解析配置引用、开放问题、质量缺口与数据警告；均需补充配置快照或实际读取后复核。",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "未读取/未提供的配置活动"
+        },
+        {
+          "type": "callout",
+          "tone": "success",
+          "title": "配置活动均已读取",
+          "text": "所有配置活动状态均为 read；仍请确认明细完整性与真实性。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "read 但缺少配置项/表的活动"
+        },
+        {
+          "type": "callout",
+          "tone": "success",
+          "title": "read 活动均有明细",
+          "text": "所有 read 活动均提供了配置项或配置表。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "配置引用缺口"
+        },
+        {
+          "type": "empty",
+          "text": "未发现指向配置活动的引用缺口。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "开放问题"
+        },
+        {
+          "type": "table",
+          "columns": [
+            {
+              "label": "ID"
+            },
+            {
+              "label": "开放问题"
+            },
+            {
+              "label": "说明"
+            },
+            {
+              "label": "影响"
+            },
+            {
+              "label": "负责人"
+            },
+            {
+              "label": "状态"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "text": "OI-01",
+                "mono": true
+              },
+              {
+                "text": "到货状态回写频率待确认"
+              },
+              {
+                "text": "需与 OMS 团队确认推送频率（合成）。"
+              },
+              {
+                "text": "影响接口时效目标评估（合成）"
+              },
+              {
+                "text": "架构组"
+              },
+              {
+                "badge": "开放",
+                "tone": "red"
+              }
+            ],
+            [
+              {
+                "text": "OI-02",
+                "mono": true
+              },
+              {
+                "text": "接口日志保留期需合规复核"
+              },
+              {
+                "text": "日志保留 90 天是否符合合规要求（合成）。"
+              },
+              {
+                "text": "影响日志配置（合成）"
+              },
+              {
+                "text": "合规组"
+              },
+              {
+                "badge": "开放",
+                "tone": "red"
+              }
+            ]
+          ],
+          "emptyText": "暂无记录。"
+        },
+        {
+          "type": "callout",
+          "tone": "success",
+          "title": "本卷完整性检查全部满足",
+          "text": "本卷所有检查项均已满足；仍请结合证据人工复核，完整度不代表真实系统已验证。"
+        },
+        {
+          "type": "empty",
+          "text": "未命中数据警告。"
+        }
+      ],
+      "kicker": "06"
+    },
+    {
+      "id": "cfg-trace",
+      "title": "配置活动 → 功能矩阵",
+      "description": "行=配置活动、列=被功能 relates.configActivities 关联的功能；● 表示关联，末列显示活动状态。仅反映快照声明的映射，不代表配置已生效。",
+      "blocks": [
+        {
+          "type": "matrix",
+          "rowHeader": "配置活动",
+          "columns": [
+            {
+              "label": "FN-01"
+            },
+            {
+              "label": "FN-02"
+            },
+            {
+              "label": "FN-03"
+            },
+            {
+              "label": "FN-04"
+            },
+            {
+              "label": "FN-05"
+            },
+            {
+              "label": "FN-06"
+            },
+            {
+              "label": "活动状态"
+            }
+          ],
+          "rows": [
+            {
+              "label": "CFG-01 · 采购订单凭证类型配置",
+              "cells": [
+                {
+                  "status": "covered",
+                  "title": "关联功能：创建采购订单（FN-01）"
+                },
+                {
+                  "status": "none",
+                  "title": "未关联该功能"
+                },
+                {
+                  "status": "none",
+                  "title": "未关联该功能"
+                },
+                {
+                  "status": "none",
+                  "title": "未关联该功能"
+                },
+                {
+                  "status": "none",
+                  "title": "未关联该功能"
+                },
+                {
+                  "status": "covered",
+                  "title": "关联功能：未交量查询报表（FN-06）"
+                },
+                {
+                  "status": "covered",
+                  "text": "已读取 (read)",
+                  "title": "已读取 (read)"
+                }
+              ]
+            },
+            {
+              "label": "CFG-02 · 采购订单审批策略",
+              "cells": [
+                {
+                  "status": "none",
+                  "title": "未关联该功能"
+                },
+                {
+                  "status": "covered",
+                  "title": "关联功能：审批采购订单（FN-02）"
+                },
+                {
+                  "status": "none",
+                  "title": "未关联该功能"
+                },
+                {
+                  "status": "none",
+                  "title": "未关联该功能"
+                },
+                {
+                  "status": "none",
+                  "title": "未关联该功能"
+                },
+                {
+                  "status": "none",
+                  "title": "未关联该功能"
+                },
+                {
+                  "status": "covered",
+                  "text": "已读取 (read)",
+                  "title": "已读取 (read)"
+                }
+              ]
+            },
+            {
+              "label": "CFG-03 · 到货状态回写开关",
+              "cells": [
+                {
+                  "status": "covered",
+                  "title": "关联功能：创建采购订单（FN-01）"
+                },
+                {
+                  "status": "none",
+                  "title": "未关联该功能"
+                },
+                {
+                  "status": "covered",
+                  "title": "关联功能：跟踪到货状态（FN-03）"
+                },
+                {
+                  "status": "covered",
+                  "title": "关联功能：收货过账增强（FN-04）"
+                },
+                {
+                  "status": "none",
+                  "title": "未关联该功能"
+                },
+                {
+                  "status": "none",
+                  "title": "未关联该功能"
+                },
+                {
+                  "status": "covered",
+                  "text": "已读取 (read)",
+                  "title": "已读取 (read)"
+                }
+              ]
+            },
+            {
+              "label": "CFG-04 · 接口日志保留期",
+              "cells": [
+                {
+                  "status": "none",
+                  "title": "未关联该功能"
+                },
+                {
+                  "status": "none",
+                  "title": "未关联该功能"
+                },
+                {
+                  "status": "none",
+                  "title": "未关联该功能"
+                },
+                {
+                  "status": "covered",
+                  "title": "关联功能：收货过账增强（FN-04）"
+                },
+                {
+                  "status": "covered",
+                  "title": "关联功能：接口日志与监控（FN-05）"
+                },
+                {
+                  "status": "none",
+                  "title": "未关联该功能"
+                },
+                {
+                  "status": "covered",
+                  "text": "已读取 (read)",
+                  "title": "已读取 (read)"
+                }
+              ]
+            }
+          ],
+          "caption": "活动→功能矩阵：4 个活动 × 6 个关联功能（最多 30 列）。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "活动关联明细"
+        },
+        {
+          "type": "table",
+          "columns": [
+            {
+              "label": "活动 ID"
+            },
+            {
+              "label": "配置活动"
+            },
+            {
+              "label": "状态"
+            },
+            {
+              "label": "关联功能"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "text": "CFG-01",
+                "mono": true
+              },
+              {
+                "text": "采购订单凭证类型配置"
+              },
+              {
+                "badge": "已读取 (read)",
+                "tone": "green"
+              },
+              {
+                "text": "FN-01 · 创建采购订单；FN-06 · 未交量查询报表"
+              }
+            ],
+            [
+              {
+                "text": "CFG-02",
+                "mono": true
+              },
+              {
+                "text": "采购订单审批策略"
+              },
+              {
+                "badge": "已读取 (read)",
+                "tone": "green"
+              },
+              {
+                "text": "FN-02 · 审批采购订单"
+              }
+            ],
+            [
+              {
+                "text": "CFG-03",
+                "mono": true
+              },
+              {
+                "text": "到货状态回写开关"
+              },
+              {
+                "badge": "已读取 (read)",
+                "tone": "green"
+              },
+              {
+                "text": "FN-01 · 创建采购订单；FN-03 · 跟踪到货状态；FN-04 · 收货过账增强"
+              }
+            ],
+            [
+              {
+                "text": "CFG-04",
+                "mono": true
+              },
+              {
+                "text": "接口日志保留期"
+              },
+              {
+                "badge": "已读取 (read)",
+                "tone": "green"
+              },
+              {
+                "text": "FN-04 · 收货过账增强；FN-05 · 接口日志与监控"
+              }
+            ]
+          ],
+          "emptyText": "暂无记录。"
+        }
+      ],
+      "kicker": "07"
+    }
+  ],
+  "crossLinks": [
+    {
+      "key": "functional",
+      "title": "功能设计文档",
+      "href": "functional-design-zh-CN.html",
+      "mdHref": "functional-design-zh-CN.md",
+      "relation": "功能关联的配置活动"
+    },
+    {
+      "key": "detail",
+      "title": "详细设计文档",
+      "href": "detail-design-zh-CN.html",
+      "mdHref": "detail-design-zh-CN.md",
+      "relation": "接口、数据实体与配置依赖"
+    },
+    {
+      "key": "development",
+      "title": "开发文档",
+      "href": "development-guide-zh-CN.html",
+      "mdHref": "development-guide-zh-CN.md",
+      "relation": "传输变更与开发交付对象"
+    },
+    {
+      "key": "user",
+      "title": "用户使用文档",
+      "href": "user-guide-zh-CN.html",
+      "mdHref": "user-guide-zh-CN.md",
+      "relation": "配置生效后的用户操作指引"
+    }
+  ],
+  "warnings": [],
+  "qualityGaps": [],
+  "toc": [
+    {
+      "id": "cfg-scope",
+      "kicker": "01",
+      "title": "配置范围与状态口径"
+    },
+    {
+      "id": "cfg-activities",
+      "kicker": "02",
+      "title": "配置活动、入口路径与明细"
+    },
+    {
+      "id": "cfg-baseline",
+      "kicker": "03",
+      "title": "基线对比（标准值 / 客户值）"
+    },
+    {
+      "id": "cfg-changes",
+      "kicker": "04",
+      "title": "变更与传输记录"
+    },
+    {
+      "id": "cfg-verification",
+      "kicker": "05",
+      "title": "验证步骤"
+    },
+    {
+      "id": "cfg-gaps",
+      "kicker": "06",
+      "title": "数据缺口、未读取项与警告"
+    },
+    {
+      "id": "cfg-trace",
+      "kicker": "07",
+      "title": "配置活动 → 功能矩阵"
+    }
+  ],
+  "stats": {
+    "sections": 7,
+    "blocks": 55,
+    "tables": 13,
+    "figures": 0,
+    "diagrams": [],
+    "cards": 0,
+    "lists": 1,
+    "callouts": 5
+  },
+  "nav": {
+    "prev": {
+      "key": "development",
+      "title": "开发文档",
+      "href": "development-guide-zh-CN.html",
+      "mdHref": "development-guide-zh-CN.md"
+    },
+    "next": {
+      "key": "user",
+      "title": "用户使用文档",
+      "href": "user-guide-zh-CN.html",
+      "mdHref": "user-guide-zh-CN.md"
+    }
+  }
+}

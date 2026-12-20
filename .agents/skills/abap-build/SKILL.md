@@ -1,6 +1,6 @@
 ---
 name: abap-build
-description: 基于显式构建计划快照离线生成 ABAP 源码草稿与变更预览：校验程序/类命名、包与传输请求格式、选择屏幕参数、SELECT、AUTHORITY-CHECK 与有限结构化步骤，按 report/class 模板输出源码草稿、update 模式的 unified diff、验收/测试清单、写入门禁与自包含中文 HTML、Markdown、JSON 报告。用于“生成 ABAP 程序草稿 / 离线构建 ABAP 报表或类 / 预览 ABAP 变更 diff / 规划 ABAP 构建计划”等请求。当前 v0.8.0 本技能脚本仅离线生成，不连接 SAP、不创建/修改/激活/读回对象；传入 --apply 等写入意图会以 WRITE_CAPABILITY_UNAVAILABLE 拒绝。宿主外部 abap CLI 的 test profile 实机验证流程见 protocol/abap-cli-live-testing.md，不改变本脚本离线默认。
+description: 基于显式构建计划快照离线生成 ABAP 源码草稿与变更预览：校验程序/类命名、包与传输请求格式、选择屏幕参数、SELECT、AUTHORITY-CHECK 与有限结构化步骤，按 report/class 模板输出源码草稿、update 模式的 unified diff、验收/测试清单、写入门禁与自包含中文 HTML、Markdown、JSON 报告。用于“生成 ABAP 程序草稿 / 离线构建 ABAP 报表或类 / 预览 ABAP 变更 diff / 规划 ABAP 构建计划”等请求。当前 v0.8.0 本技能脚本仅离线生成，不连接 SAP、不创建/修改/激活/读回对象；传入 --apply 等写入意图会以 WRITE_CAPABILITY_UNAVAILABLE 拒绝。宿主外部 abap CLI 的 test profile 实机验证流程见 .agents/sap/protocol/abap-cli-live-testing.md，不改变本脚本离线默认。
 ---
 
 # ABAP 离线构建计划与源码草稿（v0.8.0）

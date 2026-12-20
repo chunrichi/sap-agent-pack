@@ -1,0 +1,50 @@
+name: Bug 报告
+description: 报告脚本、报告输出、文档或配置问题（请勿包含真实凭据或客户数据）
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      content: |
+        感谢反馈！提交前请确认问题可以仅用**合成数据**复现；真实 SAP 系统信息、主机名、凭据和客户数据请勿写入 issue。安全问题请走 Security 私密报告。
+  - type: input
+    id: version
+    attributes:
+      label: 版本 / 提交
+      placeholder: "0.8.0 / commit hash"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: 影响范围
+      options:
+        - 技能脚本 / CLI
+        - HTML / Markdown / JSON 报告
+        - 文档 / README
+        - 测试 / CI
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 实际发生了什么
+      description: 请附最小复现步骤、期望行为与实际结果；涉及 HTML 时最好附截图与视口/打印设置。
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 复现证据
+      description: 命令、退出码、错误码、脱敏/合成夹具或截图。
+      render: shell
+    validations:
+      required: false
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: 数据检查
+      options:
+        - label: 我已确认未包含任何真实凭据、客户数据或生产系统信息
+          required: true

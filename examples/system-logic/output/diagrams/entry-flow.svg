@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 608" width="1120" height="608" role="img" aria-labelledby="svg-title svg-desc" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif">
+<title id="svg-title">入口到数据的观测逻辑链（代表链）</title>
+<desc id="svg-desc">最多展示 5 个入口的代表性最长观测链（压缩循环）；每行从左到右为入口节点到后续依赖/数据节点；实际可达数据存储另见报告表。</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#596c68"/></marker></defs>
+<style>@keyframes slBar{from{transform:scaleY(0)}to{transform:scaleY(1)}}@keyframes slBarX{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes slFade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}.sl-bar{transform-box:fill-box;transform-origin:center bottom;animation:slBar .7s cubic-bezier(.2,.7,.2,1) both}.sl-barx{transform-box:fill-box;transform-origin:left center;animation:slBarX .7s cubic-bezier(.2,.7,.2,1) both}.sl-fade{animation:slFade .5s ease-out both}@media (prefers-reduced-motion:reduce){.sl-bar,.sl-barx,.sl-fade{animation:none}}@media print{.sl-bar,.sl-barx,.sl-fade{animation:none}}</style>
+<rect x="0.5" y="0.5" width="1119" height="607" rx="5" fill="#fbfaf6" stroke="#dcd8ce"/>
+
+<line x1="28" y1="106" x2="1092" y2="106" stroke="#dcd8ce" stroke-width="1"/>
+<text x="36" y="58" font-family="Iowan Old Style,Palatino Linotype,Book Antiqua,Songti SC,STSong,Georgia,serif" font-size="23" font-weight="600" fill="#172126" letter-spacing="-.1">入口到数据的观测逻辑链（代表链）</text>
+<text x="36" y="86" font-size="12.2" fill="#66736d">选样：有出边入口按最长链、数据存储数排序取前 4；循环合并为一步，链长超过 6 步标注剩余步数。</text>
+<text x="34" y="166" font-size="13" fill="#172126" font-weight="650">TCODE:ZP2P_ORD</text>
+<text x="34" y="184" font-size="10.5" fill="#66736d">事务码 · 链长 7 · 数据存储 3</text>
+<rect class="sl-fade" style="animation-delay:0ms" x="238" y="134" width="128" height="56" rx="3" fill="#f2f6f5" stroke="#0f5b5f" stroke-width="1"/>
+<rect x="238" y="134" width="3" height="56" rx="1" fill="#0f5b5f"/>
+<text x="248" y="154" font-size="10.5" fill="#172126" font-weight="650">ZP2P_ENTRY</text>
+<text x="248" y="170" font-size="8.5" fill="#66736d">程序 · ZP2P_WEB</text>
+<text x="248" y="183" font-size="8.5" fill="#8d9791">入口</text>
+<line x1="367" y1="162" x2="380" y2="162" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="375" y="152" font-size="8.5" fill="#66736d" text-anchor="middle">调用</text>
+<rect class="sl-fade" style="animation-delay:35ms" x="384" y="134" width="128" height="56" rx="3" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="384" y="134" width="3" height="56" rx="1" fill="#8d9791"/>
+<text x="394" y="154" font-size="10.5" fill="#172126" font-weight="650">ZP2P_REPORT</text>
+<text x="394" y="170" font-size="8.5" fill="#66736d">程序 · ZP2P_WEB</text>
+<text x="394" y="183" font-size="8.5" fill="#8d9791">direct</text>
+<line x1="513" y1="162" x2="526" y2="162" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="521" y="152" font-size="8.5" fill="#66736d" text-anchor="middle">调用</text>
+<rect class="sl-fade" style="animation-delay:70ms" x="530" y="134" width="128" height="56" rx="3" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="530" y="134" width="3" height="56" rx="1" fill="#8d9791"/>
+<text x="540" y="154" font-size="10.5" fill="#172126" font-weight="650">ZCL_P2P_ORDE…</text>
+<text x="540" y="170" font-size="8.5" fill="#66736d">类 · ZP2P_ORDER</text>
+<text x="540" y="183" font-size="8.5" fill="#8d9791">direct</text>
+<line x1="659" y1="162" x2="672" y2="162" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="667" y="152" font-size="8.5" fill="#66736d" text-anchor="middle">调用</text>
+<rect class="sl-fade" style="animation-delay:105ms" x="676" y="134" width="128" height="56" rx="3" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="676" y="134" width="3" height="56" rx="1" fill="#8d9791"/>
+<text x="686" y="154" font-size="10.5" fill="#172126" font-weight="650">ZCL_P2P_LOG</text>
+<text x="686" y="170" font-size="8.5" fill="#66736d">类 · ZP2P_UTIL</text>
+<text x="686" y="183" font-size="8.5" fill="#8d9791">direct</text>
+<line x1="805" y1="162" x2="818" y2="162" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="813" y="152" font-size="8.5" fill="#66736d" text-anchor="middle">静态引用…</text>
+<rect class="sl-fade" style="animation-delay:140ms" x="822" y="134" width="128" height="56" rx="3" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="822" y="134" width="3" height="56" rx="1" fill="#8d9791"/>
+<text x="832" y="154" font-size="10.5" fill="#172126" font-weight="650">ZCL_P2P_ORDE…</text>
+<text x="832" y="170" font-size="8.5" fill="#66736d">类 · ZP2P_ORDER</text>
+<text x="832" y="183" font-size="8.5" fill="#8f621b">循环/同层</text>
+<line x1="951" y1="162" x2="964" y2="162" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="959" y="152" font-size="8.5" fill="#66736d" text-anchor="middle">访问（读…</text>
+<rect class="sl-fade" style="animation-delay:175ms" x="968" y="134" width="128" height="56" rx="3" fill="#f0f5f1" stroke="#27684a" stroke-width="1"/>
+<rect x="968" y="134" width="3" height="56" rx="1" fill="#27684a"/>
+<text x="978" y="154" font-size="10.5" fill="#172126" font-weight="650">ZP2P_ORDER_L…</text>
+<text x="978" y="170" font-size="8.5" fill="#66736d">数据库表 · ZP2P_DATA</text>
+<text x="978" y="183" font-size="8.5" fill="#8d9791">direct</text>
+<text x="1086" y="166" font-size="10.5" fill="#8f621b" font-weight="650" text-anchor="end">+1 步</text>
+<line x1="34" y1="212" x2="1086" y2="212" stroke="#ece8de" stroke-width="1"/>
+<text x="34" y="274" font-size="13" fill="#172126" font-weight="650">JOB:ZP2P_BATCH</text>
+<text x="34" y="292" font-size="10.5" fill="#66736d">后台作业 · 链长 6 · 数据存储 5</text>
+<rect class="sl-fade" style="animation-delay:0ms" x="238" y="242" width="128" height="56" rx="3" fill="#f2f6f5" stroke="#0f5b5f" stroke-width="1"/>
+<rect x="238" y="242" width="3" height="56" rx="1" fill="#0f5b5f"/>
+<text x="248" y="262" font-size="10.5" fill="#172126" font-weight="650">ZP2P_BATCH</text>
+<text x="248" y="278" font-size="8.5" fill="#66736d">程序 · ZP2P_WEB</text>
+<text x="248" y="291" font-size="8.5" fill="#8d9791">入口</text>
+<line x1="367" y1="270" x2="380" y2="270" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="375" y="260" font-size="8.5" fill="#66736d" text-anchor="middle">调用</text>
+<rect class="sl-fade" style="animation-delay:35ms" x="384" y="242" width="128" height="56" rx="3" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="384" y="242" width="3" height="56" rx="1" fill="#8d9791"/>
+<text x="394" y="262" font-size="10.5" fill="#172126" font-weight="650">ZCL_P2P_RECE…</text>
+<text x="394" y="278" font-size="8.5" fill="#66736d">类 · ZP2P_RECEIPT</text>
+<text x="394" y="291" font-size="8.5" fill="#8d9791">direct</text>
+<line x1="513" y1="270" x2="526" y2="270" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="521" y="260" font-size="8.5" fill="#66736d" text-anchor="middle">调用</text>
+<rect class="sl-fade" style="animation-delay:70ms" x="530" y="242" width="128" height="56" rx="3" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="530" y="242" width="3" height="56" rx="1" fill="#8d9791"/>
+<text x="540" y="262" font-size="10.5" fill="#172126" font-weight="650">ZCL_P2P_LOG</text>
+<text x="540" y="278" font-size="8.5" fill="#66736d">类 · ZP2P_UTIL</text>
+<text x="540" y="291" font-size="8.5" fill="#8d9791">direct</text>
+<line x1="659" y1="270" x2="672" y2="270" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="667" y="260" font-size="8.5" fill="#66736d" text-anchor="middle">静态引用…</text>
+<rect class="sl-fade" style="animation-delay:105ms" x="676" y="242" width="128" height="56" rx="3" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="676" y="242" width="3" height="56" rx="1" fill="#8d9791"/>
+<text x="686" y="262" font-size="10.5" fill="#172126" font-weight="650">ZCL_P2P_ORDE…</text>
+<text x="686" y="278" font-size="8.5" fill="#66736d">类 · ZP2P_ORDER</text>
+<text x="686" y="291" font-size="8.5" fill="#8f621b">循环/同层</text>
+<line x1="805" y1="270" x2="818" y2="270" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="813" y="260" font-size="8.5" fill="#66736d" text-anchor="middle">访问（读…</text>
+<rect class="sl-fade" style="animation-delay:140ms" x="822" y="242" width="128" height="56" rx="3" fill="#f0f5f1" stroke="#27684a" stroke-width="1"/>
+<rect x="822" y="242" width="3" height="56" rx="1" fill="#27684a"/>
+<text x="832" y="262" font-size="10.5" fill="#172126" font-weight="650">ZP2P_ORDER_L…</text>
+<text x="832" y="278" font-size="8.5" fill="#66736d">数据库表 · ZP2P_DATA</text>
+<text x="832" y="291" font-size="8.5" fill="#8d9791">direct</text>
+<line x1="951" y1="270" x2="964" y2="270" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="959" y="260" font-size="8.5" fill="#66736d" text-anchor="middle">静态引用…</text>
+<rect class="sl-fade" style="animation-delay:175ms" x="968" y="242" width="128" height="56" rx="3" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="968" y="242" width="3" height="56" rx="1" fill="#8d9791"/>
+<text x="978" y="262" font-size="10.5" fill="#172126" font-weight="650">ZP2P_ORDER_S</text>
+<text x="978" y="278" font-size="8.5" fill="#66736d">结构 · ZP2P_DATA</text>
+<text x="978" y="291" font-size="8.5" fill="#8d9791">direct</text>
+<line x1="34" y1="320" x2="1086" y2="320" stroke="#ece8de" stroke-width="1"/>
+<text x="34" y="382" font-size="13" fill="#172126" font-weight="650">FUGR:ZP2P_SERVICE</text>
+<text x="34" y="400" font-size="10.5" fill="#66736d">服务 · 链长 6 · 数据存储 3</text>
+<rect class="sl-fade" style="animation-delay:0ms" x="238" y="350" width="128" height="56" rx="3" fill="#f2f6f5" stroke="#0f5b5f" stroke-width="1"/>
+<rect x="238" y="350" width="3" height="56" rx="1" fill="#0f5b5f"/>
+<text x="248" y="370" font-size="10.5" fill="#172126" font-weight="650">ZP2P_SERVICE</text>
+<text x="248" y="386" font-size="8.5" fill="#66736d">函数组 · ZP2P_WEB</text>
+<text x="248" y="399" font-size="8.5" fill="#8d9791">入口</text>
+<line x1="367" y1="378" x2="380" y2="378" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="375" y="368" font-size="8.5" fill="#66736d" text-anchor="middle">调用</text>
+<rect class="sl-fade" style="animation-delay:35ms" x="384" y="350" width="128" height="56" rx="3" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="384" y="350" width="3" height="56" rx="1" fill="#8d9791"/>
+<text x="394" y="370" font-size="10.5" fill="#172126" font-weight="650">ZCL_P2P_ORDE…</text>
+<text x="394" y="386" font-size="8.5" fill="#66736d">类 · ZP2P_ORDER</text>
+<text x="394" y="399" font-size="8.5" fill="#8d9791">direct</text>
+<line x1="513" y1="378" x2="526" y2="378" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="521" y="368" font-size="8.5" fill="#66736d" text-anchor="middle">调用</text>
+<rect class="sl-fade" style="animation-delay:70ms" x="530" y="350" width="128" height="56" rx="3" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="530" y="350" width="3" height="56" rx="1" fill="#8d9791"/>
+<text x="540" y="370" font-size="10.5" fill="#172126" font-weight="650">ZCL_P2P_LOG</text>
+<text x="540" y="386" font-size="8.5" fill="#66736d">类 · ZP2P_UTIL</text>
+<text x="540" y="399" font-size="8.5" fill="#8d9791">direct</text>
+<line x1="659" y1="378" x2="672" y2="378" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="667" y="368" font-size="8.5" fill="#66736d" text-anchor="middle">静态引用…</text>
+<rect class="sl-fade" style="animation-delay:105ms" x="676" y="350" width="128" height="56" rx="3" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="676" y="350" width="3" height="56" rx="1" fill="#8d9791"/>
+<text x="686" y="370" font-size="10.5" fill="#172126" font-weight="650">ZCL_P2P_ORDE…</text>
+<text x="686" y="386" font-size="8.5" fill="#66736d">类 · ZP2P_ORDER</text>
+<text x="686" y="399" font-size="8.5" fill="#8f621b">循环/同层</text>
+<line x1="805" y1="378" x2="818" y2="378" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="813" y="368" font-size="8.5" fill="#66736d" text-anchor="middle">访问（读…</text>
+<rect class="sl-fade" style="animation-delay:140ms" x="822" y="350" width="128" height="56" rx="3" fill="#f0f5f1" stroke="#27684a" stroke-width="1"/>
+<rect x="822" y="350" width="3" height="56" rx="1" fill="#27684a"/>
+<text x="832" y="370" font-size="10.5" fill="#172126" font-weight="650">ZP2P_ORDER_L…</text>
+<text x="832" y="386" font-size="8.5" fill="#66736d">数据库表 · ZP2P_DATA</text>
+<text x="832" y="399" font-size="8.5" fill="#8d9791">direct</text>
+<line x1="951" y1="378" x2="964" y2="378" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="959" y="368" font-size="8.5" fill="#66736d" text-anchor="middle">静态引用…</text>
+<rect class="sl-fade" style="animation-delay:175ms" x="968" y="350" width="128" height="56" rx="3" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="968" y="350" width="3" height="56" rx="1" fill="#8d9791"/>
+<text x="978" y="370" font-size="10.5" fill="#172126" font-weight="650">ZP2P_ORDER_S</text>
+<text x="978" y="386" font-size="8.5" fill="#66736d">结构 · ZP2P_DATA</text>
+<text x="978" y="399" font-size="8.5" fill="#8d9791">direct</text>
+<line x1="34" y1="428" x2="1086" y2="428" stroke="#ece8de" stroke-width="1"/>
+<text x="34" y="490" font-size="13" fill="#172126" font-weight="650">TCODE:ZP2P_REP</text>
+<text x="34" y="508" font-size="10.5" fill="#66736d">报表 · 链长 6 · 数据存储 3</text>
+<rect class="sl-fade" style="animation-delay:0ms" x="238" y="458" width="128" height="56" rx="3" fill="#f2f6f5" stroke="#0f5b5f" stroke-width="1"/>
+<rect x="238" y="458" width="3" height="56" rx="1" fill="#0f5b5f"/>
+<text x="248" y="478" font-size="10.5" fill="#172126" font-weight="650">ZP2P_REPORT</text>
+<text x="248" y="494" font-size="8.5" fill="#66736d">程序 · ZP2P_WEB</text>
+<text x="248" y="507" font-size="8.5" fill="#8d9791">入口</text>
+<line x1="367" y1="486" x2="380" y2="486" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="375" y="476" font-size="8.5" fill="#66736d" text-anchor="middle">调用</text>
+<rect class="sl-fade" style="animation-delay:35ms" x="384" y="458" width="128" height="56" rx="3" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="384" y="458" width="3" height="56" rx="1" fill="#8d9791"/>
+<text x="394" y="478" font-size="10.5" fill="#172126" font-weight="650">ZCL_P2P_ORDE…</text>
+<text x="394" y="494" font-size="8.5" fill="#66736d">类 · ZP2P_ORDER</text>
+<text x="394" y="507" font-size="8.5" fill="#8d9791">direct</text>
+<line x1="513" y1="486" x2="526" y2="486" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="521" y="476" font-size="8.5" fill="#66736d" text-anchor="middle">调用</text>
+<rect class="sl-fade" style="animation-delay:70ms" x="530" y="458" width="128" height="56" rx="3" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="530" y="458" width="3" height="56" rx="1" fill="#8d9791"/>
+<text x="540" y="478" font-size="10.5" fill="#172126" font-weight="650">ZCL_P2P_LOG</text>
+<text x="540" y="494" font-size="8.5" fill="#66736d">类 · ZP2P_UTIL</text>
+<text x="540" y="507" font-size="8.5" fill="#8d9791">direct</text>
+<line x1="659" y1="486" x2="672" y2="486" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="667" y="476" font-size="8.5" fill="#66736d" text-anchor="middle">静态引用…</text>
+<rect class="sl-fade" style="animation-delay:105ms" x="676" y="458" width="128" height="56" rx="3" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="676" y="458" width="3" height="56" rx="1" fill="#8d9791"/>
+<text x="686" y="478" font-size="10.5" fill="#172126" font-weight="650">ZCL_P2P_ORDE…</text>
+<text x="686" y="494" font-size="8.5" fill="#66736d">类 · ZP2P_ORDER</text>
+<text x="686" y="507" font-size="8.5" fill="#8f621b">循环/同层</text>
+<line x1="805" y1="486" x2="818" y2="486" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="813" y="476" font-size="8.5" fill="#66736d" text-anchor="middle">访问（读…</text>
+<rect class="sl-fade" style="animation-delay:140ms" x="822" y="458" width="128" height="56" rx="3" fill="#f0f5f1" stroke="#27684a" stroke-width="1"/>
+<rect x="822" y="458" width="3" height="56" rx="1" fill="#27684a"/>
+<text x="832" y="478" font-size="10.5" fill="#172126" font-weight="650">ZP2P_ORDER_L…</text>
+<text x="832" y="494" font-size="8.5" fill="#66736d">数据库表 · ZP2P_DATA</text>
+<text x="832" y="507" font-size="8.5" fill="#8d9791">direct</text>
+<line x1="951" y1="486" x2="964" y2="486" stroke="#596c68" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="959" y="476" font-size="8.5" fill="#66736d" text-anchor="middle">静态引用…</text>
+<rect class="sl-fade" style="animation-delay:175ms" x="968" y="458" width="128" height="56" rx="3" fill="#fffefb" stroke="#dcd8ce" stroke-width="1"/>
+<rect x="968" y="458" width="3" height="56" rx="1" fill="#8d9791"/>
+<text x="978" y="478" font-size="10.5" fill="#172126" font-weight="650">ZP2P_ORDER_S</text>
+<text x="978" y="494" font-size="8.5" fill="#66736d">结构 · ZP2P_DATA</text>
+<text x="978" y="507" font-size="8.5" fill="#8d9791">direct</text>
+<line x1="34" y1="536" x2="1086" y2="536" stroke="#ece8de" stroke-width="1"/>
+<text x="34" y="588" font-size="10.5" fill="#8d9791">链为快照关系的代表性最长路径，不代表唯一/完整执行路径或运行时调用实测；数据访问方向与读写语义须结合边类型与来源。</text>
+</svg>

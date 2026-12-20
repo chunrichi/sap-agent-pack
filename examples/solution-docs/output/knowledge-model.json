@@ -1,0 +1,3565 @@
+{
+  "kind": "solution-docs-knowledge-model",
+  "schemaVersion": 1,
+  "version": "0.8.0",
+  "skill": "solution-docs",
+  "language": "zh-CN",
+  "reportId": "SOL-DEMO-01",
+  "generatedAt": "2026-12-20T17:31:18.901Z",
+  "snapshot": {
+    "id": "SOL-DEMO-01",
+    "synthetic": true,
+    "capturedAt": "2027-02-01T09:00:00+08:00",
+    "source": "合成样例：方案文档工作底稿（不代表真实客户）",
+    "system": {
+      "sid": "QAS",
+      "client": "200"
+    },
+    "systemText": "QAS · 客户端 200",
+    "asOf": "2027-02-01",
+    "title": "零售采购订单跟踪方案（合成样例）",
+    "subtitle": "采购订单创建、审批、到货与接口监控的解决方案文档",
+    "version": "0.7-demo",
+    "status": "inReview",
+    "statusLabel": "评审中",
+    "sha256": "03b29893103f2ed01c252a381ee2a6c40ef09024a68455207286f1f8d9163e1d",
+    "bytes": 49322,
+    "schemaVersion": 1,
+    "hashAlgorithm": "SHA-256"
+  },
+  "substantiveDomains": [
+    "requirements",
+    "functions",
+    "processes",
+    "architecture",
+    "interfaces",
+    "dataEntities",
+    "configuration",
+    "development"
+  ],
+  "substantive": {
+    "requirements": true,
+    "functions": true,
+    "processes": true,
+    "architecture": true,
+    "interfaces": true,
+    "dataEntities": true,
+    "configuration": true,
+    "development": true
+  },
+  "project": {
+    "name": "零售采购订单跟踪项目（合成样例）",
+    "code": "RETAIL-PO",
+    "type": "实施项目",
+    "description": "面向零售采购的订单跟踪与到货协同项目（合成样例）。",
+    "businessContext": "采购员在 OMS 创建并审批采购订单后同步到 SAP S/4HANA，并在统一入口跟踪未交量与到货状态（合成）。",
+    "vision": "让每一张采购订单在统一逻辑链上可查、可追溯（合成）。",
+    "goals": [
+      "统一采购订单入口",
+      "到货状态可追溯",
+      "接口失败可定位"
+    ],
+    "scopeIn": [
+      "采购订单创建与审批",
+      "到货状态协同",
+      "接口日志与监控"
+    ],
+    "scopeOut": [
+      "供应商自助门户",
+      "财务发票校验"
+    ],
+    "constraints": [
+      "不修改 SAP 标准表结构"
+    ],
+    "assumptions": [
+      "OMS 接口由外部团队提供"
+    ],
+    "modules": [
+      "MM",
+      "FI"
+    ],
+    "audiences": [
+      "采购员",
+      "仓库收货员",
+      "接口运维"
+    ],
+    "owner": "采购数字化项目组",
+    "stakeholders": [
+      {
+        "name": "张采购（合成）",
+        "role": "采购经理",
+        "responsibility": "确认采购流程与验收口径",
+        "concern": null
+      },
+      {
+        "name": "李架构（合成）",
+        "role": "架构师",
+        "responsibility": "评审接口与数据方案",
+        "concern": null
+      }
+    ],
+    "timeline": {
+      "start": "2027-02-01",
+      "goLive": "2027-06-01",
+      "milestones": [
+        {
+          "id": "M1",
+          "name": "蓝图确认",
+          "date": "2027-03-01",
+          "status": "完成",
+          "description": "合成里程碑"
+        },
+        {
+          "id": "M2",
+          "name": "集成测试",
+          "date": "2027-05-01",
+          "status": "计划",
+          "description": "合成里程碑"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "title": "采购订单统一创建",
+      "kind": "business",
+      "priority": "must",
+      "status": "approved",
+      "description": "采购员在统一入口创建采购订单并进入审批（合成）。",
+      "rationale": "减少重复录入（合成）。",
+      "source": "蓝图工作坊",
+      "functions": [
+        "FN-01",
+        "FN-02"
+      ],
+      "acceptanceCriteria": [
+        "订单创建后可查询审批状态"
+      ]
+    },
+    {
+      "id": "REQ-02",
+      "title": "采购订单审批与状态回写",
+      "kind": "functional",
+      "priority": "must",
+      "status": "inProgress",
+      "description": "审批通过后更新订单状态并触发接口同步（合成）。",
+      "rationale": null,
+      "source": null,
+      "functions": [
+        "FN-02",
+        "FN-03"
+      ],
+      "acceptanceCriteria": [
+        "审批结果可追溯"
+      ]
+    },
+    {
+      "id": "REQ-03",
+      "title": "到货状态跟踪",
+      "kind": "functional",
+      "priority": "should",
+      "status": "approved",
+      "description": "跟踪已订购量与已到货量（合成）。",
+      "rationale": null,
+      "source": null,
+      "functions": [
+        "FN-01",
+        "FN-04"
+      ],
+      "acceptanceCriteria": [
+        "未交量计算正确"
+      ]
+    },
+    {
+      "id": "REQ-04",
+      "title": "接口失败可诊断",
+      "kind": "nonFunctional",
+      "priority": "should",
+      "status": "inProgress",
+      "description": "接口失败可定位消息与重试状态（合成）。",
+      "rationale": null,
+      "source": null,
+      "functions": [
+        "FN-05"
+      ],
+      "acceptanceCriteria": [
+        "日志可按采购订单查询"
+      ]
+    },
+    {
+      "id": "REQ-05",
+      "title": "受限表结构约束",
+      "kind": "constraint",
+      "priority": "could",
+      "status": "proposed",
+      "description": "不修改标准表结构，仅通过配置与增强实现（合成）。",
+      "rationale": null,
+      "source": null,
+      "functions": [
+        "FN-06"
+      ],
+      "acceptanceCriteria": [
+        "标准表无客制化字段"
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "id": "FN-01",
+      "name": "创建采购订单",
+      "module": "MM",
+      "group": "采购协同",
+      "description": "创建采购订单的职责说明（合成样例）：按快照声明完成业务处理并保留追溯。",
+      "benefit": "创建采购订单带来的业务价值（合成样例）。",
+      "priority": "must",
+      "status": "approved",
+      "owners": [
+        "采购执行组"
+      ],
+      "actors": [
+        "采购员"
+      ],
+      "triggers": [
+        "用户发起或接口触发"
+      ],
+      "preconditions": [
+        "主数据已维护"
+      ],
+      "inputs": [
+        {
+          "name": "输入单据",
+          "type": "结构",
+          "required": true,
+          "description": "业务输入（合成）"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "业务结果",
+          "type": "状态",
+          "description": "处理结果（合成）"
+        }
+      ],
+      "logic": [
+        {
+          "step": "校验输入",
+          "detail": "校验必填字段与权限（合成）",
+          "actor": "采购员",
+          "system": "SAP S/4HANA"
+        },
+        {
+          "step": "执行处理",
+          "detail": "写入业务对象并记录日志（合成）",
+          "actor": "采购员",
+          "system": "SAP S/4HANA"
+        }
+      ],
+      "businessRules": [
+        {
+          "id": "BR-01",
+          "rule": "单据必须通过审批后才可进入下一环节（合成）",
+          "rationale": "保证职责分离（合成）"
+        }
+      ],
+      "exceptions": [
+        {
+          "code": "E001",
+          "message": "输入校验失败（合成）",
+          "handling": "提示用户修正后重试（合成）"
+        }
+      ],
+      "acceptanceCriteria": [
+        "处理完成后状态正确更新并可追溯（合成）"
+      ],
+      "relates": {
+        "requirements": [
+          "REQ-01",
+          "REQ-03"
+        ],
+        "processes": [
+          "PR-01"
+        ],
+        "interfaces": [
+          "IF-01"
+        ],
+        "configActivities": [
+          "CFG-01",
+          "CFG-03"
+        ],
+        "dataEntities": [
+          "EKKO",
+          "EKPO"
+        ],
+        "developmentObjects": [
+          "ZCL_PO_INBOUND",
+          "ZIF_PO_INBOUND",
+          "ZMM_INT_LOG"
+        ],
+        "roles": [
+          "R-BUYER"
+        ]
+      }
+    },
+    {
+      "id": "FN-02",
+      "name": "审批采购订单",
+      "module": "MM",
+      "group": "采购协同",
+      "description": "审批采购订单的职责说明（合成样例）：按快照声明完成业务处理并保留追溯。",
+      "benefit": "审批采购订单带来的业务价值（合成样例）。",
+      "priority": "should",
+      "status": "inProgress",
+      "owners": [
+        "采购管理组"
+      ],
+      "actors": [
+        "采购经理"
+      ],
+      "triggers": [
+        "用户发起或接口触发"
+      ],
+      "preconditions": [
+        "主数据已维护"
+      ],
+      "inputs": [
+        {
+          "name": "输入单据",
+          "type": "结构",
+          "required": true,
+          "description": "业务输入（合成）"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "业务结果",
+          "type": "状态",
+          "description": "处理结果（合成）"
+        }
+      ],
+      "logic": [
+        {
+          "step": "校验输入",
+          "detail": "校验必填字段与权限（合成）",
+          "actor": "采购员",
+          "system": "SAP S/4HANA"
+        },
+        {
+          "step": "执行处理",
+          "detail": "写入业务对象并记录日志（合成）",
+          "actor": "采购员",
+          "system": "SAP S/4HANA"
+        }
+      ],
+      "businessRules": [
+        {
+          "id": "BR-01",
+          "rule": "单据必须通过审批后才可进入下一环节（合成）",
+          "rationale": "保证职责分离（合成）"
+        }
+      ],
+      "exceptions": [
+        {
+          "code": "E001",
+          "message": "输入校验失败（合成）",
+          "handling": "提示用户修正后重试（合成）"
+        }
+      ],
+      "acceptanceCriteria": [
+        "处理完成后状态正确更新并可追溯（合成）"
+      ],
+      "relates": {
+        "requirements": [
+          "REQ-01",
+          "REQ-02"
+        ],
+        "processes": [
+          "PR-01"
+        ],
+        "interfaces": [],
+        "configActivities": [
+          "CFG-02"
+        ],
+        "dataEntities": [
+          "EKKO"
+        ],
+        "developmentObjects": [
+          "ZCL_PO_INBOUND"
+        ],
+        "roles": [
+          "R-MANAGER"
+        ]
+      }
+    },
+    {
+      "id": "FN-03",
+      "name": "跟踪到货状态",
+      "module": "MM",
+      "group": "采购协同",
+      "description": "跟踪到货状态的职责说明（合成样例）：按快照声明完成业务处理并保留追溯。",
+      "benefit": "跟踪到货状态带来的业务价值（合成样例）。",
+      "priority": "should",
+      "status": "approved",
+      "owners": [
+        "采购执行组"
+      ],
+      "actors": [
+        "采购员",
+        "仓库收货员"
+      ],
+      "triggers": [
+        "用户发起或接口触发"
+      ],
+      "preconditions": [
+        "主数据已维护"
+      ],
+      "inputs": [
+        {
+          "name": "输入单据",
+          "type": "结构",
+          "required": true,
+          "description": "业务输入（合成）"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "业务结果",
+          "type": "状态",
+          "description": "处理结果（合成）"
+        }
+      ],
+      "logic": [
+        {
+          "step": "校验输入",
+          "detail": "校验必填字段与权限（合成）",
+          "actor": "采购员",
+          "system": "SAP S/4HANA"
+        },
+        {
+          "step": "执行处理",
+          "detail": "写入业务对象并记录日志（合成）",
+          "actor": "采购员",
+          "system": "SAP S/4HANA"
+        }
+      ],
+      "businessRules": [
+        {
+          "id": "BR-01",
+          "rule": "单据必须通过审批后才可进入下一环节（合成）",
+          "rationale": "保证职责分离（合成）"
+        }
+      ],
+      "exceptions": [
+        {
+          "code": "E001",
+          "message": "输入校验失败（合成）",
+          "handling": "提示用户修正后重试（合成）"
+        }
+      ],
+      "acceptanceCriteria": [
+        "处理完成后状态正确更新并可追溯（合成）"
+      ],
+      "relates": {
+        "requirements": [
+          "REQ-02"
+        ],
+        "processes": [
+          "PR-01",
+          "PR-02"
+        ],
+        "interfaces": [
+          "IF-02"
+        ],
+        "configActivities": [
+          "CFG-03"
+        ],
+        "dataEntities": [
+          "EKPO"
+        ],
+        "developmentObjects": [
+          "ZMMR_PO_TRACK"
+        ],
+        "roles": [
+          "R-BUYER",
+          "R-WH"
+        ]
+      }
+    },
+    {
+      "id": "FN-04",
+      "name": "收货过账增强",
+      "module": "MM",
+      "group": "采购协同",
+      "description": "收货过账增强的职责说明（合成样例）：按快照声明完成业务处理并保留追溯。",
+      "benefit": "收货过账增强带来的业务价值（合成样例）。",
+      "priority": "must",
+      "status": "done",
+      "owners": [
+        "仓储执行组"
+      ],
+      "actors": [
+        "仓库收货员"
+      ],
+      "triggers": [
+        "用户发起或接口触发"
+      ],
+      "preconditions": [
+        "主数据已维护"
+      ],
+      "inputs": [
+        {
+          "name": "输入单据",
+          "type": "结构",
+          "required": true,
+          "description": "业务输入（合成）"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "业务结果",
+          "type": "状态",
+          "description": "处理结果（合成）"
+        }
+      ],
+      "logic": [
+        {
+          "step": "校验输入",
+          "detail": "校验必填字段与权限（合成）",
+          "actor": "采购员",
+          "system": "SAP S/4HANA"
+        },
+        {
+          "step": "执行处理",
+          "detail": "写入业务对象并记录日志（合成）",
+          "actor": "采购员",
+          "system": "SAP S/4HANA"
+        }
+      ],
+      "businessRules": [
+        {
+          "id": "BR-01",
+          "rule": "单据必须通过审批后才可进入下一环节（合成）",
+          "rationale": "保证职责分离（合成）"
+        }
+      ],
+      "exceptions": [
+        {
+          "code": "E001",
+          "message": "输入校验失败（合成）",
+          "handling": "提示用户修正后重试（合成）"
+        }
+      ],
+      "acceptanceCriteria": [
+        "处理完成后状态正确更新并可追溯（合成）"
+      ],
+      "relates": {
+        "requirements": [
+          "REQ-03"
+        ],
+        "processes": [
+          "PR-01"
+        ],
+        "interfaces": [],
+        "configActivities": [
+          "CFG-03",
+          "CFG-04"
+        ],
+        "dataEntities": [
+          "EKKO",
+          "EKPO"
+        ],
+        "developmentObjects": [
+          "ZMM_GR_ENH"
+        ],
+        "roles": [
+          "R-WH"
+        ]
+      }
+    },
+    {
+      "id": "FN-05",
+      "name": "接口日志与监控",
+      "module": "MM",
+      "group": "采购协同",
+      "description": "接口日志与监控的职责说明（合成样例）：按快照声明完成业务处理并保留追溯。",
+      "benefit": "接口日志与监控带来的业务价值（合成样例）。",
+      "priority": "could",
+      "status": "inProgress",
+      "owners": [
+        "集成开发组"
+      ],
+      "actors": [
+        "接口运维"
+      ],
+      "triggers": [
+        "用户发起或接口触发"
+      ],
+      "preconditions": [
+        "主数据已维护"
+      ],
+      "inputs": [
+        {
+          "name": "输入单据",
+          "type": "结构",
+          "required": true,
+          "description": "业务输入（合成）"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "业务结果",
+          "type": "状态",
+          "description": "处理结果（合成）"
+        }
+      ],
+      "logic": [
+        {
+          "step": "校验输入",
+          "detail": "校验必填字段与权限（合成）",
+          "actor": "采购员",
+          "system": "SAP S/4HANA"
+        },
+        {
+          "step": "执行处理",
+          "detail": "写入业务对象并记录日志（合成）",
+          "actor": "采购员",
+          "system": "SAP S/4HANA"
+        }
+      ],
+      "businessRules": [
+        {
+          "id": "BR-01",
+          "rule": "单据必须通过审批后才可进入下一环节（合成）",
+          "rationale": "保证职责分离（合成）"
+        }
+      ],
+      "exceptions": [
+        {
+          "code": "E001",
+          "message": "输入校验失败（合成）",
+          "handling": "提示用户修正后重试（合成）"
+        }
+      ],
+      "acceptanceCriteria": [
+        "处理完成后状态正确更新并可追溯（合成）"
+      ],
+      "relates": {
+        "requirements": [
+          "REQ-04"
+        ],
+        "processes": [
+          "PR-02"
+        ],
+        "interfaces": [
+          "IF-01",
+          "IF-02"
+        ],
+        "configActivities": [
+          "CFG-04"
+        ],
+        "dataEntities": [
+          "EKKO"
+        ],
+        "developmentObjects": [
+          "ZMM_INT_LOG"
+        ],
+        "roles": [
+          "R-OPS"
+        ]
+      }
+    },
+    {
+      "id": "FN-06",
+      "name": "未交量查询报表",
+      "module": "MM",
+      "group": "采购协同",
+      "description": "未交量查询报表的职责说明（合成样例）：按快照声明完成业务处理并保留追溯。",
+      "benefit": "未交量查询报表带来的业务价值（合成样例）。",
+      "priority": "could",
+      "status": "proposed",
+      "owners": [
+        "采购数字化项目组"
+      ],
+      "actors": [
+        "采购员"
+      ],
+      "triggers": [
+        "用户发起或接口触发"
+      ],
+      "preconditions": [
+        "主数据已维护"
+      ],
+      "inputs": [
+        {
+          "name": "输入单据",
+          "type": "结构",
+          "required": true,
+          "description": "业务输入（合成）"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "业务结果",
+          "type": "状态",
+          "description": "处理结果（合成）"
+        }
+      ],
+      "logic": [
+        {
+          "step": "校验输入",
+          "detail": "校验必填字段与权限（合成）",
+          "actor": "采购员",
+          "system": "SAP S/4HANA"
+        },
+        {
+          "step": "执行处理",
+          "detail": "写入业务对象并记录日志（合成）",
+          "actor": "采购员",
+          "system": "SAP S/4HANA"
+        }
+      ],
+      "businessRules": [
+        {
+          "id": "BR-01",
+          "rule": "单据必须通过审批后才可进入下一环节（合成）",
+          "rationale": "保证职责分离（合成）"
+        }
+      ],
+      "exceptions": [
+        {
+          "code": "E001",
+          "message": "输入校验失败（合成）",
+          "handling": "提示用户修正后重试（合成）"
+        }
+      ],
+      "acceptanceCriteria": [
+        "处理完成后状态正确更新并可追溯（合成）"
+      ],
+      "relates": {
+        "requirements": [
+          "REQ-05"
+        ],
+        "processes": [
+          "PR-02"
+        ],
+        "interfaces": [],
+        "configActivities": [
+          "CFG-01"
+        ],
+        "dataEntities": [
+          "EKKO",
+          "EKPO"
+        ],
+        "developmentObjects": [
+          "ZMMR_PO_TRACK",
+          "ZCL_PO_TRACK_CALC"
+        ],
+        "roles": [
+          "R-BUYER",
+          "R-MANAGER"
+        ]
+      }
+    }
+  ],
+  "processes": [
+    {
+      "id": "PR-01",
+      "name": "采购订单发布到到货协同",
+      "description": "从创建采购订单到收货过账的端到端流程（合成）。",
+      "owner": "采购部",
+      "trigger": "采购需求确认",
+      "outcome": "订单审批通过并完成收货过账",
+      "frequency": "日常",
+      "actors": [
+        "采购员",
+        "采购经理",
+        "仓库收货员"
+      ],
+      "systems": [
+        "SAP S/4HANA",
+        "OMS 订单中心"
+      ],
+      "steps": [
+        {
+          "id": "PR-01-01",
+          "step": "创建采购订单",
+          "actor": "采购员",
+          "system": "SAP S/4HANA",
+          "description": "创建采购订单的说明（合成）",
+          "inputs": [
+            "输入单据"
+          ],
+          "outputs": [
+            "处理结果"
+          ],
+          "controls": [
+            "权限校验"
+          ],
+          "exceptions": [
+            "校验失败时提示并回滚"
+          ]
+        },
+        {
+          "id": "PR-01-02",
+          "step": "审批采购订单",
+          "actor": "采购经理",
+          "system": "SAP S/4HANA",
+          "description": "审批采购订单的说明（合成）",
+          "inputs": [
+            "输入单据"
+          ],
+          "outputs": [
+            "处理结果"
+          ],
+          "controls": [
+            "金额分档审批"
+          ],
+          "exceptions": [
+            "校验失败时提示并回滚"
+          ]
+        },
+        {
+          "id": "PR-01-03",
+          "step": "收货过账与状态回写",
+          "actor": "仓库收货员",
+          "system": "SAP S/4HANA",
+          "description": "收货过账与状态回写的说明（合成）",
+          "inputs": [
+            "输入单据"
+          ],
+          "outputs": [
+            "处理结果"
+          ],
+          "controls": [
+            "权限校验"
+          ],
+          "exceptions": [
+            "校验失败时提示并回滚"
+          ]
+        }
+      ],
+      "relatedFunctions": [
+        "FN-01",
+        "FN-02",
+        "FN-03",
+        "FN-04"
+      ]
+    },
+    {
+      "id": "PR-02",
+      "name": "未交量刷新与接口监控",
+      "description": "按计划刷新未交量并监控接口日志（合成）。",
+      "owner": "集成开发组",
+      "trigger": "定时任务或接口事件",
+      "outcome": "未交量更新且接口异常可定位",
+      "frequency": "每日 / 准实时",
+      "actors": [
+        "采购员",
+        "接口运维"
+      ],
+      "systems": [
+        "SAP S/4HANA",
+        "接口日志表"
+      ],
+      "steps": [
+        {
+          "id": "PR-02-01",
+          "step": "刷新未交量",
+          "actor": "系统",
+          "system": "SAP S/4HANA",
+          "description": "刷新未交量的说明（合成）",
+          "inputs": [
+            "输入单据"
+          ],
+          "outputs": [
+            "处理结果"
+          ],
+          "controls": [
+            "权限校验"
+          ],
+          "exceptions": [
+            "校验失败时提示并回滚"
+          ]
+        },
+        {
+          "id": "PR-02-02",
+          "step": "检查接口日志并重试",
+          "actor": "接口运维",
+          "system": "接口日志表",
+          "description": "检查接口日志并重试的说明（合成）",
+          "inputs": [
+            "输入单据"
+          ],
+          "outputs": [
+            "处理结果"
+          ],
+          "controls": [
+            "权限校验"
+          ],
+          "exceptions": [
+            "校验失败时提示并回滚"
+          ]
+        }
+      ],
+      "relatedFunctions": [
+        "FN-03",
+        "FN-05",
+        "FN-06"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "采用 OMS → SAP S/4HANA 的入站同步与 SAP → OMS 的到货状态回写出站集成；核心业务仍在 S/4HANA 标准采购流程内完成（合成）。",
+    "principles": [
+      {
+        "id": "P-01",
+        "title": "接口幂等",
+        "description": "入站消息按业务单号与消息 ID 去重（合成）。",
+        "rationale": "避免重试导致重复创建采购订单（合成）。",
+        "implications": [
+          "接口日志记录消息 ID"
+        ]
+      },
+      {
+        "id": "P-02",
+        "title": "标准优先",
+        "description": "优先使用标准配置与增强点，不修改标准表（合成）。",
+        "rationale": "降低升级风险（合成）。",
+        "implications": [
+          "配置项纳入基线对比"
+        ]
+      }
+    ],
+    "context": {
+      "systems": [
+        {
+          "id": "ACT-BUYER",
+          "name": "采购员",
+          "kind": "actor",
+          "description": "采购订单创建与跟踪的用户角色（合成）",
+          "technology": null,
+          "owner": "采购部",
+          "responsibility": "创建并跟踪采购订单",
+          "tags": []
+        },
+        {
+          "id": "SAP-S4",
+          "name": "SAP S/4HANA",
+          "kind": "sap",
+          "description": null,
+          "technology": "S/4HANA 2023",
+          "owner": "SAP 平台组",
+          "responsibility": "承载标准采购订单与收货过账",
+          "tags": []
+        },
+        {
+          "id": "EXT-OMS",
+          "name": "OMS 订单中心",
+          "kind": "external",
+          "description": null,
+          "technology": "订单管理平台",
+          "owner": "OMS 产品团队",
+          "responsibility": "发起采购订单同步并消费到货状态",
+          "tags": []
+        },
+        {
+          "id": "DATA-PO",
+          "name": "采购执行数据",
+          "kind": "data",
+          "description": null,
+          "technology": "HANA 视图与日志表",
+          "owner": "数据治理组",
+          "responsibility": "存储未交量与接口日志",
+          "tags": []
+        }
+      ],
+      "flows": [
+        {
+          "from": "ACT-BUYER",
+          "to": "SAP-S4",
+          "label": "登录并创建采购订单",
+          "protocol": "Fiori",
+          "direction": "oneWay"
+        },
+        {
+          "from": "EXT-OMS",
+          "to": "SAP-S4",
+          "label": "采购订单入站同步",
+          "protocol": "HTTPS",
+          "direction": "twoWay"
+        }
+      ]
+    },
+    "layers": [
+      {
+        "id": "L-INT",
+        "name": "集成层",
+        "description": "负责 OMS 入站同步、到货状态出站与接口日志（合成）。",
+        "components": [
+          {
+            "id": "C-API",
+            "name": "采购订单入站接口",
+            "description": null,
+            "technology": "HTTPS / JSON",
+            "module": "MM",
+            "responsibility": "接收 OMS 采购订单消息",
+            "functions": [
+              "FN-01"
+            ],
+            "tags": []
+          },
+          {
+            "id": "C-LOG",
+            "name": "接口日志与监控",
+            "description": null,
+            "technology": "ZMM_INT_LOG",
+            "module": "MM",
+            "responsibility": "记录消息与重试状态",
+            "functions": [
+              "FN-05"
+            ],
+            "tags": []
+          }
+        ],
+        "flows": [
+          {
+            "from": "C-API",
+            "to": "C-LOG",
+            "label": "记录入站日志"
+          }
+        ]
+      },
+      {
+        "id": "L-BIZ",
+        "name": "业务层",
+        "description": "承载采购订单创建、审批与收货过账（合成）。",
+        "components": [
+          {
+            "id": "C-PO",
+            "name": "采购订单管理",
+            "description": null,
+            "technology": "S/4HANA MM",
+            "module": "MM",
+            "responsibility": "创建与审批采购订单",
+            "functions": [
+              "FN-01",
+              "FN-02"
+            ],
+            "tags": []
+          },
+          {
+            "id": "C-GR",
+            "name": "收货与到货跟踪",
+            "description": null,
+            "technology": "S/4HANA MM",
+            "module": "MM",
+            "responsibility": "收货过账与未交量跟踪",
+            "functions": [
+              "FN-03",
+              "FN-04"
+            ],
+            "tags": []
+          }
+        ],
+        "flows": [
+          {
+            "from": "C-PO",
+            "to": "C-GR",
+            "label": "收货过账"
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "id": "ADR-01",
+        "key": "ADR-01",
+        "title": "采购订单入站采用异步消息",
+        "status": "accepted",
+        "context": "OMS 与 S/4HANA 之间存在网络抖动且订单量大（合成）。",
+        "decision": "采用异步消息并记录接口日志，失败可重试（合成）。",
+        "consequences": [
+          "需要幂等键",
+          "需要监控重试"
+        ],
+        "alternatives": [
+          "同步 RFC 调用"
+        ],
+        "owners": [
+          "架构组"
+        ],
+        "relatedRequirements": [
+          "REQ-01",
+          "REQ-04"
+        ]
+      },
+      {
+        "id": "ADR-02",
+        "key": "ADR-02",
+        "title": "到货状态回写采用事件推送",
+        "status": "proposed",
+        "context": "OMS 需要尽快感知到货状态变化（合成）。",
+        "decision": "收货过账成功后推送状态事件（合成）。",
+        "consequences": [
+          "需要失败重试机制"
+        ],
+        "alternatives": [
+          "定时轮询"
+        ],
+        "owners": [
+          "接口运维"
+        ],
+        "relatedRequirements": [
+          "REQ-02"
+        ]
+      }
+    ],
+    "environments": [
+      {
+        "name": "DEV",
+        "purpose": "开发与单元验证",
+        "system": "S/4HANA",
+        "client": "100",
+        "note": "合成环境说明"
+      },
+      {
+        "name": "QAS",
+        "purpose": "集成测试",
+        "system": "S/4HANA",
+        "client": "200",
+        "note": "合成环境说明"
+      }
+    ],
+    "nonFunctional": [
+      {
+        "id": "NFR-01",
+        "title": "接口可用性",
+        "target": "99.5%",
+        "description": "入站接口月度可用性目标（合成）"
+      },
+      {
+        "id": "NFR-02",
+        "title": "同步时效",
+        "target": "5 分钟内",
+        "description": "订单审批后同步到 SAP 的时效目标（合成）"
+      },
+      {
+        "id": "NFR-03",
+        "title": "日志可追溯",
+        "target": "保留 90 天",
+        "description": "接口日志保留期（合成）"
+      }
+    ],
+    "risks": [
+      {
+        "id": "RISK-01",
+        "title": "接口重试导致重复订单",
+        "description": "重试时未去重可能重复创建（合成）。",
+        "probability": "medium",
+        "impact": "high",
+        "response": "消息 ID 幂等校验",
+        "owner": "集成开发组",
+        "status": "mitigating"
+      },
+      {
+        "id": "RISK-02",
+        "title": "主数据缺失导致同步失败",
+        "description": "供应商或物料主数据未同步到目标系统（合成）。",
+        "probability": "medium",
+        "impact": "medium",
+        "response": "上线前主数据核对",
+        "owner": "主数据组",
+        "status": "open"
+      }
+    ]
+  },
+  "interfaces": [
+    {
+      "id": "IF-01",
+      "name": "采购订单入站同步",
+      "source": "OMS 订单中心",
+      "target": "SAP S/4HANA",
+      "direction": "inbound",
+      "protocol": "HTTPS / JSON",
+      "trigger": "OMS 采购订单审批通过",
+      "description": "将 OMS 采购订单同步到 SAP 并创建采购订单（合成）。",
+      "frequency": "准实时",
+      "status": "设计完成",
+      "fields": [
+        {
+          "name": "EBELN",
+          "targetName": "EBELN",
+          "type": "CHAR",
+          "length": "10",
+          "required": true,
+          "description": "采购订单号（合成）",
+          "transform": "直接映射"
+        },
+        {
+          "name": "BSART",
+          "targetName": "BSART",
+          "type": "CHAR",
+          "length": "4",
+          "required": true,
+          "description": "凭证类型（合成）",
+          "transform": "OMS 类型 → SAP 凭证类型"
+        },
+        {
+          "name": "EINDT",
+          "targetName": "EINDT",
+          "type": "DATS",
+          "length": "8",
+          "required": false,
+          "description": "交货日期（合成）",
+          "transform": null
+        }
+      ],
+      "security": [
+        "OAuth2 客户端凭证（合成说明）"
+      ],
+      "errorHandling": [
+        "校验失败返回错误明细并写入接口日志",
+        "瞬时失败按退避策略重试（合成）"
+      ],
+      "relatedFunctions": [
+        "FN-01",
+        "FN-02",
+        "FN-05"
+      ]
+    },
+    {
+      "id": "IF-02",
+      "name": "到货状态出站同步",
+      "source": "SAP S/4HANA",
+      "target": "OMS 订单中心",
+      "direction": "outbound",
+      "protocol": "HTTPS / JSON",
+      "trigger": "收货过账成功",
+      "description": "将到货状态与未交量回写到 OMS（合成）。",
+      "frequency": "事件驱动",
+      "status": "设计完成",
+      "fields": [
+        {
+          "name": "EBELN",
+          "targetName": "orderNo",
+          "type": "CHAR",
+          "length": "10",
+          "required": true,
+          "description": "采购订单号（合成）",
+          "transform": "字段重命名"
+        },
+        {
+          "name": "GR_QTY",
+          "targetName": null,
+          "type": "QUAN",
+          "length": "13",
+          "required": true,
+          "description": "已到货数量（合成）",
+          "transform": null
+        }
+      ],
+      "security": [
+        "双向 TLS（合成说明）"
+      ],
+      "errorHandling": [
+        "推送失败进入重试队列并告警"
+      ],
+      "relatedFunctions": [
+        "FN-03",
+        "FN-05"
+      ]
+    }
+  ],
+  "dataEntities": [
+    {
+      "id": "EKKO",
+      "key": "EKKO",
+      "name": "EKKO",
+      "type": "table",
+      "description": "采购订单抬头（合成说明）",
+      "module": "MM",
+      "owner": "采购部",
+      "keyFields": [
+        "EBELN"
+      ],
+      "fields": [
+        {
+          "name": "EBELN",
+          "type": "CHAR10",
+          "key": true,
+          "description": "采购订单号"
+        },
+        {
+          "name": "BSART",
+          "type": "CHAR4",
+          "key": false,
+          "description": "凭证类型"
+        },
+        {
+          "name": "LIFNR",
+          "type": "CHAR10",
+          "key": false,
+          "description": "供应商"
+        }
+      ],
+      "relationships": [
+        {
+          "to": "EKPO",
+          "cardinality": "1:N",
+          "description": "一张订单包含多个行项目"
+        }
+      ],
+      "relatedFunctions": [
+        "FN-01",
+        "FN-06"
+      ]
+    },
+    {
+      "id": "EKPO",
+      "key": "EKPO",
+      "name": "EKPO",
+      "type": "table",
+      "description": "采购订单行项目（合成说明）",
+      "module": "MM",
+      "owner": "采购部",
+      "keyFields": [
+        "EBELN",
+        "EBELP"
+      ],
+      "fields": [
+        {
+          "name": "EBELN",
+          "type": "CHAR10",
+          "key": true,
+          "description": "采购订单号"
+        },
+        {
+          "name": "EBELP",
+          "type": "NUMC5",
+          "key": true,
+          "description": "行项目号"
+        }
+      ],
+      "relationships": [
+        {
+          "to": "EKKO",
+          "cardinality": "N:1",
+          "description": "行项目归属订单抬头"
+        }
+      ],
+      "relatedFunctions": [
+        "FN-04",
+        "FN-06"
+      ]
+    }
+  ],
+  "configuration": {
+    "scope": "MM 采购订单与到货协同相关配置（合成样例）",
+    "activities": [
+      {
+        "id": "CFG-01",
+        "name": "采购订单凭证类型配置",
+        "path": "SPRO → 物料管理 → 采购 → 采购订单 → 定义凭证类型",
+        "description": "定义标准与委外采购订单凭证类型（合成）。",
+        "status": "read",
+        "note": null,
+        "items": [
+          {
+            "name": "凭证类型",
+            "value": "ZNB",
+            "description": "标准采购订单（合成）"
+          }
+        ],
+        "tables": [
+          {
+            "table": "T161",
+            "description": "采购凭证类型",
+            "columns": [
+              "EBTYP",
+              "BSART",
+              "BATXT"
+            ],
+            "rows": [
+              {
+                "EBTYP": "F",
+                "BSART": "ZNB",
+                "BATXT": "标准采购订单（合成）"
+              },
+              {
+                "EBTYP": "F",
+                "BSART": "ZNB2",
+                "BATXT": "委外采购订单（合成）"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "CFG-02",
+        "name": "采购订单审批策略",
+        "path": "SPRO → 物料管理 → 采购 → 采购订单 → 审批策略",
+        "description": "配置两级金额审批策略（合成）。",
+        "status": "read",
+        "note": null,
+        "items": [
+          {
+            "name": "审批层级",
+            "value": 2,
+            "description": "两级审批（合成）"
+          }
+        ],
+        "tables": [
+          {
+            "table": "ZMM_PO_APPR_CFG",
+            "description": "采购订单审批配置表（合成）",
+            "columns": [
+              "LEVEL",
+              "AMOUNT",
+              "APPROVER"
+            ],
+            "rows": [
+              {
+                "LEVEL": 1,
+                "AMOUNT": "0-100000",
+                "APPROVER": "采购经理"
+              },
+              {
+                "LEVEL": 2,
+                "AMOUNT": ">100000",
+                "APPROVER": "采购总监"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "CFG-03",
+        "name": "到货状态回写开关",
+        "path": "SPRO → 物料管理 → 采购 → 收货 → 状态回写",
+        "description": "控制到货状态回写 OMS 的开关（合成）。",
+        "status": "read",
+        "note": null,
+        "items": [
+          {
+            "name": "回写开关",
+            "value": true,
+            "description": "启用回写（合成）"
+          }
+        ],
+        "tables": []
+      },
+      {
+        "id": "CFG-04",
+        "name": "接口日志保留期",
+        "path": "SPRO → 物料管理 → 采购 → 接口监控 → 日志保留期",
+        "description": "配置接口日志保留天数（合成）。",
+        "status": "read",
+        "note": null,
+        "items": [
+          {
+            "name": "保留天数",
+            "value": 90,
+            "description": "保留 90 天（合成）"
+          }
+        ],
+        "tables": []
+      }
+    ],
+    "changes": [
+      {
+        "transport": "QASD900101",
+        "owner": "配置顾问（合成）",
+        "date": "2027-03-01",
+        "object": "T161",
+        "oldValue": "NB",
+        "newValue": "ZNB",
+        "note": "新增标准采购订单凭证类型（合成）"
+      },
+      {
+        "transport": "QASD900102",
+        "owner": "配置顾问（合成）",
+        "date": "2027-03-05",
+        "object": "ZMM_PO_APPR_CFG",
+        "oldValue": "单级审批",
+        "newValue": "两级审批",
+        "note": "调整审批层级（合成）"
+      },
+      {
+        "transport": "QASD900103",
+        "owner": "接口运维（合成）",
+        "date": "2027-03-08",
+        "object": "日志保留天数",
+        "oldValue": "30",
+        "newValue": "90",
+        "note": "延长日志保留（合成）"
+      }
+    ],
+    "baseline": {
+      "status": "provided",
+      "source": "标准配置基线 v1（合成）",
+      "description": "标准值与客户值对比基线（合成）。",
+      "rows": [
+        {
+          "object": "T161-ZNB",
+          "standardValue": "NB",
+          "customerValue": "ZNB",
+          "note": "客户自定义凭证类型（合成）"
+        },
+        {
+          "object": "日志保留天数",
+          "standardValue": "30",
+          "customerValue": "90",
+          "note": "客户调整保留期（合成）"
+        }
+      ]
+    },
+    "verificationSteps": [
+      "在测试客户端检查凭证类型 ZNB 与 ZNB2 已配置（合成）",
+      "提交不同金额的采购订单验证两级审批触发（合成）",
+      "触发接口失败并核对接口日志保留与重试状态（合成）"
+    ]
+  },
+  "development": {
+    "overview": "开发对象覆盖入站接口类、接口、跟踪计算类、报表、增强与日志表（合成）。",
+    "objects": [
+      {
+        "name": "ZCL_PO_INBOUND",
+        "type": "CLAS",
+        "description": "采购订单入站处理类（合成）",
+        "module": "MM",
+        "layer": "集成层",
+        "package": "$TMP",
+        "transport": "QASD900101",
+        "status": "designed",
+        "owner": "集成开发组",
+        "responsibility": "解析入站消息并调用标准 BAPI 创建采购订单",
+        "functions": [
+          "FN-01",
+          "FN-02"
+        ],
+        "dependencies": [
+          "ZIF_PO_INBOUND"
+        ],
+        "sourceRef": "src/zcl_po_inbound.abap",
+        "notes": "合成开发说明"
+      },
+      {
+        "name": "ZIF_PO_INBOUND",
+        "type": "INTF",
+        "description": "入站处理接口（合成）",
+        "module": "MM",
+        "layer": "集成层",
+        "package": "$TMP",
+        "transport": "QASD900101",
+        "status": "designed",
+        "owner": "集成开发组",
+        "responsibility": "定义入站处理方法签名",
+        "functions": [
+          "FN-01"
+        ],
+        "dependencies": [],
+        "sourceRef": "src/zif_po_inbound.abap",
+        "notes": null
+      },
+      {
+        "name": "ZCL_PO_TRACK_CALC",
+        "type": "CLAS",
+        "description": "未交量计算类（合成）",
+        "module": "MM",
+        "layer": "业务层",
+        "package": "ZMM_PO",
+        "transport": "QASD900104",
+        "status": "designed",
+        "owner": "采购开发组",
+        "responsibility": "计算已订购量与已到货量差异",
+        "functions": [
+          "FN-06"
+        ],
+        "dependencies": [
+          "ZCL_PO_INBOUND"
+        ],
+        "sourceRef": "src/zcl_po_track_calc.abap",
+        "notes": null
+      },
+      {
+        "name": "ZMMR_PO_TRACK",
+        "type": "PROG",
+        "description": "未交量查询报表（合成）",
+        "module": "MM",
+        "layer": "业务层",
+        "package": "ZMM_PO",
+        "transport": "QASD900104",
+        "status": "designed",
+        "owner": "采购开发组",
+        "responsibility": "展示采购订单跟踪与未交量",
+        "functions": [
+          "FN-03",
+          "FN-06"
+        ],
+        "dependencies": [
+          "ZCL_PO_TRACK_CALC"
+        ],
+        "sourceRef": "src/zmmr_po_track.abap",
+        "notes": null
+      },
+      {
+        "name": "ZMM_GR_ENH",
+        "type": "ENH",
+        "description": "收货过账增强（合成）",
+        "module": "MM",
+        "layer": "业务层",
+        "package": "ZMM_PO",
+        "transport": "QASD900105",
+        "status": "designed",
+        "owner": "仓储开发组",
+        "responsibility": "在收货过账后触发状态回写事件",
+        "functions": [
+          "FN-04"
+        ],
+        "dependencies": [
+          "ZCL_PO_TRACK_CALC"
+        ],
+        "sourceRef": "src/zmm_gr_enh.abap",
+        "notes": null
+      },
+      {
+        "name": "ZMM_INT_LOG",
+        "type": "TABL",
+        "description": "接口日志表（合成）",
+        "module": "MM",
+        "layer": "数据层",
+        "package": "ZMM_PO",
+        "transport": "QASD900101",
+        "status": "designed",
+        "owner": "集成开发组",
+        "responsibility": "记录接口消息、状态与重试次数",
+        "functions": [
+          "FN-05"
+        ],
+        "dependencies": [
+          "ZIF_PO_INBOUND"
+        ],
+        "sourceRef": "src/zmm_int_log.abap",
+        "notes": null
+      }
+    ],
+    "standards": [
+      {
+        "id": "STD-01",
+        "title": "命名规范",
+        "detail": "自定义对象使用 Z/Y 前缀并按模块归类（合成）。"
+      },
+      {
+        "id": "STD-02",
+        "title": "异常处理规范",
+        "detail": "接口异常必须记录日志并返回可诊断信息（合成）。"
+      }
+    ],
+    "buildSequence": [
+      {
+        "order": "1",
+        "object": "ZMM_INT_LOG",
+        "description": "先建接口日志表",
+        "checkpoint": "表结构审查"
+      },
+      {
+        "order": "2",
+        "object": "ZIF_PO_INBOUND",
+        "description": "定义入站接口",
+        "checkpoint": "接口签名确认"
+      },
+      {
+        "order": "3",
+        "object": "ZCL_PO_INBOUND",
+        "description": "实现入站处理类",
+        "checkpoint": "单元测试"
+      },
+      {
+        "order": "4",
+        "object": "ZCL_PO_TRACK_CALC",
+        "description": "实现未交量计算",
+        "checkpoint": "计算口径确认"
+      },
+      {
+        "order": "5",
+        "object": "ZMMR_PO_TRACK",
+        "description": "交付查询报表与增强",
+        "checkpoint": "集成测试"
+      }
+    ],
+    "repositoryLayout": [
+      {
+        "path": "src/",
+        "description": "开发对象源码草稿目录（合成）"
+      },
+      {
+        "path": "docs/",
+        "description": "设计文档与接口说明（合成）"
+      }
+    ],
+    "checklists": [
+      "对象命名符合 Z/Y 规范",
+      "接口异常写入日志并可诊断",
+      "关键逻辑有对应验收标准与测试记录"
+    ]
+  },
+  "users": {
+    "roles": [
+      {
+        "id": "R-BUYER",
+        "key": "R-BUYER",
+        "name": "采购员",
+        "description": "创建并跟踪采购订单（合成）。",
+        "responsibilities": [
+          "创建采购订单",
+          "查询未交量"
+        ],
+        "functions": [
+          "FN-01",
+          "FN-03",
+          "FN-06"
+        ],
+        "trainingNotes": [
+          "完成采购流程培训（合成）"
+        ]
+      },
+      {
+        "id": "R-MANAGER",
+        "key": "R-MANAGER",
+        "name": "采购经理",
+        "description": "审批采购订单并关注到货状态（合成）。",
+        "responsibilities": [
+          "审批采购订单",
+          "查看到货跟踪"
+        ],
+        "functions": [
+          "FN-02",
+          "FN-03",
+          "FN-06"
+        ],
+        "trainingNotes": [
+          "审批策略培训（合成）"
+        ]
+      },
+      {
+        "id": "R-WH",
+        "key": "R-WH",
+        "name": "仓库收货员",
+        "description": "执行收货过账并查看到货状态（合成）。",
+        "responsibilities": [
+          "收货过账"
+        ],
+        "functions": [
+          "FN-04",
+          "FN-03"
+        ],
+        "trainingNotes": [
+          "收货操作培训（合成）"
+        ]
+      },
+      {
+        "id": "R-OPS",
+        "key": "R-OPS",
+        "name": "接口运维",
+        "description": "监控接口日志并处理重试（合成）。",
+        "responsibilities": [
+          "接口日志监控",
+          "失败重试"
+        ],
+        "functions": [
+          "FN-05"
+        ],
+        "trainingNotes": [
+          "接口监控培训（合成）"
+        ]
+      }
+    ],
+    "quickStart": [
+      {
+        "step": "1",
+        "title": "登录统一入口",
+        "detail": "使用企业账号登录采购工作台（合成）。",
+        "expected": "看到采购订单跟踪首页（合成）"
+      },
+      {
+        "step": "2",
+        "title": "创建采购订单",
+        "detail": "填写供应商、物料与数量后提交（合成）。",
+        "expected": "采购订单进入审批（合成）"
+      },
+      {
+        "step": "3",
+        "title": "跟踪审批与到货",
+        "detail": "在订单跟踪页查看审批状态与未交量（合成）。",
+        "expected": "状态与未交量正确显示（合成）"
+      },
+      {
+        "step": "4",
+        "title": "异常时联系支持",
+        "detail": "接口失败时记录订单号并联系接口运维（合成）。",
+        "expected": "获得处理进展或重试结果（合成）"
+      }
+    ],
+    "faq": [
+      {
+        "question": "采购订单提交后多久同步到 SAP？",
+        "answer": "审批通过后按快照声明的准实时接口同步，具体时效以目标系统为准（合成）。"
+      },
+      {
+        "question": "为什么看不到未交量？",
+        "answer": "请确认订单已审批且未交量刷新任务已执行（合成）。"
+      },
+      {
+        "question": "接口失败如何处理？",
+        "answer": "记录订单号与时间，联系接口运维查看接口日志（合成）。"
+      },
+      {
+        "question": "可以修改已审批订单吗？",
+        "answer": "按业务规则需走变更流程，详见功能设计中的审批规则（合成）。"
+      }
+    ],
+    "support": [
+      {
+        "role": "接口运维",
+        "when": "接口失败、重试或状态未回写",
+        "channel": "运维值班群（合成）"
+      },
+      {
+        "role": "采购流程负责人",
+        "when": "业务规则或审批口径疑问",
+        "channel": "采购流程支持邮箱（合成）"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "采购订单",
+        "definition": "向供应商采购物料或服务的业务凭证（合成）。"
+      },
+      {
+        "term": "未交量",
+        "definition": "已订购数量减去已到货数量的差值（合成）。"
+      },
+      {
+        "term": "接口日志",
+        "definition": "记录接口消息、处理状态与重试次数的日志表（合成）。"
+      },
+      {
+        "term": "凭证类型",
+        "definition": "区分采购订单业务类别的配置项（合成）。"
+      },
+      {
+        "term": "审批策略",
+        "definition": "按金额等条件决定审批层级的配置（合成）。"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "EV-01",
+      "title": "需求工作坊纪要（合成）",
+      "kind": "会议纪要",
+      "source": "项目文档库",
+      "path": "docs/workshop.pdf",
+      "summary": "记录采购订单跟踪需求范围（合成）。",
+      "status": "provided"
+    },
+    {
+      "id": "EV-02",
+      "title": "接口设计说明（合成）",
+      "kind": "设计文档",
+      "source": "集成团队",
+      "path": "docs/if-design.md",
+      "summary": "记录入站/出站字段映射（合成）。",
+      "status": "provided"
+    }
+  ],
+  "openIssues": [
+    {
+      "id": "OI-01",
+      "key": "OI-01",
+      "title": "到货状态回写频率待确认",
+      "description": "需与 OMS 团队确认推送频率（合成）。",
+      "impact": "影响接口时效目标评估（合成）",
+      "owner": "架构组",
+      "status": "open"
+    },
+    {
+      "id": "OI-02",
+      "key": "OI-02",
+      "title": "接口日志保留期需合规复核",
+      "description": "日志保留 90 天是否符合合规要求（合成）。",
+      "impact": "影响日志配置（合成）",
+      "owner": "合规组",
+      "status": "open"
+    }
+  ],
+  "referenceGraph": {
+    "edges": [
+      {
+        "sourceType": "requirement",
+        "sourceId": "REQ-01",
+        "field": "functions",
+        "targetType": "function",
+        "targetId": "FN-01",
+        "resolved": true
+      },
+      {
+        "sourceType": "requirement",
+        "sourceId": "REQ-01",
+        "field": "functions",
+        "targetType": "function",
+        "targetId": "FN-02",
+        "resolved": true
+      },
+      {
+        "sourceType": "requirement",
+        "sourceId": "REQ-02",
+        "field": "functions",
+        "targetType": "function",
+        "targetId": "FN-02",
+        "resolved": true
+      },
+      {
+        "sourceType": "requirement",
+        "sourceId": "REQ-02",
+        "field": "functions",
+        "targetType": "function",
+        "targetId": "FN-03",
+        "resolved": true
+      },
+      {
+        "sourceType": "requirement",
+        "sourceId": "REQ-03",
+        "field": "functions",
+        "targetType": "function",
+        "targetId": "FN-01",
+        "resolved": true
+      },
+      {
+        "sourceType": "requirement",
+        "sourceId": "REQ-03",
+        "field": "functions",
+        "targetType": "function",
+        "targetId": "FN-04",
+        "resolved": true
+      },
+      {
+        "sourceType": "requirement",
+        "sourceId": "REQ-04",
+        "field": "functions",
+        "targetType": "function",
+        "targetId": "FN-05",
+        "resolved": true
+      },
+      {
+        "sourceType": "requirement",
+        "sourceId": "REQ-05",
+        "field": "functions",
+        "targetType": "function",
+        "targetId": "FN-06",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-01",
+        "field": "relates.requirements",
+        "targetType": "requirement",
+        "targetId": "REQ-01",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-01",
+        "field": "relates.requirements",
+        "targetType": "requirement",
+        "targetId": "REQ-03",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-01",
+        "field": "relates.processes",
+        "targetType": "process",
+        "targetId": "PR-01",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-01",
+        "field": "relates.interfaces",
+        "targetType": "interface",
+        "targetId": "IF-01",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-01",
+        "field": "relates.configActivities",
+        "targetType": "configActivity",
+        "targetId": "CFG-01",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-01",
+        "field": "relates.configActivities",
+        "targetType": "configActivity",
+        "targetId": "CFG-03",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-01",
+        "field": "relates.dataEntities",
+        "targetType": "dataEntity",
+        "targetId": "EKKO",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-01",
+        "field": "relates.dataEntities",
+        "targetType": "dataEntity",
+        "targetId": "EKPO",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-01",
+        "field": "relates.developmentObjects",
+        "targetType": "developmentObject",
+        "targetId": "ZCL_PO_INBOUND",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-01",
+        "field": "relates.developmentObjects",
+        "targetType": "developmentObject",
+        "targetId": "ZIF_PO_INBOUND",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-01",
+        "field": "relates.developmentObjects",
+        "targetType": "developmentObject",
+        "targetId": "ZMM_INT_LOG",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-01",
+        "field": "relates.roles",
+        "targetType": "role",
+        "targetId": "R-BUYER",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-02",
+        "field": "relates.requirements",
+        "targetType": "requirement",
+        "targetId": "REQ-01",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-02",
+        "field": "relates.requirements",
+        "targetType": "requirement",
+        "targetId": "REQ-02",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-02",
+        "field": "relates.processes",
+        "targetType": "process",
+        "targetId": "PR-01",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-02",
+        "field": "relates.configActivities",
+        "targetType": "configActivity",
+        "targetId": "CFG-02",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-02",
+        "field": "relates.dataEntities",
+        "targetType": "dataEntity",
+        "targetId": "EKKO",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-02",
+        "field": "relates.developmentObjects",
+        "targetType": "developmentObject",
+        "targetId": "ZCL_PO_INBOUND",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-02",
+        "field": "relates.roles",
+        "targetType": "role",
+        "targetId": "R-MANAGER",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-03",
+        "field": "relates.requirements",
+        "targetType": "requirement",
+        "targetId": "REQ-02",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-03",
+        "field": "relates.processes",
+        "targetType": "process",
+        "targetId": "PR-01",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-03",
+        "field": "relates.processes",
+        "targetType": "process",
+        "targetId": "PR-02",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-03",
+        "field": "relates.interfaces",
+        "targetType": "interface",
+        "targetId": "IF-02",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-03",
+        "field": "relates.configActivities",
+        "targetType": "configActivity",
+        "targetId": "CFG-03",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-03",
+        "field": "relates.dataEntities",
+        "targetType": "dataEntity",
+        "targetId": "EKPO",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-03",
+        "field": "relates.developmentObjects",
+        "targetType": "developmentObject",
+        "targetId": "ZMMR_PO_TRACK",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-03",
+        "field": "relates.roles",
+        "targetType": "role",
+        "targetId": "R-BUYER",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-03",
+        "field": "relates.roles",
+        "targetType": "role",
+        "targetId": "R-WH",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-04",
+        "field": "relates.requirements",
+        "targetType": "requirement",
+        "targetId": "REQ-03",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-04",
+        "field": "relates.processes",
+        "targetType": "process",
+        "targetId": "PR-01",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-04",
+        "field": "relates.configActivities",
+        "targetType": "configActivity",
+        "targetId": "CFG-03",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-04",
+        "field": "relates.configActivities",
+        "targetType": "configActivity",
+        "targetId": "CFG-04",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-04",
+        "field": "relates.dataEntities",
+        "targetType": "dataEntity",
+        "targetId": "EKKO",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-04",
+        "field": "relates.dataEntities",
+        "targetType": "dataEntity",
+        "targetId": "EKPO",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-04",
+        "field": "relates.developmentObjects",
+        "targetType": "developmentObject",
+        "targetId": "ZMM_GR_ENH",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-04",
+        "field": "relates.roles",
+        "targetType": "role",
+        "targetId": "R-WH",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-05",
+        "field": "relates.requirements",
+        "targetType": "requirement",
+        "targetId": "REQ-04",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-05",
+        "field": "relates.processes",
+        "targetType": "process",
+        "targetId": "PR-02",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-05",
+        "field": "relates.interfaces",
+        "targetType": "interface",
+        "targetId": "IF-01",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-05",
+        "field": "relates.interfaces",
+        "targetType": "interface",
+        "targetId": "IF-02",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-05",
+        "field": "relates.configActivities",
+        "targetType": "configActivity",
+        "targetId": "CFG-04",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-05",
+        "field": "relates.dataEntities",
+        "targetType": "dataEntity",
+        "targetId": "EKKO",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-05",
+        "field": "relates.developmentObjects",
+        "targetType": "developmentObject",
+        "targetId": "ZMM_INT_LOG",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-05",
+        "field": "relates.roles",
+        "targetType": "role",
+        "targetId": "R-OPS",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-06",
+        "field": "relates.requirements",
+        "targetType": "requirement",
+        "targetId": "REQ-05",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-06",
+        "field": "relates.processes",
+        "targetType": "process",
+        "targetId": "PR-02",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-06",
+        "field": "relates.configActivities",
+        "targetType": "configActivity",
+        "targetId": "CFG-01",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-06",
+        "field": "relates.dataEntities",
+        "targetType": "dataEntity",
+        "targetId": "EKKO",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-06",
+        "field": "relates.dataEntities",
+        "targetType": "dataEntity",
+        "targetId": "EKPO",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-06",
+        "field": "relates.developmentObjects",
+        "targetType": "developmentObject",
+        "targetId": "ZMMR_PO_TRACK",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-06",
+        "field": "relates.developmentObjects",
+        "targetType": "developmentObject",
+        "targetId": "ZCL_PO_TRACK_CALC",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-06",
+        "field": "relates.roles",
+        "targetType": "role",
+        "targetId": "R-BUYER",
+        "resolved": true
+      },
+      {
+        "sourceType": "function",
+        "sourceId": "FN-06",
+        "field": "relates.roles",
+        "targetType": "role",
+        "targetId": "R-MANAGER",
+        "resolved": true
+      },
+      {
+        "sourceType": "process",
+        "sourceId": "PR-01",
+        "field": "relatedFunctions",
+        "targetType": "function",
+        "targetId": "FN-01",
+        "resolved": true
+      },
+      {
+        "sourceType": "process",
+        "sourceId": "PR-01",
+        "field": "relatedFunctions",
+        "targetType": "function",
+        "targetId": "FN-02",
+        "resolved": true
+      },
+      {
+        "sourceType": "process",
+        "sourceId": "PR-01",
+        "field": "relatedFunctions",
+        "targetType": "function",
+        "targetId": "FN-03",
+        "resolved": true
+      },
+      {
+        "sourceType": "process",
+        "sourceId": "PR-01",
+        "field": "relatedFunctions",
+        "targetType": "function",
+        "targetId": "FN-04",
+        "resolved": true
+      },
+      {
+        "sourceType": "process",
+        "sourceId": "PR-02",
+        "field": "relatedFunctions",
+        "targetType": "function",
+        "targetId": "FN-03",
+        "resolved": true
+      },
+      {
+        "sourceType": "process",
+        "sourceId": "PR-02",
+        "field": "relatedFunctions",
+        "targetType": "function",
+        "targetId": "FN-05",
+        "resolved": true
+      },
+      {
+        "sourceType": "process",
+        "sourceId": "PR-02",
+        "field": "relatedFunctions",
+        "targetType": "function",
+        "targetId": "FN-06",
+        "resolved": true
+      },
+      {
+        "sourceType": "system",
+        "sourceId": "ACT-BUYER",
+        "field": "flows.from",
+        "targetType": "system",
+        "targetId": "ACT-BUYER",
+        "resolved": true
+      },
+      {
+        "sourceType": "system",
+        "sourceId": "SAP-S4",
+        "field": "flows.to",
+        "targetType": "system",
+        "targetId": "SAP-S4",
+        "resolved": true
+      },
+      {
+        "sourceType": "system",
+        "sourceId": "EXT-OMS",
+        "field": "flows.from",
+        "targetType": "system",
+        "targetId": "EXT-OMS",
+        "resolved": true
+      },
+      {
+        "sourceType": "system",
+        "sourceId": "SAP-S4",
+        "field": "flows.to",
+        "targetType": "system",
+        "targetId": "SAP-S4",
+        "resolved": true
+      },
+      {
+        "sourceType": "component",
+        "sourceId": "C-API",
+        "field": "functions",
+        "targetType": "function",
+        "targetId": "FN-01",
+        "resolved": true
+      },
+      {
+        "sourceType": "component",
+        "sourceId": "C-LOG",
+        "field": "functions",
+        "targetType": "function",
+        "targetId": "FN-05",
+        "resolved": true
+      },
+      {
+        "sourceType": "layer",
+        "sourceId": "L-INT",
+        "field": "flows.from",
+        "targetType": "component",
+        "targetId": "C-API",
+        "resolved": true
+      },
+      {
+        "sourceType": "layer",
+        "sourceId": "L-INT",
+        "field": "flows.to",
+        "targetType": "component",
+        "targetId": "C-LOG",
+        "resolved": true
+      },
+      {
+        "sourceType": "component",
+        "sourceId": "C-PO",
+        "field": "functions",
+        "targetType": "function",
+        "targetId": "FN-01",
+        "resolved": true
+      },
+      {
+        "sourceType": "component",
+        "sourceId": "C-PO",
+        "field": "functions",
+        "targetType": "function",
+        "targetId": "FN-02",
+        "resolved": true
+      },
+      {
+        "sourceType": "component",
+        "sourceId": "C-GR",
+        "field": "functions",
+        "targetType": "function",
+        "targetId": "FN-03",
+        "resolved": true
+      },
+      {
+        "sourceType": "component",
+        "sourceId": "C-GR",
+        "field": "functions",
+        "targetType": "function",
+        "targetId": "FN-04",
+        "resolved": true
+      },
+      {
+        "sourceType": "layer",
+        "sourceId": "L-BIZ",
+        "field": "flows.from",
+        "targetType": "component",
+        "targetId": "C-PO",
+        "resolved": true
+      },
+      {
+        "sourceType": "layer",
+        "sourceId": "L-BIZ",
+        "field": "flows.to",
+        "targetType": "component",
+        "targetId": "C-GR",
+        "resolved": true
+      },
+      {
+        "sourceType": "decision",
+        "sourceId": "ADR-01",
+        "field": "relatedRequirements",
+        "targetType": "requirement",
+        "targetId": "REQ-01",
+        "resolved": true
+      },
+      {
+        "sourceType": "decision",
+        "sourceId": "ADR-01",
+        "field": "relatedRequirements",
+        "targetType": "requirement",
+        "targetId": "REQ-04",
+        "resolved": true
+      },
+      {
+        "sourceType": "decision",
+        "sourceId": "ADR-02",
+        "field": "relatedRequirements",
+        "targetType": "requirement",
+        "targetId": "REQ-02",
+        "resolved": true
+      },
+      {
+        "sourceType": "interface",
+        "sourceId": "IF-01",
+        "field": "relatedFunctions",
+        "targetType": "function",
+        "targetId": "FN-01",
+        "resolved": true
+      },
+      {
+        "sourceType": "interface",
+        "sourceId": "IF-01",
+        "field": "relatedFunctions",
+        "targetType": "function",
+        "targetId": "FN-02",
+        "resolved": true
+      },
+      {
+        "sourceType": "interface",
+        "sourceId": "IF-01",
+        "field": "relatedFunctions",
+        "targetType": "function",
+        "targetId": "FN-05",
+        "resolved": true
+      },
+      {
+        "sourceType": "interface",
+        "sourceId": "IF-02",
+        "field": "relatedFunctions",
+        "targetType": "function",
+        "targetId": "FN-03",
+        "resolved": true
+      },
+      {
+        "sourceType": "interface",
+        "sourceId": "IF-02",
+        "field": "relatedFunctions",
+        "targetType": "function",
+        "targetId": "FN-05",
+        "resolved": true
+      },
+      {
+        "sourceType": "dataEntity",
+        "sourceId": "EKKO",
+        "field": "relatedFunctions",
+        "targetType": "function",
+        "targetId": "FN-01",
+        "resolved": true
+      },
+      {
+        "sourceType": "dataEntity",
+        "sourceId": "EKKO",
+        "field": "relatedFunctions",
+        "targetType": "function",
+        "targetId": "FN-06",
+        "resolved": true
+      },
+      {
+        "sourceType": "dataEntity",
+        "sourceId": "EKKO",
+        "field": "relationships.to",
+        "targetType": "dataEntity",
+        "targetId": "EKPO",
+        "resolved": true
+      },
+      {
+        "sourceType": "dataEntity",
+        "sourceId": "EKPO",
+        "field": "relatedFunctions",
+        "targetType": "function",
+        "targetId": "FN-04",
+        "resolved": true
+      },
+      {
+        "sourceType": "dataEntity",
+        "sourceId": "EKPO",
+        "field": "relatedFunctions",
+        "targetType": "function",
+        "targetId": "FN-06",
+        "resolved": true
+      },
+      {
+        "sourceType": "dataEntity",
+        "sourceId": "EKPO",
+        "field": "relationships.to",
+        "targetType": "dataEntity",
+        "targetId": "EKKO",
+        "resolved": true
+      },
+      {
+        "sourceType": "developmentObject",
+        "sourceId": "ZCL_PO_INBOUND",
+        "field": "functions",
+        "targetType": "function",
+        "targetId": "FN-01",
+        "resolved": true
+      },
+      {
+        "sourceType": "developmentObject",
+        "sourceId": "ZCL_PO_INBOUND",
+        "field": "functions",
+        "targetType": "function",
+        "targetId": "FN-02",
+        "resolved": true
+      },
+      {
+        "sourceType": "developmentObject",
+        "sourceId": "ZCL_PO_INBOUND",
+        "field": "dependencies",
+        "targetType": "developmentObject",
+        "targetId": "ZIF_PO_INBOUND",
+        "resolved": true
+      },
+      {
+        "sourceType": "developmentObject",
+        "sourceId": "ZIF_PO_INBOUND",
+        "field": "functions",
+        "targetType": "function",
+        "targetId": "FN-01",
+        "resolved": true
+      },
+      {
+        "sourceType": "developmentObject",
+        "sourceId": "ZCL_PO_TRACK_CALC",
+        "field": "functions",
+        "targetType": "function",
+        "targetId": "FN-06",
+        "resolved": true
+      },
+      {
+        "sourceType": "developmentObject",
+        "sourceId": "ZCL_PO_TRACK_CALC",
+        "field": "dependencies",
+        "targetType": "developmentObject",
+        "targetId": "ZCL_PO_INBOUND",
+        "resolved": true
+      },
+      {
+        "sourceType": "developmentObject",
+        "sourceId": "ZMMR_PO_TRACK",
+        "field": "functions",
+        "targetType": "function",
+        "targetId": "FN-03",
+        "resolved": true
+      },
+      {
+        "sourceType": "developmentObject",
+        "sourceId": "ZMMR_PO_TRACK",
+        "field": "functions",
+        "targetType": "function",
+        "targetId": "FN-06",
+        "resolved": true
+      },
+      {
+        "sourceType": "developmentObject",
+        "sourceId": "ZMMR_PO_TRACK",
+        "field": "dependencies",
+        "targetType": "developmentObject",
+        "targetId": "ZCL_PO_TRACK_CALC",
+        "resolved": true
+      },
+      {
+        "sourceType": "developmentObject",
+        "sourceId": "ZMM_GR_ENH",
+        "field": "functions",
+        "targetType": "function",
+        "targetId": "FN-04",
+        "resolved": true
+      },
+      {
+        "sourceType": "developmentObject",
+        "sourceId": "ZMM_GR_ENH",
+        "field": "dependencies",
+        "targetType": "developmentObject",
+        "targetId": "ZCL_PO_TRACK_CALC",
+        "resolved": true
+      },
+      {
+        "sourceType": "developmentObject",
+        "sourceId": "ZMM_INT_LOG",
+        "field": "functions",
+        "targetType": "function",
+        "targetId": "FN-05",
+        "resolved": true
+      },
+      {
+        "sourceType": "developmentObject",
+        "sourceId": "ZMM_INT_LOG",
+        "field": "dependencies",
+        "targetType": "developmentObject",
+        "targetId": "ZIF_PO_INBOUND",
+        "resolved": true
+      },
+      {
+        "sourceType": "buildSequence",
+        "sourceId": "1",
+        "field": "object",
+        "targetType": "developmentObject",
+        "targetId": "ZMM_INT_LOG",
+        "resolved": true
+      },
+      {
+        "sourceType": "buildSequence",
+        "sourceId": "2",
+        "field": "object",
+        "targetType": "developmentObject",
+        "targetId": "ZIF_PO_INBOUND",
+        "resolved": true
+      },
+      {
+        "sourceType": "buildSequence",
+        "sourceId": "3",
+        "field": "object",
+        "targetType": "developmentObject",
+        "targetId": "ZCL_PO_INBOUND",
+        "resolved": true
+      },
+      {
+        "sourceType": "buildSequence",
+        "sourceId": "4",
+        "field": "object",
+        "targetType": "developmentObject",
+        "targetId": "ZCL_PO_TRACK_CALC",
+        "resolved": true
+      },
+      {
+        "sourceType": "buildSequence",
+        "sourceId": "5",
+        "field": "object",
+        "targetType": "developmentObject",
+        "targetId": "ZMMR_PO_TRACK",
+        "resolved": true
+      },
+      {
+        "sourceType": "role",
+        "sourceId": "R-BUYER",
+        "field": "functions",
+        "targetType": "function",
+        "targetId": "FN-01",
+        "resolved": true
+      },
+      {
+        "sourceType": "role",
+        "sourceId": "R-BUYER",
+        "field": "functions",
+        "targetType": "function",
+        "targetId": "FN-03",
+        "resolved": true
+      },
+      {
+        "sourceType": "role",
+        "sourceId": "R-BUYER",
+        "field": "functions",
+        "targetType": "function",
+        "targetId": "FN-06",
+        "resolved": true
+      },
+      {
+        "sourceType": "role",
+        "sourceId": "R-MANAGER",
+        "field": "functions",
+        "targetType": "function",
+        "targetId": "FN-02",
+        "resolved": true
+      },
+      {
+        "sourceType": "role",
+        "sourceId": "R-MANAGER",
+        "field": "functions",
+        "targetType": "function",
+        "targetId": "FN-03",
+        "resolved": true
+      },
+      {
+        "sourceType": "role",
+        "sourceId": "R-MANAGER",
+        "field": "functions",
+        "targetType": "function",
+        "targetId": "FN-06",
+        "resolved": true
+      },
+      {
+        "sourceType": "role",
+        "sourceId": "R-WH",
+        "field": "functions",
+        "targetType": "function",
+        "targetId": "FN-04",
+        "resolved": true
+      },
+      {
+        "sourceType": "role",
+        "sourceId": "R-WH",
+        "field": "functions",
+        "targetType": "function",
+        "targetId": "FN-03",
+        "resolved": true
+      },
+      {
+        "sourceType": "role",
+        "sourceId": "R-OPS",
+        "field": "functions",
+        "targetType": "function",
+        "targetId": "FN-05",
+        "resolved": true
+      }
+    ],
+    "broken": []
+  },
+  "dependencyCycles": [],
+  "warnings": [],
+  "warningCodes": [],
+  "tone": "green",
+  "verdict": "输入快照完整度良好（100/100 · 完整），未命中数据警告；六卷文档均由同一快照派生。本结论仅表示编译结果与输入完整度，不代表 SAP 已验证、已实施或已上线。",
+  "grade": "complete",
+  "overallScore": 100,
+  "stats": {
+    "requirements": 5,
+    "functions": 6,
+    "processes": 2,
+    "processSteps": 5,
+    "interfaces": 2,
+    "interfaceFields": 5,
+    "dataEntities": 2,
+    "entityFields": 5,
+    "entityRelationships": 2,
+    "systems": 4,
+    "contextFlows": 2,
+    "layers": 2,
+    "components": 4,
+    "principles": 2,
+    "decisions": 2,
+    "environments": 2,
+    "nonFunctional": 3,
+    "archRisks": 2,
+    "configActivities": 4,
+    "configActivitiesByStatus": {
+      "read": 4,
+      "unavailable": 0,
+      "notProvided": 0
+    },
+    "configItems": 4,
+    "configTables": 2,
+    "configRows": 4,
+    "configChanges": 3,
+    "configVerificationSteps": 3,
+    "baselineStatus": "provided",
+    "baselineRows": 2,
+    "devObjects": 6,
+    "devObjectsByType": {
+      "CLAS": 2,
+      "INTF": 1,
+      "PROG": 1,
+      "ENH": 1,
+      "TABL": 1
+    },
+    "devObjectsByModule": {
+      "MM": 6
+    },
+    "devObjectsByStatus": {
+      "designed": 6
+    },
+    "devStandards": 2,
+    "devBuildSequence": 5,
+    "devRepositoryLayout": 2,
+    "devChecklists": 3,
+    "roles": 4,
+    "quickStart": 4,
+    "faq": 4,
+    "support": 2,
+    "glossary": 5,
+    "evidence": 2,
+    "evidenceByStatus": {
+      "provided": 2,
+      "missing": 0,
+      "unverified": 0,
+      "unspecified": 0
+    },
+    "openIssues": 2,
+    "openIssuesByStatus": {
+      "open": 2
+    },
+    "stakeholders": 2,
+    "milestones": 2
+  },
+  "trace": {
+    "requirements": {
+      "total": 5,
+      "covered": 5,
+      "coverage": 1,
+      "uncoveredIds": []
+    },
+    "functions": {
+      "total": 6,
+      "withRequirements": 6,
+      "withLogic": 6,
+      "withRules": 6,
+      "withExceptions": 6,
+      "withAcceptance": 6,
+      "withDescription": 6,
+      "withRelates": 6
+    },
+    "interfaces": {
+      "total": 2,
+      "withFields": 2,
+      "fields": 5,
+      "requiredFields": 4,
+      "mappedFields": 4
+    },
+    "dataEntities": {
+      "total": 2,
+      "withFields": 2,
+      "fields": 5,
+      "withRelationships": 2,
+      "relationships": 2
+    },
+    "development": {
+      "objects": 6,
+      "withDependencies": 5,
+      "dependencyEdges": 5,
+      "brokenDependencies": 0,
+      "withFunctions": 6,
+      "withOwner": 6,
+      "withPackage": 6,
+      "withTransport": 6,
+      "buildSteps": 5,
+      "dependencyCycles": 0
+    },
+    "configuration": {
+      "activities": 4,
+      "read": 4,
+      "unavailable": 0,
+      "notProvided": 0,
+      "activitiesWithItemsOrTables": 4,
+      "linkedActivities": 4,
+      "baselineStatus": "provided",
+      "changes": 3,
+      "verificationSteps": 3
+    },
+    "users": {
+      "roles": 4,
+      "rolesWithFunctions": 4,
+      "quickStart": 4,
+      "faq": 4,
+      "support": 2,
+      "glossary": 5,
+      "rolesLinked": 4
+    },
+    "brokenReferences": 0
+  },
+  "quality": {
+    "overall": {
+      "score": 100,
+      "grade": "complete",
+      "gradeLabel": "完整"
+    },
+    "volumes": {
+      "architecture": {
+        "score": 100,
+        "grade": "complete",
+        "gradeLabel": "完整",
+        "checks": [
+          {
+            "key": "overview",
+            "label": "架构概览/业务背景",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "principles",
+            "label": "架构原则",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "context",
+            "label": "系统上下文与流向",
+            "weight": 20,
+            "points": 20,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "layers",
+            "label": "分层与组件",
+            "weight": 20,
+            "points": 20,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "decisions",
+            "label": "架构决策 ADR",
+            "weight": 15,
+            "points": 15,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "environments",
+            "label": "环境清单",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "nonFunctional",
+            "label": "非功能目标",
+            "weight": 5,
+            "points": 5,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "risks",
+            "label": "架构风险",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          }
+        ]
+      },
+      "functional": {
+        "score": 100,
+        "grade": "complete",
+        "gradeLabel": "完整",
+        "checks": [
+          {
+            "key": "requirements",
+            "label": "需求条目",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "functions",
+            "label": "功能条目",
+            "weight": 15,
+            "points": 15,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "descriptions",
+            "label": "功能职责说明",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "logic",
+            "label": "功能逻辑步骤",
+            "weight": 15,
+            "points": 15,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "rules",
+            "label": "业务规则",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "exceptions",
+            "label": "异常处理",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "acceptance",
+            "label": "验收标准",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "trace",
+            "label": "需求→功能追溯",
+            "weight": 20,
+            "points": 20,
+            "ratio": 1,
+            "gap": null
+          }
+        ]
+      },
+      "detail": {
+        "score": 100,
+        "grade": "complete",
+        "gradeLabel": "完整",
+        "checks": [
+          {
+            "key": "logic",
+            "label": "实现级逻辑链",
+            "weight": 25,
+            "points": 25,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "rules",
+            "label": "业务规则",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "exceptions",
+            "label": "异常处理",
+            "weight": 15,
+            "points": 15,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "processes",
+            "label": "流程步骤",
+            "weight": 15,
+            "points": 15,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "interfaces",
+            "label": "接口字段",
+            "weight": 15,
+            "points": 15,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "entityFields",
+            "label": "数据实体字段/关键字段",
+            "weight": 9,
+            "points": 9,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "entityRelationships",
+            "label": "数据实体关系",
+            "weight": 6,
+            "points": 6,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "trace",
+            "label": "到开发/配置追溯",
+            "weight": 5,
+            "points": 5,
+            "ratio": 1,
+            "gap": null
+          }
+        ]
+      },
+      "development": {
+        "score": 100,
+        "grade": "complete",
+        "gradeLabel": "完整",
+        "checks": [
+          {
+            "key": "objects",
+            "label": "开发对象清单",
+            "weight": 30,
+            "points": 30,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "descriptions",
+            "label": "对象说明",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "ownership",
+            "label": "对象负责人/职责",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "metadata",
+            "label": "包/传输/来源引用",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "dependencies",
+            "label": "对象依赖",
+            "weight": 15,
+            "points": 15,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "buildSequence",
+            "label": "构建与交付顺序",
+            "weight": 15,
+            "points": 15,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "standards",
+            "label": "规范与检查清单",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          }
+        ]
+      },
+      "configuration": {
+        "score": 100,
+        "grade": "complete",
+        "gradeLabel": "完整",
+        "checks": [
+          {
+            "key": "activities",
+            "label": "配置活动",
+            "weight": 25,
+            "points": 25,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "activityDetail",
+            "label": "活动路径/说明/明细",
+            "weight": 15,
+            "points": 15,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "readRate",
+            "label": "已读取比例",
+            "weight": 20,
+            "points": 20,
+            "ratio": 1,
+            "gap": null,
+            "gapByWarning": "CONFIG_NOT_READ"
+          },
+          {
+            "key": "itemsTables",
+            "label": "配置项与表值",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "changes",
+            "label": "变更记录",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "baseline",
+            "label": "基线对比",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "verification",
+            "label": "验证步骤",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          }
+        ]
+      },
+      "user": {
+        "score": 100,
+        "grade": "complete",
+        "gradeLabel": "完整",
+        "checks": [
+          {
+            "key": "roles",
+            "label": "用户角色",
+            "weight": 20,
+            "points": 20,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "quickStart",
+            "label": "快速开始步骤",
+            "weight": 20,
+            "points": 20,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "faq",
+            "label": "常见问题",
+            "weight": 15,
+            "points": 15,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "glossary",
+            "label": "术语表",
+            "weight": 15,
+            "points": 15,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "operations",
+            "label": "按功能操作指引",
+            "weight": 20,
+            "points": 20,
+            "ratio": 1,
+            "gap": null
+          },
+          {
+            "key": "support",
+            "label": "支持渠道",
+            "weight": 10,
+            "points": 10,
+            "ratio": 1,
+            "gap": null
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "weights": {
+      "architecture": 0.18,
+      "functional": 0.22,
+      "detail": 0.2,
+      "development": 0.15,
+      "configuration": 0.12,
+      "user": 0.13
+    }
+  },
+  "diagrams": [
+    {
+      "key": "architectureContext",
+      "title": "架构上下文图",
+      "file": "diagrams/architecture-context.svg",
+      "width": 1160,
+      "height": 338,
+      "truncated": false,
+      "shown": {
+        "systems": 4,
+        "flows": 2
+      },
+      "total": {
+        "systems": 4,
+        "flows": 2
+      },
+      "limit": {
+        "systems": 24,
+        "flows": 14
+      },
+      "usedIn": [
+        "architecture"
+      ]
+    },
+    {
+      "key": "architectureLayers",
+      "title": "架构分层与组件图",
+      "file": "diagrams/architecture-layers.svg",
+      "width": 1160,
+      "height": 410,
+      "truncated": false,
+      "shown": {
+        "layers": 2,
+        "components": 4
+      },
+      "total": {
+        "layers": 2,
+        "components": 4
+      },
+      "limit": {
+        "layers": 8,
+        "componentsPerBand": 8,
+        "componentsTotal": 36
+      },
+      "usedIn": [
+        "architecture"
+      ]
+    },
+    {
+      "key": "functionalProcess",
+      "title": "功能流程图（端到端流程与步骤）",
+      "file": "diagrams/functional-process.svg",
+      "width": 1160,
+      "height": 450,
+      "truncated": false,
+      "shown": {
+        "processes": 2,
+        "steps": 5
+      },
+      "total": {
+        "processes": 2,
+        "steps": 5
+      },
+      "limit": {
+        "processes": 4,
+        "stepsPerProcess": 10
+      },
+      "usedIn": [
+        "functional"
+      ]
+    },
+    {
+      "key": "developmentDependencies",
+      "title": "开发对象依赖关系图",
+      "file": "diagrams/development-dependencies.svg",
+      "width": 1160,
+      "height": 286,
+      "truncated": false,
+      "shown": {
+        "nodes": 6,
+        "edges": 5
+      },
+      "total": {
+        "nodes": 6,
+        "edges": 5
+      },
+      "limit": {
+        "nodes": 24,
+        "edges": 36
+      },
+      "usedIn": [
+        "development"
+      ]
+    },
+    {
+      "key": "documentMap",
+      "title": "文档地图与阅读路线",
+      "file": "diagrams/document-map.svg",
+      "width": 1160,
+      "height": 672,
+      "truncated": false,
+      "shown": {
+        "volumes": 6
+      },
+      "total": {
+        "volumes": 6
+      },
+      "limit": null,
+      "usedIn": [
+        "portal"
+      ]
+    }
+  ],
+  "documentCoverage": {
+    "total": 6,
+    "generated": 6,
+    "substantive": 6,
+    "coverage": 1
+  },
+  "boundaries": {
+    "readOnly": true,
+    "sapConnected": false,
+    "snapshotCompiledOnly": true,
+    "verified": false,
+    "synthetic": true
+  }
+}

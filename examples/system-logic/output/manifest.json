@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "kind": "system-logic-manifest",
+  "skill": "system-logic",
+  "version": "0.8.0",
+  "reportId": "SL-DEMO-P2P-01",
+  "generatedAt": "2026-12-20T17:30:34.942Z",
+  "title": "采购协同系统 · 全系统逻辑反演（合成演示）",
+  "snapshot": {
+    "id": "SL-DEMO-P2P-01",
+    "synthetic": true,
+    "sha256": "73eaa1ba0bacf8b4ace5e30af6c546065cbbc3431a4077ab4aa13331297d9108",
+    "rawBytes": 15518
+  },
+  "verdict": {
+    "tone": "amber",
+    "code": "amber",
+    "label": "部分覆盖，需补证后复核",
+    "text": "快照（合成样例）包含 24 个节点、35 条关系、5 个入口；已解析入口 4/5，其中有出边可追踪 4 个；入口可达自定义对象 19/23（82.6%），直接证据边 34/35（97.1%）。结论：部分覆盖，需补证后复核；存在 3 项 warning、0 项 blocker 数据缺口。覆盖指标仅代表证据范围，不代表系统质量、业务正确性或上线资格。"
+  },
+  "counts": {
+    "nodesTotal": 24,
+    "customNodes": 23,
+    "standardOriginNodes": 1,
+    "externalOriginNodes": 0,
+    "edgesTotal": 35,
+    "dependencyEdges": 22,
+    "dataEdges": 13,
+    "crossPackageEdges": 24,
+    "selfEdges": 0,
+    "otherEdges": 0,
+    "packagesTotal": 5,
+    "entriesTotal": 5,
+    "resolvedEntries": 4,
+    "tracedEntries": 4,
+    "noOutgoingEntries": 0,
+    "unresolvedEntries": 1,
+    "dataStoresWithEdges": 5,
+    "isolatedCustom": 2,
+    "isolatedTotal": 2,
+    "objectCycles": 1,
+    "packageCycles": 1,
+    "sharedCoreNodes": 12,
+    "gapsTotal": 7,
+    "warningGaps": 3,
+    "blockerGaps": 0,
+    "inputGaps": 4,
+    "engineGaps": 3,
+    "sourcesTotal": 2
+  },
+  "coverage": {
+    "note": "覆盖指标只描述快照证据范围与可追溯性，不是系统质量/业务正确性/上线准确率分数。",
+    "nodeIncident": {
+      "covered": 22,
+      "total": 24,
+      "ratio": 0.9167
+    },
+    "customNodeIncident": {
+      "covered": 21,
+      "total": 23,
+      "ratio": 0.913
+    },
+    "edgeDirect": {
+      "covered": 34,
+      "total": 35,
+      "ratio": 0.9714
+    },
+    "entryResolution": {
+      "covered": 4,
+      "total": 5,
+      "ratio": 0.8
+    },
+    "entryChain": {
+      "covered": 4,
+      "total": 5,
+      "ratio": 0.8
+    },
+    "entryReachCustom": {
+      "covered": 19,
+      "total": 23,
+      "ratio": 0.8261
+    },
+    "dataModeKnown": {
+      "covered": 10,
+      "total": 13,
+      "ratio": 0.7692
+    }
+  },
+  "gaps": [
+    {
+      "code": "DATA_READ_WRITE_NOT_DISTINGUISHED",
+      "severity": "info",
+      "origin": "input"
+    },
+    {
+      "code": "STATIC_WHERE_USED_NOT_RUNTIME",
+      "severity": "info",
+      "origin": "input"
+    },
+    {
+      "code": "UNRESOLVED_ENTRIES",
+      "severity": "warning",
+      "origin": "input"
+    },
+    {
+      "code": "WHERE_USED_TRUNCATED",
+      "severity": "warning",
+      "origin": "input"
+    },
+    {
+      "code": "UNRESOLVED_ENTRIES",
+      "severity": "warning",
+      "origin": "engine"
+    },
+    {
+      "code": "ISOLATED_OBJECTS",
+      "severity": "info",
+      "origin": "engine"
+    },
+    {
+      "code": "ENTRY_REACHABILITY_PARTIAL",
+      "severity": "info",
+      "origin": "engine"
+    }
+  ],
+  "diagrams": [
+    {
+      "key": "topology",
+      "title": "全系统跨包逻辑拓扑",
+      "file": "diagrams/system-topology.svg",
+      "width": 1120,
+      "height": 416,
+      "truncated": false
+    },
+    {
+      "key": "entry",
+      "title": "入口到数据的观测逻辑链",
+      "file": "diagrams/entry-flow.svg",
+      "width": 1120,
+      "height": 608,
+      "truncated": false
+    },
+    {
+      "key": "layers",
+      "title": "计算层级分布",
+      "file": "diagrams/logic-layers.svg",
+      "width": 1120,
+      "height": 368,
+      "truncated": false
+    },
+    {
+      "key": "data",
+      "title": "数据重力",
+      "file": "diagrams/data-gravity.svg",
+      "width": 1120,
+      "height": 386,
+      "truncated": false
+    }
+  ],
+  "files": [
+    {
+      "path": "index.html",
+      "type": "html",
+      "bytes": 201255,
+      "sha256": "b4d75f3bcc270bbabbf5f22491d12ffa032c06e046e1fa3ea03abfbe700eaf82"
+    },
+    {
+      "path": "index.md",
+      "type": "markdown",
+      "bytes": 20964,
+      "sha256": "1ec7e9ca8bfe60c76dc8cbf626793b02d267ada7cee3aa33caf2496c5ba14417"
+    },
+    {
+      "path": "system-logic.json",
+      "type": "json",
+      "bytes": 104705,
+      "sha256": "8b7c63b471a4097e2a8d9d968cd2d58c56f6f4fee5b13127ec43b7b4c6399c16"
+    },
+    {
+      "path": "diagrams/system-topology.svg",
+      "type": "svg",
+      "bytes": 7068,
+      "sha256": "8c79b039d68fa8491aa903ee80dd6b5040156026057b19fae55b8e34b6dd4cfa"
+    },
+    {
+      "path": "diagrams/entry-flow.svg",
+      "type": "svg",
+      "bytes": 18284,
+      "sha256": "2269e85bdcb95e8d4065f274041f80a82620faa63dadb2b86fc8638f843936f4"
+    },
+    {
+      "path": "diagrams/logic-layers.svg",
+      "type": "svg",
+      "bytes": 4681,
+      "sha256": "e1c7e9f13f27c1c26a5e7c7ebe92b2ac9049d0282954fcccd99b30db6666496f"
+    },
+    {
+      "path": "diagrams/data-gravity.svg",
+      "type": "svg",
+      "bytes": 5218,
+      "sha256": "3f1ac90dcd61c8a38375b3eff3e0dfa5019da58e3185fc371508c169c9b1ea23"
+    }
+  ],
+  "boundaries": [
+    "离线只读编译，不连接 SAP、不修改快照或 SAP 对象。",
+    "覆盖/verdict 仅表示快照证据覆盖，不代表系统质量、业务正确性、安全性或上线资格。",
+    "静态关系不等同运行时调用；动态调用、服务/作业/接口入口、标准对象等未纳入范围时须补证。"
+  ]
+}

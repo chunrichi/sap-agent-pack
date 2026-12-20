@@ -41,7 +41,7 @@ description: 基于显式全系统证据图快照离线反演整体系统逻辑�
 
 ### 全系统证据如何取得（宿主/团队采集约定）
 
-本技能报告脚本离线；采集不是本脚本的动作。推荐只读采集并把原始日志留存于项目/工作区（本仓库实机流程见 `tmp/stage10-live/`）：
+本技能报告脚本离线；采集不是本脚本的动作。推荐只读采集并把原始日志留存于本地私有项目/工作区（不随仓库发布）：
 
 1. 用隔离工作区的 `abap` CLI 只读获取对象目录（如 `TADIR` 的 DEVCLASS/OBJECT/OBJ_NAME）、入口（`TSTC`/`TSTCT`）、来源日志；不调用 create/push/delete/activate/transport/publish 等写命令。
 2. 对自定义可索引对象按支持类型执行 `abap where-used <name> --type <CLAS|INTF|PROG|FUGR|TABL> --limit 500`，把返回的 `references` 反向解析为源对象→被引用目标：过滤包引用 `DEVC/*`、目标自身成员/自引用、空类型；类方法用 `parentUri` 归并到所属类，函数模块归并到函数组；把 `gradeDirect` 映射 direct，否则 indirect；记录 `totalCount/truncated` 及查询错误。不要声称已覆盖不支持的目标类型、动态调用或运行时。

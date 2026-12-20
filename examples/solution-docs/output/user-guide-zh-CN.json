@@ -1,0 +1,2290 @@
+{
+  "kind": "solution-docs-volume",
+  "schemaVersion": 1,
+  "key": "user",
+  "fileKey": "user-guide-zh-CN",
+  "filePrefix": "user-guide-zh-CN",
+  "id": "SOL-DEMO-01-user",
+  "reportId": "SOL-DEMO-01",
+  "language": "zh-CN",
+  "version": "0.8.0",
+  "generatedAt": "2026-12-20T17:31:18.901Z",
+  "title": "用户使用文档",
+  "docLabel": "用户使用文档",
+  "accent": "rose",
+  "subtitle": "零售采购订单跟踪项目（合成样例） · 快照 SOL-DEMO-01 · 角色导航、快速开始、按功能操作指引、FAQ 与支持",
+  "summary": "本卷面向最终用户与业务角色，提供 4 个角色、4 步快速开始、6 项功能操作指引、4 条 FAQ 与 5 条术语；内容为按快照编写的使用指导，不是 SAP 真实界面或已验收操作。",
+  "snapshot": {
+    "id": "SOL-DEMO-01",
+    "synthetic": true,
+    "capturedAt": "2027-02-01T09:00:00+08:00",
+    "source": "合成样例：方案文档工作底稿（不代表真实客户）",
+    "system": {
+      "sid": "QAS",
+      "client": "200"
+    },
+    "systemText": "QAS · 客户端 200",
+    "asOf": "2027-02-01",
+    "title": "零售采购订单跟踪方案（合成样例）",
+    "subtitle": "采购订单创建、审批、到货与接口监控的解决方案文档",
+    "version": "0.7-demo",
+    "status": "inReview",
+    "statusLabel": "评审中",
+    "sha256": "03b29893103f2ed01c252a381ee2a6c40ef09024a68455207286f1f8d9163e1d",
+    "bytes": 49322
+  },
+  "meta": {
+    "id": "SOL-DEMO-01",
+    "synthetic": true,
+    "capturedAt": "2027-02-01T09:00:00+08:00",
+    "source": "合成样例：方案文档工作底稿（不代表真实客户）",
+    "system": {
+      "sid": "QAS",
+      "client": "200"
+    },
+    "systemText": "QAS · 客户端 200",
+    "asOf": "2027-02-01",
+    "title": "零售采购订单跟踪方案（合成样例）",
+    "subtitle": "采购订单创建、审批、到货与接口监控的解决方案文档",
+    "version": "0.7-demo",
+    "status": "inReview",
+    "statusLabel": "评审中",
+    "sha256": "03b29893103f2ed01c252a381ee2a6c40ef09024a68455207286f1f8d9163e1d",
+    "bytes": 49322
+  },
+  "snapshotHash": "03b29893103f2ed01c252a381ee2a6c40ef09024a68455207286f1f8d9163e1d",
+  "project": {
+    "name": "零售采购订单跟踪项目（合成样例）",
+    "code": "RETAIL-PO",
+    "type": "实施项目",
+    "description": "面向零售采购的订单跟踪与到货协同项目（合成样例）。",
+    "businessContext": "采购员在 OMS 创建并审批采购订单后同步到 SAP S/4HANA，并在统一入口跟踪未交量与到货状态（合成）。",
+    "vision": "让每一张采购订单在统一逻辑链上可查、可追溯（合成）。",
+    "goals": [
+      "统一采购订单入口",
+      "到货状态可追溯",
+      "接口失败可定位"
+    ],
+    "scopeIn": [
+      "采购订单创建与审批",
+      "到货状态协同",
+      "接口日志与监控"
+    ],
+    "scopeOut": [
+      "供应商自助门户",
+      "财务发票校验"
+    ],
+    "constraints": [
+      "不修改 SAP 标准表结构"
+    ],
+    "assumptions": [
+      "OMS 接口由外部团队提供"
+    ],
+    "modules": [
+      "MM",
+      "FI"
+    ],
+    "audiences": [
+      "采购员",
+      "仓库收货员",
+      "接口运维"
+    ],
+    "owner": "采购数字化项目组",
+    "stakeholders": [
+      {
+        "name": "张采购（合成）",
+        "role": "采购经理",
+        "responsibility": "确认采购流程与验收口径",
+        "concern": null
+      },
+      {
+        "name": "李架构（合成）",
+        "role": "架构师",
+        "responsibility": "评审接口与数据方案",
+        "concern": null
+      }
+    ],
+    "timeline": {
+      "start": "2027-02-01",
+      "goLive": "2027-06-01",
+      "milestones": [
+        {
+          "id": "M1",
+          "name": "蓝图确认",
+          "date": "2027-03-01",
+          "status": "完成",
+          "description": "合成里程碑"
+        },
+        {
+          "id": "M2",
+          "name": "集成测试",
+          "date": "2027-05-01",
+          "status": "计划",
+          "description": "合成里程碑"
+        }
+      ]
+    }
+  },
+  "report": {
+    "skill": "solution-docs",
+    "version": "0.8.0",
+    "engine": "solution-docs",
+    "source": "snapshot"
+  },
+  "htmlFile": "user-guide-zh-CN.html",
+  "mdFile": "user-guide-zh-CN.md",
+  "jsonFile": "user-guide-zh-CN.json",
+  "completeness": {
+    "score": 100,
+    "grade": "complete",
+    "gradeLabel": "完整",
+    "checks": [
+      {
+        "key": "roles",
+        "label": "用户角色",
+        "weight": 20,
+        "points": 20,
+        "ratio": 1,
+        "gap": null
+      },
+      {
+        "key": "quickStart",
+        "label": "快速开始步骤",
+        "weight": 20,
+        "points": 20,
+        "ratio": 1,
+        "gap": null
+      },
+      {
+        "key": "faq",
+        "label": "常见问题",
+        "weight": 15,
+        "points": 15,
+        "ratio": 1,
+        "gap": null
+      },
+      {
+        "key": "glossary",
+        "label": "术语表",
+        "weight": 15,
+        "points": 15,
+        "ratio": 1,
+        "gap": null
+      },
+      {
+        "key": "operations",
+        "label": "按功能操作指引",
+        "weight": 20,
+        "points": 20,
+        "ratio": 1,
+        "gap": null
+      },
+      {
+        "key": "support",
+        "label": "支持渠道",
+        "weight": 10,
+        "points": 10,
+        "ratio": 1,
+        "gap": null
+      }
+    ]
+  },
+  "kpis": [
+    {
+      "label": "本卷完整度",
+      "value": "100",
+      "note": "完整",
+      "tone": "green"
+    },
+    {
+      "label": "用户角色",
+      "value": "4"
+    },
+    {
+      "label": "快速开始步骤",
+      "value": "4"
+    },
+    {
+      "label": "FAQ / 术语",
+      "value": "4 / 5"
+    },
+    {
+      "label": "含操作步骤的功能",
+      "value": "6 / 6"
+    },
+    {
+      "label": "支持渠道",
+      "value": "2"
+    }
+  ],
+  "sections": [
+    {
+      "id": "user-audience",
+      "title": "适用对象与角色",
+      "description": "适用对象与用户角色卡片/表格：角色说明、职责、可操作功能与培训要点；角色为快照声明，未提供时显式标注。",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "本卷适用对象（project.audiences）：采购员、仓库收货员、接口运维；请结合所在角色阅读对应功能指引与支持渠道。"
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": "使用指导边界",
+          "text": "本卷是按快照编写的操作指导，不是 SAP 真实界面截图、系统帮助或已验收的操作手册；实际界面、按钮与字段以目标系统为准。"
+        },
+        {
+          "type": "cards",
+          "columns": 3,
+          "items": [
+            {
+              "title": "采购员",
+              "badge": "R-BUYER",
+              "tone": "blue",
+              "text": "创建并跟踪采购订单（合成）。",
+              "bullets": [
+                "创建采购订单",
+                "查询未交量",
+                "培训提示：完成采购流程培训（合成）"
+              ],
+              "meta": [
+                {
+                  "label": "可操作功能",
+                  "value": "创建采购订单（FN-01）、跟踪到货状态（FN-03）、未交量查询报表（FN-06）"
+                }
+              ]
+            },
+            {
+              "title": "采购经理",
+              "badge": "R-MANAGER",
+              "tone": "blue",
+              "text": "审批采购订单并关注到货状态（合成）。",
+              "bullets": [
+                "审批采购订单",
+                "查看到货跟踪",
+                "培训提示：审批策略培训（合成）"
+              ],
+              "meta": [
+                {
+                  "label": "可操作功能",
+                  "value": "审批采购订单（FN-02）、跟踪到货状态（FN-03）、未交量查询报表（FN-06）"
+                }
+              ]
+            },
+            {
+              "title": "仓库收货员",
+              "badge": "R-WH",
+              "tone": "blue",
+              "text": "执行收货过账并查看到货状态（合成）。",
+              "bullets": [
+                "收货过账",
+                "培训提示：收货操作培训（合成）"
+              ],
+              "meta": [
+                {
+                  "label": "可操作功能",
+                  "value": "收货过账增强（FN-04）、跟踪到货状态（FN-03）"
+                }
+              ]
+            },
+            {
+              "title": "接口运维",
+              "badge": "R-OPS",
+              "tone": "blue",
+              "text": "监控接口日志并处理重试（合成）。",
+              "bullets": [
+                "接口日志监控",
+                "失败重试",
+                "培训提示：接口监控培训（合成）"
+              ],
+              "meta": [
+                {
+                  "label": "可操作功能",
+                  "value": "接口日志与监控（FN-05）"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "角色清单"
+        },
+        {
+          "type": "table",
+          "columns": [
+            {
+              "label": "角色"
+            },
+            {
+              "label": "说明"
+            },
+            {
+              "label": "可操作功能"
+            },
+            {
+              "label": "培训要点"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "text": "采购员",
+                "sub": "R-BUYER"
+              },
+              {
+                "text": "创建并跟踪采购订单（合成）。"
+              },
+              {
+                "text": "创建采购订单（FN-01）、跟踪到货状态（FN-03）、未交量查询报表（FN-06）"
+              },
+              {
+                "text": "完成采购流程培训（合成）"
+              }
+            ],
+            [
+              {
+                "text": "采购经理",
+                "sub": "R-MANAGER"
+              },
+              {
+                "text": "审批采购订单并关注到货状态（合成）。"
+              },
+              {
+                "text": "审批采购订单（FN-02）、跟踪到货状态（FN-03）、未交量查询报表（FN-06）"
+              },
+              {
+                "text": "审批策略培训（合成）"
+              }
+            ],
+            [
+              {
+                "text": "仓库收货员",
+                "sub": "R-WH"
+              },
+              {
+                "text": "执行收货过账并查看到货状态（合成）。"
+              },
+              {
+                "text": "收货过账增强（FN-04）、跟踪到货状态（FN-03）"
+              },
+              {
+                "text": "收货操作培训（合成）"
+              }
+            ],
+            [
+              {
+                "text": "接口运维",
+                "sub": "R-OPS"
+              },
+              {
+                "text": "监控接口日志并处理重试（合成）。"
+              },
+              {
+                "text": "接口日志与监控（FN-05）"
+              },
+              {
+                "text": "接口监控培训（合成）"
+              }
+            ]
+          ],
+          "emptyText": "暂无记录。"
+        }
+      ],
+      "kicker": "01"
+    },
+    {
+      "id": "user-quickstart",
+      "title": "快速开始",
+      "description": "按快照声明的 users.quickStart 顺序展示上手步骤、说明与预期结果；未提供时显式标注，不补造上手步骤。",
+      "blocks": [
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "marker": "1",
+              "title": "登录统一入口",
+              "text": "使用企业账号登录采购工作台（合成）。",
+              "meta": [
+                {
+                  "label": "预期结果",
+                  "value": "看到采购订单跟踪首页（合成）"
+                }
+              ]
+            },
+            {
+              "marker": "2",
+              "title": "创建采购订单",
+              "text": "填写供应商、物料与数量后提交（合成）。",
+              "meta": [
+                {
+                  "label": "预期结果",
+                  "value": "采购订单进入审批（合成）"
+                }
+              ]
+            },
+            {
+              "marker": "3",
+              "title": "跟踪审批与到货",
+              "text": "在订单跟踪页查看审批状态与未交量（合成）。",
+              "meta": [
+                {
+                  "label": "预期结果",
+                  "value": "状态与未交量正确显示（合成）"
+                }
+              ]
+            },
+            {
+              "marker": "4",
+              "title": "异常时联系支持",
+              "text": "接口失败时记录订单号并联系接口运维（合成）。",
+              "meta": [
+                {
+                  "label": "预期结果",
+                  "value": "获得处理进展或重试结果（合成）"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "kicker": "02"
+    },
+    {
+      "id": "user-navigation",
+      "title": "角色 / 功能导航矩阵",
+      "description": "行=用户角色、列=角色关联的功能；● 表示该角色声明可操作该功能。矩阵后附按功能视角的执行角色与适用角色清单，以及未映射任何角色的功能提醒。",
+      "blocks": [
+        {
+          "type": "matrix",
+          "rowHeader": "角色",
+          "columns": [
+            {
+              "label": "FN-01"
+            },
+            {
+              "label": "FN-03"
+            },
+            {
+              "label": "FN-06"
+            },
+            {
+              "label": "FN-02"
+            },
+            {
+              "label": "FN-04"
+            },
+            {
+              "label": "FN-05"
+            }
+          ],
+          "rows": [
+            {
+              "label": "采购员",
+              "sub": "R-BUYER",
+              "cells": [
+                {
+                  "status": "covered",
+                  "title": "创建采购订单（FN-01）"
+                },
+                {
+                  "status": "covered",
+                  "title": "跟踪到货状态（FN-03）"
+                },
+                {
+                  "status": "covered",
+                  "title": "未交量查询报表（FN-06）"
+                },
+                {
+                  "status": "none",
+                  "title": "该角色未声明此功能"
+                },
+                {
+                  "status": "none",
+                  "title": "该角色未声明此功能"
+                },
+                {
+                  "status": "none",
+                  "title": "该角色未声明此功能"
+                }
+              ]
+            },
+            {
+              "label": "采购经理",
+              "sub": "R-MANAGER",
+              "cells": [
+                {
+                  "status": "none",
+                  "title": "该角色未声明此功能"
+                },
+                {
+                  "status": "covered",
+                  "title": "跟踪到货状态（FN-03）"
+                },
+                {
+                  "status": "covered",
+                  "title": "未交量查询报表（FN-06）"
+                },
+                {
+                  "status": "covered",
+                  "title": "审批采购订单（FN-02）"
+                },
+                {
+                  "status": "none",
+                  "title": "该角色未声明此功能"
+                },
+                {
+                  "status": "none",
+                  "title": "该角色未声明此功能"
+                }
+              ]
+            },
+            {
+              "label": "仓库收货员",
+              "sub": "R-WH",
+              "cells": [
+                {
+                  "status": "none",
+                  "title": "该角色未声明此功能"
+                },
+                {
+                  "status": "covered",
+                  "title": "跟踪到货状态（FN-03）"
+                },
+                {
+                  "status": "none",
+                  "title": "该角色未声明此功能"
+                },
+                {
+                  "status": "none",
+                  "title": "该角色未声明此功能"
+                },
+                {
+                  "status": "covered",
+                  "title": "收货过账增强（FN-04）"
+                },
+                {
+                  "status": "none",
+                  "title": "该角色未声明此功能"
+                }
+              ]
+            },
+            {
+              "label": "接口运维",
+              "sub": "R-OPS",
+              "cells": [
+                {
+                  "status": "none",
+                  "title": "该角色未声明此功能"
+                },
+                {
+                  "status": "none",
+                  "title": "该角色未声明此功能"
+                },
+                {
+                  "status": "none",
+                  "title": "该角色未声明此功能"
+                },
+                {
+                  "status": "none",
+                  "title": "该角色未声明此功能"
+                },
+                {
+                  "status": "none",
+                  "title": "该角色未声明此功能"
+                },
+                {
+                  "status": "covered",
+                  "title": "接口日志与监控（FN-05）"
+                }
+              ]
+            }
+          ],
+          "caption": "角色×功能导航矩阵：4 个角色 × 6 个功能（最多 36 列）。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "按功能查看执行角色与适用角色"
+        },
+        {
+          "type": "table",
+          "columns": [
+            {
+              "label": "模块"
+            },
+            {
+              "label": "功能 ID"
+            },
+            {
+              "label": "功能名称"
+            },
+            {
+              "label": "执行角色"
+            },
+            {
+              "label": "适用角色"
+            },
+            {
+              "label": "触发时机"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "text": "MM"
+              },
+              {
+                "text": "FN-01",
+                "mono": true
+              },
+              {
+                "text": "创建采购订单"
+              },
+              {
+                "text": "采购员"
+              },
+              {
+                "text": "采购员"
+              },
+              {
+                "text": "用户发起或接口触发"
+              }
+            ],
+            [
+              {
+                "text": "MM"
+              },
+              {
+                "text": "FN-02",
+                "mono": true
+              },
+              {
+                "text": "审批采购订单"
+              },
+              {
+                "text": "采购经理"
+              },
+              {
+                "text": "采购经理"
+              },
+              {
+                "text": "用户发起或接口触发"
+              }
+            ],
+            [
+              {
+                "text": "MM"
+              },
+              {
+                "text": "FN-03",
+                "mono": true
+              },
+              {
+                "text": "跟踪到货状态"
+              },
+              {
+                "text": "采购员、仓库收货员"
+              },
+              {
+                "text": "采购员、采购经理、仓库收货员"
+              },
+              {
+                "text": "用户发起或接口触发"
+              }
+            ],
+            [
+              {
+                "text": "MM"
+              },
+              {
+                "text": "FN-04",
+                "mono": true
+              },
+              {
+                "text": "收货过账增强"
+              },
+              {
+                "text": "仓库收货员"
+              },
+              {
+                "text": "仓库收货员"
+              },
+              {
+                "text": "用户发起或接口触发"
+              }
+            ],
+            [
+              {
+                "text": "MM"
+              },
+              {
+                "text": "FN-05",
+                "mono": true
+              },
+              {
+                "text": "接口日志与监控"
+              },
+              {
+                "text": "接口运维"
+              },
+              {
+                "text": "接口运维"
+              },
+              {
+                "text": "用户发起或接口触发"
+              }
+            ],
+            [
+              {
+                "text": "MM"
+              },
+              {
+                "text": "FN-06",
+                "mono": true
+              },
+              {
+                "text": "未交量查询报表"
+              },
+              {
+                "text": "采购员"
+              },
+              {
+                "text": "采购员、采购经理"
+              },
+              {
+                "text": "用户发起或接口触发"
+              }
+            ]
+          ],
+          "emptyText": "暂无记录。"
+        }
+      ],
+      "kicker": "03"
+    },
+    {
+      "id": "user-operations",
+      "title": "按功能操作指引",
+      "description": "逐功能折叠卡：功能说明、操作前准备、输入字段、操作步骤、预期结果、业务规则提示、异常消息与处理、完成确认；均由功能快照整理，不是真实 SAP 界面或已验收操作。",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "操作指引口径",
+          "text": "以下步骤、字段与预期结果来自 functions 快照声明（logic、inputs、outputs、exceptions 等），不是 SAP 真实界面截图、系统帮助或已验收操作；缺失步骤的功能会显式标注，不补造操作。"
+        },
+        {
+          "type": "details",
+          "id": "op-FN-01",
+          "summary": "FN-01 · 创建采购订单",
+          "badge": "MM",
+          "tone": "blue",
+          "blocks": [
+            {
+              "type": "facts",
+              "items": [
+                {
+                  "label": "适用角色",
+                  "value": "采购员"
+                },
+                {
+                  "label": "负责人",
+                  "value": "采购执行组"
+                },
+                {
+                  "label": "模块",
+                  "value": "MM"
+                },
+                {
+                  "label": "触发时机",
+                  "value": "用户发起或接口触发"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "功能说明"
+            },
+            {
+              "type": "paragraph",
+              "text": "创建采购订单的职责说明（合成样例）：按快照声明完成业务处理并保留追溯。"
+            },
+            {
+              "type": "paragraph",
+              "text": "业务价值：创建采购订单带来的业务价值（合成样例）。"
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "操作前准备"
+            },
+            {
+              "type": "list",
+              "items": [
+                "主数据已维护"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "输入字段"
+            },
+            {
+              "type": "table",
+              "columns": [
+                {
+                  "label": "输入字段"
+                },
+                {
+                  "label": "类型"
+                },
+                {
+                  "label": "必填"
+                },
+                {
+                  "label": "说明"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "text": "输入单据"
+                  },
+                  {
+                    "text": "结构"
+                  },
+                  {
+                    "badge": "是",
+                    "tone": "green"
+                  },
+                  {
+                    "text": "业务输入（合成）"
+                  }
+                ]
+              ],
+              "emptyText": "暂无记录。",
+              "dense": true
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "操作步骤（按声明顺序）"
+            },
+            {
+              "type": "timeline",
+              "items": [
+                {
+                  "marker": "1",
+                  "title": "校验输入",
+                  "text": "校验必填字段与权限（合成）",
+                  "meta": [
+                    {
+                      "label": "执行角色",
+                      "value": "采购员"
+                    },
+                    {
+                      "label": "系统",
+                      "value": "SAP S/4HANA"
+                    }
+                  ]
+                },
+                {
+                  "marker": "2",
+                  "title": "执行处理",
+                  "text": "写入业务对象并记录日志（合成）",
+                  "meta": [
+                    {
+                      "label": "执行角色",
+                      "value": "采购员"
+                    },
+                    {
+                      "label": "系统",
+                      "value": "SAP S/4HANA"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "预期结果"
+            },
+            {
+              "type": "list",
+              "style": "check",
+              "items": [
+                "业务结果（状态）：处理结果（合成）"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "业务规则提示"
+            },
+            {
+              "type": "list",
+              "items": [
+                "单据必须通过审批后才可进入下一环节（合成）（保证职责分离（合成））"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "异常消息与处理"
+            },
+            {
+              "type": "table",
+              "columns": [
+                {
+                  "label": "异常码"
+                },
+                {
+                  "label": "消息"
+                },
+                {
+                  "label": "处理建议"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "text": "E001",
+                    "mono": true
+                  },
+                  {
+                    "text": "输入校验失败（合成）"
+                  },
+                  {
+                    "text": "提示用户修正后重试（合成）"
+                  }
+                ]
+              ],
+              "emptyText": "暂无记录。",
+              "dense": true
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "完成确认（验收标准）"
+            },
+            {
+              "type": "list",
+              "style": "check",
+              "items": [
+                "处理完成后状态正确更新并可追溯（合成）"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "op-FN-02",
+          "summary": "FN-02 · 审批采购订单",
+          "badge": "MM",
+          "tone": "blue",
+          "blocks": [
+            {
+              "type": "facts",
+              "items": [
+                {
+                  "label": "适用角色",
+                  "value": "采购经理"
+                },
+                {
+                  "label": "负责人",
+                  "value": "采购管理组"
+                },
+                {
+                  "label": "模块",
+                  "value": "MM"
+                },
+                {
+                  "label": "触发时机",
+                  "value": "用户发起或接口触发"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "功能说明"
+            },
+            {
+              "type": "paragraph",
+              "text": "审批采购订单的职责说明（合成样例）：按快照声明完成业务处理并保留追溯。"
+            },
+            {
+              "type": "paragraph",
+              "text": "业务价值：审批采购订单带来的业务价值（合成样例）。"
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "操作前准备"
+            },
+            {
+              "type": "list",
+              "items": [
+                "主数据已维护"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "输入字段"
+            },
+            {
+              "type": "table",
+              "columns": [
+                {
+                  "label": "输入字段"
+                },
+                {
+                  "label": "类型"
+                },
+                {
+                  "label": "必填"
+                },
+                {
+                  "label": "说明"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "text": "输入单据"
+                  },
+                  {
+                    "text": "结构"
+                  },
+                  {
+                    "badge": "是",
+                    "tone": "green"
+                  },
+                  {
+                    "text": "业务输入（合成）"
+                  }
+                ]
+              ],
+              "emptyText": "暂无记录。",
+              "dense": true
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "操作步骤（按声明顺序）"
+            },
+            {
+              "type": "timeline",
+              "items": [
+                {
+                  "marker": "1",
+                  "title": "校验输入",
+                  "text": "校验必填字段与权限（合成）",
+                  "meta": [
+                    {
+                      "label": "执行角色",
+                      "value": "采购员"
+                    },
+                    {
+                      "label": "系统",
+                      "value": "SAP S/4HANA"
+                    }
+                  ]
+                },
+                {
+                  "marker": "2",
+                  "title": "执行处理",
+                  "text": "写入业务对象并记录日志（合成）",
+                  "meta": [
+                    {
+                      "label": "执行角色",
+                      "value": "采购员"
+                    },
+                    {
+                      "label": "系统",
+                      "value": "SAP S/4HANA"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "预期结果"
+            },
+            {
+              "type": "list",
+              "style": "check",
+              "items": [
+                "业务结果（状态）：处理结果（合成）"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "业务规则提示"
+            },
+            {
+              "type": "list",
+              "items": [
+                "单据必须通过审批后才可进入下一环节（合成）（保证职责分离（合成））"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "异常消息与处理"
+            },
+            {
+              "type": "table",
+              "columns": [
+                {
+                  "label": "异常码"
+                },
+                {
+                  "label": "消息"
+                },
+                {
+                  "label": "处理建议"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "text": "E001",
+                    "mono": true
+                  },
+                  {
+                    "text": "输入校验失败（合成）"
+                  },
+                  {
+                    "text": "提示用户修正后重试（合成）"
+                  }
+                ]
+              ],
+              "emptyText": "暂无记录。",
+              "dense": true
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "完成确认（验收标准）"
+            },
+            {
+              "type": "list",
+              "style": "check",
+              "items": [
+                "处理完成后状态正确更新并可追溯（合成）"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "op-FN-03",
+          "summary": "FN-03 · 跟踪到货状态",
+          "badge": "MM",
+          "tone": "blue",
+          "blocks": [
+            {
+              "type": "facts",
+              "items": [
+                {
+                  "label": "适用角色",
+                  "value": "采购员、采购经理、仓库收货员"
+                },
+                {
+                  "label": "负责人",
+                  "value": "采购执行组"
+                },
+                {
+                  "label": "模块",
+                  "value": "MM"
+                },
+                {
+                  "label": "触发时机",
+                  "value": "用户发起或接口触发"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "功能说明"
+            },
+            {
+              "type": "paragraph",
+              "text": "跟踪到货状态的职责说明（合成样例）：按快照声明完成业务处理并保留追溯。"
+            },
+            {
+              "type": "paragraph",
+              "text": "业务价值：跟踪到货状态带来的业务价值（合成样例）。"
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "操作前准备"
+            },
+            {
+              "type": "list",
+              "items": [
+                "主数据已维护"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "输入字段"
+            },
+            {
+              "type": "table",
+              "columns": [
+                {
+                  "label": "输入字段"
+                },
+                {
+                  "label": "类型"
+                },
+                {
+                  "label": "必填"
+                },
+                {
+                  "label": "说明"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "text": "输入单据"
+                  },
+                  {
+                    "text": "结构"
+                  },
+                  {
+                    "badge": "是",
+                    "tone": "green"
+                  },
+                  {
+                    "text": "业务输入（合成）"
+                  }
+                ]
+              ],
+              "emptyText": "暂无记录。",
+              "dense": true
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "操作步骤（按声明顺序）"
+            },
+            {
+              "type": "timeline",
+              "items": [
+                {
+                  "marker": "1",
+                  "title": "校验输入",
+                  "text": "校验必填字段与权限（合成）",
+                  "meta": [
+                    {
+                      "label": "执行角色",
+                      "value": "采购员"
+                    },
+                    {
+                      "label": "系统",
+                      "value": "SAP S/4HANA"
+                    }
+                  ]
+                },
+                {
+                  "marker": "2",
+                  "title": "执行处理",
+                  "text": "写入业务对象并记录日志（合成）",
+                  "meta": [
+                    {
+                      "label": "执行角色",
+                      "value": "采购员"
+                    },
+                    {
+                      "label": "系统",
+                      "value": "SAP S/4HANA"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "预期结果"
+            },
+            {
+              "type": "list",
+              "style": "check",
+              "items": [
+                "业务结果（状态）：处理结果（合成）"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "业务规则提示"
+            },
+            {
+              "type": "list",
+              "items": [
+                "单据必须通过审批后才可进入下一环节（合成）（保证职责分离（合成））"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "异常消息与处理"
+            },
+            {
+              "type": "table",
+              "columns": [
+                {
+                  "label": "异常码"
+                },
+                {
+                  "label": "消息"
+                },
+                {
+                  "label": "处理建议"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "text": "E001",
+                    "mono": true
+                  },
+                  {
+                    "text": "输入校验失败（合成）"
+                  },
+                  {
+                    "text": "提示用户修正后重试（合成）"
+                  }
+                ]
+              ],
+              "emptyText": "暂无记录。",
+              "dense": true
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "完成确认（验收标准）"
+            },
+            {
+              "type": "list",
+              "style": "check",
+              "items": [
+                "处理完成后状态正确更新并可追溯（合成）"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "op-FN-04",
+          "summary": "FN-04 · 收货过账增强",
+          "badge": "MM",
+          "tone": "blue",
+          "blocks": [
+            {
+              "type": "facts",
+              "items": [
+                {
+                  "label": "适用角色",
+                  "value": "仓库收货员"
+                },
+                {
+                  "label": "负责人",
+                  "value": "仓储执行组"
+                },
+                {
+                  "label": "模块",
+                  "value": "MM"
+                },
+                {
+                  "label": "触发时机",
+                  "value": "用户发起或接口触发"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "功能说明"
+            },
+            {
+              "type": "paragraph",
+              "text": "收货过账增强的职责说明（合成样例）：按快照声明完成业务处理并保留追溯。"
+            },
+            {
+              "type": "paragraph",
+              "text": "业务价值：收货过账增强带来的业务价值（合成样例）。"
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "操作前准备"
+            },
+            {
+              "type": "list",
+              "items": [
+                "主数据已维护"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "输入字段"
+            },
+            {
+              "type": "table",
+              "columns": [
+                {
+                  "label": "输入字段"
+                },
+                {
+                  "label": "类型"
+                },
+                {
+                  "label": "必填"
+                },
+                {
+                  "label": "说明"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "text": "输入单据"
+                  },
+                  {
+                    "text": "结构"
+                  },
+                  {
+                    "badge": "是",
+                    "tone": "green"
+                  },
+                  {
+                    "text": "业务输入（合成）"
+                  }
+                ]
+              ],
+              "emptyText": "暂无记录。",
+              "dense": true
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "操作步骤（按声明顺序）"
+            },
+            {
+              "type": "timeline",
+              "items": [
+                {
+                  "marker": "1",
+                  "title": "校验输入",
+                  "text": "校验必填字段与权限（合成）",
+                  "meta": [
+                    {
+                      "label": "执行角色",
+                      "value": "采购员"
+                    },
+                    {
+                      "label": "系统",
+                      "value": "SAP S/4HANA"
+                    }
+                  ]
+                },
+                {
+                  "marker": "2",
+                  "title": "执行处理",
+                  "text": "写入业务对象并记录日志（合成）",
+                  "meta": [
+                    {
+                      "label": "执行角色",
+                      "value": "采购员"
+                    },
+                    {
+                      "label": "系统",
+                      "value": "SAP S/4HANA"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "预期结果"
+            },
+            {
+              "type": "list",
+              "style": "check",
+              "items": [
+                "业务结果（状态）：处理结果（合成）"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "业务规则提示"
+            },
+            {
+              "type": "list",
+              "items": [
+                "单据必须通过审批后才可进入下一环节（合成）（保证职责分离（合成））"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "异常消息与处理"
+            },
+            {
+              "type": "table",
+              "columns": [
+                {
+                  "label": "异常码"
+                },
+                {
+                  "label": "消息"
+                },
+                {
+                  "label": "处理建议"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "text": "E001",
+                    "mono": true
+                  },
+                  {
+                    "text": "输入校验失败（合成）"
+                  },
+                  {
+                    "text": "提示用户修正后重试（合成）"
+                  }
+                ]
+              ],
+              "emptyText": "暂无记录。",
+              "dense": true
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "完成确认（验收标准）"
+            },
+            {
+              "type": "list",
+              "style": "check",
+              "items": [
+                "处理完成后状态正确更新并可追溯（合成）"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "op-FN-05",
+          "summary": "FN-05 · 接口日志与监控",
+          "badge": "MM",
+          "tone": "blue",
+          "blocks": [
+            {
+              "type": "facts",
+              "items": [
+                {
+                  "label": "适用角色",
+                  "value": "接口运维"
+                },
+                {
+                  "label": "负责人",
+                  "value": "集成开发组"
+                },
+                {
+                  "label": "模块",
+                  "value": "MM"
+                },
+                {
+                  "label": "触发时机",
+                  "value": "用户发起或接口触发"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "功能说明"
+            },
+            {
+              "type": "paragraph",
+              "text": "接口日志与监控的职责说明（合成样例）：按快照声明完成业务处理并保留追溯。"
+            },
+            {
+              "type": "paragraph",
+              "text": "业务价值：接口日志与监控带来的业务价值（合成样例）。"
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "操作前准备"
+            },
+            {
+              "type": "list",
+              "items": [
+                "主数据已维护"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "输入字段"
+            },
+            {
+              "type": "table",
+              "columns": [
+                {
+                  "label": "输入字段"
+                },
+                {
+                  "label": "类型"
+                },
+                {
+                  "label": "必填"
+                },
+                {
+                  "label": "说明"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "text": "输入单据"
+                  },
+                  {
+                    "text": "结构"
+                  },
+                  {
+                    "badge": "是",
+                    "tone": "green"
+                  },
+                  {
+                    "text": "业务输入（合成）"
+                  }
+                ]
+              ],
+              "emptyText": "暂无记录。",
+              "dense": true
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "操作步骤（按声明顺序）"
+            },
+            {
+              "type": "timeline",
+              "items": [
+                {
+                  "marker": "1",
+                  "title": "校验输入",
+                  "text": "校验必填字段与权限（合成）",
+                  "meta": [
+                    {
+                      "label": "执行角色",
+                      "value": "采购员"
+                    },
+                    {
+                      "label": "系统",
+                      "value": "SAP S/4HANA"
+                    }
+                  ]
+                },
+                {
+                  "marker": "2",
+                  "title": "执行处理",
+                  "text": "写入业务对象并记录日志（合成）",
+                  "meta": [
+                    {
+                      "label": "执行角色",
+                      "value": "采购员"
+                    },
+                    {
+                      "label": "系统",
+                      "value": "SAP S/4HANA"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "预期结果"
+            },
+            {
+              "type": "list",
+              "style": "check",
+              "items": [
+                "业务结果（状态）：处理结果（合成）"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "业务规则提示"
+            },
+            {
+              "type": "list",
+              "items": [
+                "单据必须通过审批后才可进入下一环节（合成）（保证职责分离（合成））"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "异常消息与处理"
+            },
+            {
+              "type": "table",
+              "columns": [
+                {
+                  "label": "异常码"
+                },
+                {
+                  "label": "消息"
+                },
+                {
+                  "label": "处理建议"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "text": "E001",
+                    "mono": true
+                  },
+                  {
+                    "text": "输入校验失败（合成）"
+                  },
+                  {
+                    "text": "提示用户修正后重试（合成）"
+                  }
+                ]
+              ],
+              "emptyText": "暂无记录。",
+              "dense": true
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "完成确认（验收标准）"
+            },
+            {
+              "type": "list",
+              "style": "check",
+              "items": [
+                "处理完成后状态正确更新并可追溯（合成）"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "op-FN-06",
+          "summary": "FN-06 · 未交量查询报表",
+          "badge": "MM",
+          "tone": "blue",
+          "blocks": [
+            {
+              "type": "facts",
+              "items": [
+                {
+                  "label": "适用角色",
+                  "value": "采购员、采购经理"
+                },
+                {
+                  "label": "负责人",
+                  "value": "采购数字化项目组"
+                },
+                {
+                  "label": "模块",
+                  "value": "MM"
+                },
+                {
+                  "label": "触发时机",
+                  "value": "用户发起或接口触发"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "功能说明"
+            },
+            {
+              "type": "paragraph",
+              "text": "未交量查询报表的职责说明（合成样例）：按快照声明完成业务处理并保留追溯。"
+            },
+            {
+              "type": "paragraph",
+              "text": "业务价值：未交量查询报表带来的业务价值（合成样例）。"
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "操作前准备"
+            },
+            {
+              "type": "list",
+              "items": [
+                "主数据已维护"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "输入字段"
+            },
+            {
+              "type": "table",
+              "columns": [
+                {
+                  "label": "输入字段"
+                },
+                {
+                  "label": "类型"
+                },
+                {
+                  "label": "必填"
+                },
+                {
+                  "label": "说明"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "text": "输入单据"
+                  },
+                  {
+                    "text": "结构"
+                  },
+                  {
+                    "badge": "是",
+                    "tone": "green"
+                  },
+                  {
+                    "text": "业务输入（合成）"
+                  }
+                ]
+              ],
+              "emptyText": "暂无记录。",
+              "dense": true
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "操作步骤（按声明顺序）"
+            },
+            {
+              "type": "timeline",
+              "items": [
+                {
+                  "marker": "1",
+                  "title": "校验输入",
+                  "text": "校验必填字段与权限（合成）",
+                  "meta": [
+                    {
+                      "label": "执行角色",
+                      "value": "采购员"
+                    },
+                    {
+                      "label": "系统",
+                      "value": "SAP S/4HANA"
+                    }
+                  ]
+                },
+                {
+                  "marker": "2",
+                  "title": "执行处理",
+                  "text": "写入业务对象并记录日志（合成）",
+                  "meta": [
+                    {
+                      "label": "执行角色",
+                      "value": "采购员"
+                    },
+                    {
+                      "label": "系统",
+                      "value": "SAP S/4HANA"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "预期结果"
+            },
+            {
+              "type": "list",
+              "style": "check",
+              "items": [
+                "业务结果（状态）：处理结果（合成）"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "业务规则提示"
+            },
+            {
+              "type": "list",
+              "items": [
+                "单据必须通过审批后才可进入下一环节（合成）（保证职责分离（合成））"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "异常消息与处理"
+            },
+            {
+              "type": "table",
+              "columns": [
+                {
+                  "label": "异常码"
+                },
+                {
+                  "label": "消息"
+                },
+                {
+                  "label": "处理建议"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "text": "E001",
+                    "mono": true
+                  },
+                  {
+                    "text": "输入校验失败（合成）"
+                  },
+                  {
+                    "text": "提示用户修正后重试（合成）"
+                  }
+                ]
+              ],
+              "emptyText": "暂无记录。",
+              "dense": true
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "完成确认（验收标准）"
+            },
+            {
+              "type": "list",
+              "style": "check",
+              "items": [
+                "处理完成后状态正确更新并可追溯（合成）"
+              ]
+            }
+          ]
+        }
+      ],
+      "kicker": "04"
+    },
+    {
+      "id": "user-faq",
+      "title": "常见问题（FAQ）",
+      "description": "按快照声明的 users.faq 展示问题与解答；未提供时显式标注缺口。",
+      "blocks": [
+        {
+          "type": "cards",
+          "columns": 2,
+          "items": [
+            {
+              "title": "Q1 · 采购订单提交后多久同步到 SAP？",
+              "text": "审批通过后按快照声明的准实时接口同步，具体时效以目标系统为准（合成）。"
+            },
+            {
+              "title": "Q2 · 为什么看不到未交量？",
+              "text": "请确认订单已审批且未交量刷新任务已执行（合成）。"
+            },
+            {
+              "title": "Q3 · 接口失败如何处理？",
+              "text": "记录订单号与时间，联系接口运维查看接口日志（合成）。"
+            },
+            {
+              "title": "Q4 · 可以修改已审批订单吗？",
+              "text": "按业务规则需走变更流程，详见功能设计中的审批规则（合成）。"
+            }
+          ]
+        }
+      ],
+      "kicker": "05"
+    },
+    {
+      "id": "user-glossary",
+      "title": "术语表",
+      "description": "按快照声明的 users.glossary 列术语与定义；SAP 标识符保持原文。",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            {
+              "label": "术语"
+            },
+            {
+              "label": "定义"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "text": "采购订单"
+              },
+              {
+                "text": "向供应商采购物料或服务的业务凭证（合成）。"
+              }
+            ],
+            [
+              {
+                "text": "未交量"
+              },
+              {
+                "text": "已订购数量减去已到货数量的差值（合成）。"
+              }
+            ],
+            [
+              {
+                "text": "接口日志"
+              },
+              {
+                "text": "记录接口消息、处理状态与重试次数的日志表（合成）。"
+              }
+            ],
+            [
+              {
+                "text": "凭证类型"
+              },
+              {
+                "text": "区分采购订单业务类别的配置项（合成）。"
+              }
+            ],
+            [
+              {
+                "text": "审批策略"
+              },
+              {
+                "text": "按金额等条件决定审批层级的配置（合成）。"
+              }
+            ]
+          ],
+          "emptyText": "暂无记录。"
+        }
+      ],
+      "kicker": "06"
+    },
+    {
+      "id": "user-support",
+      "title": "支持渠道",
+      "description": "按快照声明的 users.support 列出支持角色、适用场景与渠道；未提供时显式标注，不编造联系人。",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            {
+              "label": "支持角色"
+            },
+            {
+              "label": "适用场景"
+            },
+            {
+              "label": "渠道"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "text": "接口运维"
+              },
+              {
+                "text": "接口失败、重试或状态未回写"
+              },
+              {
+                "text": "运维值班群（合成）"
+              }
+            ],
+            [
+              {
+                "text": "采购流程负责人"
+              },
+              {
+                "text": "业务规则或审批口径疑问"
+              },
+              {
+                "text": "采购流程支持邮箱（合成）"
+              }
+            ]
+          ],
+          "emptyText": "暂无记录。"
+        }
+      ],
+      "kicker": "07"
+    },
+    {
+      "id": "user-boundaries",
+      "title": "边界与待确认",
+      "description": "使用指导边界、功能操作指引缺口（缺步骤/缺输入输出/缺角色关联）、引用缺口、本卷质量缺口与数据警告；请与业务/培训负责人确认后发布。",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "边界声明",
+          "text": "本卷仅为按快照编写的使用指导，不是 SAP 真实界面截图、系统帮助或已验收操作；实际界面、权限、字段与消息以目标系统与正式培训材料为准。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "操作指引缺口"
+        },
+        {
+          "type": "callout",
+          "tone": "success",
+          "title": "未发现操作指引缺口",
+          "text": "已提供的功能均包含操作步骤、输入/输出并有角色关联。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "角色引用缺口"
+        },
+        {
+          "type": "empty",
+          "text": "未发现角色相关引用缺口。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "本卷质量缺口"
+        },
+        {
+          "type": "callout",
+          "tone": "success",
+          "title": "本卷完整性检查全部满足",
+          "text": "本卷所有检查项均已满足；仍请结合证据人工复核，完整度不代表真实系统已验证。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "数据警告（全快照）"
+        },
+        {
+          "type": "empty",
+          "text": "未命中数据警告。"
+        }
+      ],
+      "kicker": "08"
+    }
+  ],
+  "crossLinks": [
+    {
+      "key": "functional",
+      "title": "功能设计文档",
+      "href": "functional-design-zh-CN.html",
+      "mdHref": "functional-design-zh-CN.md",
+      "relation": "功能职责与业务规则"
+    },
+    {
+      "key": "configuration",
+      "title": "配置文档",
+      "href": "configuration-guide-zh-CN.html",
+      "mdHref": "configuration-guide-zh-CN.md",
+      "relation": "相关配置活动与验证步骤"
+    },
+    {
+      "key": "detail",
+      "title": "详细设计文档",
+      "href": "detail-design-zh-CN.html",
+      "mdHref": "detail-design-zh-CN.md",
+      "relation": "操作背后的实现逻辑与异常"
+    }
+  ],
+  "warnings": [],
+  "qualityGaps": [],
+  "toc": [
+    {
+      "id": "user-audience",
+      "kicker": "01",
+      "title": "适用对象与角色"
+    },
+    {
+      "id": "user-quickstart",
+      "kicker": "02",
+      "title": "快速开始"
+    },
+    {
+      "id": "user-navigation",
+      "kicker": "03",
+      "title": "角色 / 功能导航矩阵"
+    },
+    {
+      "id": "user-operations",
+      "kicker": "04",
+      "title": "按功能操作指引"
+    },
+    {
+      "id": "user-faq",
+      "kicker": "05",
+      "title": "常见问题（FAQ）"
+    },
+    {
+      "id": "user-glossary",
+      "kicker": "06",
+      "title": "术语表"
+    },
+    {
+      "id": "user-support",
+      "kicker": "07",
+      "title": "支持渠道"
+    },
+    {
+      "id": "user-boundaries",
+      "kicker": "08",
+      "title": "边界与待确认"
+    }
+  ],
+  "stats": {
+    "sections": 8,
+    "blocks": 136,
+    "tables": 17,
+    "figures": 0,
+    "diagrams": [],
+    "cards": 8,
+    "lists": 24,
+    "callouts": 5
+  },
+  "nav": {
+    "prev": {
+      "key": "configuration",
+      "title": "配置文档",
+      "href": "configuration-guide-zh-CN.html",
+      "mdHref": "configuration-guide-zh-CN.md"
+    },
+    "next": null
+  }
+}

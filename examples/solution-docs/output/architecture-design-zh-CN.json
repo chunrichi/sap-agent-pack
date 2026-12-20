@@ -1,0 +1,1770 @@
+{
+  "kind": "solution-docs-volume",
+  "schemaVersion": 1,
+  "key": "architecture",
+  "fileKey": "architecture-design-zh-CN",
+  "filePrefix": "architecture-design-zh-CN",
+  "id": "SOL-DEMO-01-architecture",
+  "reportId": "SOL-DEMO-01",
+  "language": "zh-CN",
+  "version": "0.8.0",
+  "generatedAt": "2026-12-20T17:31:18.901Z",
+  "title": "架构设计文档",
+  "docLabel": "架构设计文档",
+  "accent": "blue",
+  "subtitle": "零售采购订单跟踪项目（合成样例） · 快照 SOL-DEMO-01 · 架构驱动、系统上下文、分层、集成与 ADR",
+  "summary": "本卷汇总 零售采购订单跟踪项目（合成样例）（快照 SOL-DEMO-01）的架构驱动、2 项原则、4 个上下文系统、2 个分层、2 项架构决策与 2 个接口；内容均为快照声明，不含实时系统验证。",
+  "snapshot": {
+    "id": "SOL-DEMO-01",
+    "synthetic": true,
+    "capturedAt": "2027-02-01T09:00:00+08:00",
+    "source": "合成样例：方案文档工作底稿（不代表真实客户）",
+    "system": {
+      "sid": "QAS",
+      "client": "200"
+    },
+    "systemText": "QAS · 客户端 200",
+    "asOf": "2027-02-01",
+    "title": "零售采购订单跟踪方案（合成样例）",
+    "subtitle": "采购订单创建、审批、到货与接口监控的解决方案文档",
+    "version": "0.7-demo",
+    "status": "inReview",
+    "statusLabel": "评审中",
+    "sha256": "03b29893103f2ed01c252a381ee2a6c40ef09024a68455207286f1f8d9163e1d",
+    "bytes": 49322
+  },
+  "meta": {
+    "id": "SOL-DEMO-01",
+    "synthetic": true,
+    "capturedAt": "2027-02-01T09:00:00+08:00",
+    "source": "合成样例：方案文档工作底稿（不代表真实客户）",
+    "system": {
+      "sid": "QAS",
+      "client": "200"
+    },
+    "systemText": "QAS · 客户端 200",
+    "asOf": "2027-02-01",
+    "title": "零售采购订单跟踪方案（合成样例）",
+    "subtitle": "采购订单创建、审批、到货与接口监控的解决方案文档",
+    "version": "0.7-demo",
+    "status": "inReview",
+    "statusLabel": "评审中",
+    "sha256": "03b29893103f2ed01c252a381ee2a6c40ef09024a68455207286f1f8d9163e1d",
+    "bytes": 49322
+  },
+  "snapshotHash": "03b29893103f2ed01c252a381ee2a6c40ef09024a68455207286f1f8d9163e1d",
+  "project": {
+    "name": "零售采购订单跟踪项目（合成样例）",
+    "code": "RETAIL-PO",
+    "type": "实施项目",
+    "description": "面向零售采购的订单跟踪与到货协同项目（合成样例）。",
+    "businessContext": "采购员在 OMS 创建并审批采购订单后同步到 SAP S/4HANA，并在统一入口跟踪未交量与到货状态（合成）。",
+    "vision": "让每一张采购订单在统一逻辑链上可查、可追溯（合成）。",
+    "goals": [
+      "统一采购订单入口",
+      "到货状态可追溯",
+      "接口失败可定位"
+    ],
+    "scopeIn": [
+      "采购订单创建与审批",
+      "到货状态协同",
+      "接口日志与监控"
+    ],
+    "scopeOut": [
+      "供应商自助门户",
+      "财务发票校验"
+    ],
+    "constraints": [
+      "不修改 SAP 标准表结构"
+    ],
+    "assumptions": [
+      "OMS 接口由外部团队提供"
+    ],
+    "modules": [
+      "MM",
+      "FI"
+    ],
+    "audiences": [
+      "采购员",
+      "仓库收货员",
+      "接口运维"
+    ],
+    "owner": "采购数字化项目组",
+    "stakeholders": [
+      {
+        "name": "张采购（合成）",
+        "role": "采购经理",
+        "responsibility": "确认采购流程与验收口径",
+        "concern": null
+      },
+      {
+        "name": "李架构（合成）",
+        "role": "架构师",
+        "responsibility": "评审接口与数据方案",
+        "concern": null
+      }
+    ],
+    "timeline": {
+      "start": "2027-02-01",
+      "goLive": "2027-06-01",
+      "milestones": [
+        {
+          "id": "M1",
+          "name": "蓝图确认",
+          "date": "2027-03-01",
+          "status": "完成",
+          "description": "合成里程碑"
+        },
+        {
+          "id": "M2",
+          "name": "集成测试",
+          "date": "2027-05-01",
+          "status": "计划",
+          "description": "合成里程碑"
+        }
+      ]
+    }
+  },
+  "report": {
+    "skill": "solution-docs",
+    "version": "0.8.0",
+    "engine": "solution-docs",
+    "source": "snapshot"
+  },
+  "htmlFile": "architecture-design-zh-CN.html",
+  "mdFile": "architecture-design-zh-CN.md",
+  "jsonFile": "architecture-design-zh-CN.json",
+  "completeness": {
+    "score": 100,
+    "grade": "complete",
+    "gradeLabel": "完整",
+    "checks": [
+      {
+        "key": "overview",
+        "label": "架构概览/业务背景",
+        "weight": 10,
+        "points": 10,
+        "ratio": 1,
+        "gap": null
+      },
+      {
+        "key": "principles",
+        "label": "架构原则",
+        "weight": 10,
+        "points": 10,
+        "ratio": 1,
+        "gap": null
+      },
+      {
+        "key": "context",
+        "label": "系统上下文与流向",
+        "weight": 20,
+        "points": 20,
+        "ratio": 1,
+        "gap": null
+      },
+      {
+        "key": "layers",
+        "label": "分层与组件",
+        "weight": 20,
+        "points": 20,
+        "ratio": 1,
+        "gap": null
+      },
+      {
+        "key": "decisions",
+        "label": "架构决策 ADR",
+        "weight": 15,
+        "points": 15,
+        "ratio": 1,
+        "gap": null
+      },
+      {
+        "key": "environments",
+        "label": "环境清单",
+        "weight": 10,
+        "points": 10,
+        "ratio": 1,
+        "gap": null
+      },
+      {
+        "key": "nonFunctional",
+        "label": "非功能目标",
+        "weight": 5,
+        "points": 5,
+        "ratio": 1,
+        "gap": null
+      },
+      {
+        "key": "risks",
+        "label": "架构风险",
+        "weight": 10,
+        "points": 10,
+        "ratio": 1,
+        "gap": null
+      }
+    ]
+  },
+  "kpis": [
+    {
+      "label": "本卷完整度",
+      "value": "100",
+      "note": "完整",
+      "tone": "green"
+    },
+    {
+      "label": "上下文系统",
+      "value": "4"
+    },
+    {
+      "label": "分层 / 组件",
+      "value": "2 / 4"
+    },
+    {
+      "label": "架构决策（ADR）",
+      "value": "2"
+    },
+    {
+      "label": "接口",
+      "value": "2"
+    },
+    {
+      "label": "数据实体",
+      "value": "2"
+    }
+  ],
+  "sections": [
+    {
+      "id": "arch-summary",
+      "title": "架构摘要与驱动",
+      "description": "架构概览、业务背景、愿景、驱动因素（目标、约束、假设、非功能目标）与时间线；均为快照声明，不补造客户事实。",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "采用 OMS → SAP S/4HANA 的入站同步与 SAP → OMS 的到货状态回写出站集成；核心业务仍在 S/4HANA 标准采购流程内完成（合成）。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "业务背景"
+        },
+        {
+          "type": "paragraph",
+          "text": "采购员在 OMS 创建并审批采购订单后同步到 SAP S/4HANA，并在统一入口跟踪未交量与到货状态（合成）。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "愿景"
+        },
+        {
+          "type": "paragraph",
+          "text": "让每一张采购订单在统一逻辑链上可查、可追溯（合成）。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "架构驱动因素"
+        },
+        {
+          "type": "table",
+          "columns": [
+            {
+              "label": "驱动类型"
+            },
+            {
+              "label": "内容"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "text": "目标"
+              },
+              {
+                "text": "统一采购订单入口"
+              }
+            ],
+            [
+              {
+                "text": "目标"
+              },
+              {
+                "text": "到货状态可追溯"
+              }
+            ],
+            [
+              {
+                "text": "目标"
+              },
+              {
+                "text": "接口失败可定位"
+              }
+            ],
+            [
+              {
+                "text": "约束"
+              },
+              {
+                "text": "不修改 SAP 标准表结构"
+              }
+            ],
+            [
+              {
+                "text": "假设"
+              },
+              {
+                "text": "OMS 接口由外部团队提供"
+              }
+            ],
+            [
+              {
+                "text": "非功能目标"
+              },
+              {
+                "text": "接口可用性 99.5% — 入站接口月度可用性目标（合成）"
+              }
+            ],
+            [
+              {
+                "text": "非功能目标"
+              },
+              {
+                "text": "同步时效 5 分钟内 — 订单审批后同步到 SAP 的时效目标（合成）"
+              }
+            ],
+            [
+              {
+                "text": "非功能目标"
+              },
+              {
+                "text": "日志可追溯 保留 90 天 — 接口日志保留期（合成）"
+              }
+            ]
+          ],
+          "emptyText": "快照未提供目标、约束、假设或非功能目标等驱动因素。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "关键里程碑（快照）"
+        },
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "title": "M1 · 蓝图确认",
+              "text": "2027-03-01 · 完成 · 合成里程碑",
+              "tone": "blue"
+            },
+            {
+              "title": "M2 · 集成测试",
+              "text": "2027-05-01 · 计划 · 合成里程碑",
+              "tone": "blue"
+            }
+          ]
+        }
+      ],
+      "kicker": "01"
+    },
+    {
+      "id": "arch-principles",
+      "title": "架构原则",
+      "description": "原则标题、说明、理由与对设计/开发的影响；用于约束功能、接口与开发决策。",
+      "blocks": [
+        {
+          "type": "cards",
+          "columns": 2,
+          "items": [
+            {
+              "title": "接口幂等",
+              "badge": "P-01",
+              "text": "入站消息按业务单号与消息 ID 去重（合成）。",
+              "bullets": [
+                "接口日志记录消息 ID"
+              ],
+              "meta": [
+                {
+                  "label": "理由",
+                  "value": "避免重试导致重复创建采购订单（合成）。"
+                }
+              ]
+            },
+            {
+              "title": "标准优先",
+              "badge": "P-02",
+              "text": "优先使用标准配置与增强点，不修改标准表（合成）。",
+              "bullets": [
+                "配置项纳入基线对比"
+              ],
+              "meta": [
+                {
+                  "label": "理由",
+                  "value": "降低升级风险（合成）。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "kicker": "02"
+    },
+    {
+      "id": "arch-context",
+      "title": "业务与系统上下文",
+      "description": "按 actor/channel/sap/external/data/platform 分组的系统上下文内联 SVG、系统清单与声明流向表；颜色对应系统类型。",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "采购员在 OMS 创建并审批采购订单后同步到 SAP S/4HANA，并在统一入口跟踪未交量与到货状态（合成）。"
+        },
+        {
+          "type": "figure",
+          "diagram": "architectureContext",
+          "title": "架构上下文图",
+          "file": "diagrams/architecture-context.svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1160 338\" width=\"1160\" height=\"338\" class=\"doc-svg doc-svg--ctx doc-svg--context\" role=\"img\" aria-label=\"架构上下文图：展示 4 / 4 个系统与 2 条流向\" font-family=\"-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans CJK SC,sans-serif\"><title>架构上下文图</title><desc>4 个系统按类型分组 · 2 条声明流向</desc><defs><linearGradient id=\"ctx-bg\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fffefb\"/><stop offset=\"1\" stop-color=\"#f5f2eb\"/></linearGradient><marker id=\"ctx-arrow\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 9 5 L 0 9 z\" fill=\"#66736d\"/></marker><marker id=\"ctx-arrow-accent\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 9 5 L 0 9 z\" fill=\"#0f5b5f\"/></marker></defs><rect x=\"0\" y=\"0\" width=\"1160\" height=\"338\" rx=\"16\" fill=\"url(#ctx-bg)\"/><rect x=\"0.75\" y=\"0.75\" width=\"1158.5\" height=\"336.5\" rx=\"15.5\" fill=\"none\" stroke=\"#e4dfd5\" stroke-width=\"1.5\"/><text x=\"40\" y=\"42\" font-size=\"19\" font-weight=\"800\" fill=\"#172126\">架构上下文图</text><text x=\"40\" y=\"65\" font-size=\"11.5\" fill=\"#66736d\">4 个系统按类型分组 · 2 条声明流向</text><rect x=\"40\" y=\"78\" width=\"1080\" height=\"1\" fill=\"#dcd8ce\"/><rect x=\"40\" y=\"104\" width=\"249\" height=\"34\" rx=\"10\" fill=\"#66516b\"/><text x=\"52\" y=\"126\" font-size=\"12.5\" font-weight=\"800\" fill=\"#ffffff\">参与角色</text><text x=\"279\" y=\"126\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"700\" fill=\"#ffffff\" opacity=\"0.9\">1</text><rect x=\"317\" y=\"104\" width=\"249\" height=\"34\" rx=\"10\" fill=\"#0f5b5f\"/><text x=\"329\" y=\"126\" font-size=\"12.5\" font-weight=\"800\" fill=\"#ffffff\">SAP 系统</text><text x=\"556\" y=\"126\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"700\" fill=\"#ffffff\" opacity=\"0.9\">1</text><rect x=\"594\" y=\"104\" width=\"249\" height=\"34\" rx=\"10\" fill=\"#8f621b\"/><text x=\"606\" y=\"126\" font-size=\"12.5\" font-weight=\"800\" fill=\"#ffffff\">外部系统</text><text x=\"833\" y=\"126\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"700\" fill=\"#ffffff\" opacity=\"0.9\">1</text><rect x=\"871\" y=\"104\" width=\"249\" height=\"34\" rx=\"10\" fill=\"#2f6a63\"/><text x=\"883\" y=\"126\" font-size=\"12.5\" font-weight=\"800\" fill=\"#ffffff\">数据存储</text><text x=\"1110\" y=\"126\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"700\" fill=\"#ffffff\" opacity=\"0.9\">1</text><g class=\"ctx-node\" data-id=\"ACT-BUYER\" data-kind=\"actor\"><title>采购员 · ACT-BUYER · 参与角色 · 采购部 · 创建并跟踪采购订单</title><rect x=\"40\" y=\"154\" width=\"249\" height=\"62\" rx=\"11\" fill=\"#ffffff\" stroke=\"#f0ebf0\" stroke-width=\"2\"/><rect x=\"40\" y=\"154\" width=\"5\" height=\"62\" rx=\"2.5\" fill=\"#66516b\"/><text x=\"54\" y=\"177\" font-size=\"13\" font-weight=\"750\" fill=\"#172126\">采购员</text><text x=\"54\" y=\"195\" font-size=\"9.6\" fill=\"#66736d\">ACT-BUYER</text><text x=\"54\" y=\"209\" font-size=\"9\" fill=\"#8d9791\">采购部</text></g><g class=\"ctx-node\" data-id=\"SAP-S4\" data-kind=\"sap\"><title>SAP S/4HANA · SAP-S4 · SAP 系统 · S/4HANA 2023 · SAP 平台组 · 承载标准采购订单与收货过账</title><rect x=\"317\" y=\"154\" width=\"249\" height=\"62\" rx=\"11\" fill=\"#ffffff\" stroke=\"#e9f0ed\" stroke-width=\"2\"/><rect x=\"317\" y=\"154\" width=\"5\" height=\"62\" rx=\"2.5\" fill=\"#0f5b5f\"/><text x=\"331\" y=\"177\" font-size=\"13\" font-weight=\"750\" fill=\"#172126\">SAP S/4HANA</text><text x=\"331\" y=\"195\" font-size=\"9.6\" fill=\"#66736d\">SAP-S4 · S/4HANA 2023</text><text x=\"331\" y=\"209\" font-size=\"9\" fill=\"#8d9791\">SAP 平台组</text></g><g class=\"ctx-node\" data-id=\"EXT-OMS\" data-kind=\"external\"><title>OMS 订单中心 · EXT-OMS · 外部系统 · 订单管理平台 · OMS 产品团队 · 发起采购订单同步并消费到货状态</title><rect x=\"594\" y=\"154\" width=\"249\" height=\"62\" rx=\"11\" fill=\"#ffffff\" stroke=\"#f7eedf\" stroke-width=\"2\"/><rect x=\"594\" y=\"154\" width=\"5\" height=\"62\" rx=\"2.5\" fill=\"#8f621b\"/><text x=\"608\" y=\"177\" font-size=\"13\" font-weight=\"750\" fill=\"#172126\">OMS 订单中心</text><text x=\"608\" y=\"195\" font-size=\"9.6\" fill=\"#66736d\">EXT-OMS · 订单管理平台</text><text x=\"608\" y=\"209\" font-size=\"9\" fill=\"#8d9791\">OMS 产品团队</text></g><g class=\"ctx-node\" data-id=\"DATA-PO\" data-kind=\"data\"><title>采购执行数据 · DATA-PO · 数据存储 · HANA 视图与日志表 · 数据治理组 · 存储未交量与接口日志</title><rect x=\"871\" y=\"154\" width=\"249\" height=\"62\" rx=\"11\" fill=\"#ffffff\" stroke=\"#e9f1ef\" stroke-width=\"2\"/><rect x=\"871\" y=\"154\" width=\"5\" height=\"62\" rx=\"2.5\" fill=\"#2f6a63\"/><text x=\"885\" y=\"177\" font-size=\"13\" font-weight=\"750\" fill=\"#172126\">采购执行数据</text><text x=\"885\" y=\"195\" font-size=\"9.6\" fill=\"#66736d\">DATA-PO · HANA 视图与日志表</text><text x=\"885\" y=\"209\" font-size=\"9\" fill=\"#8d9791\">数据治理组</text></g><g class=\"ctx-flow\" data-from=\"ACT-BUYER\" data-to=\"SAP-S4\"><title>ACT-BUYER → SAP-S4 · 登录并创建采购订单 · Fiori</title><path d=\"M 289 192.44 H 296 V 246 H 310 V 185 H 317\" fill=\"none\" stroke=\"#66736d\" stroke-width=\"1.6\" stroke-linejoin=\"round\" opacity=\"0.85\" marker-end=\"url(#ctx-arrow)\"/><circle cx=\"289\" cy=\"192.44\" r=\"2.8\" fill=\"#66736d\"/><rect x=\"251.7\" y=\"236.5\" width=\"102.6\" height=\"19\" rx=\"9.5\" fill=\"#ffffff\" stroke=\"#d9d3c7\" stroke-width=\"1\"/><text x=\"303.0\" y=\"249.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"650\" fill=\"#354540\">登录并创建采购订单</text></g><g class=\"ctx-flow\" data-from=\"EXT-OMS\" data-to=\"SAP-S4\"><title>EXT-OMS → SAP-S4 · 采购订单入站同步 · HTTPS · 双向</title><path d=\"M 594 192.44 H 587 V 272 H 573 V 185 H 566\" fill=\"none\" stroke=\"#66736d\" stroke-width=\"1.6\" stroke-linejoin=\"round\" opacity=\"0.85\" marker-start=\"url(#ctx-arrow)\" marker-end=\"url(#ctx-arrow)\"/><circle cx=\"594\" cy=\"192.44\" r=\"2.8\" fill=\"#66736d\"/><rect x=\"533.4\" y=\"262.5\" width=\"93.2\" height=\"19\" rx=\"9.5\" fill=\"#ffffff\" stroke=\"#d9d3c7\" stroke-width=\"1\"/><text x=\"580.0\" y=\"275.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"650\" fill=\"#354540\">采购订单入站同步</text></g><text x=\"40\" y=\"316\" font-size=\"10.5\" fill=\"#8d9791\">展示全部 4 个系统与 2 条声明流向；完整系统与流表见架构设计文档。</text><text x=\"1120\" y=\"316\" text-anchor=\"end\" font-size=\"10\" fill=\"#b5bdb6\">箭头表示声明的交互方向</text></svg>",
+          "caption": "上下文图展示全部 4 个系统与 2 条声明流向。",
+          "legend": [
+            {
+              "color": "#66516b",
+              "label": "参与角色"
+            },
+            {
+              "color": "#0f5b5f",
+              "label": "SAP 系统"
+            },
+            {
+              "color": "#8f621b",
+              "label": "外部系统"
+            },
+            {
+              "color": "#2f6a63",
+              "label": "数据存储"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "系统清单"
+        },
+        {
+          "type": "table",
+          "columns": [
+            {
+              "label": "类型"
+            },
+            {
+              "label": "ID"
+            },
+            {
+              "label": "名称"
+            },
+            {
+              "label": "技术 / 负责人"
+            },
+            {
+              "label": "职责"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "badge": "参与角色",
+                "tone": "purple"
+              },
+              {
+                "text": "ACT-BUYER",
+                "mono": true
+              },
+              {
+                "text": "采购员",
+                "sub": "采购订单创建与跟踪的用户角色（合成）"
+              },
+              {
+                "text": "采购部"
+              },
+              {
+                "text": "创建并跟踪采购订单"
+              }
+            ],
+            [
+              {
+                "badge": "SAP 系统",
+                "tone": "blue"
+              },
+              {
+                "text": "SAP-S4",
+                "mono": true
+              },
+              {
+                "text": "SAP S/4HANA"
+              },
+              {
+                "text": "S/4HANA 2023 · SAP 平台组"
+              },
+              {
+                "text": "承载标准采购订单与收货过账"
+              }
+            ],
+            [
+              {
+                "badge": "外部系统",
+                "tone": "amber"
+              },
+              {
+                "text": "EXT-OMS",
+                "mono": true
+              },
+              {
+                "text": "OMS 订单中心"
+              },
+              {
+                "text": "订单管理平台 · OMS 产品团队"
+              },
+              {
+                "text": "发起采购订单同步并消费到货状态"
+              }
+            ],
+            [
+              {
+                "badge": "数据存储",
+                "tone": "teal"
+              },
+              {
+                "text": "DATA-PO",
+                "mono": true
+              },
+              {
+                "text": "采购执行数据"
+              },
+              {
+                "text": "HANA 视图与日志表 · 数据治理组"
+              },
+              {
+                "text": "存储未交量与接口日志"
+              }
+            ]
+          ],
+          "emptyText": "暂无记录。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "系统间声明流向"
+        },
+        {
+          "type": "table",
+          "columns": [
+            {
+              "label": "起点"
+            },
+            {
+              "label": "终点"
+            },
+            {
+              "label": "交互内容"
+            },
+            {
+              "label": "协议"
+            },
+            {
+              "label": "方向"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "text": "采购员",
+                "sub": "ACT-BUYER"
+              },
+              {
+                "text": "SAP S/4HANA",
+                "sub": "SAP-S4"
+              },
+              {
+                "text": "登录并创建采购订单"
+              },
+              {
+                "text": "Fiori"
+              },
+              {
+                "badge": "单向",
+                "tone": "blue"
+              }
+            ],
+            [
+              {
+                "text": "OMS 订单中心",
+                "sub": "EXT-OMS"
+              },
+              {
+                "text": "SAP S/4HANA",
+                "sub": "SAP-S4"
+              },
+              {
+                "text": "采购订单入站同步"
+              },
+              {
+                "text": "HTTPS"
+              },
+              {
+                "badge": "双向",
+                "tone": "purple"
+              }
+            ]
+          ],
+          "emptyText": "暂无记录。"
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "口径说明",
+          "text": "系统分组、技术、负责人、职责与流向均为快照声明；流向仅表示声明的交互关系与方向，不代表实时接口调用、网络链路或已联调结论。"
+        }
+      ],
+      "kicker": "03"
+    },
+    {
+      "id": "arch-layers",
+      "title": "分层与组件",
+      "description": "架构分层带与组件卡内联 SVG、分层清单、组件职责与层内声明流向；分层顺序按快照声明。",
+      "blocks": [
+        {
+          "type": "figure",
+          "diagram": "architectureLayers",
+          "title": "架构分层与组件图",
+          "file": "diagrams/architecture-layers.svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1160 410\" width=\"1160\" height=\"410\" class=\"doc-svg doc-svg--lay doc-svg--layers\" role=\"img\" aria-label=\"架构分层图：展示 2 / 2 个分层、4 / 4 个组件\" font-family=\"-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans CJK SC,sans-serif\"><title>架构分层与组件图</title><desc>2 个分层 · 4 个组件（层带 + 组件卡）</desc><defs><linearGradient id=\"lay-bg\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fffefb\"/><stop offset=\"1\" stop-color=\"#f5f2eb\"/></linearGradient><marker id=\"lay-arrow\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 9 5 L 0 9 z\" fill=\"#66736d\"/></marker><marker id=\"lay-arrow-accent\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 9 5 L 0 9 z\" fill=\"#0f5b5f\"/></marker></defs><rect x=\"0\" y=\"0\" width=\"1160\" height=\"410\" rx=\"16\" fill=\"url(#lay-bg)\"/><rect x=\"0.75\" y=\"0.75\" width=\"1158.5\" height=\"408.5\" rx=\"15.5\" fill=\"none\" stroke=\"#e4dfd5\" stroke-width=\"1.5\"/><text x=\"40\" y=\"42\" font-size=\"19\" font-weight=\"800\" fill=\"#172126\">架构分层与组件图</text><text x=\"40\" y=\"65\" font-size=\"11.5\" fill=\"#66736d\">2 个分层 · 4 个组件（层带 + 组件卡）</text><rect x=\"40\" y=\"78\" width=\"1080\" height=\"1\" fill=\"#dcd8ce\"/><g class=\"lay-band\" data-id=\"L-INT\"><rect x=\"40\" y=\"100\" width=\"1080\" height=\"122\" rx=\"15\" fill=\"#ffffff\" stroke=\"#e5e0d5\" stroke-width=\"1.4\"/><rect x=\"40\" y=\"100\" width=\"6\" height=\"122\" rx=\"3\" fill=\"#0f5b5f\"/><rect x=\"56\" y=\"113\" width=\"28\" height=\"24\" rx=\"7\" fill=\"#0f5b5f\"/><text x=\"70\" y=\"129\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#ffffff\" font-family=\"ui-monospace,SFMono-Regular,Menlo,Consolas,Liberation Mono,monospace\">L1</text><text x=\"94\" y=\"125\" font-size=\"14.5\" font-weight=\"800\" fill=\"#172126\">集成层</text><text x=\"94\" y=\"142\" font-size=\"10\" fill=\"#66736d\">L-INT · 负责 OMS 入站同步、到货状态出站与接口日志（合成）。</text><text x=\"1104\" y=\"128\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"700\" fill=\"#0f5b5f\">组件 2/2 · 层内流向 1</text><text x=\"1104\" y=\"143\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#8d9791\"><title>C-API → C-LOG · 记录入站日志</title>层内流向： C-API → C-LOG（记录入站日志）</text><g class=\"lay-node\" data-id=\"C-API\" data-layer=\"L-INT\"><title>采购订单入站接口 · C-API · HTTPS / JSON · MM · 接收 OMS 采购订单消息</title><rect x=\"56\" y=\"154\" width=\"253\" height=\"50\" rx=\"10\" fill=\"#fbfaf6\" stroke=\"#e9e5da\" stroke-width=\"1.2\"/><rect x=\"56\" y=\"154\" width=\"4\" height=\"50\" rx=\"2\" fill=\"#0f5b5f\" opacity=\"0.8\"/><text x=\"69\" y=\"175\" font-size=\"12.2\" font-weight=\"750\" fill=\"#172126\">采购订单入站接口</text><text x=\"69\" y=\"192\" font-size=\"9.3\" fill=\"#66736d\">C-API · HTTPS / JSON</text></g><g class=\"lay-node\" data-id=\"C-LOG\" data-layer=\"L-INT\"><title>接口日志与监控 · C-LOG · ZMM_INT_LOG · MM · 记录消息与重试状态</title><rect x=\"321\" y=\"154\" width=\"253\" height=\"50\" rx=\"10\" fill=\"#fbfaf6\" stroke=\"#e9e5da\" stroke-width=\"1.2\"/><rect x=\"321\" y=\"154\" width=\"4\" height=\"50\" rx=\"2\" fill=\"#0f5b5f\" opacity=\"0.8\"/><text x=\"334\" y=\"175\" font-size=\"12.2\" font-weight=\"750\" fill=\"#172126\">接口日志与监控</text><text x=\"334\" y=\"192\" font-size=\"9.3\" fill=\"#66736d\">C-LOG · ZMM_INT_LOG</text></g></g><g class=\"lay-band\" data-id=\"L-BIZ\"><rect x=\"40\" y=\"238\" width=\"1080\" height=\"122\" rx=\"15\" fill=\"#ffffff\" stroke=\"#e5e0d5\" stroke-width=\"1.4\"/><rect x=\"40\" y=\"238\" width=\"6\" height=\"122\" rx=\"3\" fill=\"#2f6a63\"/><rect x=\"56\" y=\"251\" width=\"28\" height=\"24\" rx=\"7\" fill=\"#2f6a63\"/><text x=\"70\" y=\"267\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#ffffff\" font-family=\"ui-monospace,SFMono-Regular,Menlo,Consolas,Liberation Mono,monospace\">L2</text><text x=\"94\" y=\"263\" font-size=\"14.5\" font-weight=\"800\" fill=\"#172126\">业务层</text><text x=\"94\" y=\"280\" font-size=\"10\" fill=\"#66736d\">L-BIZ · 承载采购订单创建、审批与收货过账（合成）。</text><text x=\"1104\" y=\"266\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"700\" fill=\"#2f6a63\">组件 2/2 · 层内流向 1</text><text x=\"1104\" y=\"281\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#8d9791\"><title>C-PO → C-GR · 收货过账</title>层内流向： C-PO → C-GR（收货过账）</text><g class=\"lay-node\" data-id=\"C-PO\" data-layer=\"L-BIZ\"><title>采购订单管理 · C-PO · S/4HANA MM · MM · 创建与审批采购订单</title><rect x=\"56\" y=\"292\" width=\"253\" height=\"50\" rx=\"10\" fill=\"#fbfaf6\" stroke=\"#e9e5da\" stroke-width=\"1.2\"/><rect x=\"56\" y=\"292\" width=\"4\" height=\"50\" rx=\"2\" fill=\"#2f6a63\" opacity=\"0.8\"/><text x=\"69\" y=\"313\" font-size=\"12.2\" font-weight=\"750\" fill=\"#172126\">采购订单管理</text><text x=\"69\" y=\"330\" font-size=\"9.3\" fill=\"#66736d\">C-PO · S/4HANA MM</text></g><g class=\"lay-node\" data-id=\"C-GR\" data-layer=\"L-BIZ\"><title>收货与到货跟踪 · C-GR · S/4HANA MM · MM · 收货过账与未交量跟踪</title><rect x=\"321\" y=\"292\" width=\"253\" height=\"50\" rx=\"10\" fill=\"#fbfaf6\" stroke=\"#e9e5da\" stroke-width=\"1.2\"/><rect x=\"321\" y=\"292\" width=\"4\" height=\"50\" rx=\"2\" fill=\"#2f6a63\" opacity=\"0.8\"/><text x=\"334\" y=\"313\" font-size=\"12.2\" font-weight=\"750\" fill=\"#172126\">收货与到货跟踪</text><text x=\"334\" y=\"330\" font-size=\"9.3\" fill=\"#66736d\">C-GR · S/4HANA MM</text></g></g><text x=\"40\" y=\"392\" font-size=\"10.5\" fill=\"#8d9791\">展示全部 2 个分层与 4 个组件；组件职责与层内流向见架构设计文档。</text></svg>",
+          "caption": "分层图展示全部 2 个分层与 4 个组件。",
+          "legend": [
+            {
+              "color": "#0f5b5f",
+              "label": "集成层"
+            },
+            {
+              "color": "#2f6a63",
+              "label": "业务层"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "分层清单"
+        },
+        {
+          "type": "table",
+          "columns": [
+            {
+              "label": "顺序"
+            },
+            {
+              "label": "分层"
+            },
+            {
+              "label": "ID"
+            },
+            {
+              "label": "说明"
+            },
+            {
+              "label": "组件数"
+            },
+            {
+              "label": "流向数"
+            }
+          ],
+          "rows": [
+            [
+              "1",
+              {
+                "text": "集成层"
+              },
+              {
+                "text": "L-INT",
+                "mono": true
+              },
+              {
+                "text": "负责 OMS 入站同步、到货状态出站与接口日志（合成）。"
+              },
+              "2",
+              "1"
+            ],
+            [
+              "2",
+              {
+                "text": "业务层"
+              },
+              {
+                "text": "L-BIZ",
+                "mono": true
+              },
+              {
+                "text": "承载采购订单创建、审批与收货过账（合成）。"
+              },
+              "2",
+              "1"
+            ]
+          ],
+          "emptyText": "暂无记录。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "组件职责清单"
+        },
+        {
+          "type": "table",
+          "columns": [
+            {
+              "label": "分层"
+            },
+            {
+              "label": "组件"
+            },
+            {
+              "label": "技术 / 模块"
+            },
+            {
+              "label": "职责"
+            },
+            {
+              "label": "关联功能"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "text": "集成层",
+                "sub": "L-INT"
+              },
+              {
+                "text": "采购订单入站接口",
+                "sub": "C-API"
+              },
+              {
+                "text": "HTTPS / JSON · MM"
+              },
+              {
+                "text": "接收 OMS 采购订单消息"
+              },
+              {
+                "text": "创建采购订单（FN-01）"
+              }
+            ],
+            [
+              {
+                "text": "集成层",
+                "sub": "L-INT"
+              },
+              {
+                "text": "接口日志与监控",
+                "sub": "C-LOG"
+              },
+              {
+                "text": "ZMM_INT_LOG · MM"
+              },
+              {
+                "text": "记录消息与重试状态"
+              },
+              {
+                "text": "接口日志与监控（FN-05）"
+              }
+            ],
+            [
+              {
+                "text": "业务层",
+                "sub": "L-BIZ"
+              },
+              {
+                "text": "采购订单管理",
+                "sub": "C-PO"
+              },
+              {
+                "text": "S/4HANA MM · MM"
+              },
+              {
+                "text": "创建与审批采购订单"
+              },
+              {
+                "text": "创建采购订单（FN-01）、审批采购订单（FN-02）"
+              }
+            ],
+            [
+              {
+                "text": "业务层",
+                "sub": "L-BIZ"
+              },
+              {
+                "text": "收货与到货跟踪",
+                "sub": "C-GR"
+              },
+              {
+                "text": "S/4HANA MM · MM"
+              },
+              {
+                "text": "收货过账与未交量跟踪"
+              },
+              {
+                "text": "跟踪到货状态（FN-03）、收货过账增强（FN-04）"
+              }
+            ]
+          ],
+          "emptyText": "快照未提供含组件的架构分层（architecture.layers）；请补充分层与组件职责。"
+        },
+        {
+          "type": "details",
+          "summary": "层内声明流向",
+          "badge": "2 条",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "集成层（L-INT）"
+            },
+            {
+              "type": "table",
+              "columns": [
+                {
+                  "label": "起点"
+                },
+                {
+                  "label": "终点"
+                },
+                {
+                  "label": "说明"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "text": "采购订单入站接口",
+                    "sub": "C-API"
+                  },
+                  {
+                    "text": "接口日志与监控",
+                    "sub": "C-LOG"
+                  },
+                  {
+                    "text": "记录入站日志"
+                  }
+                ]
+              ],
+              "emptyText": "暂无记录。"
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "text": "业务层（L-BIZ）"
+            },
+            {
+              "type": "table",
+              "columns": [
+                {
+                  "label": "起点"
+                },
+                {
+                  "label": "终点"
+                },
+                {
+                  "label": "说明"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "text": "采购订单管理",
+                    "sub": "C-PO"
+                  },
+                  {
+                    "text": "收货与到货跟踪",
+                    "sub": "C-GR"
+                  },
+                  {
+                    "text": "收货过账"
+                  }
+                ]
+              ],
+              "emptyText": "暂无记录。"
+            }
+          ]
+        }
+      ],
+      "kicker": "04"
+    },
+    {
+      "id": "arch-integration",
+      "title": "集成与数据流",
+      "description": "接口清单（方向、协议、字段数、关联功能）与数据实体摘要，配合上下文流向定位集成边界；字段级映射见详细设计文档。",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": "上下文流向概览",
+          "text": "快照声明 2 条系统间流向，详见“业务与系统上下文”的流向表与上下文图；此处聚焦有结构化定义的接口与数据实体。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "接口清单"
+        },
+        {
+          "type": "table",
+          "columns": [
+            {
+              "label": "ID"
+            },
+            {
+              "label": "名称"
+            },
+            {
+              "label": "来源"
+            },
+            {
+              "label": "目标"
+            },
+            {
+              "label": "方向"
+            },
+            {
+              "label": "协议"
+            },
+            {
+              "label": "字段数"
+            },
+            {
+              "label": "关联功能"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "text": "IF-01",
+                "mono": true
+              },
+              {
+                "text": "采购订单入站同步"
+              },
+              {
+                "text": "OMS 订单中心"
+              },
+              {
+                "text": "SAP S/4HANA"
+              },
+              {
+                "badge": "入站",
+                "tone": "teal"
+              },
+              {
+                "text": "HTTPS / JSON"
+              },
+              "3",
+              {
+                "text": "FN-01、FN-02、FN-05"
+              }
+            ],
+            [
+              {
+                "text": "IF-02",
+                "mono": true
+              },
+              {
+                "text": "到货状态出站同步"
+              },
+              {
+                "text": "SAP S/4HANA"
+              },
+              {
+                "text": "OMS 订单中心"
+              },
+              {
+                "badge": "出站",
+                "tone": "blue"
+              },
+              {
+                "text": "HTTPS / JSON"
+              },
+              "2",
+              {
+                "text": "FN-03、FN-05"
+              }
+            ]
+          ],
+          "emptyText": "暂无记录。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "数据实体摘要"
+        },
+        {
+          "type": "table",
+          "columns": [
+            {
+              "label": "ID"
+            },
+            {
+              "label": "名称"
+            },
+            {
+              "label": "实体类型"
+            },
+            {
+              "label": "模块"
+            },
+            {
+              "label": "负责人"
+            },
+            {
+              "label": "字段数"
+            },
+            {
+              "label": "关系数"
+            },
+            {
+              "label": "关联功能"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "text": "EKKO",
+                "mono": true
+              },
+              {
+                "text": "EKKO"
+              },
+              {
+                "badge": "表",
+                "tone": "teal"
+              },
+              {
+                "text": "MM"
+              },
+              {
+                "text": "采购部"
+              },
+              "4",
+              "1",
+              {
+                "text": "FN-01、FN-06"
+              }
+            ],
+            [
+              {
+                "text": "EKPO",
+                "mono": true
+              },
+              {
+                "text": "EKPO"
+              },
+              {
+                "badge": "表",
+                "tone": "teal"
+              },
+              {
+                "text": "MM"
+              },
+              {
+                "text": "采购部"
+              },
+              "4",
+              "1",
+              {
+                "text": "FN-04、FN-06"
+              }
+            ]
+          ],
+          "emptyText": "暂无记录。"
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": "字段级映射与错误处理",
+          "text": "接口字段映射、必填/类型线索、安全与错误处理，以及数据实体字段与关系，见详细设计文档的“接口”与“数据模型”章节；接口方向与数据流为快照声明，未验证实际联调。"
+        }
+      ],
+      "kicker": "05"
+    },
+    {
+      "id": "arch-decisions",
+      "title": "架构决策记录（ADR）",
+      "description": "每项决策包含状态、背景、决策、后果、备选方案、负责人与关联需求；状态为快照声明，不代表本次编译作出决定。",
+      "blocks": [
+        {
+          "type": "cards",
+          "columns": 2,
+          "items": [
+            {
+              "title": "ADR-01 · 采购订单入站采用异步消息",
+              "badge": "已采纳（快照声明）",
+              "tone": "green",
+              "text": "背景：OMS 与 S/4HANA 之间存在网络抖动且订单量大（合成）。\n决策：采用异步消息并记录接口日志，失败可重试（合成）。",
+              "bullets": [
+                "后果：需要幂等键",
+                "后果：需要监控重试",
+                "备选方案：同步 RFC 调用"
+              ],
+              "meta": [
+                {
+                  "label": "负责人",
+                  "value": "架构组"
+                },
+                {
+                  "label": "关联需求",
+                  "value": "REQ-01、REQ-04"
+                }
+              ]
+            },
+            {
+              "title": "ADR-02 · 到货状态回写采用事件推送",
+              "badge": "提议",
+              "tone": "amber",
+              "text": "背景：OMS 需要尽快感知到货状态变化（合成）。\n决策：收货过账成功后推送状态事件（合成）。",
+              "bullets": [
+                "后果：需要失败重试机制",
+                "备选方案：定时轮询"
+              ],
+              "meta": [
+                {
+                  "label": "负责人",
+                  "value": "接口运维"
+                },
+                {
+                  "label": "关联需求",
+                  "value": "REQ-02"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "kicker": "06"
+    },
+    {
+      "id": "arch-environment",
+      "title": "环境与非功能目标",
+      "description": "开发/测试/生产等环境口径、系统/客户端说明与非功能目标（目标值、说明）；环境信息为快照声明，不探测真实环境。",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "环境清单"
+        },
+        {
+          "type": "table",
+          "columns": [
+            {
+              "label": "环境"
+            },
+            {
+              "label": "用途"
+            },
+            {
+              "label": "系统"
+            },
+            {
+              "label": "客户端"
+            },
+            {
+              "label": "备注"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "text": "DEV"
+              },
+              {
+                "text": "开发与单元验证"
+              },
+              {
+                "text": "S/4HANA"
+              },
+              {
+                "text": "100",
+                "mono": true
+              },
+              {
+                "text": "合成环境说明"
+              }
+            ],
+            [
+              {
+                "text": "QAS"
+              },
+              {
+                "text": "集成测试"
+              },
+              {
+                "text": "S/4HANA"
+              },
+              {
+                "text": "200",
+                "mono": true
+              },
+              {
+                "text": "合成环境说明"
+              }
+            ]
+          ],
+          "emptyText": "暂无记录。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "非功能目标"
+        },
+        {
+          "type": "table",
+          "columns": [
+            {
+              "label": "ID"
+            },
+            {
+              "label": "非功能目标"
+            },
+            {
+              "label": "目标值"
+            },
+            {
+              "label": "说明"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "text": "NFR-01",
+                "mono": true
+              },
+              {
+                "text": "接口可用性"
+              },
+              {
+                "text": "99.5%"
+              },
+              {
+                "text": "入站接口月度可用性目标（合成）"
+              }
+            ],
+            [
+              {
+                "text": "NFR-02",
+                "mono": true
+              },
+              {
+                "text": "同步时效"
+              },
+              {
+                "text": "5 分钟内"
+              },
+              {
+                "text": "订单审批后同步到 SAP 的时效目标（合成）"
+              }
+            ],
+            [
+              {
+                "text": "NFR-03",
+                "mono": true
+              },
+              {
+                "text": "日志可追溯"
+              },
+              {
+                "text": "保留 90 天"
+              },
+              {
+                "text": "接口日志保留期（合成）"
+              }
+            ]
+          ],
+          "emptyText": "暂无记录。"
+        }
+      ],
+      "kicker": "07"
+    },
+    {
+      "id": "arch-risks",
+      "title": "风险与开放问题",
+      "description": "架构风险（概率、影响、应对措施、负责人、状态）与项目开放问题（openIssues）；概率/影响为快照声明，未作量化评估。",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "架构风险"
+        },
+        {
+          "type": "table",
+          "columns": [
+            {
+              "label": "ID"
+            },
+            {
+              "label": "风险"
+            },
+            {
+              "label": "说明"
+            },
+            {
+              "label": "概率"
+            },
+            {
+              "label": "影响"
+            },
+            {
+              "label": "应对措施"
+            },
+            {
+              "label": "负责人"
+            },
+            {
+              "label": "状态"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "text": "RISK-01",
+                "mono": true
+              },
+              {
+                "text": "接口重试导致重复订单"
+              },
+              {
+                "text": "重试时未去重可能重复创建（合成）。"
+              },
+              {
+                "badge": "中",
+                "tone": "amber"
+              },
+              {
+                "badge": "高",
+                "tone": "red"
+              },
+              {
+                "text": "消息 ID 幂等校验"
+              },
+              {
+                "text": "集成开发组"
+              },
+              {
+                "text": "mitigating"
+              }
+            ],
+            [
+              {
+                "text": "RISK-02",
+                "mono": true
+              },
+              {
+                "text": "主数据缺失导致同步失败"
+              },
+              {
+                "text": "供应商或物料主数据未同步到目标系统（合成）。"
+              },
+              {
+                "badge": "中",
+                "tone": "amber"
+              },
+              {
+                "badge": "中",
+                "tone": "amber"
+              },
+              {
+                "text": "上线前主数据核对"
+              },
+              {
+                "text": "主数据组"
+              },
+              {
+                "text": "open"
+              }
+            ]
+          ],
+          "emptyText": "暂无记录。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "开放问题"
+        },
+        {
+          "type": "table",
+          "columns": [
+            {
+              "label": "ID"
+            },
+            {
+              "label": "开放问题"
+            },
+            {
+              "label": "说明"
+            },
+            {
+              "label": "影响"
+            },
+            {
+              "label": "负责人"
+            },
+            {
+              "label": "状态"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "text": "OI-01",
+                "mono": true
+              },
+              {
+                "text": "到货状态回写频率待确认"
+              },
+              {
+                "text": "需与 OMS 团队确认推送频率（合成）。"
+              },
+              {
+                "text": "影响接口时效目标评估（合成）"
+              },
+              {
+                "text": "架构组"
+              },
+              {
+                "badge": "开放",
+                "tone": "red"
+              }
+            ],
+            [
+              {
+                "text": "OI-02",
+                "mono": true
+              },
+              {
+                "text": "接口日志保留期需合规复核"
+              },
+              {
+                "text": "日志保留 90 天是否符合合规要求（合成）。"
+              },
+              {
+                "text": "影响日志配置（合成）"
+              },
+              {
+                "text": "合规组"
+              },
+              {
+                "badge": "开放",
+                "tone": "red"
+              }
+            ]
+          ],
+          "emptyText": "暂无记录。"
+        }
+      ],
+      "kicker": "08"
+    },
+    {
+      "id": "arch-trace",
+      "title": "追溯与相关文档",
+      "description": "需求类型分布、组件→功能追溯与跨卷链接；通过相关文档卡片继续阅读功能、详细、开发与配置卷。",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "需求类型分布"
+        },
+        {
+          "type": "table",
+          "columns": [
+            {
+              "label": "需求类型"
+            },
+            {
+              "label": "数量"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "text": "业务需求"
+              },
+              "1"
+            ],
+            [
+              {
+                "text": "功能需求"
+              },
+              "2"
+            ],
+            [
+              {
+                "text": "非功能需求"
+              },
+              "1"
+            ],
+            [
+              {
+                "text": "约束"
+              },
+              "1"
+            ]
+          ],
+          "emptyText": "快照未提供需求（requirements）。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "组件 → 功能追溯"
+        },
+        {
+          "type": "table",
+          "columns": [
+            {
+              "label": "分层"
+            },
+            {
+              "label": "组件"
+            },
+            {
+              "label": "关联功能"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "text": "集成层",
+                "sub": "L-INT"
+              },
+              {
+                "text": "采购订单入站接口",
+                "sub": "C-API"
+              },
+              {
+                "text": "创建采购订单（FN-01）"
+              }
+            ],
+            [
+              {
+                "text": "集成层",
+                "sub": "L-INT"
+              },
+              {
+                "text": "接口日志与监控",
+                "sub": "C-LOG"
+              },
+              {
+                "text": "接口日志与监控（FN-05）"
+              }
+            ],
+            [
+              {
+                "text": "业务层",
+                "sub": "L-BIZ"
+              },
+              {
+                "text": "采购订单管理",
+                "sub": "C-PO"
+              },
+              {
+                "text": "创建采购订单（FN-01）、审批采购订单（FN-02）"
+              }
+            ],
+            [
+              {
+                "text": "业务层",
+                "sub": "L-BIZ"
+              },
+              {
+                "text": "收货与到货跟踪",
+                "sub": "C-GR"
+              },
+              {
+                "text": "跟踪到货状态（FN-03）、收货过账增强（FN-04）"
+              }
+            ]
+          ],
+          "emptyText": "快照未声明组件关联功能（layers[].components[].functions）。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "继续阅读"
+        },
+        {
+          "type": "cards",
+          "columns": 3,
+          "items": [
+            {
+              "title": "功能设计文档",
+              "text": "架构能力与系统上下文由功能承接",
+              "links": [
+                {
+                  "label": "阅读 HTML",
+                  "href": "functional-design-zh-CN.html"
+                },
+                {
+                  "label": "Markdown",
+                  "href": "functional-design-zh-CN.md",
+                  "ghost": true
+                }
+              ]
+            },
+            {
+              "title": "详细设计文档",
+              "text": "接口与数据实体在详细设计中展开",
+              "links": [
+                {
+                  "label": "阅读 HTML",
+                  "href": "detail-design-zh-CN.html"
+                },
+                {
+                  "label": "Markdown",
+                  "href": "detail-design-zh-CN.md",
+                  "ghost": true
+                }
+              ]
+            },
+            {
+              "title": "开发文档",
+              "text": "架构分层与组件对应开发对象",
+              "links": [
+                {
+                  "label": "阅读 HTML",
+                  "href": "development-guide-zh-CN.html"
+                },
+                {
+                  "label": "Markdown",
+                  "href": "development-guide-zh-CN.md",
+                  "ghost": true
+                }
+              ]
+            },
+            {
+              "title": "配置文档",
+              "text": "配置活动支撑业务能力落地",
+              "links": [
+                {
+                  "label": "阅读 HTML",
+                  "href": "configuration-guide-zh-CN.html"
+                },
+                {
+                  "label": "Markdown",
+                  "href": "configuration-guide-zh-CN.md",
+                  "ghost": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "success",
+          "title": "本卷完整性检查全部满足",
+          "text": "本卷所有检查项均已满足；仍请结合证据人工复核，完整度不代表真实系统已验证。"
+        }
+      ],
+      "kicker": "09"
+    }
+  ],
+  "crossLinks": [
+    {
+      "key": "functional",
+      "title": "功能设计文档",
+      "href": "functional-design-zh-CN.html",
+      "mdHref": "functional-design-zh-CN.md",
+      "relation": "架构能力与系统上下文由功能承接"
+    },
+    {
+      "key": "detail",
+      "title": "详细设计文档",
+      "href": "detail-design-zh-CN.html",
+      "mdHref": "detail-design-zh-CN.md",
+      "relation": "接口与数据实体在详细设计中展开"
+    },
+    {
+      "key": "development",
+      "title": "开发文档",
+      "href": "development-guide-zh-CN.html",
+      "mdHref": "development-guide-zh-CN.md",
+      "relation": "架构分层与组件对应开发对象"
+    },
+    {
+      "key": "configuration",
+      "title": "配置文档",
+      "href": "configuration-guide-zh-CN.html",
+      "mdHref": "configuration-guide-zh-CN.md",
+      "relation": "配置活动支撑业务能力落地"
+    }
+  ],
+  "warnings": [],
+  "qualityGaps": [],
+  "toc": [
+    {
+      "id": "arch-summary",
+      "kicker": "01",
+      "title": "架构摘要与驱动"
+    },
+    {
+      "id": "arch-principles",
+      "kicker": "02",
+      "title": "架构原则"
+    },
+    {
+      "id": "arch-context",
+      "kicker": "03",
+      "title": "业务与系统上下文"
+    },
+    {
+      "id": "arch-layers",
+      "kicker": "04",
+      "title": "分层与组件"
+    },
+    {
+      "id": "arch-integration",
+      "kicker": "05",
+      "title": "集成与数据流"
+    },
+    {
+      "id": "arch-decisions",
+      "kicker": "06",
+      "title": "架构决策记录（ADR）"
+    },
+    {
+      "id": "arch-environment",
+      "kicker": "07",
+      "title": "环境与非功能目标"
+    },
+    {
+      "id": "arch-risks",
+      "kicker": "08",
+      "title": "风险与开放问题"
+    },
+    {
+      "id": "arch-trace",
+      "kicker": "09",
+      "title": "追溯与相关文档"
+    }
+  ],
+  "stats": {
+    "sections": 9,
+    "blocks": 49,
+    "tables": 15,
+    "figures": 2,
+    "diagrams": [
+      "architectureContext",
+      "architectureLayers"
+    ],
+    "cards": 8,
+    "lists": 0,
+    "callouts": 4
+  },
+  "nav": {
+    "prev": null,
+    "next": {
+      "key": "functional",
+      "title": "功能设计文档",
+      "href": "functional-design-zh-CN.html",
+      "mdHref": "functional-design-zh-CN.md"
+    }
+  }
+}
