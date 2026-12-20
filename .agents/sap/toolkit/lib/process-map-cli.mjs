@@ -10,7 +10,7 @@ import { analyzeProcessMap, buildProcessMapReport, PROCESS_MAP_VERSION, SAFE_REP
 import { renderProcessMapHtml, renderProcessMapMarkdown } from './process-map-render.mjs';
 import { loadProjectConfig, resolveArtifactsDir, resolveRoot } from './workspace.mjs';
 
-// process-map-cli v0.7.0：校验参数与快照全部通过后才创建 run 并写产物；失败不留下产物/证据。
+// process-map-cli v0.8.0：校验参数与快照全部通过后才创建 run 并写产物；失败不留下产物/证据。
 function errorInfo(error) {
   if (error instanceof CliError) return { code: error.code, message: error.message };
   const message = error instanceof Error ? error.message : String(error);

@@ -1,9 +1,9 @@
 ---
 name: smartform-to-adobe
-description: 基于代表待转换 SmartForm 布局的显式布局快照离线生成 SmartForm → Adobe 表单映射计划：校验布局，逐类型给出 Adobe 目标基线（text→Text、field→字段绑定、table→子表单/表格候选、line/rect→矢量图形）及等价/需人工确认状态、逐元素映射、人工步骤与启发式工作量，列出 SmartForm 源码/动态逻辑/复杂窗口/条件打印/ADS 等未验证缺口，输出自包含中文 HTML、Markdown、JSON 报告与证据。用于“生成 SmartForm 转 Adobe 映射计划 / SmartForm 转 Adobe 表单 / 评估 SmartForm 到 Adobe 的差异与缺口 / 规划表单转换人工步骤与工作量”等请求。当前 v0.7.0 仅输出离线布局映射计划，不执行转换、不调用 ADS（Adobe Document Services）、不生成 Adobe 表单模板或 PDF、不连接 SAP；不宣称 1:1 等价或可自动执行；传入 --apply 等写入意图会以 WRITE_CAPABILITY_UNAVAILABLE 拒绝。
+description: 基于代表待转换 SmartForm 布局的显式布局快照离线生成 SmartForm → Adobe 表单映射计划：校验布局，逐类型给出 Adobe 目标基线（text→Text、field→字段绑定、table→子表单/表格候选、line/rect→矢量图形）及等价/需人工确认状态、逐元素映射、人工步骤与启发式工作量，列出 SmartForm 源码/动态逻辑/复杂窗口/条件打印/ADS 等未验证缺口，输出自包含中文 HTML、Markdown、JSON 报告与证据。用于“生成 SmartForm 转 Adobe 映射计划 / SmartForm 转 Adobe 表单 / 评估 SmartForm 到 Adobe 的差异与缺口 / 规划表单转换人工步骤与工作量”等请求。当前 v0.8.0 仅输出离线布局映射计划，不执行转换、不调用 ADS（Adobe Document Services）、不生成 Adobe 表单模板或 PDF、不连接 SAP；不宣称 1:1 等价或可自动执行；传入 --apply 等写入意图会以 WRITE_CAPABILITY_UNAVAILABLE 拒绝。
 ---
 
-# SmartForm → Adobe 表单映射计划（v0.7.0）
+# SmartForm → Adobe 表单映射计划（v0.8.0）
 
 > 先读 [AGENT.md](../../sap/agent/AGENT.md)、[routing.md](../../sap/protocol/routing.md)、[evidence.md](../../sap/protocol/evidence.md)、[confirmations.md](../../sap/protocol/confirmations.md)。本技能只读消费显式 `--snapshot` 的**布局快照**（代表待转换的 SmartForm 布局），离线生成逐类型/逐元素的 Adobe 映射计划；**不执行转换、不调用 ADS、不生成 Adobe 表单模板（XDP/XML）或 PDF、不连接 SAP**。
 

@@ -252,7 +252,7 @@ test('interface-spec：合成快照生成规格三格式、覆盖率/风险计�
   const html = fs.readFileSync(path.join(dir, out.htmlPath), 'utf8');
   const md = fs.readFileSync(path.join(dir, out.markdownPath), 'utf8');
   assert.match(html, /<html lang="zh-CN">/); assert.match(html, /接口映射规格说明书/); assert.match(html, /合成样例数据，仅用于功能验证/);
-  assert.match(html, /<header class="hero hero-amber">/); assert.match(html, /sap-agent-pack v0\.7\.0/); assert.match(html, /IF-MM-PO-01/);
+  assert.match(html, /<header class="hero hero-amber">/); assert.match(html, /sap-agent-pack v0\.8\.0/); assert.match(html, /IF-MM-PO-01/);
   assert.match(html, /固定值 &quot;S4-PROD&quot;/); assert.match(html, /LENGTH_RISK/); assert.match(html, /OPTIONAL_TARGET_UNMAPPED/);
   assert.doesNotMatch(html, /<script[^>]*src=|<link[^>]*rel="stylesheet"|<script>/i);
   assertClean(html);
@@ -577,7 +577,7 @@ test('config-doc：合成快照生成配置文档、表值、未读取单列、�
   const html = fs.readFileSync(path.join(dir, out.htmlPath), 'utf8');
   const md = fs.readFileSync(path.join(dir, out.markdownPath), 'utf8');
   assert.match(html, /<html lang="zh-CN">/); assert.match(html, /SAP 配置文档/); assert.match(html, /合成样例数据，仅用于功能验证/);
-  assert.match(html, /<header class="hero hero-amber">/); assert.match(html, /sap-agent-pack v0\.7\.0/);
+  assert.match(html, /<header class="hero hero-amber">/); assert.match(html, /sap-agent-pack v0\.8\.0/);
   assert.match(html, /T024E/); assert.match(html, /总部采购组织/); assert.match(html, /ACTIVITY_UNAVAILABLE/); assert.match(html, /A-03/);
   assert.doesNotMatch(html, /<script[^>]*src=|<link[^>]*rel="stylesheet"|<script>/i);
   assertClean(html); assertClean(md);
@@ -954,7 +954,7 @@ test('语言包：顶层键唯一、直接引用键完整、动态枚举键齐�
   for (const key of ['activityId', 'table']) assert.equal(t.has('configDoc.findingMeta.' + key), true);
 });
 
-test('技能契约：interface-spec 与 config-doc 的 SKILL.md/skill.yaml 符合 v0.7.0 要求', () => {
+test('技能契约：interface-spec 与 config-doc 的 SKILL.md/skill.yaml 符合 v0.8.0 要求', () => {
   const expected = {
     'interface-spec': { stage: 'explore', stem: 'interfaces', report: 'interface-spec' },
     'config-doc': { stage: 'realize', stem: 'config', report: 'config-doc' }
@@ -974,7 +974,7 @@ test('技能契约：interface-spec 与 config-doc 的 SKILL.md/skill.yaml 符�
     assert.match(skillText, /不连接 SAP/);
     assert.doesNotMatch(skillText, /mcp__[a-z]/i);
     const manifest = parseYaml(fs.readFileSync(path.join(ROOT, '.agents/skills', name, 'skill.yaml'), 'utf8'));
-    assert.equal(manifest.name, name); assert.equal(manifest.version, '0.7.0'); assert.equal(manifest.stage, meta.stage);
+    assert.equal(manifest.name, name); assert.equal(manifest.version, '0.8.0'); assert.equal(manifest.stage, meta.stage);
     assert.ok(manifest.summary.length > 0 && manifest.description.length > 0);
     assert.deepEqual(manifest.capabilities, { required: [], optional: [] });
     assert.ok(Array.isArray(manifest.hostRequirements) && manifest.hostRequirements.includes('file-read') && manifest.hostRequirements.includes('file-write') && manifest.hostRequirements.includes('terminal'));

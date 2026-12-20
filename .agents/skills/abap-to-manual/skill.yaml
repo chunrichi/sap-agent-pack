@@ -1,5 +1,5 @@
 name: abap-to-manual
-version: 0.7.0
+version: 0.8.0
 stage: realize
 summary: "基于人工整理的最终用户操作事实快照生成中文用户手册：校验步骤/字段/消息，标注未提供项与数据缺口，输出 HTML/Markdown/JSON。"
 description: "只读用户手册事实快照→中文最终用户操作手册；不连接 SAP、不执行界面、不自动发现字段、不补造步骤。"

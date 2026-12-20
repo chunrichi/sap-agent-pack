@@ -1,4 +1,4 @@
-// business-assist-cli.mjs v0.7.0：business-assist 命令行入口；只读消费本地 --snapshot，不连接 SAP、不执行业务写入。
+// business-assist-cli.mjs v0.8.0：business-assist 命令行入口；只读消费本地 --snapshot，不连接 SAP、不执行业务写入。
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';

@@ -1,9 +1,9 @@
 ---
 name: process-map
-description: 基于本地流程地图快照生成中文只读流程地图报告：校验 L1–L4 层级与流程顺序边，统计节点数、层级分布与 fit/partial/gap/notAssessed，列出 Gap 与处置清单、未评估与未确认项，绘制内联 SVG 层级图与流程顺序图，输出 CBO/系统对应表、流程明细、KPI 与自包含 HTML、Markdown、JSON 报告。用于“画流程地图 / 梳理业务流程层级 / 看流程适配性 Gap / 生成流程现状报告 / 检查流程步骤负责人和系统 / 看 CBO 对象支撑哪些流程”。当前 v0.7.0 只读消费显式 --snapshot 的本地 JSON 快照，不连接 SAP、不读取实时流程或配置、不修改对象；notAssessed 不计为 fit，合成快照会显式标注。
+description: 基于本地流程地图快照生成中文只读流程地图报告：校验 L1–L4 层级与流程顺序边，统计节点数、层级分布与 fit/partial/gap/notAssessed，列出 Gap 与处置清单、未评估与未确认项，绘制内联 SVG 层级图与流程顺序图，输出 CBO/系统对应表、流程明细、KPI 与自包含 HTML、Markdown、JSON 报告。用于“画流程地图 / 梳理业务流程层级 / 看流程适配性 Gap / 生成流程现状报告 / 检查流程步骤负责人和系统 / 看 CBO 对象支撑哪些流程”。当前 v0.8.0 只读消费显式 --snapshot 的本地 JSON 快照，不连接 SAP、不读取实时流程或配置、不修改对象；notAssessed 不计为 fit，合成快照会显式标注。
 ---
 
-# 流程地图与适配性只读报告（v0.7.0）
+# 流程地图与适配性只读报告（v0.8.0）
 
 > 先读 [AGENT.md](../../sap/agent/AGENT.md)、[routing.md](../../sap/protocol/routing.md)、[evidence.md](../../sap/protocol/evidence.md)、[confirmations.md](../../sap/protocol/confirmations.md)。本技能只读消费显式传入的流程地图快照并写本地报告与证据；不连接 SAP、不读取实时流程/配置/对象、不修改任何系统或快照。
 

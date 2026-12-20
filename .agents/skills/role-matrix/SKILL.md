@@ -1,9 +1,9 @@
 ---
 name: role-matrix
-description: 基于团队角色、用户分配与授权对象的设计快照做只读评审：生成角色 × T-code 权限矩阵（F/C/D）、用户分配与授权对象清单，按 T-code 集合规则检查角色内与用户级 SoD 冲突线索，输出红/关注/通过结论与自包含中文 HTML、Markdown、JSON 报告。用于“做角色权限矩阵 / 检查角色 SoD / 职责分离设计评审 / 看用户授权是否越权 / 评审权限设计快照”。当前 v0.7.0 只读消费设计或导出的角色快照，不连接 SAP、不读取 SU53、不创建或修改 PFCG 角色，不代表真实 SAP 权限已核实或正式审计结论。
+description: 基于团队角色、用户分配与授权对象的设计快照做只读评审：生成角色 × T-code 权限矩阵（F/C/D）、用户分配与授权对象清单，按 T-code 集合规则检查角色内与用户级 SoD 冲突线索，输出红/关注/通过结论与自包含中文 HTML、Markdown、JSON 报告。用于“做角色权限矩阵 / 检查角色 SoD / 职责分离设计评审 / 看用户授权是否越权 / 评审权限设计快照”。当前 v0.8.0 只读消费设计或导出的角色快照，不连接 SAP、不读取 SU53、不创建或修改 PFCG 角色，不代表真实 SAP 权限已核实或正式审计结论。
 ---
 
-# 角色与授权矩阵只读设计评审（v0.7.0）
+# 角色与授权矩阵只读设计评审（v0.8.0）
 
 > 先读 [AGENT.md](../../sap/agent/AGENT.md)、[routing.md](../../sap/protocol/routing.md)、[evidence.md](../../sap/protocol/evidence.md)、[confirmations.md](../../sap/protocol/confirmations.md)。本技能只读角色/授权设计快照并写本地报告与证据，不连接 SAP、不读取或写入 PFCG、不执行任何授权变更。
 

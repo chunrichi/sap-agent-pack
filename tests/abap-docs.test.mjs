@@ -999,8 +999,8 @@ test('语言键与技能契约：abapDocs 顶层键唯一、动态前缀已常�
   assert.deepEqual(Object.keys(lang), ['abapDocs']);
   assert.deepEqual(listLanguages(), ['zh-CN']);
   const t = createTranslator('zh-CN');
-  assert.equal(ABAP_SPEC_VERSION, '0.7.0');
-  assert.equal(ABAP_MANUAL_VERSION, '0.7.0');
+  assert.equal(ABAP_SPEC_VERSION, '0.8.0');
+  assert.equal(ABAP_MANUAL_VERSION, '0.8.0');
   const libs = ['abap-to-spec.mjs', 'abap-to-spec-cli.mjs', 'abap-to-manual.mjs', 'abap-to-manual-cli.mjs'];
   const keys = new Set();
   for (const name of libs) {
@@ -1037,7 +1037,7 @@ test('语言键与技能契约：abapDocs 顶层键唯一、动态前缀已常�
   for (const name of ['abap-to-spec', 'abap-to-manual']) {
     const manifest = parseYaml(fs.readFileSync(path.join(ROOT, '.agents/skills', name, 'skill.yaml'), 'utf8'));
     assert.equal(manifest.name, name);
-    assert.equal(manifest.version, '0.7.0');
+    assert.equal(manifest.version, '0.8.0');
     assert.deepEqual(Object.keys(manifest).sort(), expectedManifestKeys);
     assert.deepEqual(manifest.capabilities, { required: [], optional: [] });
     assert.deepEqual(manifest.dependsOn, ['sap-setup']);

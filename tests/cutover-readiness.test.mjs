@@ -370,7 +370,7 @@ test('cutover-readiness：中文语言键完整、规则码与枚举均有文案
   for (const key of ['red', 'amber']) assert.equal(t.has('cutoverReadiness.levels.' + key), true);
 
   const manifest = parseYaml(fs.readFileSync(path.join(ROOT, '.agents/skills/cutover-readiness/skill.yaml'), 'utf8'));
-  assert.equal(manifest.name, 'cutover-readiness'); assert.equal(manifest.version, '0.7.0');
+  assert.equal(manifest.name, 'cutover-readiness'); assert.equal(manifest.version, '0.8.0');
   assert.deepEqual(manifest.dependsOn, ['sap-setup']); assert.deepEqual(manifest.capabilities, { required: [], optional: [] });
   assert.ok(manifest.produces.includes('cutover-readiness-report-html')); assert.ok(manifest.produces.includes('cutover-readiness-report-json')); assert.ok(manifest.produces.includes('cutover-readiness-report-markdown'));
   assert.ok(manifest.artifacts[0].includes('sap-artifacts/cutover/<id>/<id>-cutover-readiness-zh-CN.html'));

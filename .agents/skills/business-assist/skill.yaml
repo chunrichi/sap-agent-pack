@@ -1,5 +1,5 @@
 name: business-assist
-version: 0.7.0
+version: 0.8.0
 stage: realize
 summary: "基于显式业务快照做销售订单交付预检、采购到货与发票状态、单据影响分析与动作计划预览（写入门禁）。"
 description: "业务单据只读预检与动作计划预览；不连接 SAP、不执行任何业务写入；--execute 必被拒绝。"

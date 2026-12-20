@@ -1,9 +1,9 @@
 {
   "name": "sap-agent-pack",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": true,
   "type": "module",
-  "description": "SAP 项目工作能力包：.agents Skills + 单一主 Agent + 语义能力、知识包与快照；v0.7 新增 solution-docs 解决方案文档中心（统一知识模型、六卷结构化文档、SVG 图谱与门户），保留 M1–M4 离线/门禁能力与外部 abap CLI 实机验证边界",
+  "description": "SAP 项目工作能力包：.agents Skills + 单一主 Agent + 语义能力、知识包与显式快照；v0.8 新增 system-logic 全系统逻辑反演（证据图→入口链/跨包矩阵/循环/分层/数据重力/覆盖缺口，8 文件+4 SVG），保留 v0.7 solution-docs 文档中心、M1–M4 离线/门禁能力与外部 abap CLI 实机验证边界",
   "engines": {
     "node": ">=20"
   },

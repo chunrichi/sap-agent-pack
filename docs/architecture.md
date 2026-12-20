@@ -1,9 +1,9 @@
-# 当前架构与阶段边界（v0.7 · 解决方案文档中心 + M1–M4 离线/安全门禁基线）
+# 当前架构与阶段边界（v0.8 · 全系统逻辑反演 + 解决方案文档中心 + M1–M4 离线/安全门禁基线）
 
 ## 设计要点
 
 1. **文件包，不是运行时**：可复制到项目 `.agents/` 的技能、协议、语言包、规则、模块知识包与零依赖工具库；执行者是宿主自带的单一主 Agent。
-2. **同一套技能跨宿主**：`SKILL.md` frontmatter 仅通用 `name` + `description`；不依赖某家插件、hooks、斜杠命令或具体 MCP 工具名。共 29 个技能（M1 14 + M2 8 + M3–M4 6 + v0.7 `solution-docs` 1）。
+2. **同一套技能跨宿主**：`SKILL.md` frontmatter 仅通用 `name` + `description`；不依赖某家插件、hooks、斜杠命令或具体 MCP 工具名。共 30 个技能（M1 14 + M2 8 + M3–M4 6 + v0.7 `solution-docs` 1 + v0.8 `system-logic` 1）。
 3. **连接器无关的只读能力**：`capabilities/registry.yaml` 仍为 14 个只读语义能力；v0.7 **不增加写入/ADS/业务执行能力**。所有脚本不连接 SAP、不收凭据、不写 SAP；新技能均消费显式本地 `--snapshot`。
 4. **快照为输入事实，规则为推断**：报告记录快照 SHA-256、来源、采集时间、`synthetic`；结论为确定性规则/启发式结果，需人工复核。合成快照报告显示合成声明。
 5. **知识包可追溯静态资产**：34 条中文模块知识（MM/SD/FI/CO/WM + CROSS）；咨询带引用与 `knowledgeDigest`。新技能不扩展知识包，也不从知识包编造客户事实。
@@ -105,3 +105,13 @@ v0.7：团队/技能事实整理为统一解决方案知识快照 ─► solutio
 | 实机写入/执行（技能脚本未实现） | 传输释放/导入、真实 ABAP 测试由技能自动执行、SmartForm 创建/打印、ADS 转换、Adobe 表单部署、业务过账/开票/清账、技能内写连接器/绑定/确认执行器；页面编辑、XLSX/PDF/DOCX/PPTX 导出、多语言、更多模块知识包；外部 abap CLI 对 ABAP 源对象的有限实机验证见 `abap-cli-live-testing.md` |
 
 未实现领域不放进当前技能或伪装为可用；全部快照驱动的分析与离线工件不替代人工决策、正式审批或真实 SAP 验证。
+
+## v0.8 新增：全系统逻辑反演 system-logic（只读离线）
+
+- **目标**：解决“只梳理一个模块/一个功能”的碎片化；同一张全系统证据图上计算整体逻辑。
+- **输入**：显式 `--snapshot <system-scan.json>`（schemaVersion 1）：`meta{id,synthetic(显式bool),source,title?,caption?,capturedAt?,asOf?,system?,version?,description?}` + `scope?` + `sources[]?` + `nodes[]`（id/name/type/package/origin/tadirType 等）+ `edges[]`（from/to/kind/confidence/evidence/evidenceRef/occurrences，源是消费者/依赖方/访问方）+ `entries[]`（入口→节点或 unresolvedReason）+ `gaps[]`（采集限制/失败/截断/范围）。上限：快照 64MiB、节点 20000、边 120000、入口 3000、来源 1000、输入 gap 500。
+- **确定性推导**：入口可达闭包与数据存储（TABL/VIEW/DDLS）；SCC 凝聚 DAG 上的最长代表链（≤12 步展示并标截断）；共享核心（≥2 入口）；跨包依赖矩阵/内聚度/包级 SCC；依赖类边（calls/uses/implements/inherits/service-binding/exposes）对象 SCC（含依赖自环）；数据+逻辑边凝聚分层（最多30）；数据重力（reads/writes/accesses，不同调用方与入口覆盖）；度数枢纽；孤立/未可达对象；证据覆盖指标。
+- **缺口与 verdict**：输入 gaps 原样保留 + 引擎规则 gap（NO_ENTRIES/UNRESOLVED_ENTRIES/ENTRY_NO_OUTGOING/NO_DEPENDENCY_EDGES/NO_DATA_EDGES/DATA_OPERATION_UNKNOWN/ISOLATED_OBJECTS/ENTRY_REACHABILITY_PARTIAL/OTHER_RELATIONS_IGNORED/SELF_REFERENCES/ENTRY_CHAIN_TRUNCATED/CYCLE_LIST_TRUNCATED/NO_CUSTOM_NODES）。verdict（green/amber/red）只反映证据覆盖与规则缺口，不是系统质量/业务正确性分数。
+- **产物**：`<artifactsDir>/logic/<id>/` 固定 8 文件（`index.html`、`index.md`、`system-logic.json`、`manifest.json`、`diagrams/{system-topology,entry-flow,logic-layers,data-gravity}.svg`）+ `.sap-workbench/runs/<runId>/` 证据。
+- **边界**：不连接 SAP、不抓源码/运行时/配置/角色；必须有显式只读证据；静态 where-used 引用只能标 `uses`/`accesses`，不得升级成运行时 `calls` 或读写操作；未读取/未扫描/失败/截断必须披露。实机只读采集约定和 test profile 样例见 `tmp/stage10-live/`（gitignored；只读 1,480 个 where-used 目标、2,819 节点、4,891 边、41 入口），不是技能自动抓取或运行时实测。
+- **测试基线**：`tests/system-logic.test.mjs` 9 项（契约、图算法、规则缺口、校验错误码、输入顺序确定性、长链/矩阵/层级截断、XSS、CLI/证据/失败不写入、快照不可变）；全套 173 项通过（30 技能契约）。

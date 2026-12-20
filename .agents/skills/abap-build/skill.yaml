@@ -1,5 +1,5 @@
 name: abap-build
-version: 0.7.0
+version: 0.8.0
 stage: realize
 summary: "基于显式构建计划快照离线生成 ABAP 源码草稿、更新差异与写入门禁。"
 description: "离线生成 ABAP report/class 源码草稿与变更预览；不连接或写入 SAP，--apply 等写入意图一律拒绝。"

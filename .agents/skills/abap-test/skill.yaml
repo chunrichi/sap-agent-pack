@@ -1,5 +1,5 @@
 name: abap-test
-version: 0.7.0
+version: 0.8.0
 stage: realize
 summary: "基于显式测试设计/执行快照生成只读 ABAP 测试结果汇总与门禁提示报告。"
 description: "只读汇总 ABAP 测试快照的用例状态、通过率、覆盖矩阵与缺陷缺口；不执行 SAP 程序、不写测试结果。"

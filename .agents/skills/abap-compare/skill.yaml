@@ -1,5 +1,5 @@
 name: abap-compare
-version: 0.7.0
+version: 0.8.0
 stage: realize
 summary: "基于 2–5 个 ABAP 实现版本的只读源码快照做对象对齐、行级 diff 与文本启发式信号对比。"
 description: "只读 ABAP 多版本对比；不连接 SAP、不改源码、不判定绝对安全性。"

@@ -1,8 +1,8 @@
-// business-assist.mjs v0.7.0：业务单据只读预检、影响分析与动作计划预览；不连接 SAP、不执行业务写入。
+// business-assist.mjs v0.8.0：业务单据只读预检、影响分析与动作计划预览；不连接 SAP、不执行业务写入。
 import { CliError, normalizeSnapshotMeta } from './report-cli.mjs';
 import { isIsoDate, parseIsoToUtc } from './fsutil.mjs';
 
-export const BUSINESS_ASSIST_VERSION = '0.7.0';
+export const BUSINESS_ASSIST_VERSION = '0.8.0';
 export const BUSINESS_SNAPSHOT_VERSION = 1;
 export const SAFE_REPORT_ID = /^[A-Za-z0-9][A-Za-z0-9._-]{1,63}$/;
 export const INTENTS = Object.freeze(['order-delivery', 'purchase-fulfillment', 'document-impact', 'action-plan']);

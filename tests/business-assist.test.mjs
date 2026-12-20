@@ -281,7 +281,7 @@ test('business-assist：order-delivery 交付预检（聚合库存、部分可�
   assert.match(html, /<meta name="viewport" content="width=device-width, initial-scale=1">/);
   assert.match(html, /业务单据只读预检与动作计划/);
   assert.match(html, /合成样例数据，仅用于功能验证/);
-  assert.match(html, /sap-agent-pack v0\.7\.0/);
+  assert.match(html, /sap-agent-pack v0\.8\.0/);
   assert.match(html, /<header class="hero hero-red">/);
   assert.match(html, /STOCK_INSUFFICIENT/); assert.match(html, /部分可覆盖/);
   assert.match(html, /动作计划门禁声明/); assert.match(html, /WRITE_CAPABILITY_UNAVAILABLE/);
@@ -1489,7 +1489,7 @@ test('business-assist：非法参数/意图/单据与非法快照错误码，失
 });
 
 
-test('business-assist：中文语言包键完整（finding/nextStep/actions/sections…）、无占位符遗漏，SKILL 与 manifest 符合 v0.7.0 契约', () => {
+test('business-assist：中文语言包键完整（finding/nextStep/actions/sections…）、无占位符遗漏，SKILL 与 manifest 符合 v0.8.0 契约', () => {
   const raw = JSON.parse(fs.readFileSync(LANG, 'utf8'));
   assert.deepEqual(Object.keys(raw), ['businessAssist']);
   const t = createTranslator('zh-CN');
@@ -1589,11 +1589,11 @@ test('business-assist：中文语言包键完整（finding/nextStep/actions/sect
   assert.doesNotMatch(skillText, /mcp__[a-z]/i);
   assert.doesNotMatch(skillText + langText, /sc4sap|superclaude|CLAUDE_PLUGIN_ROOT/i);
 
-  // 5) skill.yaml manifest 字段与 v0.7.0 契约
+  // 5) skill.yaml manifest 字段与 v0.8.0 契约
   const manifest = parseYaml(fs.readFileSync(path.join(ROOT, '.agents/skills/business-assist/skill.yaml'), 'utf8'));
   for (const key of ['name', 'version', 'stage', 'summary', 'description', 'capabilities', 'hostRequirements', 'dependsOn', 'snapshotSchema', 'produces', 'artifacts', 'commands', 'notIncluded', 'references']) assert.ok(key in manifest, '缺少 manifest 字段 ' + key);
   assert.equal(manifest.name, 'business-assist');
-  assert.equal(manifest.version, '0.7.0');
+  assert.equal(manifest.version, '0.8.0');
   assert.equal(manifest.stage, 'realize');
   assert.ok(typeof manifest.summary === 'string' && manifest.summary.length > 10);
   assert.ok(typeof manifest.description === 'string' && manifest.description.length > 10);
@@ -1607,7 +1607,7 @@ test('business-assist：中文语言包键完整（finding/nextStep/actions/sect
   assert.equal(manifest.commands.length, 1);
   for (const token of ['--snapshot', '--intent', '--doc', '--id', '--root', 'order-delivery', 'purchase-fulfillment', 'document-impact', 'action-plan']) assert.ok(manifest.commands[0].includes(token), '命令缺少 ' + token);
   assert.ok(manifest.notIncluded.length >= 3); assert.ok(manifest.references.includes('../../sap/agent/AGENT.md')); assert.ok(manifest.references.includes('../../sap/protocol/routing.md'));
-  assert.equal(BUSINESS_ASSIST_VERSION, '0.7.0');
+  assert.equal(BUSINESS_ASSIST_VERSION, '0.8.0');
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   assert.ok(pkg);
 });

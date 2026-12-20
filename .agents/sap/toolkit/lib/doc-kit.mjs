@@ -1,9 +1,9 @@
-// doc-kit.mjs — solution-docs v0.7.0 文档引擎：离线自包含 HTML 与 Markdown 渲染（同一结构化 blocks 驱动）。
+// doc-kit.mjs — solution-docs v0.8.0 文档引擎：离线自包含 HTML 与 Markdown 渲染（同一结构化 blocks 驱动）。
 // 所有来自快照的文本在 HTML 文本/属性与 Markdown 表格/链接中统一转义；不使用脚本、外链字体、图片或样式。
 import { DOC_CSS } from './doc-css.mjs';
 
 export { DOC_CSS };
-export const DOC_KIT_VERSION = '0.7.0';
+export const DOC_KIT_VERSION = '0.8.0';
 
 export function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));

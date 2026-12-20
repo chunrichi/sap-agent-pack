@@ -1,9 +1,9 @@
 ---
 name: abap-compare
-description: 对 2–5 个 ABAP 实现版本（如上线前版本/优化版本，或 MM 实现/CO 实现）的只读源码快照做多维对比并生成中文报告：按对象名对齐，输出 LCS/行级 diff 与 hunk、各版本独有/缺失对象，以及 SELECT *、LOOP 内 SELECT、FOR ALL ENTRIES/READ TABLE 的 sy-subrc、AUTHORITY-CHECK 增删、硬编码客户端/URL/凭据、CALL FUNCTION 异常处理等文本启发式信号的新增/移除/仍存在；给出逐版本结论矩阵、KPI、变更摘要与截断 diff、对象清单。用于“对比两个 ABAP 版本 / 看改了什么 / 优化前后差异 / MM 与 CO 两种实现对比”。当前 v0.7.0 仅消费显式 --snapshot 的 JSON 快照，不连接 SAP、不改源码、不替代完整代码审查/运行时测试/ATC/SLIN；tone 只表示人工审查关注度，不判定哪个版本更安全。
+description: 对 2–5 个 ABAP 实现版本（如上线前版本/优化版本，或 MM 实现/CO 实现）的只读源码快照做多维对比并生成中文报告：按对象名对齐，输出 LCS/行级 diff 与 hunk、各版本独有/缺失对象，以及 SELECT *、LOOP 内 SELECT、FOR ALL ENTRIES/READ TABLE 的 sy-subrc、AUTHORITY-CHECK 增删、硬编码客户端/URL/凭据、CALL FUNCTION 异常处理等文本启发式信号的新增/移除/仍存在；给出逐版本结论矩阵、KPI、变更摘要与截断 diff、对象清单。用于“对比两个 ABAP 版本 / 看改了什么 / 优化前后差异 / MM 与 CO 两种实现对比”。当前 v0.8.0 仅消费显式 --snapshot 的 JSON 快照，不连接 SAP、不改源码、不替代完整代码审查/运行时测试/ATC/SLIN；tone 只表示人工审查关注度，不判定哪个版本更安全。
 ---
 
-# ABAP 多版本对比（v0.7.0）
+# ABAP 多版本对比（v0.8.0）
 
 > 先读 [AGENT.md](../../sap/agent/AGENT.md)、[routing.md](../../sap/protocol/routing.md)、[evidence.md](../../sap/protocol/evidence.md)。本技能只读输入快照并写本地报告，不连接 SAP、不编辑/激活/修复对象，不修改输入文件。
 

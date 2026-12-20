@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import { CliError, normalizeSnapshotMeta } from './report-cli.mjs';
 
-export const ABAP_BUILD_VERSION = '0.7.0';
+export const ABAP_BUILD_VERSION = '0.8.0';
 export const ABAP_BUILD_KIND = 'abap-build';
 export const ABAP_BUILD_SNAPSHOT_VERSION = 1;
 export const SAFE_ID = /^[A-Za-z0-9][A-Za-z0-9._-]{1,63}$/;

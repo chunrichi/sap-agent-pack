@@ -1,7 +1,7 @@
 import { CliError, normalizeSnapshotMeta } from './report-cli.mjs';
 import { isIsoDate } from './fsutil.mjs';
 
-export const UAT_SCENARIOS_VERSION = '0.7.0';
+export const UAT_SCENARIOS_VERSION = '0.8.0';
 export const UAT_SCENARIO_SNAPSHOT_VERSION = 1;
 export const SAFE_REPORT_ID = /^[A-Za-z0-9][A-Za-z0-9._-]{1,63}$/;
 export const SAFE_ID = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;

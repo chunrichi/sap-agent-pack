@@ -1,5 +1,5 @@
 name: uat-scenarios
-version: 0.7.0
+version: 0.8.0
 stage: run
 summary: "只读校验 UAT/SIT 场景与执行快照，按明确口径计算场景结果、通过率、阻断/注意项与缺陷统计，生成中文 HTML/Markdown/JSON 报告与步骤/缺陷 CSV。"
 description: "只读 UAT/SIT 测试场景与执行快照评审；notRun 不计通过，不连接 SAP 或测试管理工具、不执行测试步骤、不创建或关闭缺陷、不代表验收签核。"

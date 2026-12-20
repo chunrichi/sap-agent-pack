@@ -1,5 +1,5 @@
 name: interface-spec
-version: 0.7.0
+version: 0.8.0
 stage: explore
 summary: "基于接口定义快照生成中文接口映射规格：字段映射表、覆盖率、必填缺口、类型/长度启发式风险与未解决项。"
 description: "只读接口映射规格与缺口检查；不连接 SAP、不读真实 DDIC、不生成或执行转换代码。"

@@ -1,6 +1,6 @@
-# 技能路由与当前阶段范围（v0.7）
+# 技能路由与当前阶段范围（v0.8）
 
-宿主按技能 `description` 选技能；本文件说明边界。当前交付 **29 个技能**：M1 只读闭环 14 个、M2 文档/场景/预览 8 个、M3–M4 离线/只读与安全门禁 6 个、v0.7 解决方案文档中心 1 个。脚本不连接 SAP、不收凭据、不写 SAP；输入来自显式本地快照、项目模型或内置知识包。
+宿主按技能 `description` 选技能；本文件说明边界。当前交付 **30 个技能**：M1 只读闭环 14 个、M2 文档/场景/预览 8 个、M3–M4 离线/只读与安全门禁 6 个、v0.7 解决方案文档中心 1 个、v0.8 全系统逻辑反演 1 个。脚本不连接 SAP、不收凭据、不写 SAP；输入来自显式本地快照、项目模型或内置知识包。
 
 ## M1 只读（14）
 
@@ -42,6 +42,14 @@
 
 模型与流程：主 Agent 先将团队材料/需求/流程/接口/配置/开发/角色/证据事实整理为 `schemaVersion: 1` 的解决方案快照（须显式 synthetic），再运行 `solution-docs --snapshot <solution.json>`；缺失写缺口、未知引用告警 `BROKEN_REFERENCE`、未读取配置 `CONFIG_NOT_READ`、证据缺口 `EVIDENCE_GAP`、图表截断 `DIAGRAM_TRUNCATED`；不得把快照文档说成真实系统配置、已实施或已验收。方案详见 `docs/solution-docs-blueprint.md`（仓库）与技能 `SKILL.md`。
 
+## v0.8 全系统逻辑反演（1，只读离线）
+
+| 请求 | 技能 | 不负责 / 注意 |
+|---|---|---|
+| 梳理整个系统的逻辑（不是只看一个模块/功能）：入口到数据的全链路、跨包依赖矩阵与包循环、对象循环、计算分层、共享核心、数据重力、枢纽与覆盖缺口 | `system-logic` | 只读显式全系统证据图快照（节点/有证据的边/入口/来源/缺口）；**不连接 SAP、不抓源码/运行时/配置/角色**；静态 where-used 引用不升级为 calls/reads/writes；未解析入口、无出边、截断、读写未分、未扫描类型必须按 gap 披露；覆盖/verdict 不代表系统质量或上线资格 |
+
+模型与流程：宿主/团队用只读导出（TADIR/TSTC/TSTCT、where-used 等）整理 `schemaVersion: 1` 的 system-scan 快照（nodes/edges/entries/sources/gaps，`meta.synthetic` 显式），再运行 `system-logic --snapshot <system-scan.json>`；输出 `index.html`、`index.md`、`system-logic.json`、`manifest.json` 与 4 张 SVG（跨包拓扑、入口代表链、计算分层、数据重力），共 8 文件 + 运行证据。详见技能 `SKILL.md` 与 `tmp/stage10-live/` 实机只读样例。
+
 ## M3–M4 构建、测试、表单与业务助手（6，离线/只读 + 门禁）
 
 | 请求 | 技能 | 不负责 / 注意 |
@@ -59,7 +67,7 @@
 
 ## 快照与执行规则
 
-1. **新技能统一显式 `--snapshot`**：全部 M2–M4、v0.7 `solution-docs` 与多份 M1 技能只读显式本地 JSON，要求项目已由 `sap-setup init` 初始化；未知/非法/超限/缺字段在写产物与建 run 前拒绝。快照是人工/团队/宿主整理，不是 SAP 自动遥测。
+1. **新技能统一显式 `--snapshot`**：全部 M2–M4、v0.7 `solution-docs`、v0.8 `system-logic` 与多份 M1 技能只读显式本地 JSON，要求项目已由 `sap-setup init` 初始化；未知/非法/超限/缺字段在写产物与建 run 前拒绝。快照是人工/团队/宿主整理，不是 SAP 自动遥测。
 2. **人工/项目快照不是 SAP 能力**：`weekly-status` 执行快照、`project-actuals` 实际快照、`cutover-readiness`、`role-matrix`、`cbo-*`、`abap-compare` 与所有 M2–M4 快照均为团队整理或导出；不得伪造成实时 SAP 遥测。
 3. **只读绑定与知识包**：`sap-setup` 只记录本机能力；`file-snapshot`/`host-tool`/`connector-cli` 按绑定只声明只读能力；注册表不含写入/ADS/业务执行。`sap-consult` 只检索内置 34 条通用知识。
 4. **合成与缺失**：`meta.synthetic` 必须显式为 true/false；合成样例标注；未读取/未上报/未核实/未提供/缺字段保持原状，不按 0、完成、通过、安全或就绪处理。

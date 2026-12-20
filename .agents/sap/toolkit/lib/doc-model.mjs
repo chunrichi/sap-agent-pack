@@ -1,7 +1,7 @@
-// doc-model.mjs — solution-docs v0.7.0 的输入快照校验、规范化模型、引用检查与质量/完整度模型。
+// doc-model.mjs — solution-docs v0.8.0 的输入快照校验、规范化模型、引用检查与质量/完整度模型。
 // 只读消费显式 JSON 快照；不连接 SAP、不联网、不修改输入。所有错误在写产物/建 run 之前抛出。
 
-export const DOC_VERSION = '0.7.0';
+export const DOC_VERSION = '0.8.0';
 export const SCHEMA_VERSION = 1;
 export const SAFE_ID_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{1,63}$/;
 export const ENTITY_ID_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;

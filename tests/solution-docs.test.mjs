@@ -305,7 +305,7 @@ test('rich：合成丰富快照成功 → 27 文件、六卷+门户、5 SVG、ma
 
   // 输出目录内 JSON / manifest / knowledge-model
   const manifest = JSON.parse(readOut(dir, 'manifest.json'));
-  assert.equal(manifest.kind, 'solution-docs-manifest'); assert.equal(manifest.version, '0.7.0'); assert.equal(manifest.reportId, 'SOL-RICH-01');
+  assert.equal(manifest.kind, 'solution-docs-manifest'); assert.equal(manifest.version, '0.8.0'); assert.equal(manifest.reportId, 'SOL-RICH-01');
   assert.equal(manifest.snapshotHash, beforeSnap); assert.equal(manifest.snapshotSynthetic, true); assert.equal(manifest.outputCount, 27);
   assert.equal(manifest.documents.length, 7); assert.equal(manifest.documents[0].key, 'portal'); assert.equal(manifest.documents.filter((d) => d.key !== 'portal').length, 6);
   assert.equal(manifest.files.length, 27); assert.deepEqual(manifest.files.map((f) => f.path).sort(), all27());
@@ -1074,7 +1074,7 @@ test('移动端横滑提示：窄屏表格最小宽度与提示、提示位于�
 });
 
 
-test('契约：SKILL frontmatter 唯一、skill.yaml 0.7.0、语言包顶层唯一键与全部动态/静态键完整、node --check', () => {
+test('契约：SKILL frontmatter 唯一、skill.yaml 0.8.0、语言包顶层唯一键与全部动态/静态键完整、node --check', () => {
   // SKILL.md
   const skillPath = path.join(ROOT, '.agents/skills/solution-docs/SKILL.md');
   const skill = fs.readFileSync(skillPath, 'utf8');
@@ -1093,7 +1093,7 @@ test('契约：SKILL frontmatter 唯一、skill.yaml 0.7.0、语言包顶层唯�
   assert.ok(!/sc4sap|superclaude|CLAUDE_PLUGIN_ROOT/i.test(skill));
   // skill.yaml
   const manifest = parseYaml(fs.readFileSync(path.join(ROOT, '.agents/skills/solution-docs/skill.yaml'), 'utf8'));
-  assert.equal(manifest.name, 'solution-docs'); assert.equal(manifest.version, '0.7.0');
+  assert.equal(manifest.name, 'solution-docs'); assert.equal(manifest.version, '0.8.0');
   assert.deepEqual(manifest.capabilities, { required: [], optional: [] });
   assert.ok(Array.isArray(manifest.dependsOn) && manifest.dependsOn.includes('sap-setup'));
   assert.ok(manifest.summary.length > 20 && manifest.description.length > 50);

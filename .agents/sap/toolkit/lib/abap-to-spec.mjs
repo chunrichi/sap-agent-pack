@@ -14,7 +14,7 @@ const K_ENHANCEMENT_KINDS = 'abapDocs.spec.enhancementKinds';
 const K_HARDCODING_KINDS = 'abapDocs.spec.hardcodingKinds';
 const K_STATUS_LABELS = 'abapDocs.spec.statusLabels';
 
-export const ABAP_SPEC_VERSION = '0.7.0';
+export const ABAP_SPEC_VERSION = '0.8.0';
 export const ABAP_DOC_SNAPSHOT_VERSION = 1;
 export const SAFE_REPORT_ID = /^[A-Za-z0-9][A-Za-z0-9._-]{1,63}$/;
 export const MAX_TOTAL_SOURCE_BYTES = 512000;

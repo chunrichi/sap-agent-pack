@@ -3,7 +3,7 @@ name: solution-docs
 description: 基于统一解决方案快照离线编译中文文档中心：只读消费显式 --snapshot 的本地 JSON 快照（schemaVersion 1），校验结构、枚举、重复 ID、超限与跨域引用，生成门户与架构设计、功能设计、详细设计、开发、配置、用户使用六卷文档的离线 HTML、Markdown 与结构化 JSON，内联 5 张 SVG 图表并输出 manifest 与 knowledge-model；数据驱动完整度评分、缺口与数据警告，不连接 SAP、不联网、不修改系统或快照，未提供项显式标注。用于“生成解决方案文档 / 写架构与详细设计文档 / 整理功能、开发、配置与用户文档 / 生成文档中心门户与文档地图 / 基于快照盘点文档缺口”。
 ---
 
-# 解决方案文档中心 solution-docs（v0.7.0）
+# 解决方案文档中心 solution-docs（v0.8.0）
 
 > 先读 [AGENT.md](../../sap/agent/AGENT.md)、[routing.md](../../sap/protocol/routing.md)、[evidence.md](../../sap/protocol/evidence.md)、[confirmations.md](../../sap/protocol/confirmations.md)。本技能只读消费显式传入的本地 JSON 快照并写本地文档产物与证据；不连接 SAP、不联网、不读实时系统、不修改任何系统、配置、对象、源码或输入快照。
 

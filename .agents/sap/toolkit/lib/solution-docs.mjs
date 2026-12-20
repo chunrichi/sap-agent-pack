@@ -1,4 +1,4 @@
-// solution-docs.mjs — solution-docs v0.7.0 编排层：快照 → 规范化模型 → 质量/警告 → 六卷文档 + 门户 + 图表 + manifest + knowledge-model。
+// solution-docs.mjs — solution-docs v0.8.0 编排层：快照 → 规范化模型 → 质量/警告 → 六卷文档 + 门户 + 图表 + manifest + knowledge-model。
 // 单一事实源：六卷 HTML/MD/JSON、门户、SVG、manifest 与知识模型全部由同一规范化模型派生；仅离线编译输入快照。
 import crypto from 'node:crypto';
 import {

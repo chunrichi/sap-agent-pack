@@ -215,7 +215,7 @@ test('process-map：合成快照成功路径 → red、SVG 层级/流程图、KP
   // HTML：自包含、合成声明、hero 色、内联 SVG 层级图与流程图
   assert.match(html, /<html lang="zh-CN">/); assert.match(html, /<meta name="viewport"/);
   assert.match(html, /流程地图与适配性只读报告/); assert.match(html, /合成样例数据，仅用于功能验证/);
-  assert.match(html, /sap-agent-pack v0\.7\.0/); assert.match(html, /<header class="hero hero-red">/);
+  assert.match(html, /sap-agent-pack v0\.8\.0/); assert.match(html, /<header class="hero hero-red">/);
   assert.doesNotMatch(html, /<script/i); assert.doesNotMatch(html, /<link[^>]*rel="stylesheet"|<script[^>]*src=|<img\s/i);
   assert.equal((html.match(/<svg /g) || []).length, 2);
   assert.match(html, /class="pm-svg pm-hierarchy"/); assert.match(html, /class="pm-svg pm-flow"/);
@@ -673,7 +673,7 @@ test('process-map：中文语言键完整、动态键全覆盖、manifest 与 SK
   for (const key of leaves) assert.equal(tr.has(key), true, '语言键未加载: ' + key);
 
   const manifest = parseYaml(fs.readFileSync(path.join(ROOT, '.agents/skills/process-map/skill.yaml'), 'utf8'));
-  assert.equal(manifest.name, 'process-map'); assert.equal(manifest.version, '0.7.0'); assert.equal(manifest.stage, 'realize');
+  assert.equal(manifest.name, 'process-map'); assert.equal(manifest.version, '0.8.0'); assert.equal(manifest.stage, 'realize');
   assert.deepEqual(manifest.capabilities, { required: [], optional: [] });
   assert.deepEqual(manifest.dependsOn, ['sap-setup']);
   assert.ok(manifest.hostRequirements.includes('file-read') && manifest.hostRequirements.includes('file-write') && manifest.hostRequirements.includes('terminal'));

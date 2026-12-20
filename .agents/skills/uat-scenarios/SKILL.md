@@ -1,9 +1,9 @@
 ---
 name: uat-scenarios
-description: 基于团队整理的 UAT/SIT 测试场景与执行快照生成中文只读测试执行报告：校验场景、步骤、结果、缺陷及关联，按优先级归并场景结果，区分已执行与全量口径计算通过率（notRun 不计通过），列出阻断项、注意项、未执行清单、步骤明细与缺陷台账，输出自包含离线 HTML、Markdown、JSON 以及平铺步骤/缺陷 CSV。用于“生成 UAT 报告 / SIT 测试执行汇总 / 场景通过率 / 未执行步骤清单 / 阻断与失败步骤 / 缺陷台账导出 CSV / 看哪些场景失败或被阻断”。当前 v0.7.0 只读消费显式 --snapshot 的本地 JSON 快照，不连接 SAP 或测试管理工具、不执行测试步骤、不创建/更新/关闭缺陷、不代表验收签核。
+description: 基于团队整理的 UAT/SIT 测试场景与执行快照生成中文只读测试执行报告：校验场景、步骤、结果、缺陷及关联，按优先级归并场景结果，区分已执行与全量口径计算通过率（notRun 不计通过），列出阻断项、注意项、未执行清单、步骤明细与缺陷台账，输出自包含离线 HTML、Markdown、JSON 以及平铺步骤/缺陷 CSV。用于“生成 UAT 报告 / SIT 测试执行汇总 / 场景通过率 / 未执行步骤清单 / 阻断与失败步骤 / 缺陷台账导出 CSV / 看哪些场景失败或被阻断”。当前 v0.8.0 只读消费显式 --snapshot 的本地 JSON 快照，不连接 SAP 或测试管理工具、不执行测试步骤、不创建/更新/关闭缺陷、不代表验收签核。
 ---
 
-# UAT/SIT 测试场景与执行只读报告（v0.7.0）
+# UAT/SIT 测试场景与执行只读报告（v0.8.0）
 
 > 先读 [AGENT.md](../../sap/agent/AGENT.md)、[routing.md](../../sap/protocol/routing.md)、[evidence.md](../../sap/protocol/evidence.md)、[confirmations.md](../../sap/protocol/confirmations.md)。本技能只读消费显式传入的 UAT/SIT 场景与执行快照，写本地报告、CSV 与证据；不连接 SAP、不执行测试步骤、不修改快照或任何系统。
 

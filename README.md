@@ -1,12 +1,11 @@
-# SAP Agent Pack（0.7.0 · 解决方案文档中心 + M1–M4 离线/安全门禁基线）
+# SAP Agent Pack（0.8.0 · 全系统逻辑反演 + 解决方案文档中心 + M1–M4 离线/安全门禁基线）
 
 让支持 `.agents/skills` 的 AI 开发工具成为 SAP 项目实施助手：**同一套 Skills + 宿主自带的同一个主 Agent + 连接器无关的语义能力、知识包与显式快照**，默认交付简体中文。
 
-> **v0.7.0：把重点转向逻辑梳理、结构化与可视化文档交付。** 在 v0.6 的 28 个技能之上新增 **`solution-docs` 解决方案文档中心**，共 **29 个技能**：用一份统一解决方案知识模型吸收项目事实，离线编译出**架构设计、功能设计、详细设计、开发、配置、用户使用**六卷文档、文档门户、结构化 JSON、Markdown 与 5 张确定性 SVG 图表；数据驱动的完整度/覆盖度/缺口/警告让文档缺口可见，不补造事实。
+> **v0.8.0：从单模块/单功能文档升级到全系统逻辑反演。** 在 v0.7 的 29 个技能之上新增 **`system-logic`**，共 **30 个技能**：只读消费显式全系统证据图（节点/证据边/入口/来源/缺口），确定性反演**入口到数据的完整可达链、跨包依赖矩阵与包级循环、对象强连通循环、计算分层、共享核心、数据重力、枢纽与覆盖缺口**；输出 8 文件（自包含中文 HTML/Markdown/JSON/manifest + 4 张 SVG）与运行证据。事实（显式边）→ 推导（图算法）→ 缺口（未解析/无出边/截断/读写未分/未扫描）分层呈现，不把静态引用猜成调用、运行时或业务结论。
 >
-> 既有 M1 只读闭环（14 个）、M2 文档/场景/预览（8 个）、M3–M4 离线构建/测试/表单/业务助手（6 个）继续保留。**所有技能脚本默认不连接 SAP、不收凭据、不写 SAP**；M3–M4 `--apply`/`--execute` 仍以 `WRITE_CAPABILITY_UNAVAILABLE` 拒绝（external abap CLI 实机验证范围见下文与 [实机记录](docs/abap-cli-live-testing.md)）。方案与信息架构见 [docs/solution-docs-blueprint.md](docs/solution-docs-blueprint.md)。
-
-## 技能总览（29 个）
+> 既有 M1 只读闭环（14 个）、M2 文档/场景/预览（8 个）、M3–M4 离线构建/测试/表单/业务助手（6 个）、v0.7 `solution-docs`（1 个）继续保留。**所有技能脚本默认不连接 SAP、不收凭据、不写 SAP**；M3–M4 `--apply`/`--execute` 仍以 `WRITE_CAPABILITY_UNAVAILABLE` 拒绝（external abap CLI 实机验证范围见下文与 [实机记录](docs/abap-cli-live-testing.md)）。方案与信息架构见 [docs/solution-docs-blueprint.md](docs/solution-docs-blueprint.md)。
+## 技能总览（30 个）
 
 ### M1 只读闭环（14 个，v0.5 已完成）
 
@@ -61,6 +60,14 @@
 
 文档中心是**文档编译与呈现层**，不替代现有检查器：`abap-to-spec`、`abap-to-manual`、`interface-spec`、`config-doc`、`process-map`、`uat-scenarios`、`abap-build`、`abap-test`、`business-assist` 等仍作为事实来源/证据输入；由主 Agent/团队把事实整理进统一知识快照。不自动读取旧报告、不做需求访谈或设计决策、不做实机采集/执行。
 
+### 全系统逻辑反演（1 个，v0.8 新增）
+
+| 技能 | 当前能力 | 产物 |
+|---|---|---|
+| `system-logic` | 只读显式 `--snapshot <system-scan.json>`（schemaVersion 1）：校验节点/关系/入口/来源/缺口与上限；按有向图确定性计算入口可达闭包、代表链、共享核心、跨包依赖矩阵与包级 SCC、对象 SCC 循环、依赖分层、数据重力、枢纽/孤立/覆盖指标；verdict 只表示证据覆盖。**不连接 SAP、不抓源码/运行时、不修改快照；静态 where-used 引用不升级为 calls/reads/writes；未解析入口、无出边、截断、未分读写、未扫描类型等全部显式披露**。 | `sap-artifacts/logic/<id>/index.{html,md}`、`system-logic.json`、`manifest.json`、`diagrams/{system-topology,entry-flow,logic-layers,data-gravity}.svg`（共 8 个文件） |
+
+`system-logic` 使用宿主/团队只读采集并整理的全系统证据快照（实机 `where-used`/TADIR/TSTC 只读导出流程见其 `SKILL.md` 与 `tmp/stage10-live/`）；它取代“只看一个对象或一个模块”的解读方式，把 2,819 个自定义对象、41 个入口、where-used 关系与数据链路放在同一张图上。覆盖/verdict 仅由显式证据与规则计算，不代表系统质量、运行时实测或上线资格。
+
 ## 输入与知识来源
 
 - 所有新技能只读显式 `--snapshot <file.json>` 的本地 JSON；项目须先由 `sap-setup init` 初始化。快照来自人工、团队或宿主整理，脚本不连接 SAP、不访问网络、不改写快照/输入。
@@ -73,6 +80,7 @@
 ## 当前明确边界与未实现
 
 - **M2**：全部 8 个文档/场景/预览技能已交付离线快照版本；不做实时 SAP 读取，不生成官方标准文档或正式签核。
+- **v0.8 全系统逻辑反演**：`system-logic` 仅消费显式全系统证据图，不内置实时采集器、不抓源码/运行时/配置/角色，不把静态引用当调用/读写；覆盖结论只反映输入证据范围，未解析入口/无出边/未扫描类型/截断/读写未分必须按缺口补证或复核。
 - **v0.7 文档中心**：`solution-docs` 仅编译显式快照；不自动吸收已有报告、不联网/不连 SAP、不支持页面编辑/在线协同/搜索服务、不导出 XLSX/Word/PDF/PPTX、仅 `zh-CN`；完整度分数只衡量输入结构完整性，不代表业务正确性、真实系统质量或验收通过。
 - **M3/M4**：离线构建工件/计划、测试结果汇总、表单构建规格/映射/未来可行性槽与业务只读预检/动作计划预览均已交付；**ABAP 源对象的 create/push/更新/语法/ABAP Unit/classrun/run-report/读回**已通过外部 abap CLI 在 `test` profile、`$TMP` 专用对象上实机验证（见 [实机记录](docs/abap-cli-live-testing.md)）。仍未实现：技能脚本内置实机写入路径、传输创建/释放/导入、ATC/SLIN（本次 ATC 因无 variant 记录 gap）、真实 SmartForm 创建/打印、ADS 转换、Adobe 表单部署、业务过账/收货/发货/开票/清账/主数据写入。
 - 未交付页面内编辑、导入导出 XLSX/PDF、多语言（仅 `zh-CN`）、实时 SAP 看板或外部数据接入；没有安装连接器或接收凭据的流程。
@@ -129,26 +137,29 @@ node .agents/skills/business-assist/scripts/business-assist.mjs --snapshot input
 
 # v0.7 解决方案文档中心：六卷 + 门户 + 5 SVG + 结构化模型
 node .agents/skills/solution-docs/scripts/solution-docs.mjs --snapshot inputs/solution.json
+
+# v0.8 全系统逻辑反演：入口链 + 跨包矩阵 + 循环/分层/数据重力 + 4 SVG
+node .agents/skills/system-logic/scripts/system-logic.mjs --snapshot inputs/system-scan.json
 ```
 
-可选 `--id <ID>`、`--root <dir>` 等按各 `SKILL.md`；各快照 schema、规则、错误码与边界以 **29 个 `SKILL.md`** 为准；`solution-docs` 的统一模型 schema、六卷栏目、质量口径与图表截断上限见其 `SKILL.md`。
+可选 `--id <ID>`、`--root <dir>` 等按各 `SKILL.md`；各快照 schema、规则、错误码与边界以 **30 个 `SKILL.md`** 为准；`solution-docs` 的统一模型 schema、六卷栏目、质量口径与图表截断上限见其 `SKILL.md`。
 
 ## 目录
 
 ```text
 .agents/
-├── skills/                     # 29 个技能（M1 14 + M2 8 + M3/M4 6 + solution-docs 1）
+├── skills/                     # 30 个技能（M1 14 + M2 8 + M3/M4 6 + solution-docs 1 + system-logic 1）
 └── sap/
-    ├── agent/AGENT.md          # 唯一主 Agent 行为契约（v0.7）
+    ├── agent/AGENT.md          # 唯一主 Agent 行为契约（v0.8）
     ├── protocol/               # 路由、证据、确认边界（含实机验证与文档中心口径）
     ├── capabilities/           # 14 个只读语义能力 registry + 绑定 Schema（无写入能力）
     ├── connectors/             # 声明式连接器卡片（只读模板、file-snapshot 说明）
     ├── knowledge/modules/      # 34 条中文模块知识包：MM/SD/FI/CO/WM/CROSS
     ├── authoring/              # zh-CN 语言包（含 solutionDocs）与术语/文风（JSON/YAML）
     └── toolkit/lib/            # 零依赖工具库：YAML/证据/i18n、doc-* 文档引擎（模型/HTML/PDF 无关页/图表）、业务/流程/表单/构建规则
-docs/architecture.md             # 架构、数据流、技能规则与路线
+docs/architecture.md             # 架构、数据流、技能规则与 v0.8 系统逻辑边界
 docs/solution-docs-blueprint.md  # v0.7 文档中心方案与信息架构设计
-tests/                           # 164 项 Node 内建测试（22 个测试文件）
+tests/                           # 173 项 Node 内建测试（23 个测试文件）
 ```
 
 ## 开发与验证
@@ -157,6 +168,6 @@ tests/                           # 164 项 Node 内建测试（22 个测试文�
 npm test
 ```
 
-测试只依赖 Node.js 内置模块与临时夹具，不访问 SAP 或网络；当前 **164 项全部通过**（原有 151 项回归 + `solution-docs` 13 项；语言包、SVG/HTML/Markdown 转义、质量缺口、移动端提示与 29 技能契约全部通过）。架构与规则见 [docs/architecture.md](docs/architecture.md)；文档中心方案见 [docs/solution-docs-blueprint.md](docs/solution-docs-blueprint.md)。
+测试只依赖 Node.js 内置模块与临时夹具，不访问 SAP 或网络；当前 **173 项全部通过**（原有 151 项回归 + `solution-docs` 13 项 + `system-logic` 9 项；语言包、SVG/HTML/Markdown 转义、质量缺口、移动端提示、图算法与 30 技能契约全部通过）。架构与规则见 [docs/architecture.md](docs/architecture.md)；文档中心方案见 [docs/solution-docs-blueprint.md](docs/solution-docs-blueprint.md)。
 
 **实机验证（可选，需用户明确要求）**：宿主提供 `abap` CLI 时，可在隔离工作区用 `abap init --profile test --yes` 绑定 test（CLI 2.9.0 无 `profile use` 子命令）并验证 `abap-build` 生成物的 create/push/syntax/ABAP Unit/run-report/readback；已实机发现并修复 SELECT 对应字段映射和 report 参数默认值问题。步骤与边界见 [docs/abap-cli-live-testing.md](docs/abap-cli-live-testing.md)；技能脚本仍不连接 SAP、`--apply`/`--execute` 仍拒绝，实机命令由主 Agent 逐次确认后执行。

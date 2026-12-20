@@ -20,7 +20,7 @@ test('技能包契约：frontmatter 仅通用字段，skill.yaml 与注册表一
     assert.equal(def.effect, 'read');
   }
   const skillDirs = fs.readdirSync(path.join(ROOT, '.agents/skills'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
-  assert.deepEqual(skillDirs, ['abap-build', 'abap-compare', 'abap-review', 'abap-test', 'abap-to-manual', 'abap-to-spec', 'adobe-build', 'adobe-preview', 'business-assist', 'cbo-inventory', 'cbo-relation-map', 'config-doc', 'cutover-readiness', 'interface-spec', 'ops-report', 'process-map', 'project-actuals', 'project-dashboard', 'role-matrix', 'sap-consult', 'sap-diagnose', 'sap-setup', 'sap-transport-check', 'smartform-build', 'smartform-preview', 'smartform-to-adobe', 'solution-docs', 'uat-scenarios', 'weekly-status']);
+  assert.deepEqual(skillDirs, ['abap-build', 'abap-compare', 'abap-review', 'abap-test', 'abap-to-manual', 'abap-to-spec', 'adobe-build', 'adobe-preview', 'business-assist', 'cbo-inventory', 'cbo-relation-map', 'config-doc', 'cutover-readiness', 'interface-spec', 'ops-report', 'process-map', 'project-actuals', 'project-dashboard', 'role-matrix', 'sap-consult', 'sap-diagnose', 'sap-setup', 'sap-transport-check', 'smartform-build', 'smartform-preview', 'smartform-to-adobe', 'solution-docs', 'system-logic', 'uat-scenarios', 'weekly-status']);
   for (const name of skillDirs) {
     const skill = read(`.agents/skills/${name}/SKILL.md`);
     const m = skill.match(/^---\n([\s\S]*?)\n---\n/);
@@ -36,7 +36,7 @@ test('技能包契约：frontmatter 仅通用字段，skill.yaml 与注册表一
     assert.doesNotMatch(skill, /mcp__[a-z]/i);
     const manifest = parseYaml(read(`.agents/skills/${name}/skill.yaml`));
     assert.equal(manifest.name, name);
-    assert.match(manifest.version, /^0\.7\.0$/);
+    assert.match(manifest.version, /^0\.8\.0$/);
     assert.ok(manifest.summary.length > 0 && manifest.produces.length > 0);
     for (const cap of [...(manifest.capabilities?.required || []), ...(manifest.capabilities?.optional || [])]) {
       assert.ok(cap in registry.capabilities, `${name}: 未注册能力 ${cap}`);

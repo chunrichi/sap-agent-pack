@@ -1,8 +1,8 @@
 import { CliError, normalizeSnapshotMeta } from './report-cli.mjs';
 import { isIsoDate } from './fsutil.mjs';
 
-// process-map v0.7.0：只读流程地图快照校验、适配性聚合与报告模型；不连接 SAP、不写 SAP。
-export const PROCESS_MAP_VERSION = '0.7.0';
+// process-map v0.8.0：只读流程地图快照校验、适配性聚合与报告模型；不连接 SAP、不写 SAP。
+export const PROCESS_MAP_VERSION = '0.8.0';
 export const PROCESS_MAP_SNAPSHOT_VERSION = 1;
 export const SAFE_REPORT_ID = /^[A-Za-z0-9][A-Za-z0-9._-]{1,63}$/;
 export const NODE_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;

@@ -1,9 +1,9 @@
 ---
 name: abap-test
-description: 基于显式测试设计/执行快照只读生成 ABAP 测试结果汇总报告：校验用例 ID 唯一性、status/type/priority 枚举、when/trigger 与 then/expected、证据与缺陷关联，计算已执行口径与总用例口径通过率（notRun 绝不计为通过）、类型/优先级覆盖矩阵、失败/阻塞阻断清单、未执行清单与缺陷缺口，按 red/amber/green 给出快照门禁结论并输出自包含中文 HTML、Markdown、JSON。用于“汇总 ABAP 测试结果 / 看测试通过率 / 生成测试执行报告 / 检查测试阻塞与缺陷关联”等请求。当前 v0.7.0 只读消费显式 --snapshot，不连接 SAP、不执行 SAP 程序、不写测试结果；不替代 ATC/SLIN、真实运行时测试或正式签核。
+description: 基于显式测试设计/执行快照只读生成 ABAP 测试结果汇总报告：校验用例 ID 唯一性、status/type/priority 枚举、when/trigger 与 then/expected、证据与缺陷关联，计算已执行口径与总用例口径通过率（notRun 绝不计为通过）、类型/优先级覆盖矩阵、失败/阻塞阻断清单、未执行清单与缺陷缺口，按 red/amber/green 给出快照门禁结论并输出自包含中文 HTML、Markdown、JSON。用于“汇总 ABAP 测试结果 / 看测试通过率 / 生成测试执行报告 / 检查测试阻塞与缺陷关联”等请求。当前 v0.8.0 只读消费显式 --snapshot，不连接 SAP、不执行 SAP 程序、不写测试结果；不替代 ATC/SLIN、真实运行时测试或正式签核。
 ---
 
-# ABAP 测试设计/执行快照只读汇总（v0.7.0）
+# ABAP 测试设计/执行快照只读汇总（v0.8.0）
 
 > 先读 [AGENT.md](../../sap/agent/AGENT.md)、[routing.md](../../sap/protocol/routing.md)、[evidence.md](../../sap/protocol/evidence.md)、[confirmations.md](../../sap/protocol/confirmations.md)。本技能只读消费显式 `--snapshot` 测试设计/执行快照并生成本地中文报告与证据；不连接 SAP、不执行 SAP 程序、不写回测试结果、不修改任何系统或快照。
 

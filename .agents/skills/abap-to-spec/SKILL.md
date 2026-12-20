@@ -1,9 +1,9 @@
 ---
 name: abap-to-spec
-description: 对 ABAP 源码快照做只读、确定性的行号级启发式规格观察并生成中文规格报告：抽取程序头/程序类型/作者、选择屏幕 PARAMETERS/SELECT-OPTIONS、字段与数据声明、读取与修改的表/视图（FROM/JOIN/UPDATE/INSERT/MODIFY/DELETE）、关键 SELECT 与循环内数据库访问、AUTHORITY-CHECK、事件块/FORM/METHOD/LOOP/IF 等步骤（带行号）、MESSAGE/sy-subrc/异常、CALL FUNCTION/类/方法依赖、增强点与硬编码线索，并列出未验证/缺口与 ASSUMPTIONS 声明，输出自包含 HTML、Markdown 与 JSON。用于“生成 ABAP 程序规格 / 从 ABAP 源码整理设计规格 / 抽取选择屏幕与表访问清单 / 看权限检查与消息处理 / 输出带行号规格报告”。当前 v0.7.0 仅做文本启发式观察，不编译、不做 AST/数据流、不连接 SAP、不修改源码，不替代完整代码审查或运行时测试。
+description: 对 ABAP 源码快照做只读、确定性的行号级启发式规格观察并生成中文规格报告：抽取程序头/程序类型/作者、选择屏幕 PARAMETERS/SELECT-OPTIONS、字段与数据声明、读取与修改的表/视图（FROM/JOIN/UPDATE/INSERT/MODIFY/DELETE）、关键 SELECT 与循环内数据库访问、AUTHORITY-CHECK、事件块/FORM/METHOD/LOOP/IF 等步骤（带行号）、MESSAGE/sy-subrc/异常、CALL FUNCTION/类/方法依赖、增强点与硬编码线索，并列出未验证/缺口与 ASSUMPTIONS 声明，输出自包含 HTML、Markdown 与 JSON。用于“生成 ABAP 程序规格 / 从 ABAP 源码整理设计规格 / 抽取选择屏幕与表访问清单 / 看权限检查与消息处理 / 输出带行号规格报告”。当前 v0.8.0 仅做文本启发式观察，不编译、不做 AST/数据流、不连接 SAP、不修改源码，不替代完整代码审查或运行时测试。
 ---
 
-# ABAP 源码 → 程序规格观察（v0.7.0）
+# ABAP 源码 → 程序规格观察（v0.8.0）
 
 > 先读 [AGENT.md](../../sap/agent/AGENT.md)、[routing.md](../../sap/protocol/routing.md)、[evidence.md](../../sap/protocol/evidence.md)。本技能只读消费显式源码快照并写本地报告与证据；不连接 SAP、不编译、不修改源码。
 

@@ -1,5 +1,5 @@
 name: abap-review
-version: 0.7.0
+version: 0.8.0
 stage: realize
 summary: "基于 ABAP 源码快照做只读静态规则审查并输出中文证据报告。"
 description: "只读 ABAP 源码启发式审查；不连接 SAP、不修复代码。"

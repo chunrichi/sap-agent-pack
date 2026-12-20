@@ -1,7 +1,7 @@
 import { REPORT_VERSION, escapeReportHtml } from './report-render.mjs';
 import { FITS, FIT_LABEL_KEYS, FIT_CHART_KEYS, LEVEL_LABEL_KEYS } from './process-map.mjs';
 
-// process-map-render v0.7.0：自包含中文只读 HTML（含内联 SVG 层级图与流程顺序图）与 Markdown 渲染。
+// process-map-render v0.8.0：自包含中文只读 HTML（含内联 SVG 层级图与流程顺序图）与 Markdown 渲染。
 // 不引用任何外部资源或脚本；所有动态文本经 escapeReportHtml 转义。
 const esc = escapeReportHtml;
 

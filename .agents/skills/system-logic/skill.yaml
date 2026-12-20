@@ -1,0 +1,43 @@
+name: system-logic
+version: 0.8.0
+stage: realize
+summary: "全系统逻辑反演：只读显式全系统证据图快照（节点/关系/入口/来源/缺口），确定性计算入口全链路、跨包依赖矩阵与循环、对象 SCC、数据重力、共享核心、计算分层、枢纽与覆盖；输出 8 文件离线 HTML/Markdown/JSON/manifest/4 SVG 与运行证据，不连接 SAP、不把静态引用当运行时。"
+description: "消费 schemaVersion 1 system-scan 快照，校验结构/枚举/重复 ID/跨域引用/上限；按有向图 deterministic 分析入口可达闭包与代表链、共享核心、包级矩阵/循环、依赖分层、对象循环、数据重力与证据覆盖；输出 index.html/index.md/system-logic.json/manifest.json + 4 SVG；未解析/无出边/无依赖/无数据/截断/accesses 未分读写等全部作为 gap 披露。"
+capabilities:
+  required: []
+  optional: []
+hostRequirements:
+  - file-read
+  - file-write
+  - terminal
+dependsOn:
+  - sap-setup
+snapshotSchema: "全系统逻辑证据快照（schemaVersion 1；meta{id,synthetic(显式bool),source,title?,caption?,capturedAt?,asOf?,system?,version?,description?} + scope? + nodes[] + edges[]? + entries[]? + sources[]? + gaps[]?，见 SKILL.md）"
+produces:
+  - system-logic-report-html
+  - system-logic-report-markdown
+  - system-logic-analysis-json
+  - system-logic-manifest
+  - system-logic-diagrams
+artifacts:
+  - "sap-artifacts/logic/<id>/index.html"
+  - "sap-artifacts/logic/<id>/index.md"
+  - "sap-artifacts/logic/<id>/system-logic.json"
+  - "sap-artifacts/logic/<id>/manifest.json"
+  - "sap-artifacts/logic/<id>/diagrams/system-topology.svg"
+  - "sap-artifacts/logic/<id>/diagrams/entry-flow.svg"
+  - "sap-artifacts/logic/<id>/diagrams/logic-layers.svg"
+  - "sap-artifacts/logic/<id>/diagrams/data-gravity.svg"
+commands:
+  - "node .agents/skills/system-logic/scripts/system-logic.mjs --snapshot <system-scan.json>"
+  - "node .agents/skills/system-logic/scripts/system-logic.mjs --snapshot <system-scan.json> --id <ID> --root <dir>"
+notIncluded:
+  - "连接 SAP、联网、读取实时对象/源码/日志/配置或业务数据；采集由宿主/团队只读导出并显式传入快照"
+  - "修改输入快照、SAP 对象/配置/传输/业务数据，或执行清理/发布/审批"
+  - "把静态 where-used 引用升级为运行时 calls、读写操作或业务/质量结论；不替代 ATC/SLIN/UAT/安全审计"
+  - "非 zh-CN 交付语言；超出 schema 上限的快照"
+references:
+  - "../../sap/agent/AGENT.md"
+  - "../../sap/protocol/routing.md"
+  - "../../sap/protocol/evidence.md"
+  - "../../sap/protocol/confirmations.md"

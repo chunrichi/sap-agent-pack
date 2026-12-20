@@ -1,4 +1,4 @@
-// solution-docs-cli.mjs — solution-docs v0.7.0 CLI：校验参数/快照 → 构建文档 → 写 27 个产物与运行证据。
+// solution-docs-cli.mjs — solution-docs v0.8.0 CLI：校验参数/快照 → 构建文档 → 写 27 个产物与运行证据。
 // 任何校验失败（参数/路径/结构/枚举/重复 ID/超限/无内容）都在写产物与建 run 之前返回；输入快照只读不改写。
 import crypto from 'node:crypto';
 import fs from 'node:fs';

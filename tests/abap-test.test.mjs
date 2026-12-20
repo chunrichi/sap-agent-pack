@@ -49,7 +49,7 @@ function baseTestSnapshot() {
 }
 
 test('abap-test 常量：状态/类型/优先级/严重度/缺陷状态与警告码', () => {
-  assert.equal(ABAP_TEST_VERSION, '0.7.0');
+  assert.equal(ABAP_TEST_VERSION, '0.8.0');
   assert.deepEqual(CASE_STATUSES, ['passed', 'failed', 'blocked', 'notRun']);
   assert.deepEqual(TEST_TYPES, ['unit', 'integration', 'regression', 'negative']);
   assert.deepEqual(PRIORITIES, ['high', 'medium', 'low']);
@@ -152,7 +152,7 @@ test('abap-test：全部通过且有证据 → green，KPI/矩阵/用例明细/�
   assert.match(html, /<header class="hero hero-green">/);
   assert.match(html, /ABAP 测试设计\/执行快照只读汇总报告/);
   assert.match(html, /合成样例数据，仅用于功能验证/);
-  assert.match(html, /sap-agent-pack v0\.7\.0/);
+  assert.match(html, /sap-agent-pack v0\.8\.0/);
   for (const text of ['类型覆盖矩阵', '优先级覆盖矩阵', '用例明细', '失败 / 阻塞阻断清单', '未执行清单', '缺陷关联', '证据与缺口警告', '证据政策与统计口径', 'TC-001', '返回对应采购订单行项目', '证据：合成样例：执行记录 TC-001']) assert.ok(html.includes(text), 'HTML 应包含 ' + text);
   assert.doesNotMatch(html, /<script[^>]*src=|<link[^>]*rel="stylesheet"|<script>/i);
   assertClean(html);
@@ -649,7 +649,7 @@ test('abap-test：非法参数与非法快照错误码，失败不写产物/不�
   assert.equal(JSON.parse(res.stdout).tone, 'green');
 });
 
-test('abap-test：中文语言键完整、动态键齐全，manifest 与 SKILL 契约符合 v0.7.0', () => {
+test('abap-test：中文语言键完整、动态键齐全，manifest 与 SKILL 契约符合 v0.8.0', () => {
   const raw = JSON.parse(fs.readFileSync(LANG, 'utf8'));
   assert.deepEqual(Object.keys(raw), ['abapTest']);
   const t = createTranslator('zh-CN');
@@ -682,7 +682,7 @@ test('abap-test：中文语言键完整、动态键齐全，manifest 与 SKILL �
   for (const key of ['paragraph1', 'paragraph2', 'paragraph3', 'paragraph4']) assert.equal(t.has('abapTest.evidencePolicy.' + key), true, key);
 
   const manifest = parseYaml(fs.readFileSync(path.join(ROOT, '.agents/skills/abap-test/skill.yaml'), 'utf8'));
-  assert.equal(manifest.name, 'abap-test'); assert.equal(manifest.version, '0.7.0');
+  assert.equal(manifest.name, 'abap-test'); assert.equal(manifest.version, '0.8.0');
   assert.deepEqual(manifest.dependsOn, ['sap-setup']);
   assert.deepEqual(manifest.capabilities, { required: [], optional: [] });
   for (const item of ['abap-test-report-html', 'abap-test-report-json', 'abap-test-report-markdown']) assert.ok(manifest.produces.includes(item), item);

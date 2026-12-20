@@ -923,7 +923,7 @@ test('渲染细节：对齐/粗斜体/虚线/填充、默认 ID 避让与混合�
   assert.equal(hash(sf), before, '输入快照不得被改写');
 });
 
-test('语言包与技能契约：formPreview 顶层键、文案键完整、manifest 0.7.0 与 SKILL frontmatter', () => {
+test('语言包与技能契约：formPreview 顶层键、文案键完整、manifest 0.8.0 与 SKILL frontmatter', () => {
   const t = createTranslator('zh-CN');
   const lang = JSON.parse(fs.readFileSync(LANG_FILE, 'utf8'));
   assert.deepEqual(Object.keys(lang), ['formPreview']);
@@ -973,7 +973,7 @@ test('语言包与技能契约：formPreview 顶层键、文案键完整、manif
     const skillDir = path.join(ROOT, '.agents/skills', name);
     const yaml = parseYaml(fs.readFileSync(path.join(skillDir, 'skill.yaml'), 'utf8'));
     assert.equal(yaml.name, name);
-    assert.equal(yaml.version, '0.7.0');
+    assert.equal(yaml.version, '0.8.0');
     assert.equal(yaml.stage, 'realize');
     assert.ok(yaml.summary.length > 10 && yaml.description.length > 10);
     assert.deepEqual(yaml.capabilities, { required: [], optional: [] });

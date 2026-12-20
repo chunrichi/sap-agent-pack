@@ -181,7 +181,7 @@ export function createProjectModel({ answers = {}, config = {}, templates, t, no
     schemaVersion: 1, kind: 'sap-project', code, name, type, language, system, industry,
     businessCountries: businessCountries.map(String), modules, startDate, goLiveDate, endDate,
     team, workstreams, wbs, milestones, wricef, kpis, risks, decisions,
-    meta: { createdBy: 'sap-agent-pack', toolVersion: '0.7.0', createdAt, updatedAt: createdAt }
+    meta: { createdBy: 'sap-agent-pack', toolVersion: '0.8.0', createdAt, updatedAt: createdAt }
   };
   return model;
 }

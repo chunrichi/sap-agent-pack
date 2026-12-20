@@ -1,5 +1,5 @@
 name: config-doc
-version: 0.7.0
+version: 0.8.0
 stage: realize
 summary: "基于配置范围与活动快照生成中文只读配置文档：活动索引、配置项与表值、变更/传输记录、基线对比、数据缺口与核验步骤。"
 description: "只读整理配置快照并单列未读取/未提供缺口；不连接 SAP、不读取实时 IMG、不修改配置。"

@@ -1,4 +1,4 @@
-// doc-diagrams.mjs — solution-docs v0.7.0 的五张确定性内联 SVG 图表（文档关系/阅读路线、架构上下文、架构分层、功能流程、开发依赖）。
+// doc-diagrams.mjs — solution-docs v0.8.0 的五张确定性内联 SVG 图表（文档关系/阅读路线、架构上下文、架构分层、功能流程、开发依赖）。
 // 纯字符串拼接：无随机、无脚本、无外链；含 xmlns/viewBox/背景/标题/图例/截断说明；所有文本转义并安全换行/截断。
 import { escapeHtml } from './doc-kit.mjs';
 import { DIAGRAM_LIMITS } from './doc-model.mjs';

@@ -4,7 +4,7 @@
 import { CliError } from './report-cli.mjs';
 import { analyzeFormPreview } from './form-preview.mjs';
 
-export const FORM_BUILD_VERSION = '0.7.0';
+export const FORM_BUILD_VERSION = '0.8.0';
 export const SKILLS = Object.freeze(['smartform-build', 'smartform-to-adobe', 'adobe-build']);
 export const LAYOUT_SKILL = Object.freeze({ 'smartform-build': 'smartform-preview', 'smartform-to-adobe': 'smartform-preview', 'adobe-build': 'adobe-preview' });
 export const SAFE_ID = /^[A-Za-z0-9][A-Za-z0-9._-]{1,63}$/;

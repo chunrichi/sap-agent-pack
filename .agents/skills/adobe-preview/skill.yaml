@@ -1,5 +1,5 @@
 name: adobe-preview
-version: 0.7.0
+version: 0.8.0
 stage: realize
 summary: "基于显式 Adobe 表单打印布局快照生成中文离线 SVG/HTML 预览与告警报告：逐页内联 SVG、文字/字段/表格/线条/矩形、越界与溢出标注；不连接 SAP、不产出 PDF。"
 description: "只读 Adobe 表单离线打印布局预览；消费显式布局快照，渲染离线 SVG/HTML 与 Markdown/JSON 报告，不连接 SAP、不解析 Adobe 模板、不调用 ADS。"
