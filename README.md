@@ -160,7 +160,7 @@ node .agents/skills/system-logic/scripts/system-logic.mjs --snapshot inputs/syst
 docs/architecture.md             # 架构、数据流、技能规则与 v0.8 系统逻辑边界
 docs/solution-docs-blueprint.md  # v0.7 文档中心方案与信息架构设计
 docs/report-design-system.md     # Editorial Enterprise 报告界面设计系统与令牌
-tests/                           # 176 项 Node 内建测试（24 个测试文件）
+tests/                           # 178 项 Node 内建测试（25 个测试文件）
 ```
 
 ## 开发与验证
@@ -169,6 +169,6 @@ tests/                           # 176 项 Node 内建测试（24 个测试文�
 npm test
 ```
 
-测试只依赖 Node.js 内置模块与临时夹具，不访问 SAP 或网络；当前 **176 项全部通过**（原有 151 项回归 + `solution-docs` 13 项 + `system-logic` 9 项 + 报告主题 3 项；语言包、SVG/HTML/Markdown 转义、质量缺口、移动端提示、图算法与 30 技能契约全部通过）。架构与规则见 [docs/architecture.md](docs/architecture.md)；文档中心方案见 [docs/solution-docs-blueprint.md](docs/solution-docs-blueprint.md)。
+测试只依赖 Node.js 内置模块与临时夹具，不访问 SAP 或网络；当前 **178 项全部通过**（原有 151 项回归 + `solution-docs` 13 项 + `system-logic` 9 项 + 报告主题 3 项 + 阅读体验契约 2 项；语言包、SVG/HTML/Markdown 转义、质量缺口、移动端提示、图算法与 30 技能契约全部通过）。架构与规则见 [docs/architecture.md](docs/architecture.md)；文档中心方案见 [docs/solution-docs-blueprint.md](docs/solution-docs-blueprint.md)。
 
 **实机验证（可选，需用户明确要求）**：宿主提供 `abap` CLI 时，可在隔离工作区用 `abap init --profile test --yes` 绑定 test（CLI 2.9.0 无 `profile use` 子命令）并验证 `abap-build` 生成物的 create/push/syntax/ABAP Unit/run-report/readback；已实机发现并修复 SELECT 对应字段映射和 report 参数默认值问题。步骤与边界见 [docs/abap-cli-live-testing.md](docs/abap-cli-live-testing.md)；技能脚本仍不连接 SAP、`--apply`/`--execute` 仍拒绝，实机命令由主 Agent 逐次确认后执行。

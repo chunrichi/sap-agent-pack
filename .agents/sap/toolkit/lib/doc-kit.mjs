@@ -424,6 +424,22 @@ function heroMetaHtml(doc, t) {
   return items.map(([label, value, mono]) => '<div class="hero-meta-item"><div class="hero-meta-label">' + esc(label) + '</div><div class="hero-meta-value' + (mono ? ' mono' : '') + '">' + esc(value) + '</div></div>').join('');
 }
 
+function docBlockStats(s) {
+  const st = { blocks: 0, tables: 0, figures: 0, cards: 0, lists: 0 };
+  const walk = (arr) => { for (const b of Array.isArray(arr) ? arr : []) { if (!b || typeof b !== 'object') continue; st.blocks++; if (b.type === 'table' || b.type === 'matrix' || b.type === 'kpis' || b.type === 'facts' || b.type === 'progress') st.tables++; if (b.type === 'figure') st.figures++; if (b.type === 'cards') st.cards++; if (b.type === 'list') st.lists++; if (Array.isArray(b.blocks)) walk(b.blocks); } };
+  walk(s && s.blocks); return st;
+}
+function docCockpitHtml(doc, stList) {
+  const score = doc.completeness && typeof doc.completeness.score === 'number' ? Math.max(0, Math.min(100, doc.completeness.score)) : null;
+  const stAll = stList.reduce((a, b) => ({ blocks: a.blocks + b.blocks, tables: a.tables + b.tables, figures: a.figures + b.figures }), { blocks: 0, tables: 0, figures: 0 });
+  const stats = doc.stats || {}; const sectionsN = stats.sections !== undefined ? stats.sections : stList.length; const blocksN = stats.blocks !== undefined ? stats.blocks : stAll.blocks; const tablesN = stats.tables !== undefined ? stats.tables : stAll.tables; const figuresN = stats.figures !== undefined ? stats.figures : stAll.figures;
+  const R = 32; const C = 2 * Math.PI * R; const off = score === null ? C : C * (1 - score / 100); const tone = score === null ? 'brand' : score >= 80 ? 'green' : score >= 50 ? 'amber' : 'red';
+  const gauge = score === null ? '' : '<div class="cockpit-gauge"><svg viewBox="0 0 84 84" role="img" aria-label="完整度 ' + esc(score) + ' / 100"><circle class="cockpit-ring-track" cx="42" cy="42" r="' + R + '"/><circle class="cockpit-ring-val tone-' + tone + '" cx="42" cy="42" r="' + R + '" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" style="--circ:' + C.toFixed(1) + ';--off:' + off.toFixed(1) + '"/><text x="42" y="41" text-anchor="middle" class="cockpit-ring-num">' + esc(score) + '</text><text x="42" y="53" text-anchor="middle" class="cockpit-ring-den">/ 100</text></svg><div class="cockpit-gauge-copy"><span>本卷完整度</span><b>' + esc(doc.completeness.gradeLabel || '') + '</b><small>' + esc((doc.completeness.checks || []).length) + ' 个检查项</small></div></div>';
+  const maxBlocks = Math.max(1, ...stList.map((s) => s.blocks));
+  const bars = (doc.sections || []).map((s, i) => { const st = stList[i]; const h = Math.max(6, Math.round(st.blocks / maxBlocks * 34)); const label = String(s.kicker || String(i + 1).padStart(2, '0')).replace(/^0/, '') || String(i + 1); return '<div class="cockpit-bar" style="--h:' + h + 'px;--i:' + i + '" title="' + esc((s.kicker || '') + ' ' + s.title + '：' + st.blocks + ' 块 · ' + st.tables + ' 表 · ' + st.figures + ' 图') + '"><i></i><span>' + esc(label) + '</span></div>'; }).join('');
+  return '<aside class="hero-cockpit" aria-label="本卷速览"><div class="cockpit-head"><span class="cockpit-kicker">本卷速览</span><span class="cockpit-fingerprint">' + esc(doc.key === 'portal' ? '门户' : (doc.docLabel || '文档')) + '</span></div>' + gauge + '<div class="cockpit-facts"><div><b>' + esc(sectionsN) + '</b><span>章节</span></div><div><b>' + esc(blocksN) + '</b><span>内容块</span></div><div><b>' + esc(tablesN) + '</b><span>表格</span></div><div><b>' + esc(figuresN) + '</b><span>图表</span></div></div><div class="cockpit-map"><div class="cockpit-map-head"><span>各章节内容密度</span><span>柱高 = 内容块数</span></div><div class="cockpit-bars">' + (bars || '<span class="muted">暂无章节</span>') + '</div></div></aside>';
+}
+
 export function renderDocumentHtml(doc, t, { version = DOC_KIT_VERSION } = {}) {
   const snap = doc.snapshot || {};
   const accent = doc.accent || 'blue';
@@ -436,14 +452,16 @@ export function renderDocumentHtml(doc, t, { version = DOC_KIT_VERSION } = {}) {
   if (snap.statusLabel) heroChips.push('<span class="chip">' + esc(snap.statusLabel) + '</span>');
   if (doc.completeness) heroChips.push('<span class="chip">' + esc(t('solutionDocs.shell.chipCompleteness', { score: doc.completeness.score, grade: doc.completeness.gradeLabel })) + '</span>');
   if (snap.synthetic) heroChips.push('<span class="chip chip--warn">' + esc(t('solutionDocs.shell.syntheticChip')) + '</span>');
-  const banners = [];
-  if (snap.synthetic) banners.push('<div class="banner banner--synthetic" role="note"><span class="banner-icon" aria-hidden="true">!</span><div><b>' + esc(t('solutionDocs.shell.syntheticTitle')) + '</b> ' + esc(t('solutionDocs.shell.syntheticBanner')) + '</div></div>');
-  banners.push('<div class="banner banner--boundary" role="note"><span class="banner-icon" aria-hidden="true">i</span><div><b>' + esc(t('solutionDocs.shell.boundaryTitle')) + '</b> ' + esc(t('solutionDocs.shell.boundaryBanner')) + '</div></div>');
-  const kpis = Array.isArray(doc.kpis) && doc.kpis.length ? '<div class="kpi-grid">' + doc.kpis.map((k) => '<div class="kpi' + (k.tone ? ' tone-' + esc(k.tone) : '') + '"><div class="kpi-label">' + esc(k.label) + '</div><div class="kpi-value' + (k.mono ? ' mono' : '') + '">' + esc(k.value) + '</div>' + (k.note ? '<div class="kpi-note">' + esc(k.note) + '</div>' : '') + '</div>').join('') + '</div>' : '';
-  const sectionsHtml = (doc.sections || []).map((s, i) => {
+  const sections = Array.isArray(doc.sections) ? doc.sections : [];
+  const stList = sections.map((s) => docBlockStats(s));
+  const sectionsHtml = sections.map((s, i) => {
     const num = s.kicker || String(i + 1).padStart(2, '0');
+    const st = stList[i];
     const desc = s.description ? '<p class="section-desc">' + esc(s.description) + '</p>' : '';
-    return '<section class="doc-section" id="' + esc(s.id) + '" aria-labelledby="h-' + esc(s.id) + '"><header class="section-head"><span class="section-num" aria-hidden="true">' + esc(num) + '</span><div class="section-head-main">' + (s.kickerText ? '<div class="section-kicker">' + esc(s.kickerText) + '</div>' : '') + '<h2 id="h-' + esc(s.id) + '">' + esc(s.title) + '</h2>' + desc + '</div></header>' + renderBlocksHtml(s.blocks || [], { t }) + '</section>';
+    const metaBits = [st.blocks + ' 块'];
+    if (st.tables) metaBits.push(st.tables + ' 表');
+    if (st.figures) metaBits.push(st.figures + ' 图');
+    return '<section class="doc-section" id="' + esc(s.id) + '" aria-labelledby="h-' + esc(s.id) + '"><header class="section-head"><span class="section-num" aria-hidden="true">' + esc(num) + '</span><div class="section-head-main">' + (s.kickerText ? '<div class="section-kicker">' + esc(s.kickerText) + '</div>' : '') + '<h2 id="h-' + esc(s.id) + '">' + esc(s.title) + '</h2>' + desc + '</div><span class="sec-meta" aria-hidden="true">' + esc(metaBits.join(' · ')) + '</span></header>' + renderBlocksHtml(s.blocks || [], { t }) + '</section>';
   }).join('\n');
   const links = Array.isArray(doc.crossLinks) ? doc.crossLinks : [];
   const crossHtml = links.length ? '<nav class="cross-nav" aria-label="' + esc(t('solutionDocs.shell.crossLinks')) + '"><h3>' + esc(t('solutionDocs.shell.crossLinks')) + '</h3><div class="cross-grid">' + links.map((l) => '<div class="cross-item"><b>' + esc(l.title) + '</b><span>' + esc(l.relation || '') + '</span><span class="cross-links-row"><a href="' + esc(l.href) + '">' + esc(t('solutionDocs.shell.openHtml')) + '</a>' + (l.mdHref ? '<a href="' + esc(l.mdHref) + '">Markdown</a>' : '') + '</span></div>').join('') + '</div></nav>' : '';
@@ -459,39 +477,76 @@ export function renderDocumentHtml(doc, t, { version = DOC_KIT_VERSION } = {}) {
   const footer = '<footer class="doc-footer"><div><b>' + esc(t('solutionDocs.shell.footerTitle', { version })) + '</b> ' + esc(t('solutionDocs.shell.footerBoundary')) + '</div><div>' + esc(t('solutionDocs.shell.footerSnapshot', { snapshotId: snap.id || '—', generatedAt: doc.generatedAt || '—', source: snap.source || t('solutionDocs.common.notProvided') })) + '</div><div>' + esc(t('solutionDocs.shell.footerHash')) + ' <code>' + esc(snap.sha256 || '—') + '</code></div></footer>';
   const subtitle = doc.subtitle ? '<p class="hero-sub">' + esc(doc.subtitle) + '</p>' : '';
   const summary = doc.summary ? '<div class="hero-summary">' + esc(doc.summary) + '</div>' : '';
+  const banners = [];
+  if (snap.synthetic) banners.push('<div class="banner banner--synthetic" role="note"><span class="banner-icon" aria-hidden="true">!</span><div><b>' + esc(t('solutionDocs.shell.syntheticTitle')) + '</b> ' + esc(t('solutionDocs.shell.syntheticBanner')) + '</div></div>');
+  banners.push('<details class="boundary-fold"><summary>' + esc(t('solutionDocs.shell.boundaryTitle')) + '</summary><div class="banner banner--boundary" role="note"><div><b>' + esc(t('solutionDocs.shell.boundaryTitle')) + '</b> ' + esc(t('solutionDocs.shell.boundaryBanner')) + '</div></div></details>');
+  const kpis = Array.isArray(doc.kpis) && doc.kpis.length ? '<div class="kpi-grid">' + doc.kpis.map((k) => '<div class="kpi' + (k.tone ? ' tone-' + esc(k.tone) : '') + '"><div class="kpi-label">' + esc(k.label) + '</div><div class="kpi-value' + (k.mono ? ' mono' : '') + '">' + esc(k.value) + '</div>' + (k.note ? '<div class="kpi-note">' + esc(k.note) + '</div>' : '') + '</div>').join('') + '</div>' : '';
   const heroLabel = esc(t('solutionDocs.shell.heroLabel', { docLabel: doc.docLabel || doc.title, project: doc.project?.name || '' }));
-  return '<!doctype html>\n<html lang="' + esc(doc.language || 'zh-CN') + '">\n<head>\n<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + esc(doc.title) + ' · ' + esc(doc.project?.name || '') + '</title>\n<meta name="generator" content="solution-docs ' + esc(version) + '">\n<meta name="color-scheme" content="light">\n<style>' + DOC_CSS + '</style>\n</head>\n<body class="accent-' + esc(accent) + '">\n<a class="skip-link" href="#content">' + esc(t('solutionDocs.shell.skipToContent')) + '</a>\n<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html">' + BRAND_MARK + '<span class="brand-text"><b>' + esc(doc.project?.name || doc.title) + '</b><small>' + esc(t('solutionDocs.shell.brandTagline', { docLabel: doc.docLabel || doc.title })) + '</small></span></a><nav class="top-links" aria-label="' + esc(t('solutionDocs.shell.topNav')) + '">' + topLinks + '</nav></div></header>\n<div class="page-grid">\n<aside class="sidebar" aria-label="' + esc(t('solutionDocs.shell.tocLabel')) + '"><div class="toc-card"><div class="toc-head"><span class="toc-kicker">' + esc(doc.docLabel || doc.title) + '</span>' + (doc.completeness ? '<span class="toc-score tone-' + scoreTone + '">' + esc(t('solutionDocs.shell.tocScore', { score: doc.completeness.score })) + '</span>' : '') + '</div><div class="toc-title">' + esc(doc.title) + '</div><nav class="toc-nav" aria-label="' + esc(t('solutionDocs.shell.tocLabel')) + '">' + toc + '</nav><div class="toc-foot">' + esc(doc.reportId || '') + '<br>' + esc(t('solutionDocs.shell.tocVersion', { version })) + '<br><code>' + esc((snap.sha256 || '').slice(0, 24)) + '</code></div></div></aside>\n<main class="main" id="content">\n<details class="toc-mobile"><summary>' + esc(t('solutionDocs.shell.mobileToc')) + '</summary><nav class="toc-nav">' + toc + '</nav></details>\n<section class="hero" aria-label="' + esc(doc.docLabel || doc.title) + '"><div class="hero-eyebrow">' + heroLabel + '</div><h1>' + esc(doc.title) + '</h1>' + subtitle + '<div class="hero-chips">' + heroChips.join('') + '</div>' + summary + '<div class="hero-meta">' + heroMetaHtml(doc, t) + '</div></section>\n' + banners.join('\n') + '\n' + kpis + '\n' + sectionsHtml + '\n' + crossHtml + '\n' + pn + '\n' + footer + '\n</main>\n</div>\n</body>\n</html>\n';
+  const firstId = sections[0] ? sections[0].id : '';
+  const mdHref = doc.key === 'portal' ? 'index.md' : (doc.mdFile || '');
+  const heroActions = '<div class="hero-actions"><a class="hero-start" href="#' + esc(firstId) + '">开始阅读 →</a>' + (mdHref ? '<a class="hero-md" href="' + esc(mdHref) + '">Markdown 版</a>' : '') + '</div>';
+  const heroCockpit = docCockpitHtml(doc, stList);
+  const heroMetaFold = '<details class="hero-meta-fold"><summary>快照来源、版本与指纹</summary><div class="hero-meta">' + heroMetaHtml(doc, t) + '</div></details>';
+  const hero = '<section class="hero" aria-label="' + esc(doc.docLabel || doc.title) + '"><div class="hero-copy"><div class="hero-eyebrow">' + heroLabel + '</div><h1>' + esc(doc.title) + '</h1>' + subtitle + '<div class="hero-chips">' + heroChips.join('') + '</div>' + summary + heroActions + '</div>' + heroCockpit + heroMetaFold + '</section>';
+  return '<!doctype html>\n<html lang="' + esc(doc.language || 'zh-CN') + '">\n<head>\n<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + esc(doc.title) + ' · ' + esc(doc.project?.name || '') + '</title>\n<meta name="generator" content="solution-docs ' + esc(version) + '">\n<meta name="color-scheme" content="light">\n<style>' + DOC_CSS + '</style>\n</head>\n<body class="accent-' + esc(accent) + '">\n<a class="skip-link" href="#content">' + esc(t('solutionDocs.shell.skipToContent')) + '</a>\n<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html">' + BRAND_MARK + '<span class="brand-text"><b>' + esc(doc.project?.name || doc.title) + '</b><small>' + esc(t('solutionDocs.shell.brandTagline', { docLabel: doc.docLabel || doc.title })) + '</small></span></a><nav class="top-links" aria-label="' + esc(t('solutionDocs.shell.topNav')) + '">' + topLinks + '</nav></div></header>\n<div class="page-grid">\n<aside class="sidebar" aria-label="' + esc(t('solutionDocs.shell.tocLabel')) + '">\n<div class="toc-card"><div class="toc-head"><span class="toc-kicker">' + esc(doc.docLabel || doc.title) + '</span>' + (doc.completeness ? '<span class="toc-score tone-' + scoreTone + '">' + esc(t('solutionDocs.shell.tocScore', { score: doc.completeness.score })) + '</span>' : '') + '</div><div class="toc-title">' + esc(doc.title) + '</div><nav class="toc-nav" aria-label="' + esc(t('solutionDocs.shell.tocLabel')) + '">' + toc + '</nav><div class="toc-foot">' + esc(doc.reportId || '') + '<br>' + esc(t('solutionDocs.shell.tocVersion', { version })) + '<br><code>' + esc((snap.sha256 || '').slice(0, 24)) + '</code></div></div>\n</aside>\n<main class="main" id="content">\n<details class="toc-mobile"><summary>' + esc(t('solutionDocs.shell.mobileToc')) + '</summary><nav class="toc-nav">' + toc + '</nav></details>\n' + hero + '\n' + banners.join('\n') + '\n' + kpis + '\n' + sectionsHtml + '\n' + crossHtml + '\n' + pn + '\n' + footer + '\n</main>\n</div>\n</body>\n</html>\n';
 }
 
 export function renderDocumentMarkdown(doc, t, { version = DOC_KIT_VERSION } = {}) {
   const snap = doc.snapshot || {};
+  const sections = Array.isArray(doc.sections) ? doc.sections : [];
+  const stList = sections.map((s) => docBlockStats(s));
+  const score = doc.completeness && typeof doc.completeness.score === 'number' ? Math.max(0, Math.min(100, doc.completeness.score)) : null;
+  const bar = score === null ? '' : BACKTICK + '█'.repeat(Math.round(score / 10)) + '░'.repeat(10 - Math.round(score / 10)) + BACKTICK;
   const out = [];
   out.push('# ' + mdText(doc.title), '');
-  const meta = [];
-  if (doc.docLabel) meta.push('- 文档类别：' + mdPlain(doc.docLabel));
-  if (doc.reportId) meta.push('- 报告 ID：' + mdCode(doc.reportId));
-  if (snap.version) meta.push('- 快照版本：' + mdPlain(snap.version));
-  if (snap.statusLabel) meta.push('- 快照状态：' + mdPlain(snap.statusLabel));
-  meta.push('- 快照：' + mdCode(snap.id || '—') + ' · 来源：' + mdText(snap.source || '—') + ' · 采集：' + mdPlain(snap.capturedAt || '—') + (snap.asOf ? ' · 评估日：' + mdPlain(snap.asOf) : ''));
-  if (snap.systemText) meta.push('- 系统：' + mdText(snap.systemText));
-  meta.push('- 快照 SHA-256：' + mdCode(snap.sha256 || '—'));
-  if (doc.completeness) meta.push('- 完整度：**' + doc.completeness.score + ' / 100**（' + mdPlain(doc.completeness.gradeLabel) + '）');
-  meta.push('- 生成时间：' + mdPlain(doc.generatedAt || '—') + ' · solution-docs v' + version);
-  out.push(...meta, '');
-  if (snap.synthetic) out.push('> **合成样例声明**：' + mdPlain(t('solutionDocs.shell.syntheticBanner')), '');
-  out.push('> **边界声明**：' + mdPlain(t('solutionDocs.shell.boundaryBanner')), '');
-  if (doc.summary) out.push('## ' + mdPlain(t('solutionDocs.shell.summaryHeading')), '', mdText(doc.summary), '');
+  const headBits = [];
+  if (doc.docLabel) headBits.push('**' + mdText(doc.docLabel) + '**');
+  if (doc.reportId) headBits.push('报告 ' + mdCode(doc.reportId));
+  if (score !== null) headBits.push('完整度 **' + doc.completeness.score + ' / 100**（' + mdText(doc.completeness.gradeLabel || '') + '） ' + bar);
+  if (snap.id) headBits.push('快照 ' + mdCode(snap.id));
+  if (doc.generatedAt) headBits.push('生成 ' + mdPlain(doc.generatedAt) + ' · solution-docs v' + mdPlain(version));
+  out.push('> ' + headBits.join(' · '));
+  const notes = [];
+  if (snap.synthetic) notes.push('> **合成样例声明**：' + mdPlain(t('solutionDocs.shell.syntheticBanner')));
+  notes.push('> **边界声明**：' + mdPlain(t('solutionDocs.shell.boundaryBanner')));
+  out.push(notes.join('\n>\n>'), '');
+  const metaLines = [];
+  if (snap.version) metaLines.push('- 快照版本：' + mdPlain(snap.version));
+  if (snap.statusLabel) metaLines.push('- 快照状态：' + mdPlain(snap.statusLabel));
+  metaLines.push('- 快照来源：' + mdText(snap.source || '—'));
+  metaLines.push('- 采集时间：' + mdPlain(snap.capturedAt || '—') + (snap.asOf ? ' · 评估日：' + mdPlain(snap.asOf) : ''));
+  if (snap.systemText) metaLines.push('- 系统：' + mdText(snap.systemText));
+  metaLines.push('- 快照 SHA-256：' + mdCode(snap.sha256 || '—'));
+  out.push('<details>', '<summary>来源、快照与版本</summary>', '', metaLines.join('\n'), '', '</details>', '');
+
+  out.push('## 先看结论', '');
+  if (doc.summary) out.push(mdText(doc.summary), '');
   if (Array.isArray(doc.kpis) && doc.kpis.length) {
     out.push('| 指标 | 值 | 说明 |', '| --- | --- | --- |');
-    for (const k of doc.kpis) out.push('| ' + mdText(k.label) + ' | ' + mdText(k.value) + ' | ' + mdText(k.note || '') + ' |');
+    for (const k of doc.kpis) out.push('| ' + mdText(k.label) + ' | **' + mdText(k.value) + '** | ' + mdText(k.note || '') + ' |');
     out.push('');
   }
+  out.push('## 本卷速览', '');
+  if (sections.length) {
+    out.push('| # | 章节 | 内容块 | 表格 | 图表 | 这一章讲什么 |', '| --- | --- | --- | --- | --- | --- |');
+    sections.forEach((s, i) => { const st = stList[i]; out.push('| ' + mdPlain(s.kicker || String(i + 1).padStart(2, '0')) + ' | ' + mdText(s.title) + ' | ' + st.blocks + ' | ' + st.tables + ' | ' + st.figures + ' | ' + mdText(s.description || '') + ' |'); });
+    out.push('');
+    if (sections.length > 1) {
+      const F = BACKTICK.repeat(3);
+      out.push(F + 'mermaid', 'flowchart LR');
+      sections.forEach((s, i) => { const label = mdText((s.kicker || String(i + 1).padStart(2, '0')) + ' ' + s.title).replace(/"/g, '&quot;'); out.push('  R' + i + '["' + label + '"]' + (i < sections.length - 1 ? ' --> R' + (i + 1) : '')); });
+      out.push(F, '');
+    }
+  }
   out.push('## 目录', '');
-  (doc.sections || []).forEach((s, i) => { out.push('- [' + mdPlain((s.kicker || String(i + 1).padStart(2, '0')) + '. ' + s.title) + '](#' + s.id + ')'); });
+  sections.forEach((s, i) => {
+    const label = (s.kicker || String(i + 1).padStart(2, '0')) + '. ' + s.title;
+    out.push('- [' + mdText(label).replace(/\\([\[\]])/g, '$1') + '](#' + s.id + ')' + (s.description ? ' — ' + mdText(s.description) : ''));
+  });
   out.push('');
-  (doc.sections || []).forEach((s, i) => {
+  sections.forEach((s, i) => {
     out.push('<a id="' + s.id + '"></a>', '');
-    out.push('## ' + mdPlain((s.kicker || String(i + 1).padStart(2, '0')) + '. ' + s.title), '');
+    out.push('## ' + mdText((s.kicker || String(i + 1).padStart(2, '0')) + '. ' + s.title), '');
     if (s.description) out.push(mdText(s.description), '');
     out.push(renderBlocksMarkdown(s.blocks || [], { mdDepth: 0 }), '');
   });

@@ -5,6 +5,7 @@ import { NODE_TYPE_LABELS, EDGE_KIND_LABELS, DATA_STORE_TYPES, ENTRY_KIND_LABELS
 const PALETTE = ['#0f5b5f', '#8f621b', '#4f6672', '#9a5b3c', '#6f764c', '#66516b', '#27684a', '#3d6372', '#a78a54'];
 const KCOL = { writes: '#9a5b3c', reads: '#2f6a63', accesses: '#4f6672' };
 const PAPER = '#fffefb'; const CANVAS = '#fbfaf6'; const INK = '#172126'; const INK2 = '#354540'; const MUTED = '#66736d'; const FAINT = '#8d9791'; const LINE = '#dcd8ce'; const LINE2 = '#ece8de';
+const SVG_ANIM = '<style>@keyframes slBar{from{transform:scaleY(0)}to{transform:scaleY(1)}}@keyframes slBarX{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes slFade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}.sl-bar{transform-box:fill-box;transform-origin:center bottom;animation:slBar .7s cubic-bezier(.2,.7,.2,1) both}.sl-barx{transform-box:fill-box;transform-origin:left center;animation:slBarX .7s cubic-bezier(.2,.7,.2,1) both}.sl-fade{animation:slFade .5s ease-out both}@media (prefers-reduced-motion:reduce){.sl-bar,.sl-barx,.sl-fade{animation:none}}@media print{.sl-bar,.sl-barx,.sl-fade{animation:none}}</style>';
 const SERIF = 'Iowan Old Style,Palatino Linotype,Book Antiqua,Songti SC,STSong,Georgia,serif';
 function trunc(s, n) { s = String(s ?? ''); return s.length > n ? s.slice(0, Math.max(1, n - 1)) + '…' : s; }
 function rect(x, y, w, h, rx, fill, stroke, sw) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + rx + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '"/>'; }
@@ -13,7 +14,7 @@ function serif(x, y, s, size, fill) { return '<text x="' + x + '" y="' + y + '" 
 function svgOpen(w, h, title, desc) {
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img" aria-labelledby="svg-title svg-desc" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif">\n'
     + '<title id="svg-title">' + esc(title) + '</title>\n<desc id="svg-desc">' + esc(desc) + '</desc>\n'
-    + '<defs><marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#596c68"/></marker></defs>\n'
+    + '<defs><marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#596c68"/></marker></defs>\n'    + SVG_ANIM + '\n'
     + '<rect x="0.5" y="0.5" width="' + (w - 1) + '" height="' + (h - 1) + '" rx="5" fill="' + CANVAS + '" stroke="' + LINE + '"/>\n';
 }
 function svgClose() { return '</svg>\n'; }
@@ -52,7 +53,7 @@ export function svgSystemTopology(analysis) {
   }
   for (const p of names) {
     const a = pos.get(p);
-    rows.push(rect(a.x, a.y, bw, bh, 4, PAPER, LINE, 1));
+    rows.push(rect(a.x, a.y, bw, bh, 4, PAPER, LINE, 1).replace('<rect ', '<rect class="sl-fade" '));
     rows.push('<rect x="' + a.x + '" y="' + a.y + '" width="3" height="' + bh + '" rx="1" fill="' + a.color + '"/>');
     rows.push(txt(a.x + 15, a.y + 25, trunc(p, 27), 12.8, INK, '650'));
     rows.push(txt(a.x + 15, a.y + 45, a.stat.nodes + ' 对象 · 跨包入 ' + a.stat.incomingCrossEdges + ' / 出 ' + a.stat.crossEdgeCount + ' · 内聚 ' + (a.stat.cohesion === null ? '—' : Math.round(a.stat.cohesion * 1000) / 10 + '%'), 10.5, MUTED));
@@ -85,10 +86,10 @@ export function svgEntryFlow(analysis) {
       const isData = DATA_STORE_TYPES.includes(n.type);
       const fill = ni === 0 ? '#f2f6f5' : isData ? '#f0f5f1' : PAPER;
       const stroke = ni === 0 ? '#0f5b5f' : isData ? '#27684a' : LINE;
-      rows.push(rect(x, y - 8, boxW, 56, 3, fill, stroke, 1));
+      rows.push(rect(x, y - 8, boxW, 56, 3, fill, stroke, 1).replace('<rect ', '<rect class="sl-fade" style="animation-delay:' + (ni * 35) + 'ms" '));
       rows.push('<rect x="' + x + '" y="' + (y - 8) + '" width="3" height="56" rx="1" fill="' + (ni === 0 ? '#0f5b5f' : isData ? '#27684a' : '#8d9791') + '"/>');
-      rows.push(txt(x + 10, y + 12, trunc(n.name, 16), 10.5, INK, '650'));
-      rows.push(txt(x + 10, y + 28, trunc((NODE_TYPE_LABELS[n.type] || n.type) + ' · ' + n.package, 20), 8.5, MUTED));
+      rows.push(txt(x + 10, y + 12, trunc(n.name, 13), 10.5, INK, '650'));
+      rows.push(txt(x + 10, y + 28, trunc((NODE_TYPE_LABELS[n.type] || n.type) + ' · ' + n.package, 16), 8.5, MUTED));
       rows.push(txt(x + 10, y + 41, n.cycle ? '循环/同层' : (n.via ? (n.via.confidence || 'direct') : '入口'), 8.5, n.cycle ? '#8f621b' : FAINT));
     });
     if (entry.chainLength > nodes.length) rows.push('<text x="' + (W - 34) + '" y="' + (y + 24) + '" font-size="10.5" fill="#8f621b" font-weight="650" text-anchor="end">+' + (entry.chainLength - nodes.length) + ' 步</text>');
@@ -111,7 +112,7 @@ export function svgLogicLayers(analysis) {
   rows.push('<line x1="' + chartX + '" y1="' + (chartY + chartH) + '" x2="' + (chartX + chartW) + '" y2="' + (chartY + chartH) + '" stroke="' + LINE + '" stroke-width="1"/>');
   levels.forEach((l, i) => {
     const h = Math.max(2, (l.count / maxCount) * chartH); const x = chartX + i * (barW + 8); const y = chartY + chartH - h;
-    rows.push(rect(x, y, barW, h, 2, PALETTE[i % PALETTE.length], 'none', 0));
+    rows.push('<rect class="sl-bar" x="' + x + '" y="' + y + '" width="' + barW + '" height="' + h + '" rx="2" fill="' + PALETTE[i % PALETTE.length] + '" style="animation-delay:' + (i * 25) + 'ms"/>');
     rows.push(txt(x + barW / 2, y - 6, String(l.count), 10.5, INK2, '650', 'middle'));
     rows.push(txt(x + barW / 2, chartY + chartH + 20, 'L' + l.level, 10, MUTED, '500', 'middle'));
   });
@@ -135,7 +136,7 @@ export function svgDataGravity(analysis) {
     rows.push(txt(34, y + 13, trunc(s.name, 26), 12, INK, '650'));
     rows.push(txt(34, y + 28, trunc((NODE_TYPE_LABELS[s.type] || s.type) + ' · ' + s.package, 36), 9.5, MUTED));
     let x = lx;
-    for (const k of ['writes', 'reads', 'accesses']) { const v = s[k]; if (!v) continue; const w = (v / s.operations) * totalW; rows.push(rect(x, y, Math.max(1, w), 18, 2, KCOL[k], 'none', 0)); x += w; }
+    for (const k of ['writes', 'reads', 'accesses']) { const v = s[k]; if (!v) continue; const w = (v / s.operations) * totalW; rows.push('<rect class="sl-barx" x="' + x + '" y="' + y + '" width="' + Math.max(1, w) + '" height="18" rx="2" fill="' + KCOL[k] + '" style="animation-delay:' + (i * 30) + 'ms"/>'); x += w; }
     rows.push(txt(lx + totalW + 12, y + 13, s.operations + ' 条（写 ' + s.writes + ' / 读 ' + s.reads + ' / 未分 ' + s.accesses + '）', 10.5, INK2, '600'));
     rows.push(txt(lx + totalW + 12, y + 28, '调用方 ' + s.callers + ' · 入口覆盖 ' + s.entryCoverage, 9.5, MUTED));
   });

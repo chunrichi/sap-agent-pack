@@ -1,3 +1,4 @@
+import { REPORT_COCKPIT_CSS } from './report-cockpit-css.mjs';
 // report-theme.mjs — v0.8.0 报告信息设计主题（Editorial Enterprise）。
 // 参考原则：SAP Fiori Horizon（克制语义色/清晰层级）、IBM Carbon（阅读节奏/左对齐/1px 细分隔）、GOV.UK Design System（对比与焦点可达）。
 // 仅 CSS 与离线调色板；不加载外链字体/图片/脚本。追加到 DOC_CSS 以约束既有文档组件，同时供 system-logic 报告共享令牌。
@@ -335,4 +336,4 @@ figcaption.figure-cap{margin-top:8px;font-size:11.5px;color:var(--muted);line-he
   a{color:inherit!important;text-decoration:none!important}
   h2,h3,h4{break-after:avoid}
 }
-`;
+` + REPORT_COCKPIT_CSS;

@@ -65,3 +65,29 @@
 
 - 本次设计主题优先覆盖文档中心与全系统逻辑报告两个主要 HTML 产出；其余 M1–M4 单功能分析报告仍使用既有 `report-render` 模板，未在本次范围内整体迁移。若需要全包统一，可按 `report-theme` 的令牌/原则为 `report-render` 与专用渲染器逐类迁移并保留原语义。
 - 仍为纯静态 HTML/CSS/SVG：无交互式筛选、在线编辑、服务端或多语言；不改变任何快照、证据、SAP 只读边界或结论口径。
+
+## 阅读驾驶舱升级（Stage13）
+
+在 Editorial Enterprise 的克制基调上，针对「像 sc4sap 一样有信息密度、图表和流程感，但更适合阅读」进一步升级；不触犯离线无脚本、无外链、无渐变与 XSS 约束。
+
+### 设计权衡
+
+- **结论先行，先给读者一个停靠点**：`system-logic` 首屏改为双栏封面：左侧是一句话范围 + 关键元数据；右侧是四枚覆盖环图（自定义节点有边覆盖、入口可达自定义、直接证据边、读写语义已知）。紧随其后的“证据覆盖结论”与 6 个关键数字、3 条数据驱动的关键发现，让读者先知道「结论是什么、卡在哪里」。
+- **给眼睛路径，不让它面对白纸**：`solution-docs` 门户与六卷首屏新增“本卷速览”面板——完整度环图、章节/内容块/表格/图表数量与各章节内容密度柱图；每个章节头标注「N 块 · N 表 · N 图」；`system-logic` 的入口漏斗、包规模排行、数据排行和分层柱图替代纯段落。
+- **把细节交给渐进披露**：口径/来源、完整包统计表、包依赖矩阵、全部入口清单、info 级限制、证据来源等放进 `<details>`；可见区域保持短，完整数据仍可展开、搜索、打印。
+- **适度生动但保持专业**：只用 CSS `@keyframes`/transition：环图绘制、条形生长、卡片与章节淡入、悬停边框；SVG 图表内部有柱形/节点入场。全部提供 `prefers-reduced-motion:reduce` 降级与 `@media print` 静态终态。
+- **Markdown 与 HTML 同一套信息节奏**：HTML 中的首屏环图/漏斗/关键发现对应 Markdown 的 KPI 表、ASCII 进度条、关键发现列表、阅读路线表、Mermaid 拓扑/代表链/阅读流与 `<details>` 完整清单；不复刻无法表达的 CSS 动效。
+
+### 实现结构（Stage13）
+
+- `report-cockpit-css.mjs` 导出 `REPORT_COCKPIT_CSS`，追加到 `REPORT_THEME_CSS`：`.hero` 双栏驾驶舱、`.cockpit-ring-*`、`.cockpit-bars`、`.hero-meta-fold`、`.boundary-fold`、`.sec-meta`、更紧凑的排版与响应/打印规则。
+- `doc-kit.mjs` 的 `renderDocumentHtml` 新增驾驶舱、折叠口径与章节 meta；`renderDocumentMarkdown` 重排为「先看结论 → 关键指标 → 本卷速览（含 Mermaid 阅读流）→ 目录 → 各卷正文」，保留原有标题、交叉链接与指纹契约。
+- `system-logic-render.mjs` HTML 改为「双栏封面+覆盖环图 → 覆盖结论 → 6 个关键数字 → 3 条关键发现 → 8 节（按需折叠）」；Markdown 改为「30 秒看懂 → 覆盖仪表 → 关键发现 → 阅读路线 → 8 节（Mermaid/ASCII/折叠明细）」。
+- `system-logic-css.mjs` 追加 Stage13 紧凑布局、驾驶舱、环图、漏斗、排行条、折叠、动效与移动打印规则；`system-logic-svg.mjs` 为柱形/节点加入轻量入场动画与静态打印降级。
+- 移动端：`system-logic` 将目录收进 `<details class="lg-toc-m">`，先展示结论与首屏；`solution-docs` 保留既有目录折叠，并将驾驶舱在窄屏纵向堆叠。
+- `tests/reading-experience.test.mjs` 固定新增契约；同时修正 `doc-kit` 文档 KPI 表头并保留全部既有 176 项测试。
+
+### 范围与诚实边界
+
+- 本次“阅读驾驶舱”直接覆盖 `solution-docs`（门户/六卷/5 SVG）与 `system-logic`（报告/4 SVG）及 `tmp/feature-showcase/` 示例中心。其余单功能报告继续沿用各自既有 HTML 模板，示例中心明确标注“既有单功能模板”，未在本次统一迁移。
+- 图表与结论均由快照确定性计算；环图颜色只表示覆盖高低或语义，不代表质量评分；CSS 动效不改变信息、不依赖脚本，不加载字体/图片/在线资源。
