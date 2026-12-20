@@ -179,7 +179,7 @@ test('abap-build：create-program report 模板生成真实源码、报告、证
     "  ID 'ACTVT' FIELD '03'.",
     'IF sy-subrc <> 0.',
     "  MESSAGE '权限检查未通过：M_BEST_ORDER / ACTVT' TYPE 'E'.",
-    'SELECT EBELN EBELP FROM EKPO INTO TABLE GT_DATA WHERE EBELN = P_EBELN.',
+    'SELECT EBELN EBELP FROM EKPO INTO CORRESPONDING FIELDS OF TABLE GT_DATA WHERE EBELN = P_EBELN.',
     'LOOP AT GT_DATA INTO DATA(LS_OUT_1).',
     "  WRITE: / '采购订单行', LS_OUT_1-EBELN.",
     'ENDLOOP.',
@@ -312,7 +312,7 @@ test('abap-build：create-program class 模板生成类定义/实现，参数转
     'CLASS ZCL_MM_PO_SERVICE IMPLEMENTATION.',
     '  METHOD RUN.',
     'DATA GT_DATA TYPE STANDARD TABLE OF EKPO WITH EMPTY KEY.',
-    'SELECT * FROM EKPO INTO TABLE GT_DATA WHERE EBELN = IV_EBELN.',
+    'SELECT * FROM EKPO INTO CORRESPONDING FIELDS OF TABLE GT_DATA WHERE EBELN = IV_EBELN.',
     '* 入口参数为空时不查询数据库',
     'IF IV_EBELN IS INITIAL.',
     "  MESSAGE '采购订单号不能为空' TYPE 'E'.",
@@ -824,4 +824,38 @@ test('abap-build：中文语言键完整、动态键齐全，manifest 与 SKILL 
   assert.match(skillText, /65536/); assert.match(skillText, /ZCL_/); assert.match(skillText, /ZIF_/);
   assert.doesNotMatch(skillText, /mcp__[a-z]/i);
   for (const code of WARNING_CODES) assert.ok(skillText.includes(code), 'SKILL.md 应记录警告码: ' + code);
+});
+
+test('abap-build：report 参数支持 DEFAULT 表达式，select-option/class 拒绝默认值且不写产物/不建 run', (t) => {
+  const dir = initProject(t);
+  const snapshot = baseBuildSnapshot();
+  snapshot.spec.parameters[0].default = "'0099100000'";
+  const sf = writeJson(path.join(dir, 'inputs/build-default.json'), snapshot);
+  let res = run(CLI, ['--snapshot', 'inputs/build-default.json'], dir);
+  assert.equal(res.status, 0, res.stderr);
+  const out = JSON.parse(res.stdout);
+  const source = fs.readFileSync(path.join(dir, out.sourcePath), 'utf8');
+  assert.ok(source.includes("PARAMETERS P_EBELN TYPE EBELN DEFAULT '0099100000'."));
+  assert.ok(source.includes('SELECT EBELN EBELP FROM EKPO INTO CORRESPONDING FIELDS OF TABLE GT_DATA'));
+  assert.ok(!source.includes('INTO TABLE GT_DATA'));
+  assert.equal(hash(sf), crypto.createHash('sha256').update(fs.readFileSync(sf)).digest('hex'));
+  const runsBefore = runDirs(dir).length;
+  const badOption = baseBuildSnapshot();
+  badOption.meta.id = 'BLD-DEFAULT-BAD-01';
+  badOption.spec.parameters[1].default = "'1000'";
+  res = run(CLI, ['--snapshot', writeJson(path.join(dir, 'inputs/bad-default-option.json'), badOption)], dir);
+  assert.equal(res.status, 1); assert.equal(JSON.parse(res.stderr).error.code, 'INVALID_SNAPSHOT');
+  assert.equal(runDirs(dir).length, runsBefore);
+  const badClass = classSnapshot();
+  badClass.meta.id = 'BLD-DEFAULT-BAD-CLASS-01';
+  badClass.spec.parameters[0].default = "'X'";
+  res = run(CLI, ['--snapshot', writeJson(path.join(dir, 'inputs/bad-default-class.json'), badClass)], dir);
+  assert.equal(res.status, 1); assert.equal(JSON.parse(res.stderr).error.code, 'INVALID_SNAPSHOT');
+  assert.equal(runDirs(dir).length, runsBefore);
+  const badExpr = baseBuildSnapshot();
+  badExpr.meta.id = 'BLD-DEFAULT-BAD-EXPR-01';
+  badExpr.spec.parameters[0].default = "'X'; DELETE FROM EKPO";
+  res = run(CLI, ['--snapshot', writeJson(path.join(dir, 'inputs/bad-default-expr.json'), badExpr)], dir);
+  assert.equal(res.status, 1); assert.equal(JSON.parse(res.stderr).error.code, 'INVALID_SNAPSHOT');
+  assert.equal(runDirs(dir).length, runsBefore);
 });

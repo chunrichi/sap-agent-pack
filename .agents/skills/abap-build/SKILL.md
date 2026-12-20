@@ -1,6 +1,6 @@
 ---
 name: abap-build
-description: 基于显式构建计划快照离线生成 ABAP 源码草稿与变更预览：校验程序/类命名、包与传输请求格式、选择屏幕参数、SELECT、AUTHORITY-CHECK 与有限结构化步骤，按 report/class 模板输出源码草稿、update 模式的 unified diff、验收/测试清单、写入门禁与自包含中文 HTML、Markdown、JSON 报告。用于“生成 ABAP 程序草稿 / 离线构建 ABAP 报表或类 / 预览 ABAP 变更 diff / 规划 ABAP 构建计划”等请求。当前 v0.6.0 仅离线生成，不连接 SAP、不创建/修改/激活/读回对象；传入 --apply 等写入意图会以 WRITE_CAPABILITY_UNAVAILABLE 拒绝；不得声称已创建或已激活，实际 SAP 写入未验证且不可用。
+description: 基于显式构建计划快照离线生成 ABAP 源码草稿与变更预览：校验程序/类命名、包与传输请求格式、选择屏幕参数、SELECT、AUTHORITY-CHECK 与有限结构化步骤，按 report/class 模板输出源码草稿、update 模式的 unified diff、验收/测试清单、写入门禁与自包含中文 HTML、Markdown、JSON 报告。用于“生成 ABAP 程序草稿 / 离线构建 ABAP 报表或类 / 预览 ABAP 变更 diff / 规划 ABAP 构建计划”等请求。当前 v0.6.0 本技能脚本仅离线生成，不连接 SAP、不创建/修改/激活/读回对象；传入 --apply 等写入意图会以 WRITE_CAPABILITY_UNAVAILABLE 拒绝。宿主外部 abap CLI 的 test profile 实机验证流程见 protocol/abap-cli-live-testing.md，不改变本脚本离线默认。
 ---
 
 # ABAP 离线构建计划与源码草稿（v0.6.0）
@@ -17,7 +17,7 @@ description: 基于显式构建计划快照离线生成 ABAP 源码草稿与变�
 
 - **默认仅离线**：命令只读 `--snapshot` 的本地 JSON，写本地报告、源码草稿、diff 与运行证据；不连接 SAP、不调用任何 SAP 接口、不创建/修改/激活/读回对象、不创建/释放/导入传输。
 - **写入意图一律拒绝**：传入 `--apply` 或其他写入意图参数（`--execute`、`--exec`、`--activate`、`--deploy`、`--create`、`--write`、`--commit`、`--publish`、`--release`、`--confirm`、`--yes`、`--force`、`--allow-write`、`--mode apply|execute|write|activate|deploy|create|commit|publish|release`，含 `=value` 写法）时，脚本在参数解析前即以退出码 1、错误码 `WRITE_CAPABILITY_UNAVAILABLE` 拒绝，**不写任何产物、不建 run**。错误说明：当前没有 SAP 写入连接器/绑定，本环境未授权且不支持 SAP 写入；只支持离线生成与门禁。
-- **M3 实机写入闭环未实现**：实机创建/修改/激活/读回需要宿主的真实写入连接器，并在每次写入前展示精确目标/完整源码/差异、取得逐次明确确认、写入后读回真实结果并留存证据；当前基线**只交付安全的离线生成、变更预览与门禁**，实际 SAP 写入未验证且不可用。不得声称对象已创建、已修改、已激活、已读回或可上线即用。
+- **本脚本不写 SAP；实机写入由宿主外部 abap CLI 另行验证**：在用户明确要求下，宿主用外部 `abap` CLI 2.9.0 在 `test` profile、`$TMP` 专属测试对象上完成 create/push/语法/ABAP Unit/run-report/读回验证（见 [protocol/abap-cli-live-testing.md](../../sap/protocol/abap-cli-live-testing.md)）。本技能脚本自身仍只离线生成、不直连 SAP；未来若脚本要直写，仍需真实写连接器、逐次确认与写后读回。不得仅凭离线草稿声称对象已激活或可上线。
 - 生成源码必须经过人工代码审查、目标版本语法检查/ATC、传输释放与写入前明确确认；本技能不执行这些步骤，也不把草稿称为“已激活”或“可直接上线”。
 
 ## 前置与输入
@@ -41,50 +41,7 @@ description: 基于显式构建计划快照离线生成 ABAP 源码草稿与变�
 
 - `mode`：`create-program`（新建）或 `update-program`（更新）；其他值拒绝。
 - `template`：`report`（报表程序）或 `class`（全局类）；`alv-report` 等其他模板未实现并拒绝。
-- `target.name`：ABAP 标识符转大写后校验。`report` 模板要求 `^[ZY][A-Z0-9_]{1,29}$`（Z/Y 开头，2–30 位）；`class` 模板要求 `^(ZCL|LCL)_[A-Z0-9_]{1,26}---
-name: abap-build
-description: 基于显式构建计划快照离线生成 ABAP 源码草稿与变更预览：校验程序/类命名、包与传输请求格式、选择屏幕参数、SELECT、AUTHORITY-CHECK 与有限结构化步骤，按 report/class 模板输出源码草稿、update 模式的 unified diff、验收/测试清单、写入门禁与自包含中文 HTML、Markdown、JSON 报告。用于“生成 ABAP 程序草稿 / 离线构建 ABAP 报表或类 / 预览 ABAP 变更 diff / 规划 ABAP 构建计划”等请求。当前 v0.6.0 仅离线生成，不连接 SAP、不创建/修改/激活/读回对象；传入 --apply 等写入意图会以 WRITE_CAPABILITY_UNAVAILABLE 拒绝；不得声称已创建或已激活，实际 SAP 写入未验证且不可用。
----
-
-# ABAP 离线构建计划与源码草稿（v0.6.0）
-
-> 先读 [AGENT.md](../../sap/agent/AGENT.md)、[routing.md](../../sap/protocol/routing.md)、[evidence.md](../../sap/protocol/evidence.md)、[confirmations.md](../../sap/protocol/confirmations.md)。本技能默认只离线读取显式 `--snapshot` 构建计划，生成本地草稿与写入门禁；不连接 SAP，不创建/修改/激活/读回任何 SAP 对象，不创建、释放或导入传输。
-
-## 何时使用
-
-- 已有显式本地 JSON 构建计划，需要离线生成可审查的 ABAP 源码草稿（report 报表程序或 class 全局类）、更新差异与验收检查清单。
-- 需要明确检查“当前环境没有 SAP 写入能力”：把生成结果作为待评审草稿与写入前预览，而不是已执行变更。
-- 不用于：在 SAP 中创建/修改/激活/读回对象、释放或导入传输、执行 ATC/SLIN、生成 ALV 网格模板/接口（ZIF_）源码、从业务需求自动补全复杂逻辑、实时读取 SAP 源码或对象目录。
-
-## 强制边界（写入门禁）
-
-- **默认仅离线**：命令只读 `--snapshot` 的本地 JSON，写本地报告、源码草稿、diff 与运行证据；不连接 SAP、不调用任何 SAP 接口、不创建/修改/激活/读回对象、不创建/释放/导入传输。
-- **写入意图一律拒绝**：传入 `--apply` 或其他写入意图参数（`--execute`、`--exec`、`--activate`、`--deploy`、`--create`、`--write`、`--commit`、`--publish`、`--release`、`--confirm`、`--yes`、`--force`、`--allow-write`、`--mode apply|execute|write|activate|deploy|create|commit|publish|release`，含 `=value` 写法）时，脚本在参数解析前即以退出码 1、错误码 `WRITE_CAPABILITY_UNAVAILABLE` 拒绝，**不写任何产物、不建 run**。错误说明：当前没有 SAP 写入连接器/绑定，本环境未授权且不支持 SAP 写入；只支持离线生成与门禁。
-- **M3 实机写入闭环未实现**：实机创建/修改/激活/读回需要宿主的真实写入连接器，并在每次写入前展示精确目标/完整源码/差异、取得逐次明确确认、写入后读回真实结果并留存证据；当前基线**只交付安全的离线生成、变更预览与门禁**，实际 SAP 写入未验证且不可用。不得声称对象已创建、已修改、已激活、已读回或可上线即用。
-- 生成源码必须经过人工代码审查、目标版本语法检查/ATC、传输释放与写入前明确确认；本技能不执行这些步骤，也不把草稿称为“已激活”或“可直接上线”。
-
-## 前置与输入
-
-1. 项目必须已由 `sap-setup init` 初始化（读取 `.sap-workbench/project.yaml` 与 `artifactsDir`）；项目不在当前目录时用 `--root <dir>`。不需要 project-dashboard 模型或任何 SAP 能力绑定。
-2. 必须显式传 `--snapshot <build-plan.json>`。快照由用户/团队整理或宿主工具导出到本地；脚本不访问网络、不读取实时系统、不修改输入快照。
-3. `meta.synthetic` 必须显式 `true`（合成样例，报告显示合成声明）或 `false`（真实整理输入）；不得写入凭据、个人敏感信息或不相关业务数据。未知附加字段被忽略。
-
-## 快照结构（`schemaVersion: 1`）
-
-顶层：`schemaVersion`（必须为 1）、`meta`、`mode`、`template`、`target`、`spec`，可选 `requirements`、`acceptanceCriteria`。字段类型不符、枚举非法或超出上限一律拒绝（`INVALID_SNAPSHOT`），不写产物、不建 run。
-
-### meta
-
-- `id`：必填字符串，2–64 位字母/数字/点/下划线/连字符且以字母或数字开头；用于默认产物目录/文件名。`--id` 只覆盖产物/报告 id，不改变 `snapshot.id`。
-- `synthetic`：必填布尔（显式 `true`/`false`）。
-- `capturedAt`、`source`：必填非空字符串（≤500 字符，不含控制字符/换行）。
-- `system?`：可选非空字符串或对象（如 `{"sid":"DEV","client":"100"}`）。
-
-### mode / template / target
-
-- `mode`：`create-program`（新建）或 `update-program`（更新）；其他值拒绝。
-- `template`：`report`（报表程序）或 `class`（全局类）；`alv-report` 等其他模板未实现并拒绝。
-- `target.name`：ABAP 标识符转大写后校验。`report` 模板要求 `^[ZY][A-Z0-9_]{1,29}$`（Z/Y 开头，2–30 位）；（如 `ZCL_MM_PO_SERVICE`）。`ZIF_` 前缀保留给接口，`class` 模板不接受（请单独实现接口模板）；非自定义命名一律拒绝。
+- `target.name`：ABAP 标识符转大写后校验。`report` 模板要求 `^[ZY][A-Z0-9_]{1,29}$`（Z/Y 开头，2–30 位）；`class` 模板要求 `^(ZCL|LCL)_[A-Z0-9_]{1,26}$`（`ZCL_` 或 `LCL_` 前缀，5–30 位，如 `ZCL_MM_PO_SERVICE`）。`ZIF_` 前缀保留给接口，`class` 模板不接受（请单独实现接口模板）；非自定义命名一律拒绝。
 - `target.package`：必填，`$TMP` 本地包或 `^[ZY][A-Z0-9_]{1,29}$` 自定义包（统一转大写）。
 - `target.transport?`：请求号格式 `^[A-Z0-9]{3}K\d{6}$`（如 `DEVK900123`）。`$TMP` 不得提供 transport；非 `$TMP` 自定义包必须提供 transport。
 - `target.description?`：可选单行文本（≤200 字符）。
@@ -94,12 +51,12 @@ description: 基于显式构建计划快照离线生成 ABAP 源码草稿与变�
 
 - `purpose`：必填非空单行文本，≤1000 字符；写入源码头部注释。
 - `author?`：可选单行文本 ≤100 字符。
-- `parameters?[]`：最多 30 项，`name` 唯一（ABAP 标识符，转大写）。`{name, kind?, type?, label?}`：
+- `parameters?[]`：最多 30 项，`name` 唯一（ABAP 标识符，转大写）。`{name, kind?, type?, label?, default?}`：`default` 仅适用于 report 模板的 `kind=param`，为单行 ABAP 默认值表达式（如 `'0099100000'`，≤100 字符，遵循自由表达式安全校验），生成 `PARAMETERS <name> TYPE <type> DEFAULT <default>.`；`select-option` 与 `class` 模板方法参数不接受 `default`，传入即拒绝。
   - `kind` 默认 `param`，可选 `param` 或 `select-option`。
   - `param`：`type` 为 DDIC/内置类型名（如 `MATNR`、`CHAR10`），省略默认 `CHAR10`；生成 `PARAMETERS <name> TYPE <type>.`。
   - `select-option`：必须提供 `type` 且为 `TABLE-FIELD`（如 `EKKO-EBELN`），生成 `SELECT-OPTIONS <name> FOR <type>.`；**仅 `report` 模板支持**，`class` 模板使用会拒绝。
   - `label?`：可选说明（≤60 字符），显示在报告与源码参数注释中。
-- `selects?[]`：最多 20 项，`{fields, from, where?, into}`。`fields` 为 `"*"` 或非空字段数组（字段名或 `TABLE~FIELD`，不得混用 `*`、不得重复，转大写）；`from` 为单表/视图名；`where?` 为单行 ABAP 逻辑表达式（≤500 字符）；`into` 为唯一目标内表名（不得与参数或其他 `into` 重名）。生成 `TABLES:`（report）、`DATA <into> TYPE STANDARD TABLE OF <from> WITH EMPTY KEY.` 与 `SELECT <fields> FROM <from> INTO TABLE <into> [WHERE <where>].`。
+- `selects?[]`：最多 20 项，`{fields, from, where?, into}`。`fields` 为 `"*"` 或非空字段数组（字段名或 `TABLE~FIELD`，不得混用 `*`、不得重复，转大写）；`from` 为单表/视图名；`where?` 为单行 ABAP 逻辑表达式（≤500 字符）；`into` 为唯一目标内表名（不得与参数或其他 `into` 重名）。生成 `TABLES:`（report）、`DATA <into> TYPE STANDARD TABLE OF <from> WITH EMPTY KEY.` 与 `SELECT <fields> FROM <from> INTO CORRESPONDING FIELDS OF TABLE <into> [WHERE <where>].`。
 - `authorityChecks?[]`：最多 20 项，`{object, field, value}`；`object`/`field` 为标识符，`value` 为表达式（≤100 字符，字面量请自带单引号如 `'03'`）。重复项拒绝。生成 `AUTHORITY-CHECK OBJECT '<object>' ID '<field>' FIELD <value>.` 与 `IF sy-subrc <> 0. ... MESSAGE ... TYPE 'E'. ENDIF.`。
 - `steps?[]`：最多 50 项，`kind` 必须为下列五类之一（未知 `kind` 拒绝；完全相同（规范化后）的步骤重复出现也拒绝）：
 

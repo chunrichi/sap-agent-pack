@@ -215,7 +215,13 @@ function normalizeParameters(rawList, { template, paramNames }) {
       type = ddicType(raw.type, where + '.type');
     }
     const label = optionalText(raw.label, where + '.label', 60);
-    parameters.push({ name, kind, type, label });
+    let defaultValue = null;
+    if (raw.default !== undefined && raw.default !== null) {
+      if (template === 'class') snapFail(where + '.default：class 模板的方法导入参数不支持默认值；default 仅适用于 report 模板的 param');
+      if (kind === 'select-option') snapFail(where + '.default：select-option 不支持默认值；default 仅适用于 report 模板的 kind=param');
+      defaultValue = abapExpr(raw.default, where + '.default', 100);
+    }
+    parameters.push({ name, kind, type, label, default: defaultValue });
   });
   return parameters;
 }
@@ -401,7 +407,7 @@ function emitAuthorityChecks(lines, checks, t) {
 function emitSelectStatements(lines, selects) {
   for (const sel of selects) {
     const fieldList = sel.fields.includes('*') ? '*' : sel.fields.join(' ');
-    lines.push('SELECT ' + fieldList + ' FROM ' + sel.from + ' INTO TABLE ' + sel.into + (sel.where ? ' WHERE ' + sel.where : '') + '.');
+    lines.push('SELECT ' + fieldList + ' FROM ' + sel.from + ' INTO CORRESPONDING FIELDS OF TABLE ' + sel.into + (sel.where ? ' WHERE ' + sel.where : '') + '.');
   }
 }
 
@@ -516,7 +522,7 @@ export function generateAbapSource(model, t) {
     for (const p of spec.parameters) {
       lines.push('* ' + p.name + (p.label ? ' · ' + p.label : ''));
       if (p.kind === 'select-option') lines.push('SELECT-OPTIONS ' + p.name + ' FOR ' + p.type + '.');
-      else lines.push('PARAMETERS ' + p.name + ' TYPE ' + p.type + '.');
+      else lines.push('PARAMETERS ' + p.name + ' TYPE ' + p.type + (p.default ? ' DEFAULT ' + p.default : '') + '.');
     }
   }
   if (spec.selects.length) {

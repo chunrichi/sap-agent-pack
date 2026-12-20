@@ -65,7 +65,8 @@ ABAP 源码快照 ─► abap-to-spec / abap-review / abap-compare；构建计�
 ## 语言包与测试
 
 - `authoring/lang/zh-CN/` 共 24 个语言/术语文件（JSON/YAML）：既有的 setup、projectDashboard、readonly/共享报告壳、weeklyStatus、consult、abapReview、ops-report、transport-check、diagnose、cbo、roleMatrix、abapCompare、projectActuals、cutoverReadiness，加上 `abapDocs`（spec/manual）、`interfaceSpec`、`configDoc`、`processMap`、`uatScenarios`、`formPreview`（两预览技能）、`abapBuild`、`abapTest`、`formBuild`（三表单构建/转换技能）、`businessAssist`。全部用户可见文案由语言包提供，测试覆盖动态键与缺键扫描。
-- 运行时零外部依赖；测试 `tests/*.test.mjs` 共 21 个文件、150 项，覆盖既有回归、新技能成功/边界/错误码/不写产物不建 run/输入哈希不变/XSS/CSV/写入门禁/语言键动态范围与 28 技能契约。`npm test` 当前 150/150 通过。
+- 运行时零外部依赖；测试 `tests/*.test.mjs` 共 21 个文件、151 项，覆盖既有回归、新技能成功/边界/错误码/不写产物不建 run/输入哈希不变/XSS/CSV/写入门禁/语言键动态范围与 28 技能契约。`npm test` 当前 151/151 通过。
+- **实机验证加固**：通过宿主 `abap` CLI 2.9.0 绑定 `test` profile、`$TMP` 专属对象，实机完成 PROG 创建/推送/语法/更新运行与 CLAS+ABAP Unit/classrun/质量门禁/读回；修复 report SELECT 字段须按名称对应的缺陷（`INTO CORRESPONDING FIELDS OF TABLE`）并为 report 参数增加 `default` 支持以适配 `run-report` 静态 SUBMIT。步骤、实际结果和 CLI 支持边界见 [abap-cli-live-testing.md](abap-cli-live-testing.md)。技能脚本仍不连接 SAP，写入门禁保持；实机验证由主 Agent 在用户明确要求下执行外部 CLI。
 - 合成演示见 `tmp/stage6-opencode/`（gitignored）：setup + M2 8 + M3 6 + M4 4 = 19 个成功 run；opencode 驱动产物、证据与 10 张浏览器 QA 截图。
 
 ## 路线状态
@@ -77,7 +78,7 @@ ABAP 源码快照 ─► abap-to-spec / abap-review / abap-compare；构建计�
 | v0.3 · 周报/Q-gate | 已交付：`weekly-status` |
 | v0.4 · 模块知识咨询 | 已交付：`sap-consult` 与 34 条中文知识包 |
 | v0.5 · M1 只读闭环 | 已交付：`cbo-inventory`、`cbo-relation-map`、`role-matrix`、`abap-compare`、`project-actuals`、`cutover-readiness`；14 技能、66 项测试 |
-| v0.6 · M2 + M3–M4 离线/门禁基线（当前） | 已交付 14 新技能（28 总数、150 项测试）：M2 8 个离线文档/场景/预览；M3–M4 6 个离线构建/测试汇总/表单规格/映射计划/实验槽/业务只读助手与动作门禁 |
+| v0.6 · M2 + M3–M4 离线/门禁基线（当前） | 已交付 14 新技能（28 总数、151 项测试）：M2 8 个离线文档/场景/预览；M3–M4 6 个离线构建/测试汇总/表单规格/映射计划/实验槽/业务只读助手与动作门禁；实机 test-profile 验证后加固 abap-build 的 SELECT 映射与 report 参数默认值 |
 | 实机写入/执行（未实现） | SAP 创建/修改/激活/读回、传输释放/导入、真实 ABAP 测试执行、SmartForm 创建/打印、ADS 转换、Adobe 表单部署、业务过账/开票/清账、写连接器/绑定/确认执行器；页面编辑、XLSX/PDF、多语言与更多模块知识包 |
 
 未实现领域不放进当前技能或伪装为可用；全部快照驱动的分析与离线工件不替代人工决策、正式审批或真实 SAP 验证。

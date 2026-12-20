@@ -45,6 +45,10 @@
 | 评估 Adobe 表单构建可行性/离线规格草案（实验/未来槽） | `adobe-build` | **实验/未来项、非基线承诺**；无设计器/渲染器/写入 API/ADS/SAP 连接器；不生成可部署表单；`--apply` 拒绝 |
 | 业务单据交付预检、采购到货/发票状态、影响链、动作计划预览 | `business-assist` | 只读业务快照；不连 SAP、不查实时库存/ATP/信用/发票/应收应付；动作全部未执行；`--execute` 拒绝 `WRITE_CAPABILITY_UNAVAILABLE` |
 
+## 宿主 abap CLI 实机验证（可选，仅用户显式要求）
+
+技能脚本默认离线；当用户明确要求在测试 SAP 上做 ABAP 实机测试且宿主提供 `abap` CLI 时，主 Agent 在隔离工作区绑定测试 profile（`abap init --profile test --yes`，2.9.0 无 `profile use`），仅在 `$TMP` 专用 Z/Y 测试对象上执行 create/push/check/test/run/run-report/project gate，逐次展示对象/源码/差异并读回激活版本。不支持 SmartForm/Adobe/ADS/业务事务；细节与本次证据见 [abap-cli-live-testing.md](abap-cli-live-testing.md)。
+
 ## 快照与执行规则
 
 1. **新技能统一显式 `--snapshot`**：全部 M2–M4 技能与多份 M1 技能只读显式本地 JSON，要求项目已由 `sap-setup init` 初始化；未知/非法/超限/缺字段在写产物与建 run 前拒绝。快照是人工/团队/宿主整理，不是 SAP 自动遥测。

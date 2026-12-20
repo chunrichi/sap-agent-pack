@@ -131,7 +131,7 @@ node .agents/skills/business-assist/scripts/business-assist.mjs --snapshot input
     ├── authoring/              # zh-CN 语言包与术语/文风（JSON/YAML）
     └── toolkit/lib/            # 零依赖工具库：YAML、证据、模型、渲染、SVG、文档/流程/UAT/表单/构建/业务规则
 docs/architecture.md             # 架构、数据流、技能规则与路线
-tests/                           # 150 项 Node 内建测试（21 个测试文件）
+tests/                           # 151 项 Node 内建测试（21 个测试文件）
 ```
 
 ## 开发与验证
@@ -140,4 +140,6 @@ tests/                           # 150 项 Node 内建测试（21 个测试文�
 npm test
 ```
 
-测试只依赖 Node.js 内置模块与临时夹具，不访问 SAP 或网络；当前 **150 项全部通过**（新增技能测试 84 项；既有回归、语言包与 28 技能契约全部通过）。架构与规则见 [docs/architecture.md](docs/architecture.md)。
+测试只依赖 Node.js 内置模块与临时夹具，不访问 SAP 或网络；当前 **151 项全部通过**（新增技能测试 85 项；既有回归、语言包与 28 技能契约全部通过）。架构与规则见 [docs/architecture.md](docs/architecture.md)。
+
+**实机验证（可选，需用户明确要求）**：宿主提供 `abap` CLI 时，可在隔离工作区用 `abap init --profile test --yes` 绑定 test（CLI 2.9.0 无 `profile use` 子命令）并验证 `abap-build` 生成物的 create/push/syntax/ABAP Unit/run-report/readback；已实机发现并修复 SELECT 对应字段映射和 report 参数默认值问题。步骤与边界见 [docs/abap-cli-live-testing.md](docs/abap-cli-live-testing.md)；技能脚本仍不连接 SAP、`--apply`/`--execute` 仍拒绝，实机命令由主 Agent 逐次确认后执行。

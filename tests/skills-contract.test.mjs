@@ -25,6 +25,8 @@ test('技能包契约：frontmatter 仅通用字段，skill.yaml 与注册表一
     const skill = read(`.agents/skills/${name}/SKILL.md`);
     const m = skill.match(/^---\n([\s\S]*?)\n---\n/);
     assert.ok(m, `${name}: 缺少 frontmatter`);
+    assert.equal(skill.split('\n').filter((line) => line === '---').length, 2, `${name}: SKILL 只应有一个 frontmatter 块（避免替换串中 $\u0060 导致重复）`);
+    assert.equal((skill.match(/^name: /gm) || []).length, 1, `${name}: SKILL 只应有一个顶层 name`);
     const fm = parseYaml(m[1]);
     assert.deepEqual(Object.keys(fm).sort(), ['description', 'name']);
     assert.equal(fm.name, name);

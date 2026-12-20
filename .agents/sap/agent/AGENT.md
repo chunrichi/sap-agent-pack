@@ -51,3 +51,10 @@
 - 状态只用：`observed`（实际读取/执行得到）、`inferred`（规则推断/候选）、`unverified`（未核实）、`unavailable`（能力或数据不可读）。启发式结论、SoD 线索、就绪判断、映射计划均不得描述为已确认事实或已执行结果。
 - 只有脚本成功且产物已读回，才能说“已生成/已分析/已生成离线草稿”；警告、未读范围、实验/未来项（`adobe-build`）必须转告。
 - 细节：[evidence.md](../protocol/evidence.md)、[confirmations.md](../protocol/confirmations.md)、[routing.md](../protocol/routing.md)。
+
+## 7. 宿主 abap CLI 实机验证（仅显式要求）
+
+- 仅当用户明确要求对 SAP 做**实机测试**且宿主提供 `abap` CLI 时，主 Agent 才可在隔离工作区使用外部 CLI 做写入/执行验证；常规请求仍走离线技能，技能脚本的 `--apply`/`--execute` 拒绝不变。绑定必须指向用户指定的测试 profile（本次用 `abap init --profile test --yes`；CLI 2.9.0 无 `profile use` 子命令），执行前用 `abap init --show-config` / `abap whoami` 确认 `test`。禁止对 dev/prod 或未确认 profile 执行写命令。
+- 仅操作本轮在 `$TMP` 中新建的专用 Z/Y 测试对象；不修改既有客户对象、不创建或释放传输请求、不删除既有对象。写前向用户展示对象名、包、完整生成源码/差异与确切命令；写后 `abap pull ... --active` 读回并与本地规范化比较，保留 stdout/stderr JSON 与 `.abap/reports` 质量门禁证据。
+- 实机验证支持范围仅限 abap CLI 实际提供的 ABAP 源对象 create/pull/push/check/test/run/run-report/project gate；SmartForm/Adobe/ADS/业务事务 API 不在本 CLI 能力内，不能伪造执行。`run-report --param` 只回显，不改变选择值；需要时在构建计划设置 report 参数 `default` 或由用户提供 selection variant；ATC 没有变体时记录 gap，不伪造通过。
+- 实机步骤、已知限制和本次证据详见 [protocol/abap-cli-live-testing.md](../protocol/abap-cli-live-testing.md)。
