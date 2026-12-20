@@ -197,7 +197,7 @@ function renderCalloutHtml(b) {
 }
 
 function renderFigureHtml(b, ctx) {
-  const legend = Array.isArray(b.legend) && b.legend.length ? '<div class="figure-legend">' + b.legend.map((l) => '<span><i style="background:' + esc(l.color || '#2457e6') + '"></i>' + esc(l.label) + '</span>').join('') + '</div>' : '';
+  const legend = Array.isArray(b.legend) && b.legend.length ? '<div class="figure-legend">' + b.legend.map((l) => '<span><i style="background:' + esc(l.color || '#0f5b5f') + '"></i>' + esc(l.label) + '</span>').join('') + '</div>' : '';
   return '<figure class="figure-card" id="fig-' + esc(b.diagram || 'diagram') + '"><div class="figure-head"><div class="figure-title">' + esc(b.title) + '</div>' + (b.file ? '<a class="figure-link" href="' + esc(b.file) + '">SVG 原图 ↗</a>' : '') + '</div>' + scrollHintHtml(ctx, 'figure') + '<div class="figure-canvas">' + (b.svg || '') + '</div>' + legend + (b.caption ? '<figcaption class="figure-cap">' + esc(b.caption) + '</figcaption>' : '') + '</figure>';
 }
 

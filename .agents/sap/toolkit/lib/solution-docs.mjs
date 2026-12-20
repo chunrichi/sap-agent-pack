@@ -604,7 +604,7 @@ export function buildArchitecture(ctx) {
   return d;
 }
 
-export const LAYER_LEGEND_COLORS = Object.freeze(['#2457e6', '#0b7a74', '#6a3de0', '#b45309', '#0b6a86', '#b01c5c', '#4f46e5', '#0f766e']);
+export const LAYER_LEGEND_COLORS = Object.freeze(['#0f5b5f', '#2f6a63', '#66516b', '#8f621b', '#3d6372', '#8e534a', '#4f6672', '#2f6a63']);
 export const ARCH_REQ_KINDS = Object.freeze([{ key: 'business', labelKey: 'solutionDocs.enums.requirementKind.business' }, { key: 'functional', labelKey: 'solutionDocs.enums.requirementKind.functional' }, { key: 'nonFunctional', labelKey: 'solutionDocs.enums.requirementKind.nonFunctional' }, { key: 'constraint', labelKey: 'solutionDocs.enums.requirementKind.constraint' }, { key: 'unspecified', labelKey: 'solutionDocs.enums.requirementKind.unspecified' }]);
 
 function issueTable(t, issues) {
@@ -1061,7 +1061,7 @@ export function buildDevelopment(ctx) {
   {
     const blocks = [];
     const dg = diagrams.developmentDependencies;
-    blocks.push(figureBlock(t, dg, { legend: [{ color: '#7b8da6', label: t('solutionDocs.sections.development.dependencies.arrowNote') }], caption: dg.truncated ? t('solutionDocs.sections.development.dependencies.captionTruncated', { shownNodes: dg.shown.nodes, totalNodes: dg.total.nodes, shownEdges: dg.shown.edges, totalEdges: dg.total.edges }) : t('solutionDocs.sections.development.dependencies.captionAll', { nodes: dg.total.nodes, edges: dg.total.edges }) }));
+    blocks.push(figureBlock(t, dg, { legend: [{ color: '#8d9791', label: t('solutionDocs.sections.development.dependencies.arrowNote') }], caption: dg.truncated ? t('solutionDocs.sections.development.dependencies.captionTruncated', { shownNodes: dg.shown.nodes, totalNodes: dg.total.nodes, shownEdges: dg.shown.edges, totalEdges: dg.total.edges }) : t('solutionDocs.sections.development.dependencies.captionAll', { nodes: dg.total.nodes, edges: dg.total.edges }) }));
     const edges = model.referenceGraph.edges.filter((e) => e.sourceType === 'developmentObject' && e.field === 'dependencies');
     blocks.push(heading(3, t('solutionDocs.sections.development.dependencies.tableHeading')));
     blocks.push(table(t, ['solutionDocs.columns.objectName', 'solutionDocs.columns.dependsOn', 'solutionDocs.columns.dependencyRelation'], edges.map((e) => [monoCell(e.sourceId), monoCell(e.targetId), e.resolved ? { badge: t('solutionDocs.sections.development.dependencies.resolved'), tone: 'green' } : { badge: t('solutionDocs.sections.development.dependencies.unresolved'), tone: 'red' }]), { emptyKey: 'solutionDocs.sections.development.dependencies.empty', dense: edges.length > 10 }));
@@ -1563,7 +1563,7 @@ export function buildPortal(ctx, docs, docMap) {
   // 02 文档地图与阅读路线
   {
     const blocks = [];
-    blocks.push(figureBlock(t, docMap, { legend: [{ color: '#2457e6', label: t('solutionDocs.diagrams.documentMap.mainLegend') }, { color: '#64748b', label: t('solutionDocs.diagrams.documentMap.jumpLegend') }], caption: t('solutionDocs.portal.map.caption', { volumes: 6 }) }));
+    blocks.push(figureBlock(t, docMap, { legend: [{ color: '#0f5b5f', label: t('solutionDocs.diagrams.documentMap.mainLegend') }, { color: '#66736d', label: t('solutionDocs.diagrams.documentMap.jumpLegend') }], caption: t('solutionDocs.portal.map.caption', { volumes: 6 }) }));
     blocks.push(heading(3, t('solutionDocs.portal.map.routesHeading')));
     blocks.push({ type: 'cards', columns: 2, items: PORTAL_READING_ROUTES.map((r) => {
       const first = VOLUME_FILE_KEYS[r.steps[0]];

@@ -2,7 +2,7 @@
 
 让支持 `.agents/skills` 的 AI 开发工具成为 SAP 项目实施助手：**同一套 Skills + 宿主自带的同一个主 Agent + 连接器无关的语义能力、知识包与显式快照**，默认交付简体中文。
 
-> **v0.8.0：从单模块/单功能文档升级到全系统逻辑反演。** 在 v0.7 的 29 个技能之上新增 **`system-logic`**，共 **30 个技能**：只读消费显式全系统证据图（节点/证据边/入口/来源/缺口），确定性反演**入口到数据的完整可达链、跨包依赖矩阵与包级循环、对象强连通循环、计算分层、共享核心、数据重力、枢纽与覆盖缺口**；输出 8 文件（自包含中文 HTML/Markdown/JSON/manifest + 4 张 SVG）与运行证据。事实（显式边）→ 推导（图算法）→ 缺口（未解析/无出边/截断/读写未分/未扫描）分层呈现，不把静态引用猜成调用、运行时或业务结论。
+> **v0.8.0：从单模块/单功能文档升级到全系统逻辑反演。** 在 v0.7 的 29 个技能之上新增 **`system-logic`**，共 **30 个技能**：只读消费显式全系统证据图（节点/证据边/入口/来源/缺口），确定性反演**入口到数据的完整可达链、跨包依赖矩阵与包级循环、对象强连通循环、计算分层、共享核心、数据重力、枢纽与覆盖缺口**；输出 8 文件（自包含中文 HTML/Markdown/JSON/manifest + 4 张 SVG）与运行证据。事实（显式边）→ 推导（图算法）→ 缺口（未解析/无出边/截断/读写未分/未扫描）分层呈现，不把静态引用猜成调用、运行时或业务结论。同时将 `solution-docs` 与 `system-logic` 的共享报告界面升级为 **Editorial Enterprise** 纸面/墨色/克制语义色设计，详见 [报告界面设计系统](docs/report-design-system.md)。
 >
 > 既有 M1 只读闭环（14 个）、M2 文档/场景/预览（8 个）、M3–M4 离线构建/测试/表单/业务助手（6 个）、v0.7 `solution-docs`（1 个）继续保留。**所有技能脚本默认不连接 SAP、不收凭据、不写 SAP**；M3–M4 `--apply`/`--execute` 仍以 `WRITE_CAPABILITY_UNAVAILABLE` 拒绝（external abap CLI 实机验证范围见下文与 [实机记录](docs/abap-cli-live-testing.md)）。方案与信息架构见 [docs/solution-docs-blueprint.md](docs/solution-docs-blueprint.md)。
 ## 技能总览（30 个）
@@ -159,7 +159,8 @@ node .agents/skills/system-logic/scripts/system-logic.mjs --snapshot inputs/syst
     └── toolkit/lib/            # 零依赖工具库：YAML/证据/i18n、doc-* 文档引擎（模型/HTML/PDF 无关页/图表）、业务/流程/表单/构建规则
 docs/architecture.md             # 架构、数据流、技能规则与 v0.8 系统逻辑边界
 docs/solution-docs-blueprint.md  # v0.7 文档中心方案与信息架构设计
-tests/                           # 173 项 Node 内建测试（23 个测试文件）
+docs/report-design-system.md     # Editorial Enterprise 报告界面设计系统与令牌
+tests/                           # 176 项 Node 内建测试（24 个测试文件）
 ```
 
 ## 开发与验证
@@ -168,6 +169,6 @@ tests/                           # 173 项 Node 内建测试（23 个测试文�
 npm test
 ```
 
-测试只依赖 Node.js 内置模块与临时夹具，不访问 SAP 或网络；当前 **173 项全部通过**（原有 151 项回归 + `solution-docs` 13 项 + `system-logic` 9 项；语言包、SVG/HTML/Markdown 转义、质量缺口、移动端提示、图算法与 30 技能契约全部通过）。架构与规则见 [docs/architecture.md](docs/architecture.md)；文档中心方案见 [docs/solution-docs-blueprint.md](docs/solution-docs-blueprint.md)。
+测试只依赖 Node.js 内置模块与临时夹具，不访问 SAP 或网络；当前 **176 项全部通过**（原有 151 项回归 + `solution-docs` 13 项 + `system-logic` 9 项 + 报告主题 3 项；语言包、SVG/HTML/Markdown 转义、质量缺口、移动端提示、图算法与 30 技能契约全部通过）。架构与规则见 [docs/architecture.md](docs/architecture.md)；文档中心方案见 [docs/solution-docs-blueprint.md](docs/solution-docs-blueprint.md)。
 
 **实机验证（可选，需用户明确要求）**：宿主提供 `abap` CLI 时，可在隔离工作区用 `abap init --profile test --yes` 绑定 test（CLI 2.9.0 无 `profile use` 子命令）并验证 `abap-build` 生成物的 create/push/syntax/ABAP Unit/run-report/readback；已实机发现并修复 SELECT 对应字段映射和 report 参数默认值问题。步骤与边界见 [docs/abap-cli-live-testing.md](docs/abap-cli-live-testing.md)；技能脚本仍不连接 SAP、`--apply`/`--execute` 仍拒绝，实机命令由主 Agent 逐次确认后执行。

@@ -8,16 +8,16 @@ const FONT = '-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Hiragino San
 const MONO = 'ui-monospace,SFMono-Regular,Menlo,Consolas,Liberation Mono,monospace';
 
 const KIND_ORDER = Object.freeze(['actor', 'channel', 'sap', 'external', 'data', 'platform']);
-export const KIND_COLORS = Object.freeze({ actor: '#7c3aed', channel: '#0e7490', sap: '#2457e6', external: '#b45309', data: '#0f766e', platform: '#64748b' });
-const KIND_SOFT = Object.freeze({ actor: '#f1eafe', channel: '#e2f5fa', sap: '#eaf1ff', external: '#fff3da', data: '#e0f5f1', platform: '#eef2f7' });
+export const KIND_COLORS = Object.freeze({ actor: '#66516b', channel: '#3d6372', sap: '#0f5b5f', external: '#8f621b', data: '#2f6a63', platform: '#66736d' });
+const KIND_SOFT = Object.freeze({ actor: '#f0ebf0', channel: '#eaf1f3', sap: '#e9f0ed', external: '#f7eedf', data: '#e9f1ef', platform: '#f0eee8' });
 export const KIND_LABEL_KEYS = Object.freeze({
   actor: 'solutionDocs.enums.systemKind.actor', channel: 'solutionDocs.enums.systemKind.channel', sap: 'solutionDocs.enums.systemKind.sap',
   external: 'solutionDocs.enums.systemKind.external', data: 'solutionDocs.enums.systemKind.data', platform: 'solutionDocs.enums.systemKind.platform',
 });
-const GRADE_COLORS = Object.freeze({ complete: '#0f8a5f', partial: '#b06a05', draft: '#b3261e' });
-const GRADE_SOFT = Object.freeze({ complete: '#e4f5ed', partial: '#fff3da', draft: '#fdebe9' });
-const LAYER_PALETTE = Object.freeze(['#2457e6', '#0b7a74', '#6a3de0', '#b45309', '#0b6a86', '#b01c5c', '#4f46e5', '#0f766e']);
-const DEV_PALETTE = Object.freeze(['#2457e6', '#0b7a74', '#6a3de0', '#b45309', '#0b6a86', '#b01c5c', '#0f766e', '#7c3aed']);
+const GRADE_COLORS = Object.freeze({ complete: '#27684a', partial: '#8f621b', draft: '#9e4033' });
+const GRADE_SOFT = Object.freeze({ complete: '#eaf2ed', partial: '#f7eedf', draft: '#f8eae6' });
+const LAYER_PALETTE = Object.freeze(['#0f5b5f', '#2f6a63', '#66516b', '#8f621b', '#3d6372', '#8e534a', '#4f6672', '#2f6a63']);
+const DEV_PALETTE = Object.freeze(['#0f5b5f', '#2f6a63', '#66516b', '#8f621b', '#3d6372', '#8e534a', '#2f6a63', '#66516b']);
 
 function unitsOf(ch) { return ch.codePointAt(0) > 0x2e7f ? 1 : 0.56; }
 function unitsOfText(text) { let n = 0; for (const ch of String(text ?? '')) n += unitsOf(ch); return n; }
@@ -56,17 +56,17 @@ function svgOpen(w, h, prefix, cls, title, desc, aria) {
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" class="doc-svg doc-svg--' + prefix + (cls ? ' ' + cls : '') + '" role="img" aria-label="' + esc(aria) + '" font-family="' + FONT + '">'
     + '<title>' + esc(title) + '</title><desc>' + esc(desc) + '</desc>'
     + '<defs>'
-    + '<linearGradient id="' + prefix + '-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcfdff"/><stop offset="1" stop-color="#eef3fa"/></linearGradient>'
-    + '<marker id="' + prefix + '-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#64748b"/></marker>'
-    + '<marker id="' + prefix + '-arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#2457e6"/></marker>'
+    + '<linearGradient id="' + prefix + '-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffefb"/><stop offset="1" stop-color="#f5f2eb"/></linearGradient>'
+    + '<marker id="' + prefix + '-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#66736d"/></marker>'
+    + '<marker id="' + prefix + '-arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#0f5b5f"/></marker>'
     + '</defs>'
     + '<rect x="0" y="0" width="' + w + '" height="' + h + '" rx="16" fill="url(#' + prefix + '-bg)"/>'
-    + '<rect x="0.75" y="0.75" width="' + (w - 1.5) + '" height="' + (h - 1.5) + '" rx="15.5" fill="none" stroke="#dbe4f0" stroke-width="1.5"/>';
+    + '<rect x="0.75" y="0.75" width="' + (w - 1.5) + '" height="' + (h - 1.5) + '" rx="15.5" fill="none" stroke="#e4dfd5" stroke-width="1.5"/>';
 }
 function svgTitle(w, title, subtitle) {
-  return '<text x="40" y="42" font-size="19" font-weight="800" fill="#0d1a2e">' + esc(clipSvgText(title, 46)) + '</text>'
-    + '<text x="40" y="65" font-size="11.5" fill="#5d6e86">' + esc(clipSvgText(subtitle, 96)) + '</text>'
-    + '<rect x="40" y="78" width="1080" height="1" fill="#e1e8f2"/>';
+  return '<text x="40" y="42" font-size="19" font-weight="800" fill="#172126">' + esc(clipSvgText(title, 46)) + '</text>'
+    + '<text x="40" y="65" font-size="11.5" fill="#66736d">' + esc(clipSvgText(subtitle, 96)) + '</text>'
+    + '<rect x="40" y="78" width="1080" height="1" fill="#dcd8ce"/>';
 }
 function svgText(x, y, text, attrs = '') {
   return '<text x="' + x + '" y="' + y + '"' + (attrs ? ' ' + attrs : '') + '>' + esc(text) + '</text>';
@@ -75,7 +75,7 @@ function svgRoundedText(x, y, text, opts = {}) {
   const size = opts.size || 10.5; const weight = opts.weight || 700;
   const w = opts.w || (unitsOfText(text) * size + 18); const h = opts.h || 20; const rx = opts.rx !== undefined ? opts.rx : 10;
   const cx = opts.anchor === 'end' ? x - w : x;
-  const fill = opts.fill || '#eef3fb'; const color = opts.color || '#39527a';
+  const fill = opts.fill || '#f5f2eb'; const color = opts.color || '#354540';
   return '<rect x="' + cx + '" y="' + (y - h + 5) + '" width="' + w + '" height="' + h + '" rx="' + rx + '" fill="' + fill + '"/>'
     + '<text x="' + (cx + w / 2) + '" y="' + (y - 1) + '" text-anchor="middle" font-size="' + size + '" font-weight="' + weight + '" fill="' + color + '">' + esc(text) + '</text>';
 }
@@ -84,9 +84,9 @@ function placeholderSvg(t, { prefix, titleKey, subtitleKey, emptyKey, ariaKey, w
   const zero = { systems: 0, flows: 0, layers: 0, components: 0, processes: 0, steps: 0, nodes: 0, edges: 0, shown: 0, total: 0, shownLayers: 0, totalLayers: 0, shownComponents: 0, totalComponents: 0, shownProcesses: 0, totalProcesses: 0, shownSteps: 0, totalSteps: 0, shownSystems: 0, totalSystems: 0, shownFlows: 0, totalFlows: 0, shownNodes: 0, totalNodes: 0, shownEdges: 0, totalEdges: 0 };
   const title = t(titleKey); const subtitle = t(subtitleKey, zero); const empty = t(emptyKey); const aria = t(ariaKey, zero);
   const lines = wrapSvgText(empty, 58, 3);
-  let body = '<rect x="40" y="100" width="1080" height="210" rx="16" fill="#ffffff" stroke="#cbd7e8" stroke-width="1.5" stroke-dasharray="6 6"/>';
-  body += '<circle cx="580" cy="166" r="22" fill="#eaf1ff"/><text x="580" y="172" text-anchor="middle" font-size="17" font-weight="800" fill="#2457e6">∅</text>';
-  lines.forEach((line, i) => { body += '<text x="580" y="' + (218 + i * 22) + '" text-anchor="middle" font-size="13" fill="#5d6e86">' + esc(line) + '</text>'; });
+  let body = '<rect x="40" y="100" width="1080" height="210" rx="16" fill="#ffffff" stroke="#d9d3c7" stroke-width="1.5" stroke-dasharray="6 6"/>';
+  body += '<circle cx="580" cy="166" r="22" fill="#e9f0ed"/><text x="580" y="172" text-anchor="middle" font-size="17" font-weight="800" fill="#0f5b5f">∅</text>';
+  lines.forEach((line, i) => { body += '<text x="580" y="' + (218 + i * 22) + '" text-anchor="middle" font-size="13" fill="#66736d">' + esc(line) + '</text>'; });
   return { svg: svgOpen(w, h, prefix, 'doc-svg--empty', title, subtitle + ' ' + empty, aria) + svgTitle(w, title, subtitle) + body + '</svg>', width: w, height: h, truncated: false };
 }
 
@@ -99,61 +99,61 @@ export function renderDocumentMapSvg(input, t) {
   const aria = t('solutionDocs.diagrams.documentMap.aria', { count: input.volumes.length, score: input.overallScore });
   let body = '';
   // hub
-  body += '<rect x="40" y="96" width="1080" height="58" rx="14" fill="#0c2145"/>';
-  body += '<rect x="40" y="96" width="6" height="58" rx="3" fill="#5b9cff"/>';
+  body += '<rect x="40" y="96" width="1080" height="58" rx="14" fill="#122b2b"/>';
+  body += '<rect x="40" y="96" width="6" height="58" rx="3" fill="#8fc0b9"/>';
   body += '<text x="64" y="121" font-size="14" font-weight="800" fill="#ffffff">' + esc(t('solutionDocs.diagrams.documentMap.hubTitle')) + '</text>';
-  body += '<text x="64" y="140" font-size="10.5" fill="#a9c4ea">' + esc(t('solutionDocs.diagrams.documentMap.hubSub')) + '</text>';
-  body += '<text x="1096" y="130" text-anchor="end" font-size="11" font-weight="700" fill="#8fd3ff">' + esc(clipSvgText(input.projectName || '', 24)) + '</text>';
+  body += '<text x="64" y="140" font-size="10.5" fill="#b7d0c9">' + esc(t('solutionDocs.diagrams.documentMap.hubSub')) + '</text>';
+  body += '<text x="1096" y="130" text-anchor="end" font-size="11" font-weight="700" fill="#d9b573">' + esc(clipSvgText(input.projectName || '', 24)) + '</text>';
   const positions = { architecture: [40, 196], functional: [316, 196], detail: [592, 196], development: [868, 196], configuration: [316, 446], user: [592, 446] };
   const CW = 252; const CH = 152;
   // connectors hub → row1
   for (const key of ['architecture', 'functional', 'detail', 'development']) {
     const [x, y] = positions[key];
     const cx = x + CW / 2;
-    body += '<path d="M ' + cx + ' 154 V 196" fill="none" stroke="#9fb6d8" stroke-width="1.4" stroke-dasharray="3 4"/><circle cx="' + cx + '" cy="154" r="2.6" fill="#9fb6d8"/>';
+    body += '<path d="M ' + cx + ' 154 V 196" fill="none" stroke="#d0c9bc" stroke-width="1.4" stroke-dasharray="3 4"/><circle cx="' + cx + '" cy="154" r="2.6" fill="#d0c9bc"/>';
   }
   // main line arrows
   const arrowY = 196 + CH / 2;
   for (const [a, b] of [['architecture', 'functional'], ['functional', 'detail'], ['detail', 'development']]) {
     const ax = positions[a][0] + CW; const bx = positions[b][0];
-    body += '<path d="M ' + (ax + 2) + ' ' + arrowY + ' H ' + (bx - 3) + '" fill="none" stroke="#2457e6" stroke-width="2.2" marker-end="url(#' + prefix + '-arrow-accent)"/>';
+    body += '<path d="M ' + (ax + 2) + ' ' + arrowY + ' H ' + (bx - 3) + '" fill="none" stroke="#0f5b5f" stroke-width="2.2" marker-end="url(#' + prefix + '-arrow-accent)"/>';
   }
   // dashed jumps
-  body += '<path d="M ' + (316 + CW / 2) + ' 348 V 443" fill="none" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5 5" marker-end="url(#' + prefix + '-arrow)"/>';
-  body += '<text x="' + (316 + CW / 2 + 10) + '" y="389" font-size="10.5" font-weight="700" fill="#44597d" stroke="#f4f8ff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">' + esc(t('solutionDocs.diagrams.documentMap.relationConfig')) + '</text>';
-  body += '<path d="M ' + (592 + CW / 2) + ' 348 V 443" fill="none" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5 5" marker-end="url(#' + prefix + '-arrow)"/>';
-  body += '<text x="' + (592 + CW / 2 + 10) + '" y="389" font-size="10.5" font-weight="700" fill="#44597d" stroke="#f4f8ff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">' + esc(t('solutionDocs.diagrams.documentMap.relationUser')) + '</text>';
+  body += '<path d="M ' + (316 + CW / 2) + ' 348 V 443" fill="none" stroke="#66736d" stroke-width="1.8" stroke-dasharray="5 5" marker-end="url(#' + prefix + '-arrow)"/>';
+  body += '<text x="' + (316 + CW / 2 + 10) + '" y="389" font-size="10.5" font-weight="700" fill="#354540" stroke="#fbf9f4" stroke-width="4" paint-order="stroke" stroke-linejoin="round">' + esc(t('solutionDocs.diagrams.documentMap.relationConfig')) + '</text>';
+  body += '<path d="M ' + (592 + CW / 2) + ' 348 V 443" fill="none" stroke="#66736d" stroke-width="1.8" stroke-dasharray="5 5" marker-end="url(#' + prefix + '-arrow)"/>';
+  body += '<text x="' + (592 + CW / 2 + 10) + '" y="389" font-size="10.5" font-weight="700" fill="#354540" stroke="#fbf9f4" stroke-width="4" paint-order="stroke" stroke-linejoin="round">' + esc(t('solutionDocs.diagrams.documentMap.relationUser')) + '</text>';
   // cards
   for (const v of input.volumes) {
     const pos = positions[v.key]; if (!pos) continue;
-    const [x, y] = pos; const color = v.accent === 'blue' ? '#2457e6' : v.accent === 'violet' ? '#6a3de0' : v.accent === 'teal' ? '#0b7a74' : v.accent === 'amber' ? '#b45309' : v.accent === 'cyan' ? '#0b6a86' : '#b01c5c';
-    const soft = GRADE_SOFT[v.grade] || '#eef3fb'; const gcol = GRADE_COLORS[v.grade] || '#53627b';
+    const [x, y] = pos; const color = v.accent === 'blue' ? '#0f5b5f' : v.accent === 'violet' ? '#66516b' : v.accent === 'teal' ? '#2f6a63' : v.accent === 'amber' ? '#8f621b' : v.accent === 'cyan' ? '#3d6372' : '#8e534a';
+    const soft = GRADE_SOFT[v.grade] || '#f5f2eb'; const gcol = GRADE_COLORS[v.grade] || '#66736d';
     const tooltip = t('solutionDocs.diagrams.documentMap.cardTooltip', { title: v.title, fileKey: v.fileKey, score: v.score, grade: v.gradeLabel, sections: v.stats.sections, tables: v.stats.tables, figures: v.stats.figures, cross: v.crossCount });
     body += '<g class="docmap-node" data-key="' + esc(v.key) + '" data-score="' + v.score + '"><title>' + esc(tooltip) + '</title>';
-    body += '<rect x="' + x + '" y="' + y + '" width="' + CW + '" height="' + CH + '" rx="15" fill="#ffffff" stroke="#d5e0ee" stroke-width="1.4"/>';
+    body += '<rect x="' + x + '" y="' + y + '" width="' + CW + '" height="' + CH + '" rx="15" fill="#ffffff" stroke="#dcd8ce" stroke-width="1.4"/>';
     body += '<rect x="' + x + '" y="' + y + '" width="' + CW + '" height="5" rx="2.5" fill="' + color + '"/>';
     body += '<rect x="' + (x + 16) + '" y="' + (y + 18) + '" width="30" height="22" rx="7" fill="' + color + '"/>';
     body += '<text x="' + (x + 31) + '" y="' + (y + 33) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff" font-family="' + MONO + '">' + esc(String(v.index).padStart(2, '0')) + '</text>';
-    body += '<text x="' + (x + 54) + '" y="' + (y + 34) + '" font-size="15" font-weight="800" fill="#0d1a2e">' + esc(clipSvgText(v.title, 14)) + '</text>';
-    body += '<text x="' + (x + 18) + '" y="' + (y + 56) + '" font-size="9.5" fill="#7b8da6" font-family="' + MONO + '">' + esc(clipSvgText(v.fileKey, 34)) + '</text>';
+    body += '<text x="' + (x + 54) + '" y="' + (y + 34) + '" font-size="15" font-weight="800" fill="#172126">' + esc(clipSvgText(v.title, 14)) + '</text>';
+    body += '<text x="' + (x + 18) + '" y="' + (y + 56) + '" font-size="9.5" fill="#8d9791" font-family="' + MONO + '">' + esc(clipSvgText(v.fileKey, 34)) + '</text>';
     const gradeW = unitsOfText(v.gradeLabel) * 10 + 18;
     body += '<rect x="' + (x + CW - 16 - gradeW) + '" y="' + (y + 62) + '" width="' + gradeW + '" height="20" rx="10" fill="' + soft + '"/>';
     body += '<text x="' + (x + CW - 16 - gradeW / 2) + '" y="' + (y + 76) + '" text-anchor="middle" font-size="10" font-weight="800" fill="' + gcol + '">' + esc(v.gradeLabel) + '</text>';
-    body += '<text x="' + (x + 18) + '" y="' + (y + 76) + '" font-size="10.5" fill="#5d6e86">' + esc(t('solutionDocs.diagrams.documentMap.cardScore', { score: v.score })) + '</text>';
+    body += '<text x="' + (x + 18) + '" y="' + (y + 76) + '" font-size="10.5" fill="#66736d">' + esc(t('solutionDocs.diagrams.documentMap.cardScore', { score: v.score })) + '</text>';
     // progress
     const barW = CW - 36; const fillW = Math.max(2, Math.round(barW * Math.max(0, Math.min(100, v.score)) / 100));
-    body += '<rect x="' + (x + 18) + '" y="' + (y + 90) + '" width="' + barW + '" height="7" rx="3.5" fill="#e8eef7"/>';
+    body += '<rect x="' + (x + 18) + '" y="' + (y + 90) + '" width="' + barW + '" height="7" rx="3.5" fill="#e9e5da"/>';
     body += '<rect x="' + (x + 18) + '" y="' + (y + 90) + '" width="' + fillW + '" height="7" rx="3.5" fill="' + color + '"/>';
-    body += '<text x="' + (x + 18) + '" y="' + (y + 118) + '" font-size="10.5" fill="#44597d">' + esc(t('solutionDocs.diagrams.documentMap.cardStats', { sections: v.stats.sections, tables: v.stats.tables, figures: v.stats.figures })) + '</text>';
-    body += '<text x="' + (x + 18) + '" y="' + (y + 136) + '" font-size="10" fill="#8494aa">' + esc(t('solutionDocs.diagrams.documentMap.cardCross', { count: v.crossCount })) + '</text>';
+    body += '<text x="' + (x + 18) + '" y="' + (y + 118) + '" font-size="10.5" fill="#354540">' + esc(t('solutionDocs.diagrams.documentMap.cardStats', { sections: v.stats.sections, tables: v.stats.tables, figures: v.stats.figures })) + '</text>';
+    body += '<text x="' + (x + 18) + '" y="' + (y + 136) + '" font-size="10" fill="#8d9791">' + esc(t('solutionDocs.diagrams.documentMap.cardCross', { count: v.crossCount })) + '</text>';
     body += '</g>';
   }
   // legend + footer
-  body += '<path d="M 50 630 H 92" fill="none" stroke="#2457e6" stroke-width="2.2" marker-end="url(#' + prefix + '-arrow-accent)"/>';
-  body += '<text x="102" y="634" font-size="11" fill="#44597d">' + esc(t('solutionDocs.diagrams.documentMap.mainLegend')) + '</text>';
-  body += '<path d="M 290 630 H 332" fill="none" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5 5" marker-end="url(#' + prefix + '-arrow)"/>';
-  body += '<text x="342" y="634" font-size="11" fill="#44597d">' + esc(t('solutionDocs.diagrams.documentMap.jumpLegend')) + '</text>';
-  body += '<text x="1120" y="634" text-anchor="end" font-size="10.5" fill="#8494aa">' + esc(t('solutionDocs.diagrams.documentMap.footnote')) + '</text>';
+  body += '<path d="M 50 630 H 92" fill="none" stroke="#0f5b5f" stroke-width="2.2" marker-end="url(#' + prefix + '-arrow-accent)"/>';
+  body += '<text x="102" y="634" font-size="11" fill="#354540">' + esc(t('solutionDocs.diagrams.documentMap.mainLegend')) + '</text>';
+  body += '<path d="M 290 630 H 332" fill="none" stroke="#66736d" stroke-width="1.8" stroke-dasharray="5 5" marker-end="url(#' + prefix + '-arrow)"/>';
+  body += '<text x="342" y="634" font-size="11" fill="#354540">' + esc(t('solutionDocs.diagrams.documentMap.jumpLegend')) + '</text>';
+  body += '<text x="1120" y="634" text-anchor="end" font-size="10.5" fill="#8d9791">' + esc(t('solutionDocs.diagrams.documentMap.footnote')) + '</text>';
   const svg = svgOpen(W, H, prefix, 'doc-svg--docmap', title, subtitle, aria) + svgTitle(W, title, subtitle) + body + '</svg>';
   return { key: 'documentMap', svg, width: W, height: H, truncated: false, shown: { volumes: input.volumes.length }, total: { volumes: input.volumes.length }, limit: null };
 }
@@ -232,10 +232,10 @@ export function renderArchitectureContextSvg(model, t) {
     body += '<g class="ctx-node" data-id="' + esc(s.id) + '" data-kind="' + esc(s.kind) + '"><title>' + esc(tooltip) + '</title>';
     body += '<rect x="' + p.x + '" y="' + p.y + '" width="' + colW + '" height="' + CARD_H + '" rx="11" fill="#ffffff" stroke="' + KIND_SOFT[s.kind] + '" stroke-width="2"/>';
     body += '<rect x="' + p.x + '" y="' + p.y + '" width="5" height="' + CARD_H + '" rx="2.5" fill="' + color + '"/>';
-    body += '<text x="' + (p.x + 14) + '" y="' + (p.y + 23) + '" font-size="13" font-weight="750" fill="#0d1a2e">' + esc(clipSvgText(s.name, (colW - 26) / 13)) + '</text>';
+    body += '<text x="' + (p.x + 14) + '" y="' + (p.y + 23) + '" font-size="13" font-weight="750" fill="#172126">' + esc(clipSvgText(s.name, (colW - 26) / 13)) + '</text>';
     const metaLine = [s.id, s.technology].filter(Boolean).join(' · ');
-    body += '<text x="' + (p.x + 14) + '" y="' + (p.y + 41) + '" font-size="9.6" fill="#5d6e86">' + esc(clipSvgText(metaLine, (colW - 26) / 9.6)) + '</text>';
-    if (s.owner) body += '<text x="' + (p.x + 14) + '" y="' + (p.y + 55) + '" font-size="9" fill="#8494aa">' + esc(clipSvgText(s.owner, (colW - 26) / 9)) + '</text>';
+    body += '<text x="' + (p.x + 14) + '" y="' + (p.y + 41) + '" font-size="9.6" fill="#66736d">' + esc(clipSvgText(metaLine, (colW - 26) / 9.6)) + '</text>';
+    if (s.owner) body += '<text x="' + (p.x + 14) + '" y="' + (p.y + 55) + '" font-size="9" fill="#8d9791">' + esc(clipSvgText(s.owner, (colW - 26) / 9)) + '</text>';
     body += '</g>';
   }
   shownFlows.forEach((f, idx) => {
@@ -250,23 +250,23 @@ export function renderArchitectureContextSvg(model, t) {
     const two = f.direction === 'twoWay';
     const titleText = f.from + ' → ' + f.to + ' · ' + f.label + (f.protocol ? ' · ' + f.protocol : '') + (two ? ' · ' + t('solutionDocs.diagrams.context.twoWay') : '');
     body += '<g class="ctx-flow" data-from="' + esc(f.from) + '" data-to="' + esc(f.to) + '"><title>' + esc(titleText) + '</title>';
-    body += '<path d="' + d + '" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" opacity="0.85"' + (two ? ' marker-start="url(#' + prefix + '-arrow)"' : '') + ' marker-end="url(#' + prefix + '-arrow)"/>';
-    body += '<circle cx="' + srcX + '" cy="' + sy + '" r="2.8" fill="#64748b"/>';
+    body += '<path d="' + d + '" fill="none" stroke="#66736d" stroke-width="1.6" stroke-linejoin="round" opacity="0.85"' + (two ? ' marker-start="url(#' + prefix + '-arrow)"' : '') + ' marker-end="url(#' + prefix + '-arrow)"/>';
+    body += '<circle cx="' + srcX + '" cy="' + sy + '" r="2.8" fill="#66736d"/>';
     const label = clipSvgText(f.label, 16);
     const lw = unitsOfText(label) * 9.4 + 18; const lh = 19;
     let cx = (exitX + enterX) / 2;
     if (b.col === a.col) cx = exitX + 16 + lw / 2;
     cx = Math.max(lw / 2 + 46, Math.min(1114 - lw / 2, cx));
-    body += '<rect x="' + (cx - lw / 2).toFixed(1) + '" y="' + (laneY - lh / 2) + '" width="' + lw.toFixed(1) + '" height="' + lh + '" rx="9.5" fill="#ffffff" stroke="#d7e1ef" stroke-width="1"/>';
-    body += '<text x="' + cx.toFixed(1) + '" y="' + (laneY + 3.4) + '" text-anchor="middle" font-size="9.4" font-weight="650" fill="#33465e">' + esc(label) + '</text>';
+    body += '<rect x="' + (cx - lw / 2).toFixed(1) + '" y="' + (laneY - lh / 2) + '" width="' + lw.toFixed(1) + '" height="' + lh + '" rx="9.5" fill="#ffffff" stroke="#d9d3c7" stroke-width="1"/>';
+    body += '<text x="' + cx.toFixed(1) + '" y="' + (laneY + 3.4) + '" text-anchor="middle" font-size="9.4" font-weight="650" fill="#354540">' + esc(label) + '</text>';
     body += '</g>';
   });
   const truncated = shownSystems.length < all.length || shownFlows.length < allFlows.length;
   const footer = truncated
     ? t('solutionDocs.diagrams.context.footerTruncated', { shown: shownSystems.length, total: all.length, shownFlows: shownFlows.length, totalFlows: allFlows.length })
     : t('solutionDocs.diagrams.context.footer', { systems: all.length, flows: allFlows.length });
-  body += '<text x="40" y="' + (H - 22) + '" font-size="10.5" fill="#7b8da6">' + esc(clipSvgText(footer, 78)) + '</text>';
-  body += '<text x="1120" y="' + (H - 22) + '" text-anchor="end" font-size="10" fill="#9aa9bd">' + esc(t('solutionDocs.diagrams.context.flowArrowNote')) + '</text>';
+  body += '<text x="40" y="' + (H - 22) + '" font-size="10.5" fill="#8d9791">' + esc(clipSvgText(footer, 78)) + '</text>';
+  body += '<text x="1120" y="' + (H - 22) + '" text-anchor="end" font-size="10" fill="#b5bdb6">' + esc(t('solutionDocs.diagrams.context.flowArrowNote')) + '</text>';
   const svg = svgOpen(W, H, prefix, 'doc-svg--context', title, subtitle, aria) + svgTitle(W, title, subtitle) + body + '</svg>';
   return { key: 'architectureContext', svg, width: W, height: H, truncated, shown: { systems: shownSystems.length, flows: shownFlows.length }, total: { systems: all.length, flows: allFlows.length }, limit: { systems: DIAGRAM_LIMITS.contextSystems, flows: DIAGRAM_LIMITS.contextFlows } };
 }
@@ -294,32 +294,32 @@ export function renderArchitectureLayersSvg(model, t) {
     const rows = Math.ceil(Math.max(item.comps.length, 1) / GRID_COLS);
     const bandH = 54 + rows * (CARD_H + 10) + 8;
     body += '<g class="lay-band" data-id="' + esc(l.id) + '">';
-    body += '<rect x="' + BAND_X + '" y="' + y + '" width="' + BAND_W + '" height="' + bandH + '" rx="15" fill="#ffffff" stroke="#d8e2ef" stroke-width="1.4"/>';
+    body += '<rect x="' + BAND_X + '" y="' + y + '" width="' + BAND_W + '" height="' + bandH + '" rx="15" fill="#ffffff" stroke="#e5e0d5" stroke-width="1.4"/>';
     body += '<rect x="' + BAND_X + '" y="' + y + '" width="6" height="' + bandH + '" rx="3" fill="' + accent + '"/>';
     body += '<rect x="' + (BAND_X + PAD) + '" y="' + (y + 13) + '" width="28" height="24" rx="7" fill="' + accent + '"/>';
     body += '<text x="' + (BAND_X + PAD + 14) + '" y="' + (y + 29) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff" font-family="' + MONO + '">L' + (li + 1) + '</text>';
-    body += '<text x="' + (BAND_X + PAD + 38) + '" y="' + (y + 25) + '" font-size="14.5" font-weight="800" fill="#0d1a2e">' + esc(clipSvgText(l.name, 28)) + '</text>';
+    body += '<text x="' + (BAND_X + PAD + 38) + '" y="' + (y + 25) + '" font-size="14.5" font-weight="800" fill="#172126">' + esc(clipSvgText(l.name, 28)) + '</text>';
     const descLine = [l.id, l.description].filter(Boolean).join(' · ');
-    body += '<text x="' + (BAND_X + PAD + 38) + '" y="' + (y + 42) + '" font-size="10" fill="#5d6e86">' + esc(clipSvgText(descLine, 60)) + '</text>';
+    body += '<text x="' + (BAND_X + PAD + 38) + '" y="' + (y + 42) + '" font-size="10" fill="#66736d">' + esc(clipSvgText(descLine, 60)) + '</text>';
     const stats = t('solutionDocs.diagrams.layers.bandStats', { shown: item.comps.length, total: l.components.length, flows: l.flows.length });
     body += '<text x="' + (BAND_X + BAND_W - PAD) + '" y="' + (y + 28) + '" text-anchor="end" font-size="10.5" font-weight="700" fill="' + accent + '">' + esc(stats) + '</text>';
     if (l.flows.length) {
       const flowText = l.flows.slice(0, 2).map((f) => f.from + ' → ' + f.to + (f.label ? '（' + f.label + '）' : '')).join('；') + (l.flows.length > 2 ? ' …' : '');
-      body += '<text x="' + (BAND_X + BAND_W - PAD) + '" y="' + (y + 43) + '" text-anchor="end" font-size="9.5" fill="#7b8da6"><title>' + esc(l.flows.map((f) => f.from + ' → ' + f.to + (f.label ? ' · ' + f.label : '')).join('\n')) + '</title>' + esc(clipSvgText(t('solutionDocs.diagrams.layers.flowsPrefix') + ' ' + flowText, 50)) + '</text>';
+      body += '<text x="' + (BAND_X + BAND_W - PAD) + '" y="' + (y + 43) + '" text-anchor="end" font-size="9.5" fill="#8d9791"><title>' + esc(l.flows.map((f) => f.from + ' → ' + f.to + (f.label ? ' · ' + f.label : '')).join('\n')) + '</title>' + esc(clipSvgText(t('solutionDocs.diagrams.layers.flowsPrefix') + ' ' + flowText, 50)) + '</text>';
     }
     if (!item.comps.length) {
-      body += '<text x="' + (BAND_X + PAD + 4) + '" y="' + (y + 74) + '" font-size="11" fill="#8494aa">' + esc(t('solutionDocs.diagrams.layers.noComponents')) + '</text>';
+      body += '<text x="' + (BAND_X + PAD + 4) + '" y="' + (y + 74) + '" font-size="11" fill="#8d9791">' + esc(t('solutionDocs.diagrams.layers.noComponents')) + '</text>';
     }
     item.comps.forEach((c, ci) => {
       const col = ci % GRID_COLS; const row = Math.floor(ci / GRID_COLS);
       const cx = BAND_X + PAD + col * (CARD_W + CARD_GAP); const cy = y + 54 + row * (CARD_H + 10);
       const tooltip = [c.name, c.id, c.technology, c.module, c.responsibility].filter(Boolean).join(' · ');
       body += '<g class="lay-node" data-id="' + esc(c.id) + '" data-layer="' + esc(l.id) + '"><title>' + esc(tooltip) + '</title>';
-      body += '<rect x="' + cx + '" y="' + cy + '" width="' + CARD_W + '" height="' + CARD_H + '" rx="10" fill="#fbfdff" stroke="#dfe7f2" stroke-width="1.2"/>';
+      body += '<rect x="' + cx + '" y="' + cy + '" width="' + CARD_W + '" height="' + CARD_H + '" rx="10" fill="#fbfaf6" stroke="#e9e5da" stroke-width="1.2"/>';
       body += '<rect x="' + cx + '" y="' + cy + '" width="4" height="' + CARD_H + '" rx="2" fill="' + accent + '" opacity="0.8"/>';
-      body += '<text x="' + (cx + 13) + '" y="' + (cy + 21) + '" font-size="12.2" font-weight="750" fill="#0d1a2e">' + esc(clipSvgText(c.name, (CARD_W - 22) / 12.2)) + '</text>';
+      body += '<text x="' + (cx + 13) + '" y="' + (cy + 21) + '" font-size="12.2" font-weight="750" fill="#172126">' + esc(clipSvgText(c.name, (CARD_W - 22) / 12.2)) + '</text>';
       const meta = [c.id, c.technology || c.module].filter(Boolean).join(' · ');
-      body += '<text x="' + (cx + 13) + '" y="' + (cy + 38) + '" font-size="9.3" fill="#5d6e86">' + esc(clipSvgText(meta, (CARD_W - 22) / 9.3)) + '</text>';
+      body += '<text x="' + (cx + 13) + '" y="' + (cy + 38) + '" font-size="9.3" fill="#66736d">' + esc(clipSvgText(meta, (CARD_W - 22) / 9.3)) + '</text>';
       body += '</g>';
     });
     body += '</g>';
@@ -330,7 +330,7 @@ export function renderArchitectureLayersSvg(model, t) {
   const footer = truncated
     ? t('solutionDocs.diagrams.layers.footerTruncated', { shownLayers: shownLayers.length, totalLayers: allLayers.length, shownComponents: shownCompCount, totalComponents })
     : t('solutionDocs.diagrams.layers.footer', { layers: allLayers.length, components: totalComponents });
-  body += '<text x="40" y="' + (H - 18) + '" font-size="10.5" fill="#7b8da6">' + esc(clipSvgText(footer, 100)) + '</text>';
+  body += '<text x="40" y="' + (H - 18) + '" font-size="10.5" fill="#8d9791">' + esc(clipSvgText(footer, 100)) + '</text>';
   const svg = svgOpen(W, H, prefix, 'doc-svg--layers', title, subtitle, aria) + svgTitle(W, title, subtitle) + body + '</svg>';
   return { key: 'architectureLayers', svg, width: W, height: H, truncated, shown: { layers: shownLayers.length, components: shownCompCount }, total: { layers: allLayers.length, components: totalComponents }, limit: { layers: DIAGRAM_LIMITS.layerBands, componentsPerBand: DIAGRAM_LIMITS.layerComponentsPerBand, componentsTotal: DIAGRAM_LIMITS.layerComponentsTotal } };
 }
@@ -356,17 +356,17 @@ export function renderFunctionalProcessSvg(model, t) {
     const rows = Math.max(1, Math.ceil(item.steps.length / COLS));
     const bandH = 52 + rows * (BOX_H + ROW_GAP) + 4;
     body += '<g class="proc-band" data-id="' + esc(p.id) + '">';
-    body += '<rect x="40" y="' + y + '" width="1080" height="' + bandH + '" rx="15" fill="#ffffff" stroke="#d8e2ef" stroke-width="1.4"/>';
+    body += '<rect x="40" y="' + y + '" width="1080" height="' + bandH + '" rx="15" fill="#ffffff" stroke="#e5e0d5" stroke-width="1.4"/>';
     body += '<path d="M 40 ' + (y + 16) + ' Q 40 ' + y + ' 56 ' + y + ' H 1104 Q 1120 ' + y + ' 1120 ' + (y + 16) + ' V ' + (y + 46) + ' H 40 Z" fill="' + accent + '" opacity="0.09"/>';
     body += '<rect x="56" y="' + (y + 11) + '" width="30" height="24" rx="7" fill="' + accent + '"/>';
     body += '<text x="71" y="' + (y + 27) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff" font-family="' + MONO + '">P' + (pi + 1) + '</text>';
-    body += '<text x="96" y="' + (y + 28) + '" font-size="14.5" font-weight="800" fill="#0d1a2e">' + esc(clipSvgText(p.name, 26)) + '</text>';
-    body += '<text x="' + (96 + Math.min(26, unitsOfText(p.name)) * 14.5 + 12) + '" y="' + (y + 28) + '" font-size="9.8" fill="#7b8da6" font-family="' + MONO + '">' + esc(clipSvgText(p.id, 20)) + '</text>';
+    body += '<text x="96" y="' + (y + 28) + '" font-size="14.5" font-weight="800" fill="#172126">' + esc(clipSvgText(p.name, 26)) + '</text>';
+    body += '<text x="' + (96 + Math.min(26, unitsOfText(p.name)) * 14.5 + 12) + '" y="' + (y + 28) + '" font-size="9.8" fill="#8d9791" font-family="' + MONO + '">' + esc(clipSvgText(p.id, 20)) + '</text>';
     const meta = [t('solutionDocs.diagrams.process.bandOwner', { owner: p.owner || t('solutionDocs.common.notProvided') }), t('solutionDocs.diagrams.process.bandSteps', { shown: item.steps.length, total: p.steps.length })];
     if (p.systems.length) meta.push(p.systems.slice(0, 3).join('、'));
-    body += '<text x="1104" y="' + (y + 28) + '" text-anchor="end" font-size="10" font-weight="650" fill="#44597d">' + esc(clipSvgText(meta.join(' · '), 62)) + '</text>';
+    body += '<text x="1104" y="' + (y + 28) + '" text-anchor="end" font-size="10" font-weight="650" fill="#354540">' + esc(clipSvgText(meta.join(' · '), 62)) + '</text>';
     if (!item.steps.length) {
-      body += '<text x="' + (40 + PAD + 4) + '" y="' + (y + 82) + '" font-size="11.5" fill="#8494aa">' + esc(t('solutionDocs.diagrams.process.noSteps')) + '</text>';
+      body += '<text x="' + (40 + PAD + 4) + '" y="' + (y + 82) + '" font-size="11.5" fill="#8d9791">' + esc(t('solutionDocs.diagrams.process.noSteps')) + '</text>';
     }
     // connectors
     item.steps.forEach((s, si) => {
@@ -375,11 +375,11 @@ export function renderFunctionalProcessSvg(model, t) {
       const curCol = si % COLS; const curRow = Math.floor(si / COLS);
       const px = 40 + PAD + prevCol * (BOX_W + 14); const py = y + 52 + prevRow * (BOX_H + ROW_GAP);
       if (curRow === prevRow) {
-        body += '<path d="M ' + (px + BOX_W + 1) + ' ' + (py + BOX_H / 2) + ' H ' + (px + BOX_W + 12) + '" fill="none" stroke="#8fa3c0" stroke-width="1.8" marker-end="url(#' + prefix + '-arrow)"/>';
+        body += '<path d="M ' + (px + BOX_W + 1) + ' ' + (py + BOX_H / 2) + ' H ' + (px + BOX_W + 12) + '" fill="none" stroke="#99a6a0" stroke-width="1.8" marker-end="url(#' + prefix + '-arrow)"/>';
       } else {
         const tx = 40 + PAD + curCol * (BOX_W + 14) + BOX_W / 2;
         const startX = px + BOX_W / 2; const midY = py + BOX_H + ROW_GAP / 2;
-        body += '<path d="M ' + startX + ' ' + (py + BOX_H + 1) + ' V ' + midY + ' H ' + tx + ' V ' + (py + BOX_H + ROW_GAP - 2) + '" fill="none" stroke="#8fa3c0" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#' + prefix + '-arrow)"/>';
+        body += '<path d="M ' + startX + ' ' + (py + BOX_H + 1) + ' V ' + midY + ' H ' + tx + ' V ' + (py + BOX_H + ROW_GAP - 2) + '" fill="none" stroke="#99a6a0" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#' + prefix + '-arrow)"/>';
       }
     });
     item.steps.forEach((s, si) => {
@@ -387,14 +387,14 @@ export function renderFunctionalProcessSvg(model, t) {
       const bx = 40 + PAD + col * (BOX_W + 14); const by = y + 52 + row * (BOX_H + ROW_GAP);
       const tooltip = [String(si + 1), s.step, s.actor, s.system, s.description].filter(Boolean).join(' · ');
       body += '<g class="proc-node" data-id="' + esc(p.id + ':' + (s.id || (si + 1))) + '" data-step="' + (si + 1) + '"><title>' + esc(tooltip) + '</title>';
-      body += '<rect x="' + bx + '" y="' + by + '" width="' + BOX_W + '" height="' + BOX_H + '" rx="10" fill="#fdfefe" stroke="#dbe4f0" stroke-width="1.3"/>';
+      body += '<rect x="' + bx + '" y="' + by + '" width="' + BOX_W + '" height="' + BOX_H + '" rx="10" fill="#fffefb" stroke="#e4dfd5" stroke-width="1.3"/>';
       body += '<rect x="' + bx + '" y="' + by + '" width="4" height="' + BOX_H + '" rx="2" fill="' + accent + '" opacity="0.85"/>';
       body += '<circle cx="' + (bx + 20) + '" cy="' + (by + 17) + '" r="9" fill="' + accent + '" opacity="0.14"/>';
       body += '<text x="' + (bx + 20) + '" y="' + (by + 20.5) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="' + accent + '" font-family="' + MONO + '">' + (si + 1) + '</text>';
       const lines = wrapSvgText(s.step, (BOX_W - 48) / 11.2, 2);
-      lines.forEach((line, li) => { body += '<text x="' + (bx + 35) + '" y="' + (by + 20 + li * 14) + '" font-size="11.2" font-weight="700" fill="#0d1a2e">' + esc(line) + '</text>'; });
+      lines.forEach((line, li) => { body += '<text x="' + (bx + 35) + '" y="' + (by + 20 + li * 14) + '" font-size="11.2" font-weight="700" fill="#172126">' + esc(line) + '</text>'; });
       const metaLine = [s.actor, s.system].filter(Boolean).join(' · ') || t('solutionDocs.diagrams.process.stepMetaEmpty');
-      body += '<text x="' + (bx + 12) + '" y="' + (by + 55) + '" font-size="8.8" fill="#7b8da6">' + esc(clipSvgText(metaLine, (BOX_W - 20) / 8.8)) + '</text>';
+      body += '<text x="' + (bx + 12) + '" y="' + (by + 55) + '" font-size="8.8" fill="#8d9791">' + esc(clipSvgText(metaLine, (BOX_W - 20) / 8.8)) + '</text>';
       body += '</g>';
     });
     body += '</g>';
@@ -405,7 +405,7 @@ export function renderFunctionalProcessSvg(model, t) {
   const footer = truncated
     ? t('solutionDocs.diagrams.process.footerTruncated', { shownProcesses: shown.length, totalProcesses: all.length, shownSteps, totalSteps })
     : t('solutionDocs.diagrams.process.footer', { processes: all.length, steps: totalSteps });
-  body += '<text x="40" y="' + (H - 14) + '" font-size="10.5" fill="#7b8da6">' + esc(clipSvgText(footer, 100)) + '</text>';
+  body += '<text x="40" y="' + (H - 14) + '" font-size="10.5" fill="#8d9791">' + esc(clipSvgText(footer, 100)) + '</text>';
   const svg = svgOpen(W, H, prefix, 'doc-svg--process', title, subtitle, aria) + svgTitle(W, title, subtitle) + body + '</svg>';
   return { key: 'functionalProcess', svg, width: W, height: H, truncated, shown: { processes: shown.length, steps: shownSteps }, total: { processes: all.length, steps: totalSteps }, limit: { processes: DIAGRAM_LIMITS.processBands, stepsPerProcess: DIAGRAM_LIMITS.processStepsPerBand } };
 }
@@ -422,7 +422,7 @@ function pickDevNodes(objects, limit) {
 }
 
 function moduleColor(module, indexMap) {
-  if (!module) return '#64748b';
+  if (!module) return '#66736d';
   if (!indexMap.has(module)) indexMap.set(module, indexMap.size);
   return DEV_PALETTE[indexMap.get(module) % DEV_PALETTE.length];
 }
@@ -467,19 +467,19 @@ export function renderDevelopmentDependenciesSvg(model, t) {
     const bend = Math.min(46, len * 0.12) * (e.from < e.to ? 1 : -1);
     const mx = (p1.x + p2.x) / 2 - (dy / len) * bend; const my = (p1.y + p2.y) / 2 + (dx / len) * bend;
     body += '<g class="dev-edge" data-from="' + esc(e.from) + '" data-to="' + esc(e.to) + '"><title>' + esc(e.from + ' → ' + e.to + ' · ' + t('solutionDocs.diagrams.dependencies.dependsOn')) + '</title>';
-    body += '<path d="M ' + p1.x.toFixed(1) + ' ' + p1.y.toFixed(1) + ' Q ' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1) + '" fill="none" stroke="#52627a" stroke-width="1.9" stroke-linecap="round" opacity="0.9" marker-end="url(#' + prefix + '-arrow)"/>';
+    body += '<path d="M ' + p1.x.toFixed(1) + ' ' + p1.y.toFixed(1) + ' Q ' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1) + '" fill="none" stroke="#4f6672" stroke-width="1.9" stroke-linecap="round" opacity="0.9" marker-end="url(#' + prefix + '-arrow)"/>';
     body += '</g>';
   });
   shownObjects.forEach((o) => {
     const p = pos.get(o.name); const color = moduleColor(o.module, modColors);
     const tooltip = [o.name, o.type, o.module, o.layer, o.owner, o.dependencies.length ? t('solutionDocs.diagrams.dependencies.dependsOn') + ' ' + o.dependencies.join('、') : null].filter(Boolean).join(' · ');
     body += '<g class="dev-node" data-name="' + esc(o.name) + '" data-module="' + esc(o.module || '') + '"><title>' + esc(tooltip) + '</title>';
-    body += '<rect x="' + p.x + '" y="' + p.y + '" width="' + CARD_W + '" height="' + CARD_H + '" rx="11" fill="#ffffff" stroke="#d8e2ef" stroke-width="1.4"/>';
+    body += '<rect x="' + p.x + '" y="' + p.y + '" width="' + CARD_W + '" height="' + CARD_H + '" rx="11" fill="#ffffff" stroke="#e5e0d5" stroke-width="1.4"/>';
     body += '<rect x="' + p.x + '" y="' + p.y + '" width="5" height="' + CARD_H + '" rx="2.5" fill="' + color + '"/>';
-    body += '<text x="' + (p.x + 14) + '" y="' + (p.y + 21) + '" font-size="11.8" font-weight="750" fill="#0d1a2e" font-family="' + MONO + '">' + esc(clipSvgText(o.name, (CARD_W - 78) / 11.8)) + '</text>';
+    body += '<text x="' + (p.x + 14) + '" y="' + (p.y + 21) + '" font-size="11.8" font-weight="750" fill="#172126" font-family="' + MONO + '">' + esc(clipSvgText(o.name, (CARD_W - 78) / 11.8)) + '</text>';
     const meta = [o.type, o.module].filter(Boolean).join(' · ');
-    body += '<text x="' + (p.x + 14) + '" y="' + (p.y + 39) + '" font-size="9.4" fill="#5d6e86">' + esc(clipSvgText(meta, (CARD_W - 78) / 9.4)) + '</text>';
-    body += '<text x="' + (p.x + CARD_W - 10) + '" y="' + (p.y + 21) + '" text-anchor="end" font-size="9" font-weight="700" fill="#7b8da6">' + esc(t('solutionDocs.diagrams.dependencies.degree', { out: outDeg.get(o.name) || 0, in: inDeg.get(o.name) || 0 })) + '</text>';
+    body += '<text x="' + (p.x + 14) + '" y="' + (p.y + 39) + '" font-size="9.4" fill="#66736d">' + esc(clipSvgText(meta, (CARD_W - 78) / 9.4)) + '</text>';
+    body += '<text x="' + (p.x + CARD_W - 10) + '" y="' + (p.y + 21) + '" text-anchor="end" font-size="9" font-weight="700" fill="#8d9791">' + esc(t('solutionDocs.diagrams.dependencies.degree', { out: outDeg.get(o.name) || 0, in: inDeg.get(o.name) || 0 })) + '</text>';
     body += '</g>';
   });
   const truncated = shownObjects.length < objects.length || shownEdgeCount < allEdges.length;
@@ -487,11 +487,11 @@ export function renderDevelopmentDependenciesSvg(model, t) {
   if (!allEdges.length) footer = t('solutionDocs.diagrams.dependencies.footerNoDeps', { objects: objects.length });
   else if (truncated) footer = t('solutionDocs.diagrams.dependencies.footerTruncated', { shownNodes: shownObjects.length, totalNodes: objects.length, shownEdges: shownEdgeCount, totalEdges: allEdges.length });
   else footer = t('solutionDocs.diagrams.dependencies.footer', { nodes: objects.length, edges: allEdges.length });
-  body += '<text x="40" y="' + (H - 22) + '" font-size="10.5" fill="#7b8da6">' + esc(clipSvgText(footer, 70)) + '</text>';
+  body += '<text x="40" y="' + (H - 22) + '" font-size="10.5" fill="#8d9791">' + esc(clipSvgText(footer, 70)) + '</text>';
   const legendText = t('solutionDocs.diagrams.dependencies.arrowLegend');
   const legendW = unitsOfText(legendText) * 10;
-  body += '<path d="M ' + (1120 - legendW - 40) + ' ' + (H - 25) + ' H ' + (1120 - legendW - 10) + '" fill="none" stroke="#52627a" stroke-width="1.9" marker-end="url(#' + prefix + '-arrow)"/>';
-  body += '<text x="1120" y="' + (H - 22) + '" text-anchor="end" font-size="10" fill="#7b8da6">' + esc(legendText) + '</text>';
+  body += '<path d="M ' + (1120 - legendW - 40) + ' ' + (H - 25) + ' H ' + (1120 - legendW - 10) + '" fill="none" stroke="#4f6672" stroke-width="1.9" marker-end="url(#' + prefix + '-arrow)"/>';
+  body += '<text x="1120" y="' + (H - 22) + '" text-anchor="end" font-size="10" fill="#8d9791">' + esc(legendText) + '</text>';
   const svg = svgOpen(W, H, prefix, 'doc-svg--dependencies', title, subtitle, aria) + svgTitle(W, title, subtitle) + body + '</svg>';
   return { key: 'developmentDependencies', svg, width: W, height: H, truncated, shown: { nodes: shownObjects.length, edges: shownEdgeCount }, total: { nodes: objects.length, edges: allEdges.length }, limit: { nodes: DIAGRAM_LIMITS.devNodes, edges: DIAGRAM_LIMITS.devEdges } };
 }
