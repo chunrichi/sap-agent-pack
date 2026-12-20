@@ -57,15 +57,15 @@
 - M1 原有技能继续消费项目模型/内置知识或显式快照；SAP 语义能力注册表保留 14 个只读能力，不包含写入、ADS、业务执行或凭据能力。
 - `sap-consult` 继续只检索 `.agents/sap/knowledge/modules/` 的 34 条内置中文知识，不联网、不查 SAP Help。
 - 缺失、未读取、未上报、未核实、未提供均保留原状，不按 0/完成/通过/就绪/安全处理；表单字段缺失显示 `{field}` 占位并告警；业务预检缺库存/未交等保留缺口。
-- **实机 M3–M4 写入/执行未实现**：没有写连接器/绑定/确认执行器；`abap-build`/`smartform-build`/`adobe-build` 的 `--apply` 等与 `business-assist --execute` 均被拒绝。未来若接入真实写连接器，仍须逐次“预览精确目标/差异 → 明确确认 → 执行 → 真实读回 → 证据”，硬边界由宿主权限与 SAP 账号决定。
+- **技能脚本没有内置实机写连接器**：`abap-build`/`smartform-build`/`adobe-build` 的 `--apply` 等与 `business-assist --execute` 仍被拒绝。v0.6 的实机验证由宿主外部 `abap` CLI 2.9.0 在用户明确要求后、绑定 `test` 工作区并只操作 `$TMP` 专用对象完成，已验证 ABAP 源对象的 create/push/语法/ABAP Unit/classrun/run-report/更新/激活版读回；步骤与安全性见 [docs/abap-cli-live-testing.md](docs/abap-cli-live-testing.md)。未来若把实机写入内置到技能脚本，仍须逐次“预览精确目标/差异 → 明确确认 → 执行 → 真实读回 → 证据”。
 
 ## 当前明确边界与未实现
 
 - **M2**：全部 8 个文档/场景/预览技能已交付离线快照版本；不做实时 SAP 读取，不生成官方标准文档或正式签核。
-- **M3/M4**：仅交付离线构建工件/计划、测试结果汇总、表单构建规格/映射/未来可行性槽与业务只读预检/动作计划预览。**未实现** SAP 对象创建/修改/激活/读回、传输创建/释放/导入、实际 ABAP Unit 执行或 ATC/SLIN、真实 SmartForm 创建/打印/ADS 转换/Adobe 表单部署、业务过账/收货/发货/开票/清账/主数据写入。
+- **M3/M4**：离线构建工件/计划、测试结果汇总、表单构建规格/映射/未来可行性槽与业务只读预检/动作计划预览均已交付；**ABAP 源对象的 create/push/更新/语法/ABAP Unit/classrun/run-report/读回**已通过外部 abap CLI 在 `test` profile、`$TMP` 专用对象上实机验证（见 [实机记录](docs/abap-cli-live-testing.md)）。仍未实现：技能脚本内置实机写入路径、传输创建/释放/导入、ATC/SLIN（本次 ATC 因无 variant 记录 gap）、真实 SmartForm 创建/打印、ADS 转换、Adobe 表单部署、业务过账/收货/发货/开票/清账/主数据写入。
 - 未交付页面内编辑、导入导出 XLSX/PDF、多语言（仅 `zh-CN`）、实时 SAP 看板或外部数据接入；没有安装连接器或接收凭据的流程。
 - 知识包仅 MM/SD/FI/CO/WM 与跨模块流程 34 条；PP/QM/PM/PS/EWM/TM/LE/HCM/BW/Ariba/TR/BC 无详细包。
-- 全部结果是快照 + 确定性规则线索：ABAP 源码草稿/差异/信号不做真实语法/DDIC 校验与 ATC；接口类型族/长度是启发式；配置/流程/UAT/表单映射/业务预检需人工复核；`abap-test` 汇总不替代真实运行时测试；`abap-build` 输出不是已激活或可上线代码。
+- 全部结果是快照 + 确定性规则线索：离线生成的 ABAP 草稿/差异/信号不做真实语法/DDIC 校验与 ATC（实机验证需按 [实机记录](docs/abap-cli-live-testing.md) 由外部 CLI 执行并 `pull --active` 读回）；接口类型族/长度是启发式；配置/流程/UAT/表单映射/业务预检需人工复核；`abap-test` 技能汇总快照，不自行执行测试（实机 ABAP Unit 仅由外部 CLI 在本次验证中运行）；离线 `abap-build` 输出不代表已激活或可上线。
 
 ## 快速开始
 
