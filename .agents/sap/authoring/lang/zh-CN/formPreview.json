@@ -1,0 +1,213 @@
+{
+  "formPreview": {
+    "topbar": {
+      "kicker": "离线打印布局预览",
+      "language": "简体中文"
+    },
+    "meta": {
+      "snapshotId": "快照 ID",
+      "source": "来源",
+      "capturedAt": "采集时间",
+      "system": "系统",
+      "generatedAt": "生成时间",
+      "notAvailable": "未提供"
+    },
+    "skills": {
+      "smartform-preview": {
+        "reportTitle": "SmartForm 离线打印布局预览",
+        "eyebrow": "SmartForm 离线布局预览",
+        "label": "SmartForm 离线预览",
+        "subtitle": "基于显式布局快照的 SmartForm 离线 SVG/HTML 预览：不连接 SAP、不执行 SAP 表单渲染或打印、不产出 PDF",
+        "boundary": "场景口径：SmartForm 典型窗口/文本/表格布局基线的离线预览；只按快照中的 mm 坐标绘制元素，不解析 Smart Form 源对象、窗口/逻辑处理或样式继承。",
+        "limitations": "SmartForm 局限：不复原 SAP Smart Forms 的窗口/文本/表格布局引擎、动态分页与折行、图片/条码、样式继承或打印输出；结果不是 SAP 真实打印件，也不代表像素级一致。"
+      },
+      "adobe-preview": {
+        "reportTitle": "Adobe 表单离线打印布局预览",
+        "eyebrow": "Adobe 表单离线布局预览",
+        "label": "Adobe 表单离线预览",
+        "subtitle": "基于显式布局快照的 Adobe 表单离线 SVG/HTML 预览：不连接 SAP、不调用 Adobe Document Services、不执行 SAP 表单渲染或打印、不产出 PDF",
+        "boundary": "场景口径：Adobe 表单交互/字体/布局基线的离线预览；只按快照中的 mm 坐标绘制元素，不解析 Adobe 表单模板（XDP/XML）、脚本、交互或字体嵌入信息。",
+        "limitations": "Adobe 局限：不复原 Adobe 表单的交互、脚本、字体度量与嵌入、条码、动态布局或 Adobe Document Services/ADS 渲染；结果不是 SAP 真实打印件、PDF 或像素级一致渲染。"
+      }
+    },
+    "verdict": {
+      "clean": "离线预览已生成，未发现布局或数据警告（非 SAP 真实输出）",
+      "warnings": "离线预览已生成，存在 {warnings} 项布局或数据警告（非 SAP 真实输出）"
+    },
+    "summary": "本次离线预览共 {pages} 页、{items} 个元素（文字 {text}、字段 {field}、表格 {table}、线条 {line}、矩形 {rect}）；缺数据字段 {missing} 处，布局/数据警告 {warnings} 项。结果仅来自输入布局快照与确定性规则，不是 SAP 真实表单输出、打印件或 PDF，也不代表像素级一致。",
+    "kpis": {
+      "pages": {
+        "label": "页面数",
+        "note": "纵向 {portrait} · 横向 {landscape}"
+      },
+      "items": {
+        "label": "元素总数",
+        "note": "文字 {text} · 字段 {field} · 表格 {table} · 线条 {line} · 矩形 {rect}"
+      },
+      "missingFields": {
+        "label": "缺数据字段",
+        "note": "共 {occurrences} 处 · {distinct} 个不同字段"
+      },
+      "warnings": {
+        "label": "布局/数据警告",
+        "note": "越界 {outside} · 表格溢出 {table} · 缺数据 {missing} · 空页 {empty}"
+      },
+      "tables": {
+        "label": "表格",
+        "note": "数据行 {rows} · 单元格 {cells}"
+      }
+    },
+    "kinds": {
+      "text": "文字",
+      "field": "字段",
+      "table": "表格",
+      "line": "线条",
+      "rect": "矩形"
+    },
+    "orientations": {
+      "portrait": "纵向",
+      "landscape": "横向"
+    },
+    "customSize": "自定义",
+    "emptyValue": "—",
+    "badge": {
+      "warning": "警告"
+    },
+    "sections": {
+      "overview": {
+        "title": "页面与坐标概览",
+        "description": "坐标系以每页左上角为原点，x 向右、y 向下，单位 mm；未指定 page 且未声明 pages[] 的元素按 y 坐标自动归页（输入 y 为跨页坐标，渲染使用减去（page−1）×页高后的页内坐标）。",
+        "empty": "没有页面记录。"
+      },
+      "pages": {
+        "title": "逐页离线预览",
+        "description": "每页一个内联 SVG，viewBox 以 mm 为单位并外扩 4 mm 出血以显示裁切线与越界元素；纸白背景、页眉页脚与可打印区域参考线仅用于离线预览。",
+        "empty": "没有可渲染的页面。"
+      },
+      "items": {
+        "title": "元素清单",
+        "description": "按快照输入顺序列出每个元素的页、类型、页内坐标/尺寸（mm）、内容或字段与样式摘要；缺失字段以花括号包裹字段名的占位符显示，不编造数据。",
+        "empty": "没有元素。"
+      },
+      "warnings": {
+        "title": "布局与数据警告",
+        "description": "以下为通过结构校验后仍存在的越界、表格溢出、缺数据或空页警告；结构错误会直接拒绝快照，不写任何产物。",
+        "empty": "未发现布局或数据警告。"
+      },
+      "missingFields": {
+        "title": "缺失字段",
+        "description": "sampleData 未提供（或为 null）的字段；预览以花括号包裹字段名的占位符显示，请补充真实数据后复核。",
+        "empty": "所有被引用的字段均已在 sampleData 中提供。"
+      }
+    },
+    "columns": {
+      "pageNo": "页码",
+      "paper": "纸张",
+      "orientation": "方向",
+      "pageSizeMm": "页面尺寸 (mm)",
+      "margins": "页边距 上/右/下/左 (mm)",
+      "background": "背景",
+      "itemCount": "元素数",
+      "itemId": "ID",
+      "page": "页",
+      "kind": "类型",
+      "position": "坐标 x, y (mm)",
+      "size": "尺寸 w × h (mm)",
+      "content": "内容 / 字段",
+      "style": "样式摘要",
+      "warnings": "警告",
+      "warningCode": "警告码",
+      "warningLocation": "位置",
+      "warningMessage": "说明",
+      "missingField": "字段名",
+      "missingCount": "缺失次数",
+      "missingLocations": "出现位置"
+    },
+    "itemContent": {
+      "text": "文字：{preview}",
+      "field": "字段 {field} = {value}",
+      "fieldMissing": "字段 {field} = 未提供（占位符 {placeholder}）",
+      "table": "表格：{columns} 列 × {rows} 行",
+      "line": "线段 ({x1}, {y1}) → ({x2}, {y2})",
+      "rect": "矩形 {w} × {h} mm"
+    },
+    "style": {
+      "fontSize": "{size}pt",
+      "bold": "粗体",
+      "italic": "斜体",
+      "alignLeft": "左对齐",
+      "alignCenter": "居中对齐",
+      "alignRight": "右对齐",
+      "fill": "填充 {color}",
+      "stroke": "描边 {color}",
+      "strokeWidth": "线宽 {width} mm",
+      "dashDashed": "虚线",
+      "dashDotted": "点线"
+    },
+    "location": {
+      "page": "第 {page} 页",
+      "pageItem": "第 {page} 页 · {itemId}",
+      "fieldItem": "字段元素",
+      "tableCell": "表格第 {row} 行第 {column} 列"
+    },
+    "warnings": {
+      "ITEM_OUTSIDE_PAGE": "第 {page} 页元素 {item}（{kind}）超出页面边界：x={x}、y={y}、w={w}、h={h} mm，页面 {width}×{height} mm。已保留绘制并加红色虚线标注。",
+      "ITEM_OUTSIDE_PRINTABLE_AREA": "第 {page} 页元素 {item}（{kind}）超出可打印区域：x={x}、y={y}、w={w}、h={h} mm，页边距 上 {top} / 右 {right} / 下 {bottom} / 左 {left} mm。已保留绘制并加橙色虚线标注。",
+      "TABLE_COLUMN_OVERFLOW": "第 {page} 页表格元素 {item} 的列宽合计 {declared} mm，超过元素宽度 {width} mm；报告已告警并保留预览，请调整列宽或元素宽度。",
+      "TABLE_ROW_OVERFLOW": "第 {page} 页表格元素 {item} 需要高度 {actual} mm（{rows} 行数据，含表头），超过元素高度 {height} mm；已保留绘制并加橙色虚线标注。",
+      "MISSING_SAMPLE_DATA": "第 {page} 页元素 {item} 在 {where} 引用字段 {field}，sampleData 未提供该字段（或为 null），预览显示占位符 {placeholder}。",
+      "EMPTY_PAGE": "第 {page} 页没有任何元素；空页面会保留在预览中。",
+      "TABLE_NO_ROWS": "第 {page} 页表格元素 {item} 只有表头、没有数据行。"
+    },
+    "warningLabels": {
+      "ITEM_OUTSIDE_PAGE": "超出页面边界",
+      "ITEM_OUTSIDE_PRINTABLE_AREA": "超出可打印区域",
+      "TABLE_COLUMN_OVERFLOW": "表格列过宽",
+      "TABLE_ROW_OVERFLOW": "表格行溢出",
+      "MISSING_SAMPLE_DATA": "缺少样例数据",
+      "EMPTY_PAGE": "空页面",
+      "TABLE_NO_ROWS": "表格无数据行"
+    },
+    "notices": {
+      "readOnly": "本报告仅为离线 SVG/HTML 预览：不连接 SAP、不调用 SAP 表单渲染/打印、不产出 PDF，也不是 SAP 真实表单输出。",
+      "synthetic": "合成样例数据，仅用于离线预览功能验证，不代表真实 SAP 表单或客户数据。",
+      "scope": "预览只反映输入布局快照与 sampleData 的声明内容；未提供的字段显示为花括号包裹字段名的占位符，未在快照中声明的布局、字体、交互或数据均未核实。",
+      "noRealOutput": "预览不是 SAP 真实打印件、PDF 或像素级一致的渲染结果；字体度量与真实客户端/打印设备可能存在差异。",
+      "coordinates": "坐标以每页左上角为原点（x 向右、y 向下），单位 mm；页面尺寸由 size 预设或 widthMm/heightMm 给出；未指定 page 且未声明 pages[] 时按 y 坐标自动归页。",
+      "notImplemented": "未实现：连接 SAP、解析或生成 SAP 表单源对象/Adobe 表单模板、调用 SAP 表单渲染或 Adobe Document Services、打印、导出 PDF、图片/条码/脚本/交互/动态分页算法、非 zh-CN 语言。"
+    },
+    "page": {
+      "aria": "第 {page} / {total} 页离线预览，页面 {width} × {height} mm",
+      "footer": "第 {page} / {total} 页 · {offline}",
+      "offline": "离线预览 · 非 SAP 真实输出",
+      "syntheticTag": "合成样例",
+      "emptySvg": "本页无元素",
+      "no": "第 {page} / {total} 页",
+      "dims": "{width} × {height} mm",
+      "items": "元素 {count}",
+      "warnings": "警告 {count}"
+    },
+    "legend": {
+      "guide": "浅蓝虚线框为可打印区域参考线；橙色虚线框 = 超出可打印区域、表格列/行溢出；红色虚线框 = 超出页面边界。虚线框与页眉页脚仅为预览标注，不属于表单内容。"
+    },
+    "markdown": {
+      "reportId": "报告 ID",
+      "skill": "技能",
+      "verdict": "结论",
+      "snapshotLine": "快照: {id} · 来源: {source} · 采集: {capturedAt}{sha}",
+      "sha": " · SHA-256: {sha}…",
+      "generated": "生成: {generatedAt} · sap-agent-pack v{version}",
+      "kpis": "关键指标",
+      "metric": "指标",
+      "value": "值",
+      "note": "说明",
+      "svgInHtml": "内联 SVG 预览见同名 HTML 报告；本 Markdown 仅列出页面元数据与元素清单。",
+      "pageSummary": "第 {page} / {total} 页 · {paper} · {orientation} · {width} × {height} mm · 元素 {items}",
+      "pageMargins": "页边距（上/右/下/左）: {top} / {right} / {bottom} / {left} mm；背景: {background}",
+      "pageWarnings": "本页警告: {codes}"
+    },
+    "htmlFooter": "本报告由 sap-agent-pack v{version} 生成 · 仅离线预览，不构成 SAP 真实输出",
+    "fingerprint": "快照 SHA-256",
+    "noticesTitle": "范围与声明"
+  }
+}

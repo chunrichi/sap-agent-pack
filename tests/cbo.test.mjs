@@ -170,7 +170,7 @@ test('CBO：语言包、技能契约、常量与分析确定性', () => {
     assert.match(md, /AGENT\.md/);
     const manifest = parseYaml(fs.readFileSync(path.join(ROOT, '.agents/skills', name, 'skill.yaml'), 'utf8'));
     assert.equal(manifest.name, name);
-    assert.equal(manifest.version, '0.5.0');
+    assert.equal(manifest.version, '0.6.0');
     assert.deepEqual(manifest.capabilities, { required: [], optional: [] });
     assert.ok(manifest.dependsOn.includes('sap-setup'));
     assert.equal(manifest.produces.length, 3);
@@ -276,7 +276,7 @@ test('cbo-inventory CLI：报告三格式、证据、合成声明、输入不变
   assert.match(html, /<html lang="zh-CN">/);
   assert.match(html, /合成样例数据，仅用于功能验证/);
   assert.ok(html.includes('CBO 客户业务对象盘点报告'));
-  assert.ok(html.includes('sap-agent-pack v0.5.0'));
+  assert.ok(html.includes('sap-agent-pack v0.6.0'));
   assert.ok(html.includes(sha.slice(0, 16)), 'HTML 应包含快照 SHA-256 指纹前 16 位');
   assert.ok(html.includes('未引用候选')); assert.ok(html.includes('孤岛候选')); assert.ok(html.includes('Top 可复用对象'));
   assert.doesNotMatch(html, /<script/i);
@@ -454,7 +454,7 @@ test('cbo-relation-map CLI：三格式报告、内联 SVG、证据、合成声�
   assert.match(html, /<html lang="zh-CN">/);
   assert.match(html, /合成样例数据，仅用于功能验证/);
   assert.ok(html.includes('CBO 客户业务对象关系图报告'));
-  assert.ok(html.includes('sap-agent-pack v0.5.0'));
+  assert.ok(html.includes('sap-agent-pack v0.6.0'));
   assert.ok(html.includes(sha.slice(0, 16)));
   assert.ok(html.includes('<svg') && html.includes('</svg>'));
   assert.ok(html.includes('viewBox="0 0 1280 860"'));

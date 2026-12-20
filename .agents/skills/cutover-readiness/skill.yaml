@@ -1,5 +1,5 @@
 name: cutover-readiness
-version: 0.5.0
+version: 0.6.0
 stage: run
 summary: "只读校验切换计划与演练快照，按确定性规则生成中文切换就绪检查报告。"
 description: "只读切换就绪检查；消费人工整理的切换计划、演练、回滚与 Go/No-Go 审批快照，不连接 SAP、不执行切换、不批准 Go/No-Go。"

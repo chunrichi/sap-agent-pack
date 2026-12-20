@@ -1,7 +1,7 @@
 import { CliError, normalizeSnapshotMeta } from './report-cli.mjs';
 import { isIsoDate } from './fsutil.mjs';
 
-export const ROLE_MATRIX_VERSION = '0.5.0';
+export const ROLE_MATRIX_VERSION = '0.6.0';
 export const ROLE_SNAPSHOT_VERSION = 1;
 export const SAFE_REPORT_ID = /^[A-Za-z0-9][A-Za-z0-9._-]{1,63}$/;
 export const LEVELS = Object.freeze(['F', 'C', 'D']);

@@ -1,0 +1,691 @@
+{
+  "businessAssist": {
+    "reportTitle": "业务单据只读预检与动作计划",
+    "subtitle": "基于显式业务快照的查询、预检、影响分析与动作计划预览（不连接 SAP，不执行业务写入）",
+    "emptyValue": "—",
+    "lineNote": "备注：{note}",
+    "goodsIssueDerived": "未提供，按交货单状态 {status} 推导为 {effective}",
+    "verdict": {
+      "red": "发现 {high} 项高关注风险线索（风险共 {risks} 项、数据缺口 {gaps} 项）；结论仅为快照规则预检，请在 SAP 核实后再决定是否执行后续动作",
+      "amber": "未发现高关注风险线索，但存在风险线索 {risks} 项、数据缺口 {gaps} 项；不能据此判定可交付、已结清或无风险，请在 SAP 核实",
+      "green": "按当前快照规则未发现风险线索或数据缺口（仅代表快照口径，不保证真实可交付、信用可用或已清账，请在 SAP 核实）",
+      "actionPlan": "已生成 {actions} 项动作预览：全部未执行、需人工审批；本基线不具备业务写入能力（WRITE_CAPABILITY_UNAVAILABLE）",
+      "actionPlanIssues": "已生成 {actions} 项动作预览（全部未执行、需人工审批）；另有风险线索 {risks} 项、数据缺口 {gaps} 项需先处理"
+    },
+    "summary": "本次意图为「{intentLabel}」，查询主体 {subject}；涉及单据 {documents} 张，识别开放项 {openItems} 项、数据缺口 {gaps} 项、风险线索 {risks} 项（高 {high} / 中 {medium} / 低 {low}），动作预览 {actions} 项（全部未执行、需人工审批）。结论仅来自输入快照与确定性规则，不代表 SAP 实时状态，不构成任何业务动作授权。",
+    "kpis": {
+      "intent": {
+        "label": "分析意图",
+        "note": "意图代码：{intent} · 快照规则预检"
+      },
+      "subject": {
+        "label": "查询主体",
+        "note": "类型：{type}"
+      },
+      "documents": {
+        "label": "涉及单据",
+        "note": "销售 {salesOrders} · 采购 {purchaseOrders} · 交货 {deliveries} · 发票 {invoices}"
+      },
+      "openItems": {
+        "label": "开放项",
+        "note": "未交/未收/待过账/未过账等需跟进线索"
+      },
+      "gaps": {
+        "label": "数据缺口",
+        "note": "缺数据/未确认项，不按 0 或无风险处理"
+      },
+      "risks": {
+        "label": "风险线索",
+        "note": "高 {high} · 中 {medium} · 低 {low}（仅统计风险类）"
+      }
+    },
+    "intents": {
+      "order-delivery": "销售订单交付预检",
+      "purchase-fulfillment": "采购订单到货与发票状态",
+      "document-impact": "单据与库存/财务影响预检",
+      "action-plan": "动作计划与写入门禁预览"
+    },
+    "subjectTypes": {
+      "salesOrder": "销售订单",
+      "purchaseOrder": "采购订单",
+      "delivery": "交货单",
+      "invoice": "发票",
+      "material": "物料",
+      "actionPlan": "动作计划"
+    },
+    "docTypes": {
+      "salesOrder": "销售订单",
+      "purchaseOrder": "采购订单",
+      "delivery": "交货单",
+      "invoice": "发票"
+    },
+    "deliveryStatuses": {
+      "open": "开放（待处理）",
+      "inTransit": "在途（待过账）",
+      "goodsIssued": "已过账发货",
+      "cancelled": "已取消"
+    },
+    "goodsIssueStatuses": {
+      "posted": "已过账",
+      "notPosted": "未过账"
+    },
+    "invoiceStatuses": {
+      "posted": "已过账",
+      "blocked": "已冻结",
+      "parked": "已暂存",
+      "open": "未过账"
+    },
+    "itemStatuses": {
+      "order": {
+        "fulfilled": "已交清（快照）",
+        "available": "候选可覆盖",
+        "partial": "部分可覆盖",
+        "insufficient": "候选不足",
+        "unknown": "无法判断（缺数据）"
+      },
+      "purchase": {
+        "received": "已收清（快照）",
+        "open": "未收清",
+        "unknown": "无法判断（缺数据）"
+      }
+    },
+    "categories": {
+      "risk": "风险线索",
+      "gap": "数据缺口",
+      "info": "提示"
+    },
+    "severity": {
+      "high": "高",
+      "medium": "中",
+      "low": "低"
+    },
+    "openItemKinds": {
+      "sales-open-qty": "未交订单行",
+      "sales-open-qty-unknown": "未交数量未知",
+      "delivery-pending-issue": "待过账发货行",
+      "purchase-unreceived": "未收采购行",
+      "purchase-unreceived-unknown": "未收数量未知",
+      "invoice-not-posted": "未过账发票",
+      "action-preview": "动作预览（未执行）"
+    },
+    "statuses": {
+      "notProvided": "未提供",
+      "amountNotProvided": "金额未提供",
+      "notCalculable": "无法计算",
+      "stockNotProvided": "库存记录未提供"
+    },
+    "subjectParts": {
+      "line": "行 {item}",
+      "plant": "工厂 {plant}"
+    },
+    "labels": {
+      "basis": "依据 / 计算",
+      "subject": "关联对象"
+    },
+    "sections": {
+      "conclusions": {
+        "title": "分析结论与证据",
+        "description": "每条结论标注类别（风险线索/数据缺口/提示）、级别、规则说明与依据（快照来源行、字段或计算式）；结论仅为快照规则线索，需在 SAP 核实。",
+        "empty": "未识别到风险线索、数据缺口或提示。"
+      },
+      "lines": {
+        "title": "行项目分析与计算",
+        "descriptionOrder": "未交数量优先取快照声明的 openQty，否则按 orderQty − deliveredQty 计算；两者都未提供时显示无法计算。可交付量候选 = 非限制库存 − 已预留（已预留未完整提供时不扣减，结果为上限）。",
+        "descriptionPurchase": "未收数量 = orderQty − receivedQty（仅当提供 receivedQty）；已开票/已校验数量取快照声明 invoicedQty；逾期仅当未收数量 > 0、提供交货日期与 meta.asOf 时按日期比较。",
+        "empty": "没有可展示的行项目。"
+      },
+      "stocks": {
+        "title": "库存与可交付量候选",
+        "description": "同一物料+工厂的多条库存行求和；质检/冻结库存不计入可交付量候选；已预留未完整提供时按非限制库存作为上限并标注缺口。快照未提供库存记录不视为 0，不构成真实 ATP/批次/质检可用量判断。",
+        "empty": "本次分析不涉及库存行（或快照未提供库存记录，见缺口清单）。"
+      },
+      "documents": {
+        "title": "关联单据与状态",
+        "description": "仅列出快照中通过明确外键（orderId、kind、物料行）关联到的单据；状态按快照原值展示；金额仅在提供时显示。",
+        "empty": "没有可展示的关联单据。"
+      },
+      "openItems": {
+        "title": "开放项清单",
+        "description": "开放项为需跟进或核对的线索：未交/未收行、待过账发货行、未过账发票、动作预览等；不代表 SAP 实际未清项或未清金额。",
+        "empty": "未识别到开放项。"
+      },
+      "gaps": {
+        "title": "缺数据 / 未确认项",
+        "description": "以下字段、数据集或关联单据在快照中缺失或无法确认；一律按缺口处理，不按 0、无风险或已完成推算。",
+        "empty": "未发现数据缺口或未确认项。"
+      },
+      "nextSteps": {
+        "title": "建议下一步（只读核对 + 动作预览提示）",
+        "description": "建议优先在 SAP 中做只读核对；涉及写入的动作只能作为预览并需人工审批，本技能不执行任何业务动作。",
+        "empty": "无建议。"
+      },
+      "actions": {
+        "title": "动作计划预览（全部未执行）",
+        "description": "仅来自快照 requestedActions 的预览：每项都列出审批要求、数据核对、前置条件、所需权限、依赖、回滚要点、验证读回与未验证项。所有动作均未执行、需人工审批，本基线没有业务写入连接器/绑定与执行确认。",
+        "empty": "快照未提供与本次查询相关的 requestedActions，无动作预览；本技能不执行任何业务动作。"
+      },
+      "actionGate": {
+        "title": "动作计划门禁声明",
+        "description": "写入门禁的确定性声明；任何动作在具备写入连接器、绑定与执行确认前都不得执行。",
+        "empty": "—"
+      }
+    },
+    "columns": {
+      "id": "编号",
+      "code": "规则码",
+      "category": "类别",
+      "severity": "级别",
+      "conclusion": "结论",
+      "detail": "说明",
+      "basis": "依据 / 计算",
+      "subject": "关联对象",
+      "item": "行号",
+      "materialPlant": "物料 / 工厂",
+      "orderQty": "订单数量",
+      "deliveredQty": "已交数量",
+      "openQty": "未交数量",
+      "stockCandidate": "可交付量候选（非限制−预留）",
+      "lineStatus": "结论",
+      "clues": "线索 / 备注",
+      "receivedQty": "已收数量",
+      "unreceivedQty": "未收数量",
+      "invoicedQty": "已开票/已校验数量",
+      "deliveryDate": "交货日期",
+      "material": "物料",
+      "plant": "工厂",
+      "unrestricted": "非限制库存",
+      "qualityInspection": "质检库存",
+      "blocked": "冻结库存",
+      "reserved": "已预留",
+      "candidate": "可交付量候选",
+      "stockNote": "说明",
+      "docType": "类型",
+      "docId": "单据 ID",
+      "docStatus": "状态",
+      "docInfo": "关联说明 / 金额",
+      "openItemType": "开放项类型",
+      "openItemDoc": "单据 ID",
+      "openItemLine": "行 / 物料（工厂）",
+      "openItemQty": "数量 / 金额",
+      "openItemDetail": "说明"
+    },
+    "lineSub": {
+      "stock": "非限制 {unrestricted} − 预留 {reserved}"
+    },
+    "stockNotes": {
+      "missing": "快照未提供该物料+工厂的库存记录（不能视为 0）",
+      "reservedMissing": "已预留未完整提供，候选为未扣减预留的上限",
+      "demand": "销售未交需求（可计算行）{open} · 未提供未交行数 {unknown} · 未收采购数量 {purchase}",
+      "qualityExcluded": "质检/冻结库存未计入候选"
+    },
+    "docDetails": {
+      "salesOrder": "客户 {customer} · {lines} 行 · 可计算未交合计 {open}；未交无法计算 {unknown} 行",
+      "purchaseOrder": "供应商 {vendor} · {lines} 行 · 可计算已收合计 {received}；未收清或无法判断 {openLines} 行",
+      "delivery": "销售订单 {orderId} · {lines} 个行项目",
+      "invoice": "关联订单 {orderId} · 金额 {amount}"
+    },
+    "openItems": {
+      "salesOpen": "销售订单 {orderId} 行 {item}（{material} / 工厂 {plant}）未交 {qty} {unit}",
+      "salesOpenUnknown": "销售订单 {orderId} 行 {item}（{material} / 工厂 {plant}）未交数量无法计算",
+      "deliveryPending": "交货单 {deliveryId} 行 {item}（{material}）待过账发货 {qty} {unit}",
+      "invoiceNotPosted": "发票 {invoiceId}（订单 {orderId}）状态为「{status}」，尚未过账",
+      "purchaseUnreceived": "采购订单 {poId} 行 {item}（{material} / 工厂 {plant}）未收 {qty} {unit}",
+      "purchaseUnreceivedUnknown": "采购订单 {poId} 行 {item}（{material} / 工厂 {plant}）未收数量无法计算",
+      "actionPreview": "动作 {actionId} · {label}：仅预览，未执行，需人工审批"
+    },
+    "findings": {
+      "CREDIT_BLOCK": {
+        "title": "订单信用冻结标记为真",
+        "detail": "销售订单 {orderId} 的 creditBlocked=true（快照规则线索）；信用冻结可能影响后续交货与开票，但不代表实际信用状态，请在 SAP 中核实后再评估是否可交付。"
+      },
+      "DELIVERY_BLOCK": {
+        "title": "订单交货冻结标记为真",
+        "detail": "销售订单 {orderId} 的 deliveryBlock=true（快照规则线索）；存在交货冻结时不应按普通订单继续发货，请在 SAP 中核实用途与解除流程（需人工审批）。"
+      },
+      "ORDER_BLOCK_FLAGS_NOT_PROVIDED": {
+        "title": "未提供信用/交货冻结标记",
+        "detail": "销售订单 {orderId} 未提供字段：{fields}；无法判断是否存在信用或交货冻结，不能视为无冻结，请在 SAP 中核对订单抬头与凭证流。"
+      },
+      "OPEN_QTY_NOT_PROVIDED": {
+        "title": "未交数量无法计算",
+        "detail": "销售订单 {orderId} 行 {item} 未提供 deliveredQty 与 openQty，无法计算未交数量；不能按订单数量直接视为未交，需先补齐快照或在 SAP 中核对。"
+      },
+      "OPEN_QTY_MISMATCH": {
+        "title": "未交数量声明与计算不一致",
+        "detail": "销售订单 {orderId} 行 {item} 声明的 openQty={declared} 与 orderQty−deliveredQty 计算值 {expected} 不一致（差 {diff}）；本预检按声明的 openQty 比较，请先在 SAP 中核对未交数量。"
+      },
+      "OVER_DELIVERED": {
+        "title": "已交数量大于订单数量",
+        "detail": "销售订单 {orderId} 行 {item} 的 deliveredQty={deliveredQty} 大于 orderQty={orderQty}（超出 {excess} {unit}）；超出部分不产生未交数量，请核对是否多交或单位有误。"
+      },
+      "DELIVERED_QTY_NOT_PROVIDED": {
+        "title": "未提供已交数量",
+        "detail": "销售订单 {orderId} 行 {item} 仅提供或推算了未交数量，未提供 deliveredQty；无法核对已交/未交与开票数量是否一致。"
+      },
+      "INVOICED_QTY_EXCEEDS_DELIVERED": {
+        "title": "已开票数量大于已交数量",
+        "detail": "销售订单 {orderId} 行 {item} 的 invoicedQty={invoicedQty} 大于 deliveredQty={deliveredQty}（差 {diff} {unit}）；开票数量超过已交数量，请在 SAP 中核对开票与发货凭证。"
+      },
+      "STOCK_NOT_PROVIDED": {
+        "title": "库存记录缺失",
+        "detail": "快照未提供物料 {material} 在工厂 {plant} 的库存记录，不能视为库存为 0；无法判断可交付量候选，请在 SAP 中核对库存与可用量（ATP）。"
+      },
+      "RESERVED_NOT_PROVIDED": {
+        "title": "已预留数量未提供",
+        "detail": "物料 {material} 在工厂 {plant} 的库存记录未完整提供 reserved（已预留）数量；可交付量候选按未扣减预留的上限展示，实际可交付量可能更低，需在 SAP 中核对预留与可用量。"
+      },
+      "RESERVED_EXCEEDS_UNRESTRICTED": {
+        "title": "已预留数量大于非限制库存",
+        "detail": "物料 {material} 在工厂 {plant} 的已预留合计 {reserved} 大于非限制库存合计 {unrestricted}；可交付量候选按 0 计，请核对预留记录与库存状态。"
+      },
+      "STOCK_INSUFFICIENT": {
+        "title": "可交付量候选不足",
+        "detail": "物料 {material} 在工厂 {plant} 的未交/需求数量 {open} 大于可交付量候选 {candidate}，缺口 {shortfall}；结论为「{status}」，仅为快照规则候选，不代表真实 ATP、批次或质检可用量。"
+      },
+      "DELIVERY_NOT_ISSUED": {
+        "title": "已建交货尚未过账发货",
+        "detail": "销售订单 {orderId} 的关联交货单 {deliveryId} 存在待过账发货行（行数 {lines}，待发货数量合计 {qty}）；这些数量尚未计入已交，需在 SAP 中核对拣配、装运与发货过账状态。"
+      },
+      "QUALITY_OR_BLOCKED_STOCK": {
+        "title": "质检或冻结库存未计入候选",
+        "detail": "物料 {material} 在工厂 {plant} 的质检库存 {quality}、冻结库存 {blocked} 未计入可交付量候选；仅非限制库存扣除已预留后的部分用于比较，请在 SAP 中核实质检/冻结库存的可用状态。"
+      },
+      "RECEIVED_QTY_NOT_PROVIDED": {
+        "title": "未收数量无法计算",
+        "detail": "采购订单 {poId} 行 {item} 未提供 receivedQty，无法计算未收数量与逾期；不能视为未收或已收，请在 SAP 中核对收货凭证。"
+      },
+      "OVER_RECEIVED": {
+        "title": "已收数量大于采购订单数量",
+        "detail": "采购订单 {poId} 行 {item} 的 receivedQty={receivedQty} 大于 orderQty={orderQty}（超出 {excess} {unit}）；超出部分不产生未收数量，请核对是否多收或存在退货。"
+      },
+      "INVOICED_QTY_NOT_PROVIDED": {
+        "title": "未提供已开票/已校验数量",
+        "detail": "采购订单 {poId} 行 {item} 未提供 invoicedQty（已开票/已校验数量）；无法计算收货与发票数量差异，请在 SAP 中核对发票校验状态。"
+      },
+      "INVOICE_QTY_EXCEEDS_RECEIVED": {
+        "title": "发票数量大于已收数量",
+        "detail": "采购订单 {poId} 行 {item} 的 invoicedQty={invoicedQty} 大于 receivedQty={receivedQty}（差 {diff} {unit}）；发票数量超过已收数量，请在 SAP 中核对收货与发票校验凭证。"
+      },
+      "RECEIVED_NOT_INVOICED": {
+        "title": "已收货数量大于已开票数量",
+        "detail": "采购订单 {poId} 行 {item} 的 invoicedQty={invoicedQty} 小于 receivedQty={receivedQty}（差 {diff} {unit}）；存在已收货未开票/未校验数量，请核对是否已有在途发票或暂估。"
+      },
+      "OVERDUE_UNRECEIVED": {
+        "title": "未收清且已过交货日期",
+        "detail": "采购订单 {poId} 行 {item} 未收数量 {unreceived} {unit}，交货日期 {deliveryDate} 早于快照 asOf {asOf}（逾期 {days} 天）；是否实际逾期请在 SAP 中结合交货计划与收货凭证核实。"
+      },
+      "DELIVERY_DATE_NOT_PROVIDED": {
+        "title": "未提供交货日期",
+        "detail": "采购订单 {poId} 行 {item} 仍有未收数量，但未提供 deliveryDate；无法判断是否逾期未交，请在 SAP 中核对计划交货日期。"
+      },
+      "ASOF_NOT_PROVIDED": {
+        "title": "未提供快照截止日期",
+        "detail": "采购订单 {poId} 行 {item} 提供了交货日期 {deliveryDate}，但快照未提供 meta.asOf；无法判断是否逾期，请补齐 asOf 后重新运行。"
+      },
+      "INVOICE_NOT_POSTED": {
+        "title": "关联发票未过账",
+        "detail": "关联发票 {invoiceId}（订单 {orderId}）快照状态为「{status}」；未过账或未完成发票校验，不能视为已开票成功，请在 SAP 中跟进处理。"
+      },
+      "INVOICE_AMOUNT_NOT_PROVIDED": {
+        "title": "发票金额未提供",
+        "detail": "关联发票 {invoiceId}（订单 {orderId}）未提供 amount；金额影响未确认，请在 SAP 中核对发票金额与币种。"
+      },
+      "INVOICE_ITEMS_NOT_PROVIDED": {
+        "title": "发票行项目未提供",
+        "detail": "关联发票 {invoiceId}（订单 {orderId}）未提供行项目 items；无法按物料行定位发票数量/金额，仅能按订单头关联展示。"
+      },
+      "NO_LINKED_INVOICES": {
+        "title": "未找到关联发票",
+        "detail": "快照中未找到订单 {orderId} 的关联发票记录；若尚未发生开票或发票校验属正常，请在 SAP 中核对订单历史。"
+      },
+      "DELIVERIES_NOT_PROVIDED": {
+        "title": "未提供交货记录数据集",
+        "detail": "快照未提供 deliveries 数组；无法核对已建交货与已过账发货状态，不能视为没有交货，需补齐快照或在 SAP 中查看订单凭证流。"
+      },
+      "INVOICES_NOT_PROVIDED": {
+        "title": "未提供发票记录数据集",
+        "detail": "快照未提供 invoices 数组；无法核对发票状态、金额与应收/应付线索，不能视为未开票，需补齐快照或在 SAP 中核对。"
+      },
+      "STOCKS_NOT_PROVIDED": {
+        "title": "未提供库存记录数据集",
+        "detail": "快照未提供 stocks 数组；无法核对库存非限制/质检/冻结/预留数量，不能视为无库存，需补齐快照或在 SAP 中查看库存。"
+      },
+      "SALES_ORDERS_NOT_PROVIDED": {
+        "title": "未提供销售订单数据集",
+        "detail": "快照未提供 salesOrders 数组；无法核对销售需求与未交数量，不能视为没有销售需求。"
+      },
+      "PURCHASE_ORDERS_NOT_PROVIDED": {
+        "title": "未提供采购订单数据集",
+        "detail": "快照未提供 purchaseOrders 数组；无法核对采购订单与未收数量，不能视为没有采购在途。"
+      },
+      "NO_LINKED_DELIVERIES": {
+        "title": "未找到关联交货单",
+        "detail": "快照中未找到销售订单 {orderId} 的关联交货单；若业务尚未创建交货属正常，请在 SAP 中核对订单凭证流后再决定是否创建交货。"
+      },
+      "GOODS_ISSUED_TIMING": {
+        "title": "已过账发货，库存时点未知",
+        "detail": "交货单 {deliveryId} 已过账发货；快照库存为静态截面且未提供时点，不推算过账后库存，请在 SAP 中核对实际库存与物料凭证。"
+      },
+      "DELIVERY_CANCELLED": {
+        "title": "关联交货单已取消",
+        "detail": "交货单 {deliveryId}（销售订单 {orderId}）快照状态为已取消；其数量不计入已过账/待发货汇总，请确认是否需要重新创建交货。"
+      },
+      "ACTION_DOC_TYPE_MISMATCH": {
+        "title": "动作与关联单据类型不匹配",
+        "detail": "动作「{action}」需要关联{expected}，但 docId {docId} 在快照中是{docType}；动作与单据类型不匹配，需修正动作计划后重新评估。"
+      },
+      "ACTION_DOC_NOT_PROVIDED": {
+        "title": "动作缺少关联单据",
+        "detail": "动作「{action}」未提供 docId；无法核对目标单据与前置条件，请在动作计划中补齐。"
+      },
+      "ACTION_ALREADY_POSTED": {
+        "title": "动作目标在快照中已完成过账",
+        "detail": "动作「{action}」的目标{docType} {docId} 在快照中已处于已过账/已完成状态；请确认是否重复执行，本计划不会执行任何动作。"
+      }
+    },
+    "nextSteps": {
+      "CREDIT_BLOCK": "在 SAP 中查看该销售订单的信用状态与冻结原因，由信用/销售负责人确认是否解除冻结并走审批；本技能不解除冻结。",
+      "DELIVERY_BLOCK": "在 SAP 中查看该销售订单的交货冻结原因与适用范围，由销售/物流负责人确认处理方式；解除冻结属写入动作，需另行审批。",
+      "ORDER_BLOCK_FLAGS_NOT_PROVIDED": "在 SAP 销售订单抬头与凭证流中核对信用冻结、交货冻结标记，并补齐快照中的 creditBlocked/deliveryBlock 字段。",
+      "OPEN_QTY_NOT_PROVIDED": "在 SAP 中核对订单行的确认数量、已交数量与未交数量，补齐 deliveredQty 或 openQty 后重新预检。",
+      "OPEN_QTY_MISMATCH": "在 SAP 中核对订单行未交数量与交货/发货凭证，确认以哪个数量为准并更新快照后重新预检。",
+      "OVER_DELIVERED": "在 SAP 中核对订单行交货数量与退货/冲销凭证，确认是否存在多交或单位错误。",
+      "DELIVERED_QTY_NOT_PROVIDED": "在 SAP 中核对订单行已交数量，补齐 deliveredQty 后复核已交、未交与开票数量的一致性。",
+      "INVOICED_QTY_EXCEEDS_DELIVERED": "在 SAP 中核对开票数量与发货过账数量，确认是否存在提前开票、冲销或数量错误。",
+      "STOCK_NOT_PROVIDED": "在 SAP 中查看该物料在对应工厂的非限制/质检/冻结/预留库存与可用量（ATP），必要时补齐快照库存记录后重新预检。",
+      "RESERVED_NOT_PROVIDED": "在 SAP 中核对该物料+工厂的预留与承诺数量（如可用量报表），补齐 reserved 后再评估可交付量。",
+      "RESERVED_EXCEEDS_UNRESTRICTED": "在 SAP 中核对预留记录与非限制库存，确认是否存在超预留、待转储或库存状态变化。",
+      "STOCK_INSUFFICIENT": "在 SAP 中用可用库存/ATP 检查核对可交付量，评估补货或调拨可行性并由计划/销售负责人确认交期；本技能不创建交货、不调整库存。",
+      "DELIVERY_NOT_ISSUED": "在 SAP 中核对交货单的拣配、装运与发货过账状态；发货过账属写入动作，需另行审批，本技能不执行。",
+      "QUALITY_OR_BLOCKED_STOCK": "在 SAP 中核实质检库存对应的检验批状态与冻结库存的冻结原因，确认是否可释放；本技能不改变库存状态。",
+      "RECEIVED_QTY_NOT_PROVIDED": "在 SAP 中核对采购订单行的收货凭证与已收数量，补齐 receivedQty 后重新预检。",
+      "OVER_RECEIVED": "在 SAP 中核对采购订单行收货凭证与退货/冲销记录，确认是否多收或单位错误。",
+      "INVOICED_QTY_NOT_PROVIDED": "在 SAP 中核对采购订单行的已校验发票数量，补齐 invoicedQty 后复核收货-发票差异。",
+      "INVOICE_QTY_EXCEEDS_RECEIVED": "在 SAP 中核对该采购订单的收货凭证与发票校验凭证，确认数量差异并按流程处理差异与审批。",
+      "RECEIVED_NOT_INVOICED": "在 SAP 中核对是否已有在途发票、暂估或未校验发票，确认差异原因并跟进发票校验。",
+      "OVERDUE_UNRECEIVED": "在 SAP 中核对采购订单的交货计划、提醒与收货凭证，联系供应商确认交期并记录跟进结果。",
+      "DELIVERY_DATE_NOT_PROVIDED": "在 SAP 中核对采购订单行的计划交货日期，补齐 deliveryDate 后重新判断是否逾期。",
+      "ASOF_NOT_PROVIDED": "在快照 meta 中补齐 asOf（快照截止日期）后重新运行，以判断交货日期是否逾期。",
+      "INVOICE_NOT_POSTED": "在 SAP 中核对该发票的校验/过账状态与阻塞原因，由财务负责人确认处理方式；本技能不执行过账或清账。",
+      "INVOICE_AMOUNT_NOT_PROVIDED": "在 SAP 中核对发票金额、币种与税额，补齐 amount 后重新评估金额影响。",
+      "INVOICE_ITEMS_NOT_PROVIDED": "在 SAP 中核对发票行项目与物料/订单行的对应关系，必要时补齐 items 后复核归属。",
+      "NO_LINKED_INVOICES": "在 SAP 中查看订单历史与发票校验/开票凭证，确认是否尚未开票或尚未校验。",
+      "DELIVERIES_NOT_PROVIDED": "补齐 deliveries 快照或在 SAP 中查看销售订单凭证流（交货单与发货过账状态）后重新预检。",
+      "INVOICES_NOT_PROVIDED": "补齐 invoices 快照或在 SAP 中查看订单关联发票状态与金额后重新评估。",
+      "STOCKS_NOT_PROVIDED": "补齐 stocks 快照或在 SAP 中核对物料库存（非限制/质检/冻结/预留）后重新预检。",
+      "SALES_ORDERS_NOT_PROVIDED": "补齐 salesOrders 快照或在 SAP 中核对销售订单需求后重新评估物料影响。",
+      "PURCHASE_ORDERS_NOT_PROVIDED": "补齐 purchaseOrders 快照或在 SAP 中核对采购订单/在途数量后重新评估物料影响。",
+      "NO_LINKED_DELIVERIES": "在 SAP 中查看销售订单凭证流；若尚未创建交货，由销售/物流负责人评估是否创建（本技能不创建交货单）。",
+      "GOODS_ISSUED_TIMING": "在 SAP 中核对物料凭证与当前实际库存，确认快照截面时点与发货过账后的库存差异。",
+      "DELIVERY_CANCELLED": "在 SAP 中核对交货单取消原因与销售订单未交数量，由业务负责人决定是否重新创建交货。",
+      "ACTION_DOC_TYPE_MISMATCH": "修正动作计划中的 action 或 docId，使动作与单据类型匹配后重新生成预览。",
+      "ACTION_DOC_NOT_PROVIDED": "在 requestedActions 中补齐 docId，或改用不依赖单据的动作类型后重新生成预览。",
+      "ACTION_ALREADY_POSTED": "在 SAP 中核对该单据是否已完成过账，避免重复执行；如确需后续动作，请走人工审批。",
+      "clean": "当前快照规则未命中风险线索或数据缺口；仍请在 SAP 中核对实时库存、信用、交期与凭证流后再决定后续动作。",
+      "actionGate": "本基线不具备业务写入能力：任何动作都不得执行；请将动作预览提交人工审批（审批人、所需权限与前置条件见动作计划），获批后在具备写入连接器的环境中另行执行并验证读回。"
+    },
+    "evidence": {
+      "field": "{source}.{field} = {value}",
+      "calcOpen": "{source}.items[{item}]：orderQty {orderQty} − deliveredQty {deliveredQty} = openQty {open}",
+      "declaredOpen": "{source}.items[{item}]：openQty = {open}（快照声明）",
+      "missingField": "{source} 未提供：{fields}",
+      "stockAgg": "stocks[{refs}]（物料 {material} / 工厂 {plant}）：非限制 {unrestricted} − 已预留 {reserved} = 可交付量候选 {candidate}",
+      "stockNoReserved": "stocks[{refs}]（物料 {material} / 工厂 {plant}）：非限制 {unrestricted}；已预留未完整提供，候选按 {candidate}（上限）",
+      "reservedIncomplete": "stocks[{refs}]（物料 {material} / 工厂 {plant}）的 reserved 未完整提供，候选按未扣减预留的上限 {candidate}",
+      "stockMissing": "stocks 中无 material={material}、plant={plant} 的行",
+      "deliveryLine": "deliveries[{deliveryId}].items[{item}]：qty={qty}，goodsIssueStatus={goodsIssueStatus}",
+      "datasetMissing": "快照未提供 {dataset} 数组",
+      "noLinked": "快照 {dataset} 中无 {field}={value} 的行",
+      "calcUnreceived": "{source}.items[{item}]：orderQty {orderQty} − receivedQty {receivedQty} = unreceived {unreceived}",
+      "compareQty": "{left} {leftQty} 与 {right} {rightQty} 比较：差额 {diff}",
+      "overdue": "交货日期 {deliveryDate} 早于 meta.asOf {asOf}：逾期 {days} 天",
+      "invoiceAmountMissing": "invoices[{invoiceId}] 未提供 amount",
+      "invoiceItemsMissing": "invoices[{invoiceId}] 未提供 items",
+      "demandSum": "物料 {material} / 工厂 {plant}：可计算销售未交需求合计 {open}，参与汇总行数 {lines}",
+      "actionRef": "requestedActions[{index}]：action={action}，docId={docId}",
+      "actionDocType": "requestedActions[{index}].docId 指向 {docType} 单据 {docId}",
+      "poFullyReceived": "purchaseOrders[{poId}] 所有行 receivedQty ≥ orderQty（快照口径）"
+    },
+    "actions": {
+      "create-delivery": {
+        "label": "创建销售交货单",
+        "objective": "为销售订单创建交货单（仅预览，不执行）",
+        "approval": "销售负责人与物流负责人书面审批",
+        "prerequisites": [
+          "销售订单未交数量、交期与可用库存已在 SAP 中核实",
+          "信用与交货冻结状态已核实且无未解除阻塞",
+          "交货单类型、装运点、工厂与库存地点已确认"
+        ],
+        "permissions": [
+          "具备创建交货单的事务权限（如 VL01N）与销售订单显示权限",
+          "具备库存地点、装运点相关组织权限"
+        ],
+        "dependencies": [
+          "依赖订单未交数量与可用库存确认（先完成只读预检）",
+          "后续发货过账（post-goods-issue）依赖本动作成功"
+        ],
+        "rollback": [
+          "仅在创建后未发生过账或拣配时，可按审批流程取消交货单并记录原因",
+          "回滚前需核对是否已产生后续凭证，禁止直接删除已过账凭证"
+        ],
+        "readbacks": [
+          "在 SAP 中读回交货单号、行项目数量、交期与状态",
+          "核对订单未交数量与新交货单数量一致"
+        ],
+        "unverified": [
+          "未连接 SAP，未校验实时库存/ATP、信用状态、拣配可用性与编号规则"
+        ]
+      },
+      "post-goods-issue": {
+        "label": "发货过账",
+        "objective": "对已拣配的交货单执行发货过账（仅预览，不执行）",
+        "approval": "物流/仓库负责人审批；涉及异常差异时追加财务确认",
+        "prerequisites": [
+          "交货单已拣配且数量、批次/序列号已确认",
+          "实际发货数量与拣配数量一致，差异已按流程处理",
+          "过账期间开放且库存、成本科目相关配置已确认"
+        ],
+        "permissions": [
+          "具备发货过账事务权限（如 VL02N）及库存地点组织权限"
+        ],
+        "dependencies": [
+          "依赖 create-delivery 创建交货单并完成拣配",
+          "后续开票与应收依赖发货过账结果"
+        ],
+        "rollback": [
+          "过账后发现错误，应在审批下按标准冲销/退货流程处理（如 VL09 冲销发货过账），不得直接改库存",
+          "冲销需记录物料凭证号、原因与审批人"
+        ],
+        "readbacks": [
+          "读回交货单状态、物料凭证号、发货数量与库存变化",
+          "核对订单未交数量与开票数量是否一致"
+        ],
+        "unverified": [
+          "未连接 SAP，未校验实时库存、批次/序列号、过账期间与拣配状态"
+        ]
+      },
+      "post-goods-receipt": {
+        "label": "采购收货过账",
+        "objective": "对采购订单执行收货过账（仅预览，不执行）",
+        "approval": "仓库/收货负责人审批；差异收货需采购确认",
+        "prerequisites": [
+          "采购订单行未收数量、交货日期与供应商到货信息已核实",
+          "实收数量、批次/序列号、库存地点与检验要求已确认",
+          "移动类型与收货过账期间已确认"
+        ],
+        "permissions": [
+          "具备采购收货事务权限（如 MIGO）及工厂/库存地点组织权限"
+        ],
+        "dependencies": [
+          "依赖采购订单有效且行项目未收数量足够",
+          "后续发票校验（post-invoice）依赖收货过账结果"
+        ],
+        "rollback": [
+          "收货过账错误时按审批走冲销/退货移动类型，并记录物料凭证号与原因",
+          "已被后续发票校验或消耗的部分需先评估影响，不得直接删除凭证"
+        ],
+        "readbacks": [
+          "读回物料凭证号、已收数量、采购订单历史与库存变化",
+          "核对未收数量与发票校验数量"
+        ],
+        "unverified": [
+          "未连接 SAP，未校验实时到货、质检状态、批次与过账期间"
+        ]
+      },
+      "post-invoice": {
+        "label": "发票校验/过账",
+        "objective": "在 SAP 中录入或过账发票校验凭证（采购）或开票/过账销售发票（仅预览，不执行）",
+        "approval": "财务负责人（应付/应收）审批；金额或数量差异需采购/销售确认",
+        "prerequisites": [
+          "采购/销售订单、收货或发货数量与金额、税额、币种已核对一致，差异已处理",
+          "供应商/客户主数据、付款条件与成本/收入科目已确认",
+          "发票校验/开票期间开放且无阻塞"
+        ],
+        "permissions": [
+          "具备发票校验/开票过账事务权限（如 MIRO、VF01/VF02）及公司代码权限"
+        ],
+        "dependencies": [
+          "采购发票校验依赖 post-goods-receipt 收货过账",
+          "销售开票依赖发货过账（post-goods-issue）",
+          "后续清账（clear-item）依赖本动作完成过账"
+        ],
+        "rollback": [
+          "已过账发票需按审批以冲销/贷项凭证或红字发票处理，并记录凭证号与原因",
+          "不得直接删除已过账凭证或手工改金额"
+        ],
+        "readbacks": [
+          "读回发票凭证号、状态、金额与币种、订单关联与过账日期",
+          "核对订单已开票/已校验数量与未清金额线索"
+        ],
+        "unverified": [
+          "未连接 SAP，未校验实时价格、税额、过账期间、供应商/客户余额与重复发票"
+        ]
+      },
+      "clear-item": {
+        "label": "应收/应付清账",
+        "objective": "将已过账发票与收款/付款凭证进行清账（仅预览，不执行）",
+        "approval": "财务负责人审批；涉及差异、部分清账或核销需追加说明",
+        "prerequisites": [
+          "发票已过账且金额、币种、客户/供应商已核对",
+          "收款/付款凭证与银行流水已确认可匹配",
+          "差异原因与部分清账规则已确认"
+        ],
+        "permissions": [
+          "具备清账事务权限（如 F-28、F-53、FBL5N/FBL1N 相关操作）及公司代码权限"
+        ],
+        "dependencies": [
+          "依赖 post-invoice 发票已过账",
+          "依赖实际收款/付款凭证已入账且可匹配"
+        ],
+        "rollback": [
+          "清账错误时按审批重置清账/冲销清账凭证，并记录原因与影响凭证",
+          "已跨期或已对账的差异需财务复核后处理"
+        ],
+        "readbacks": [
+          "读回发票未清金额、清账凭证号、清账日期与剩余余额",
+          "核对客户/供应商余额与总账一致"
+        ],
+        "unverified": [
+          "未连接 SAP，未校验实际收款/付款、未清余额、汇率差异与清账规则"
+        ]
+      },
+      "release-block": {
+        "label": "解除订单信用/交货冻结",
+        "objective": "在获得授权与审批后解除销售订单的信用冻结或交货冻结（仅预览，不执行）",
+        "approval": "信用/销售负责人与财务负责人审批；交货冻结需物流负责人确认",
+        "prerequisites": [
+          "已核实用途与冻结原因，确认不属于合规或风控禁止解除的情形",
+          "信用额度/付款记录或交货条件已复核，满足解除条件",
+          "解除范围（抬头/行项目）与生效时间已确认"
+        ],
+        "permissions": [
+          "具备修改销售订单冻结状态的事务权限（如 VA02，信用冻结按实际权限）及销售组织权限"
+        ],
+        "dependencies": [
+          "依赖信用/冻结原因核实与审批完成",
+          "后续 create-delivery 与 post-goods-issue 依赖冻结解除"
+        ],
+        "rollback": [
+          "解除后如需恢复冻结，应按审批重新设置并记录原因与审批人",
+          "回滚前需确认是否已产生交货或开票凭证并评估影响"
+        ],
+        "readbacks": [
+          "读回销售订单信用/交货冻结状态、变更记录与操作人",
+          "核对审批单号与解除范围一致"
+        ],
+        "unverified": [
+          "未连接 SAP，未校验实时信用限额、冻结原因、权限与审批流"
+        ]
+      },
+      "change-master-data": {
+        "label": "修改业务主数据",
+        "objective": "修改物料/客户/供应商等主数据字段（仅预览，不执行）",
+        "approval": "主数据负责人与数据治理负责人审批；涉及财务/库存属性需追加业务负责人确认",
+        "prerequisites": [
+          "待修改字段、当前值、目标值与生效范围已确认",
+          "变更原因、影响评估（订单/库存/财务）与生效日期已确认",
+          "变更请求/工单已建立并可追溯"
+        ],
+        "permissions": [
+          "具备对应主数据维护事务权限（如 MM02/XD02/XK02）及组织/视图权限"
+        ],
+        "dependencies": [
+          "依赖影响评估完成（可先运行 document-impact 只读分析）",
+          "后续业务单据动作可能依赖主数据变更生效"
+        ],
+        "rollback": [
+          "变更前已备份或记录旧值，必要时按审批恢复旧值并记录原因",
+          "若变更已被业务单据引用，回滚前需评估凭证与库存影响"
+        ],
+        "readbacks": [
+          "在 SAP 中读回修改后字段、修改人、修改时间与变更凭证（如适用）",
+          "核对受影响订单/库存/财务数据是否符合预期"
+        ],
+        "unverified": [
+          "未连接 SAP，未校验字段可修改性、主数据当前值、变更请求与审批状态"
+        ]
+      }
+    },
+    "actionPreview": {
+      "badge": "未执行 · 需人工审批",
+      "docStatus": "关联单据：{docType} {docId}；快照状态：{status}",
+      "salesOpen": "快照可计算未交合计：{open}；未交无法计算行数：{unknown}",
+      "deliveryPending": "快照待过账发货数量（行项目未提供状态时按交货单状态推导）：{pending}",
+      "poUnreceived": "快照可计算未收合计：{open}；未收无法计算行数：{unknown}",
+      "invoiceAmount": "发票金额：{amount}",
+      "docMissingForCheck": "未提供关联单据 ID，无法核对单据状态与前置条件。",
+      "scopeMissing": "未提供物料、工厂或数量：动作范围未在快照中限定，需人工补全。",
+      "bulletApproval": "审批要求：{text}",
+      "bulletData": "数据核对：{text}",
+      "bulletPrerequisite": "前置条件：{text}",
+      "bulletPermission": "所需权限：{text}",
+      "bulletDependency": "依赖关系：{text}",
+      "bulletRollback": "回滚要点：{text}",
+      "bulletReadback": "验证读回：{text}",
+      "bulletUnverified": "未验证项：{text}",
+      "metaDoc": "关联单据",
+      "metaMaterial": "物料",
+      "metaPlant": "工厂",
+      "metaQty": "数量",
+      "metaNote": "备注"
+    },
+    "actionGate": {
+      "statement": "本基线只生成只读分析与动作计划预览：没有业务写入连接器/绑定与执行确认，不执行过账、收货、发货、开票、清账、解除冻结或修改主数据等任何业务动作；所有动作一律标记未执行、需人工审批。",
+      "refusal": "请求包含 --execute：业务写入能力不可用（无写入连接器/绑定与执行确认），已拒绝且未读取快照、未写产物、未创建运行记录。",
+      "lines": [
+        "写入门禁：writeCapability=unavailable、writeConnector=unavailable、writeBinding=unavailable、executionConfirmation=absent、allowExecution=false。",
+        "任何传入 --execute（或 --execute=...）的调用都会以退出码 1、错误码 WRITE_CAPABILITY_UNAVAILABLE 拒绝，且不写产物、不建 run。",
+        "动作计划中的所有动作均为 preview-only：executionStatus=notExecuted、approvalRequired=true、approvalStatus=pending；本报告不构成审批、授权或执行确认。",
+        "如需真正执行业务动作，必须由具备相应权限的人员在 SAP 中按审批流程另行操作，并在执行后验证读回；本技能不代执行、不代审批。"
+      ]
+    },
+    "notices": {
+      "readOnly": "本报告仅基于显式 --snapshot 提供的本地业务快照做只读预检与动作计划预览，不连接 SAP、不读取实时库存/凭证/信用，也不执行过账、收货、发货、开票、清账、解除冻结或修改主数据等任何业务动作。",
+      "snapshotScope": "缺数量、缺库存记录或缺关联单据会显示为缺口，不按 0 或无风险处理；结论仅为快照规则线索，需在 SAP 中人工核实。",
+      "candidate": "可交付量候选=非限制库存−已预留（已预留未完整提供时不扣减并标注为上限）；质检/冻结库存不计入候选；不构成真实 ATP、批次、质检或信用可用性判断。",
+      "amounts": "发票金额仅在快照提供时展示，未提供显示为未提供且不做推算；快照不含付款/清账状态，已过账不代表已收款/已付款或已清账，也不等于应收/应付未清金额。",
+      "actions": "本基线没有业务写入连接器/绑定与执行确认，不执行任何业务写入；动作计划只是预览并需人工审批，传入 --execute 会被 WRITE_CAPABILITY_UNAVAILABLE 拒绝。",
+      "notImplemented": "未实现：连接 SAP 或业务写入连接器/绑定、执行确认、自动执行任何业务写入、实时 ATP/信用检查、清账/对账、批次/序列号/质检细化、非 zh-CN 语言。"
+    }
+  }
+}

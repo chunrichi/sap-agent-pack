@@ -1,0 +1,33 @@
+name: abap-to-spec
+version: 0.6.0
+stage: explore
+summary: "基于 ABAP 源码快照生成带行号的中文只读规格观察：程序头、选择屏幕、字段、表访问、SELECT、循环内数据库访问、权限检查、处理块、消息、依赖、增强与硬编码线索、缺口与 ASSUMPTIONS。"
+description: "只读 ABAP 源码快照→中文规格观察报告（带行号、启发式、未验证声明）；不编译、不连接 SAP、不修改源码。"
+capabilities:
+  required: []
+  optional: []
+hostRequirements:
+  - file-read
+  - file-write
+  - terminal
+dependsOn:
+  - sap-setup
+snapshotSchema: "ABAP 源码快照（schemaVersion 1：meta{id,synthetic,capturedAt,source,system?} + program{name,title?,description?,source,includes?[{name,source}]}，总源码 ≤512000 字节，见 SKILL.md）"
+produces:
+  - abap-spec-report-html
+  - abap-spec-report-json
+  - abap-spec-report-markdown
+artifacts:
+  - "sap-artifacts/spec/<id>/<id>-abap-spec-zh-CN.html"
+commands:
+  - "node .agents/skills/abap-to-spec/scripts/abap-to-spec.mjs --snapshot <program-source.json> [--id <id>] [--root <dir>]"
+notIncluded:
+  - "连接 SAP 读取源码/DDIC/文本元素/运行时数据"
+  - "编译、语法检查、AST/数据流/控制流分析或完整语义还原"
+  - "生成、修改或激活 ABAP 源码"
+  - "非 zh-CN 交付语言"
+references:
+  - "../../sap/agent/AGENT.md"
+  - "../../sap/protocol/routing.md"
+  - "../../sap/protocol/evidence.md"
+  - "../../sap/protocol/confirmations.md"

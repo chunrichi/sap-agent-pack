@@ -1,0 +1,41 @@
+name: uat-scenarios
+version: 0.6.0
+stage: run
+summary: "只读校验 UAT/SIT 场景与执行快照，按明确口径计算场景结果、通过率、阻断/注意项与缺陷统计，生成中文 HTML/Markdown/JSON 报告与步骤/缺陷 CSV。"
+description: "只读 UAT/SIT 测试场景与执行快照评审；notRun 不计通过，不连接 SAP 或测试管理工具、不执行测试步骤、不创建或关闭缺陷、不代表验收签核。"
+capabilities:
+  required: []
+  optional: []
+hostRequirements:
+  - file-read
+  - file-write
+  - terminal
+dependsOn:
+  - sap-setup
+snapshotSchema: "UAT/SIT 场景与执行快照（schemaVersion 1：meta + scope + scenarios[{id,title,steps[{action,expected,result,...}]}] + defects? + environment?/entryCriteria?/exitCriteria?，见 SKILL.md）"
+produces:
+  - uat-scenarios-report-html
+  - uat-scenarios-report-markdown
+  - uat-scenarios-report-json
+  - uat-scenarios-steps-csv
+  - uat-scenarios-defects-csv
+artifacts:
+  - "sap-artifacts/uat/<id>/<id>-uat-scenarios-zh-CN.html"
+  - "sap-artifacts/uat/<id>/<id>-uat-scenarios-zh-CN.md"
+  - "sap-artifacts/uat/<id>/<id>-uat-scenarios-zh-CN.json"
+  - "sap-artifacts/uat/<id>/<id>-uat-scenarios-zh-CN.csv"
+  - "sap-artifacts/uat/<id>/<id>-uat-defects-zh-CN.csv"
+commands:
+  - "node .agents/skills/uat-scenarios/scripts/uat-scenarios.mjs --snapshot <uat.json>"
+  - "node .agents/skills/uat-scenarios/scripts/uat-scenarios.mjs --snapshot <uat.json> [--id <id>] [--root <dir>]"
+notIncluded:
+  - "连接 SAP 或测试管理工具实时采集/执行 UAT/SIT 场景、步骤或缺陷"
+  - "自动执行测试步骤、创建/更新/关闭缺陷或下载附件"
+  - "UAT/SIT 验收签核、上线批准或缺陷严重度/业务影响评级"
+  - "准入/退出准则门禁判定或环境检查"
+  - "非 zh-CN 交付语言"
+references:
+  - "../../sap/agent/AGENT.md"
+  - "../../sap/protocol/routing.md"
+  - "../../sap/protocol/evidence.md"
+  - "../../sap/protocol/confirmations.md"

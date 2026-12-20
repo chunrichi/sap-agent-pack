@@ -1,0 +1,35 @@
+name: abap-test
+version: 0.6.0
+stage: realize
+summary: "基于显式测试设计/执行快照生成只读 ABAP 测试结果汇总与门禁提示报告。"
+description: "只读汇总 ABAP 测试快照的用例状态、通过率、覆盖矩阵与缺陷缺口；不执行 SAP 程序、不写测试结果。"
+capabilities:
+  required: []
+  optional: []
+hostRequirements:
+  - file-read
+  - file-write
+  - terminal
+dependsOn:
+  - sap-setup
+snapshotSchema: "ABAP 测试设计/执行快照（schemaVersion 1：meta{id,synthetic,capturedAt,source,system?,asOf} + target{object|program,package?,transport?,specRef?} + environment?{system,client,note?} + cases[]{id,title,type?,priority?,given?,inputs?,when|trigger,then|expected,status,actual?,evidence?,defectId?,note?} + defects?[]，详见 SKILL.md）"
+produces:
+  - abap-test-report-html
+  - abap-test-report-json
+  - abap-test-report-markdown
+artifacts:
+  - "sap-artifacts/test/abap/<id>/<id>-abap-test-zh-CN.html"
+  - "sap-artifacts/test/abap/<id>/<id>-abap-test-zh-CN.md"
+  - "sap-artifacts/test/abap/<id>/<id>-abap-test-zh-CN.json"
+commands:
+  - "node .agents/skills/abap-test/scripts/abap-test.mjs --snapshot <abap-test.json> [--id <id>] [--root <dir>]"
+notIncluded:
+  - "连接 SAP、执行 ABAP 程序/单元测试或读取实时测试日志"
+  - "写回测试结果、修改缺陷系统或自动重跑失败用例"
+  - "替代 ATC/SLIN、真实运行时测试、正式测试签核或上线批准"
+  - "非 zh-CN 交付语言"
+references:
+  - "../../sap/agent/AGENT.md"
+  - "../../sap/protocol/routing.md"
+  - "../../sap/protocol/evidence.md"
+  - "../../sap/protocol/confirmations.md"

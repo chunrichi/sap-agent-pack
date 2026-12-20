@@ -469,7 +469,7 @@ test('abap-compare CLI：--id/--root 约定、XSS 转义与输入保留', (t) =>
 });
 
 test('abap-compare 单测：12 条信号边界、LCS 行级 hunk、解析校验与语言包契约', () => {
-  assert.equal(ABAP_COMPARE_VERSION, '0.5.0');
+  assert.equal(ABAP_COMPARE_VERSION, '0.6.0');
   assert.equal(ABAP_COMPARE_RULES.length, 12);
   assert.deepEqual(ABAP_COMPARE_RULES.map((r) => r.id), ['AC001', 'AC002', 'AC003', 'AC004', 'AC005', 'AC006', 'AC007', 'AC008', 'AC009', 'AC010', 'AC011', 'AC012']);
   assert.deepEqual(ABAP_COMPARE_RULES.map((r) => r.severity), ['medium', 'medium', 'medium', 'medium', 'medium', 'medium', 'medium', 'high', 'high', 'medium', 'medium', 'low']);
@@ -557,7 +557,7 @@ test('abap-compare 单测：12 条信号边界、LCS 行级 hunk、解析校验�
   const langFile = JSON.parse(fs.readFileSync(path.join(ROOT, '.agents/sap/authoring/lang/zh-CN/abapCompare.json'), 'utf8'));
   assert.deepEqual(Object.keys(langFile), ['abapCompare']);
   const manifest = parseYaml(fs.readFileSync(path.join(ROOT, '.agents/skills/abap-compare/skill.yaml'), 'utf8'));
-  assert.equal(manifest.name, 'abap-compare'); assert.equal(manifest.version, '0.5.0');
+  assert.equal(manifest.name, 'abap-compare'); assert.equal(manifest.version, '0.6.0');
   assert.deepEqual(manifest.capabilities, { required: [], optional: [] });
   assert.deepEqual(manifest.dependsOn, ['sap-setup']);
   assert.equal(manifest.produces.length, 3);

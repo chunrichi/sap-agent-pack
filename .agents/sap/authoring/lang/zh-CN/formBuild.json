@@ -1,0 +1,704 @@
+{
+  "formBuild": {
+    "emptyValue": "—",
+    "notAvailable": "未提供",
+    "yes": "是",
+    "no": "否",
+    "customSize": "自定义",
+    "orientation": {
+      "portrait": "纵向",
+      "landscape": "横向"
+    },
+    "kinds": {
+      "text": "文字",
+      "field": "字段",
+      "table": "表格",
+      "line": "线段",
+      "rect": "矩形"
+    },
+    "constructs": {
+      "windowText": "窗口文本",
+      "fieldText": "字段文本",
+      "table": "表（含列/行）",
+      "line": "线",
+      "box": "框"
+    },
+    "status": {
+      "equivalent": "等价基线",
+      "manualReview": "需人工确认",
+      "unsupported": "不支持",
+      "unverified": "未验证",
+      "unavailable": "不可用",
+      "pending": "待确认",
+      "notExecuted": "未执行",
+      "generated": "已生成",
+      "notGenerated": "未生成",
+      "candidate": "候选（未绑定）",
+      "notConnected": "未连接"
+    },
+    "sampleState": {
+      "provided": "已提供",
+      "missing": "未提供（占位符）"
+    },
+    "source": {
+      "layout": "布局分析",
+      "build": "构建元数据",
+      "conversionRule": "映射规则",
+      "gap": "转换缺口"
+    },
+    "badge": {
+      "warning": "警告",
+      "risk": "风险"
+    },
+    "locations": {
+      "pageItem": "第 {page} 页 · {itemId}",
+      "page": "第 {page} 页",
+      "global": "全局 / 快照级",
+      "fieldItem": "字段元素",
+      "tableCell": "表格第 {row} 行第 {column} 列"
+    },
+    "contentSummary": {
+      "text": "文字：{preview}",
+      "field": "字段 {field} = {value}",
+      "fieldMissing": "字段 {field} 未提供（占位符 {placeholder}）",
+      "table": "{columns} 列 × {rows} 行",
+      "line": "线段",
+      "rect": "矩形"
+    },
+    "mappingDetail": {
+      "text": "文本 {lines} 行 · {chars} 字符",
+      "field": "字段 {field}",
+      "table": "列 {columns} · 数据行 {rows} · 单元格 {cells}",
+      "line": "({x1}, {y1}) → ({x2}, {y2})",
+      "rect": "框 {w} × {h} mm · 填充 {fill} · 描边 {stroke}"
+    },
+    "tables": {
+      "noOverflow": "无溢出",
+      "overflowColumn": "列宽超出",
+      "overflowRow": "行高超出"
+    },
+    "target": {
+      "formName": "目标表单名（建议 Z/Y）",
+      "package": "目标包",
+      "transport": "传输请求",
+      "owner": "负责人",
+      "note": "备注",
+      "layoutName": "布局 form.name",
+      "layoutTitle": "布局标题",
+      "layoutDescription": "布局描述",
+      "notProvided": "未指定（未提供 build 元数据）",
+      "localPackage": "本地包 $TMP，无需传输请求",
+      "customPackage": "自定义包（需对应传输请求）",
+      "transportChecked": "格式已校验；未创建、释放或导入传输",
+      "nameMatches": "与布局 form.name 一致（忽略大小写）",
+      "nameDiffers": "与布局 form.name 不一致；写入前需人工确认以哪个为准",
+      "layoutReadOnly": "仅展示，来自输入快照",
+      "missingNote": "未提供 build 元数据；写入前必须补充并确认表单名/包/传输"
+    },
+    "kpis": {
+      "target": {
+        "label": "目标表单",
+        "note": "包 {package} · 传输 {transport}",
+        "noteMissing": "未提供 build 元数据；仅离线规格，不可直接写入"
+      },
+      "pages": {
+        "label": "页面数",
+        "note": "纵向 {portrait} · 横向 {landscape}"
+      },
+      "items": {
+        "label": "元素总数",
+        "note": "文字 {text} · 字段 {field} · 表格 {table} · 线 {line} · 框 {rect}"
+      },
+      "fieldRefs": {
+        "label": "字段引用（去重）",
+        "note": "共 {occurrences} 处引用"
+      },
+      "tables": {
+        "label": "表格",
+        "note": "数据行 {rows} · 列 {columns} · 单元格 {cells}"
+      },
+      "warnings": {
+        "label": "警告",
+        "note": "越界 {outside} · 表格溢出 {table} · 缺数据 {missing} · 空页 {empty} · 构建元数据 {buildMeta}",
+        "noteGeneric": "越界 {outside} · 表格溢出 {table} · 缺数据 {missing} · 空页 {empty}"
+      },
+      "mappingTypes": {
+        "label": "映射类型",
+        "note": "快照出现的元素类型；映射规则共 {rules} 条（含未出现类型）"
+      },
+      "manual": {
+        "label": "需人工确认",
+        "note": "需人工元素 {elements} 项 · 未验证缺口 {gaps} 项"
+      },
+      "gaps": {
+        "label": "缺口 / 未验证项",
+        "note": "未验证 {unverified} · 不可用 {unavailable}"
+      },
+      "effort": {
+        "label": "预估人工工作量",
+        "value": "{minutes} 分钟",
+        "note": "按元素类型的启发式估算，仅用于排序参考，不是工期承诺"
+      },
+      "experimental": {
+        "label": "实验/未来项",
+        "value": "未执行",
+        "note": "非基线承诺；未生成可部署表单，未连接 SAP/ADS"
+      },
+      "groups": {
+        "label": "元素分组",
+        "note": "已分组 {items} 个元素"
+      },
+      "fieldBindings": {
+        "label": "潜在字段绑定（候选）",
+        "note": "共 {occurrences} 处引用；均未绑定真实数据源"
+      },
+      "missingCapabilities": {
+        "label": "缺失能力",
+        "note": "表单设计器 / 渲染器 / 写入 API / ADS / SAP 表单连接器均未提供"
+      }
+    },
+    "skills": {
+      "smartform-build": {
+        "title": "SmartForm 离线构建规格包",
+        "subtitle": "基于显式布局快照生成 SmartForm 构建规格、构造映射与门禁清单：仅离线计划，不生成可导入 SAP 的 SmartForm 源码/XML，不创建/激活/打印 SmartForm，不产出真实表单或 PDF"
+      },
+      "smartform-to-adobe": {
+        "title": "SmartForm → Adobe 表单映射计划",
+        "subtitle": "基于显式布局快照的离线映射计划：逐类型规则、元素映射、人工步骤与未验证缺口；不执行转换、不调用 ADS、不产出 Adobe 表单或 PDF"
+      },
+      "adobe-build": {
+        "title": "Adobe 表单构建可行性草案（实验/未来项）",
+        "subtitle": "实验/未来项 · 未执行/未生成可部署表单：仅离线可行性/规格草案与缺口报告；当前无 Adobe 表单设计器、渲染器、ADS 或写入 API"
+      }
+    },
+    "verdict": {
+      "smartformBuild": "离线 SmartForm 构建规格已生成（警告 {warnings} 项）；未创建/激活/打印 SAP 表单，实际写入不可用",
+      "toAdobe": "离线 SmartForm → Adobe 映射计划已生成（映射 {mappings} 项、需人工 {manual} 项、缺口 {gaps} 项、警告 {warnings} 项）；未执行转换，未调用 ADS",
+      "adobeBuild": "实验/未来项 · 未执行/未生成可部署表单"
+    },
+    "summary": {
+      "smartformBuild": "本次离线 SmartForm 构建规格覆盖 {pages} 页、{items} 个布局元素（文字 {text}、字段 {field}、表格 {table}、线 {line}、框 {rect}）；字段引用 {fieldRefs} 处（{distinctFields} 个不同字段），表格 {tableCount} 个（数据行 {tableRows}），缺失字段 {missing} 处，警告 {warnings} 项。结果仅为离线构造基线与门禁清单，不生成可导入 SAP 的 SmartForm 源码/XML，未创建/激活/打印任何表单，未产出真实表单或 PDF，未连接 SAP。",
+      "toAdobe": "本次离线映射计划覆盖 {pages} 页、{items} 个元素，出现 {mappingTypes} 种元素类型（映射规则 {rules} 条）；需人工确认 {manual} 项（元素级 + 未验证缺口）、缺口 {gaps} 项（其中未验证 {unverified} 项）、警告 {warnings} 项。映射仅为按类型的布局基线计划，不宣称 1:1 等价或可自动执行；未执行转换、未调用 ADS、未产出 Adobe 表单或 PDF。",
+      "adobeBuild": "本次仅输出实验/未来项的离线可行性草案：{pages} 页、{items} 个元素，分为 {groups} 组（覆盖 {grouped} 个元素）；潜在字段绑定候选 {bindings} 个（{bindingRefs} 处引用，均未绑定）；依赖的缺失能力 {caps} 项，警告 {warnings} 项，缺失字段 {missing} 处。未执行、未生成可部署 Adobe 表单，未调用 ADS，未产出 PDF，未连接 SAP。"
+    },
+    "sections": {
+      "target": {
+        "title": "构建目标与范围",
+        "description": "目标表单名、包、传输与负责人来自快照可选 build 元数据；仅做格式校验，未查询 SAP 对象目录或验证存在性。",
+        "empty": "没有目标信息。"
+      },
+      "mapping": {
+        "title": "构造映射 / 元素映射",
+        "description": "按快照输入顺序把每个布局元素确定性映射为离线构造基线；仅作为规格/计划，不生成可导入 SAP 的 SmartForm 源码/XML，也不生成 Adobe 表单。",
+        "empty": "没有元素可映射。"
+      },
+      "fieldReferences": {
+        "title": "字段引用",
+        "description": "字段元素与表格单元格占位符引用的字段清单；sampleData 缺失的字段以占位符显示，不编造数据。",
+        "empty": "快照未引用任何字段。"
+      },
+      "tables": {
+        "title": "表格统计",
+        "description": "列出每个表格的列数、数据行、单元格与所需宽高（按布局分析口径，单位 mm），以及列宽/行高溢出标志。",
+        "empty": "快照中没有表格元素。"
+      },
+      "preconditions": {
+        "title": "构建前置条件",
+        "description": "在真实 SAP 环境创建/激活 SmartForm 之前必须确认的前置条件；本技能未执行或验证任何一项。",
+        "empty": "没有前置条件。"
+      },
+      "deliverables": {
+        "title": "生成物与离线预览入口",
+        "description": "本次离线生成的三类报告与约定的离线预览入口；离线预览需另行用 smartform-preview 以同一快照/ID 生成，本技能不生成该文件。",
+        "empty": "没有生成物。"
+      },
+      "acceptance": {
+        "title": "验收与回读核对清单",
+        "description": "未来真实创建/激活后必须人工完成的验收与读回核对项；当前全部未执行。",
+        "empty": "没有核对项。"
+      },
+      "risks": {
+        "title": "风险与未验证项",
+        "description": "与本次离线构建规格相关的固定风险声明；布局/数据警告见后续章节。",
+        "empty": "没有风险项。"
+      },
+      "warnings": {
+        "title": "布局与数据警告",
+        "description": "沿用布局分析的警告（越界、表格溢出、缺字段、空页）及构建元数据警告；警告不等于通过，结构错误会直接拒绝快照。",
+        "empty": "未发现布局、数据或构建元数据警告。"
+      },
+      "missingFields": {
+        "title": "缺失字段",
+        "description": "sampleData 未提供（或为 null）的字段；请补齐后复核，缺失不影响本次离线计划的生成。",
+        "empty": "所有被引用字段均已在 sampleData 中提供。"
+      },
+      "execution": {
+        "title": "未执行声明",
+        "description": "本次运行只生成离线报告；以下动作均未连接、未执行、未产出真实结果。",
+        "empty": "无执行项。"
+      },
+      "scope": {
+        "title": "转换范围与输入口径",
+        "description": "本次转换计划的输入仅为布局快照；不包含 SmartForm 源码、窗口、逻辑处理或打印控制。",
+        "empty": "没有范围说明。"
+      },
+      "pages": {
+        "title": "页面统计",
+        "description": "按布局快照的页面配置列出纸张、方向、尺寸、页边距与每页元素类型分布。",
+        "empty": "没有页面记录。"
+      },
+      "rules": {
+        "title": "逐类型映射规则",
+        "description": "按元素类型给出 Adobe 目标基线、等价性状态、是否需人工确认与启发式人工分钟估算；不宣称 1:1 等价或可自动执行。",
+        "empty": "没有映射规则。"
+      },
+      "gaps": {
+        "title": "转换缺口与未验证项",
+        "description": "快照未提供或当前能力不具备的项目：未验证（需人工核对）或不可用；不得把这些项当作已确认。",
+        "empty": "没有缺口。"
+      },
+      "manual": {
+        "title": "人工步骤与工作量",
+        "description": "需人工确认的元素类型规则与未验证缺口的后续步骤；预估分钟仅为启发式参考，不是工期承诺。",
+        "empty": "没有需要人工确认的步骤。"
+      },
+      "feasibility": {
+        "title": "实验/未来项声明与可行性结论",
+        "description": "adobe-build 是实验/未来槽，不是 v0.6.0 基线承诺；仅输出离线可行性/规格草案与缺口。",
+        "empty": "没有可行性结论。"
+      },
+      "groups": {
+        "title": "元素分组",
+        "description": "按布局元素类型将快照元素归入静态文本、字段绑定候选、表格结构候选与矢量图形四组；仅离线分组。",
+        "empty": "没有元素分组。"
+      },
+      "fieldBindings": {
+        "title": "潜在字段绑定清单（未绑定）",
+        "description": "从字段元素与表格占位符提取的候选绑定；没有真实数据源、目标字段或绑定关系，不得视为已绑定。",
+        "empty": "快照未引用任何字段。"
+      },
+      "missingCapabilities": {
+        "title": "依赖的缺失能力",
+        "description": "当前未提供表单设计器、渲染器、写入 API、ADS 或 SAP 表单连接器。{registry}",
+        "empty": "没有缺失能力记录。"
+      },
+      "prerequisites": {
+        "title": "前置条件",
+        "description": "如果未来要开放 Adobe 表单构建，需先满足的前置条件；本报告不构成立项或设计定稿。",
+        "empty": "没有前置条件。"
+      },
+      "futureWriteGate": {
+        "title": "未来写入门禁（若开放需用户确认）",
+        "description": "任何未来写入路径都必须满足的门禁要求；当前不具备写入能力，--apply 等写入意图一律拒绝。",
+        "empty": "没有写入门禁项。"
+      },
+      "items": {
+        "title": "元素清单",
+        "description": "按快照输入顺序列出元素的页、类型、位置、尺寸与内容摘要；仅离线规格草案。",
+        "empty": "没有元素。"
+      }
+    },
+    "columns": {
+      "itemId": "元素 ID",
+      "page": "页",
+      "kind": "类型",
+      "construct": "SmartForm 构造",
+      "content": "内容 / 字段",
+      "position": "坐标 x, y (mm)",
+      "size": "尺寸 w × h (mm)",
+      "mappingNote": "映射说明",
+      "warnings": "警告",
+      "field": "字段",
+      "referenceCount": "引用次数",
+      "locations": "出现位置",
+      "sampleState": "sampleData 状态",
+      "tableId": "表格",
+      "columns": "列数",
+      "dataRows": "数据行",
+      "cells": "单元格",
+      "declaredSize": "声明尺寸 (mm)",
+      "requiredSize": "表格所需尺寸 (mm)",
+      "tableState": "溢出标志",
+      "label": "项目",
+      "value": "值",
+      "remark": "说明",
+      "code": "编号",
+      "precondition": "前置条件",
+      "detail": "说明",
+      "status": "状态",
+      "deliverable": "生成物 / 入口",
+      "path": "路径",
+      "acceptanceItem": "核对项",
+      "warningCode": "警告码",
+      "warningLocation": "位置",
+      "source": "来源",
+      "warningMessage": "说明",
+      "pageNo": "页码",
+      "paper": "纸张",
+      "orientation": "方向",
+      "pageSizeMm": "页面尺寸 (mm)",
+      "margins": "页边距 上/右/下/左 (mm)",
+      "itemCount": "元素数",
+      "itemKinds": "元素类型",
+      "adobeTarget": "Adobe 目标基线",
+      "mappingStatus": "映射状态",
+      "manualRequired": "需人工",
+      "effortMinutes": "预估人工分钟",
+      "ruleNote": "规则说明",
+      "manualSteps": "人工步骤",
+      "elementSummary": "元素摘要",
+      "gapTitle": "缺口",
+      "gapStatus": "状态",
+      "gapDetail": "说明",
+      "gapAdvice": "处理建议",
+      "group": "分组",
+      "groupNote": "分组说明",
+      "itemIds": "元素 ID",
+      "bindingField": "字段",
+      "bindingCount": "引用次数",
+      "bindingItems": "元素",
+      "bindingState": "绑定状态",
+      "bindingNote": "说明",
+      "capability": "能力",
+      "capabilityStatus": "状态",
+      "capabilityImpact": "影响",
+      "executionItem": "项目",
+      "executionStatus": "状态",
+      "executionNote": "说明"
+    },
+    "smartform": {
+      "mappingRule": "按元素 kind 的固定规则映射为 SmartForm 构造基线（text→windowText、field→fieldText、table→table、line→line、rect→box）；不生成 SmartForm 源码/XML，不推断窗口或逻辑处理。",
+      "previewNote": "离线预览入口为约定路径，需另行对同一快照运行 smartform-preview（同一 --id）；本技能未生成该预览文件。",
+      "preconditions": {
+        "DEV_CLIENT": {
+          "title": "确认开发客户端与目标系统",
+          "detail": "在可写的开发客户端确认目标系统、客户端、语言与版本；本快照未读取实时系统信息。"
+        },
+        "PACKAGE_AND_TRANSPORT": {
+          "title": "确认目标包与传输请求",
+          "detail": "确认目标包（$TMP 或自定义包）与对应传输请求；build 元数据只做格式校验，包与传输的存在性、归属未验证。"
+        },
+        "AUTHORIZATION": {
+          "title": "确认开发权限与表单对象授权",
+          "detail": "由有权限人员确认 Smart Forms 相关开发授权与对象权限；本技能不读取用户、角色或授权对象。"
+        },
+        "FORM_NAME_CONFIRMATION": {
+          "title": "确认 SmartForm 名称与命名空间",
+          "detail": "确认以 Z/Y 开头的表单名称不与既有对象冲突；本技能未查询 SAP 对象目录或命名空间。"
+        },
+        "DESIGN_REVIEW": {
+          "title": "人工评审布局映射与样式基线",
+          "detail": "人工核对映射表、表格列/行、字段引用与警告；快照不包含窗口、逻辑处理或样式继承。"
+        },
+        "TEST_PRINT_CONFIRMATION": {
+          "title": "确认测试与打印核对安排",
+          "detail": "未来在真实 Smart Forms 环境创建后，需在开发/测试客户端执行打印与版式核对；本技能未执行。"
+        },
+        "WRITE_CONFIRMATION": {
+          "title": "未来写入前的逐次用户确认",
+          "detail": "若未来开放写入连接器，每次创建/激活前必须展示目标、规格与差异并获得用户逐次明确确认；当前没有连接器。"
+        }
+      },
+      "acceptance": {
+        "LAYOUT_MATCH": {
+          "title": "布局与快照一致",
+          "detail": "逐页核对元素位置、尺寸、文本、线条与框；差异需记录并人工确认。"
+        },
+        "FIELD_BINDINGS": {
+          "title": "字段绑定正确",
+          "detail": "核对所有字段引用（含表格占位符）与目标数据源一致；缺失字段必须先补齐。"
+        },
+        "TABLE_PAGINATION": {
+          "title": "表格列宽、行高与分页",
+          "detail": "核对列宽、行高、表头与跨页行为，确认没有溢出、截断或空页。"
+        },
+        "WARNINGS_RESOLVED": {
+          "title": "布局与数据警告已处理",
+          "detail": "逐项确认或修正越界、表格溢出、缺字段、空页等警告后重跑分析。"
+        },
+        "ACTIVATION_READBACK": {
+          "title": "创建/激活后读回核对（未执行）",
+          "detail": "未来写入后必须读回真实 SmartForm 名称、包、传输与激活状态并留存证据；当前不可执行。"
+        },
+        "PRINT_OUTPUT_CHECK": {
+          "title": "真实打印输出核对（未执行）",
+          "detail": "未来在真实运行时打印并与快照版式比对；本技能不产出真实表单或 PDF。"
+        }
+      },
+      "risks": {
+        "NO_WRITE_CONNECTOR": {
+          "title": "无表单写入连接器",
+          "detail": "当前没有 SAP 表单写入/激活连接器，本报告不代表已创建对象；任何写入意图都会被拒绝。"
+        },
+        "SNAPSHOT_NOT_SOURCE": {
+          "title": "快照不是 SmartForm 源对象",
+          "detail": "快照只描述打印布局元素，不含 SmartForm 源码、窗口定义、逻辑处理或样式继承。"
+        },
+        "DYNAMIC_LOGIC_NOT_MODELED": {
+          "title": "动态逻辑未建模",
+          "detail": "条件、循环、事件、程序行与动态分页未在快照中表达，无法映射或验证。"
+        },
+        "NO_REAL_RENDER": {
+          "title": "未做真实渲染/打印验证",
+          "detail": "本技能不做 SAP 渲染、打印或 PDF 输出；版式是否与真实输出一致未验证。"
+        },
+        "BUILD_META_DEPENDENCY": {
+          "title": "构建元数据依赖",
+          "detail": "表单名、包与传输来自可选 build 元数据；提供时仅做格式校验，未核实对象是否存在。"
+        }
+      },
+      "deliverables": {
+        "jsonBundle": {
+          "label": "布局构建包（JSON）",
+          "note": "含目标、构造映射、字段引用、前置条件与验收清单的离线规范模型；不是可导入 SAP 的对象。"
+        },
+        "htmlReport": {
+          "label": "中文 HTML 报告",
+          "note": "自包含、移动端可用的离线报告，含映射表与风险清单。"
+        },
+        "markdownReport": {
+          "label": "Markdown 报告",
+          "note": "与 HTML/JSON 同结构的纯文本摘要。"
+        },
+        "offlinePreview": {
+          "label": "离线预览入口（需另行生成）",
+          "note": "约定路径；需另行运行 smartform-preview 生成，本技能未生成该文件，也不代表真实渲染。"
+        }
+      }
+    },
+    "conversion": {
+      "scopeP1": "输入布局来自「{formTitle}」（{formName}）：{formDescription}。本轮仅基于该布局快照生成 SmartForm 布局 → Adobe 表单的映射计划。",
+      "scopeP2": "快照 {snapshotId} 不包含 SmartForm 源码、窗口、逻辑处理（条件/循环/事件）或打印控制；转换仅是按元素类型的布局映射计划，不宣称 1:1 等价、可自动执行或可产出 Adobe 表单/PDF。",
+      "manualRuleTitle": "{kind} → {target}：人工确认步骤",
+      "rules": {
+        "text": {
+          "target": "Text 对象（基线）",
+          "note": "窗口/页面文字对应 Adobe 文本对象基线；字体、字号、对齐、折行与多行间距需人工核对。",
+          "step1": "核对文本内容、字体、字号与折行方式",
+          "step2": "确认静态文字在目标模板中的位置与溢出处理"
+        },
+        "field": {
+          "target": "Field 字段对象 / 数据绑定（基线）",
+          "note": "字段元素对应 Adobe 字段/绑定基线；实际数据源、字段类型与脚本计算需人工确认，不能从布局快照推断。",
+          "step1": "确认字段名、数据源与绑定类型",
+          "step2": "核对 sampleData 缺失的字段并补齐绑定或占位策略"
+        },
+        "table": {
+          "target": "Subform / Table 结构（候选）",
+          "note": "表格对应子表单/表格结构候选；行增长、表头重复、跨页与列宽适配需在真实 Adobe 工具中人工设计确认。",
+          "step1": "设计子表单/表格结构并核对列宽、行高与表头",
+          "step2": "确认动态行增长、跨页分页与数据行绑定"
+        },
+        "line": {
+          "target": "矢量线条（基线）",
+          "note": "线段对应 Adobe 矢量图形线条基线；线宽、虚线样式与端点位置需人工核对。",
+          "step1": "核对端点、线宽、颜色与虚实样式",
+          "step2": "确认绘制层级与裁剪范围"
+        },
+        "rect": {
+          "target": "矢量矩形（基线）",
+          "note": "矩形对应 Adobe 矢量图形矩形基线；填充、描边与边框宽度需人工核对。",
+          "step1": "核对位置、尺寸、填充与描边样式",
+          "step2": "确认边框与内容的前后层级"
+        }
+      },
+      "basis": {
+        "text": "按布局文字内容与页面坐标对应 Text 对象基线。",
+        "field": "按字段名对应字段对象/绑定候选；数据源未确定。",
+        "table": "按列与数据行对应子表单/表格结构候选。",
+        "line": "按端点与样式对应矢量线条。",
+        "rect": "按几何与样式对应矢量矩形。"
+      },
+      "gaps": {
+        "SMARTFORM_SOURCE_NOT_INCLUDED": {
+          "title": "SmartForm 源码/窗口/逻辑处理未包含",
+          "description": "输入快照只包含打印布局元素，不包含 SmartForm 源码、窗口定义、样式继承或逻辑处理；无法据此验证转换完整性。",
+          "advice": "取得真实 SmartForm 定义/源码，在目标工具中逐项核对。"
+        },
+        "DYNAMIC_LOGIC_UNVERIFIED": {
+          "title": "动态逻辑未验证",
+          "description": "条件、循环、事件、程序行与计算等动态逻辑未在快照中提供，是否存在及如何转换均未验证。",
+          "advice": "逐段核对 SmartForm 逻辑处理，设计对应的 Adobe 表单脚本或记录不支持项。"
+        },
+        "COMPLEX_WINDOWS_UNVERIFIED": {
+          "title": "复杂窗口/流向未验证",
+          "description": "主窗口、子窗口、嵌套窗口、窗口类型与流向布局未在快照中提供，复杂窗口行为未验证。",
+          "advice": "核对窗口层级与流向布局，评估能否等价映射。"
+        },
+        "CONDITIONAL_PRINT_UNVERIFIED": {
+          "title": "条件打印/页控制未验证",
+          "description": "条件打印、页格式、页眉页脚、份数与输出控制未在快照中提供。",
+          "advice": "核对打印控制需求，并在目标渲染流程中人工验证。"
+        },
+        "PAGINATION_FLOW_UNVERIFIED": {
+          "title": "动态分页/折行未验证",
+          "description": "动态分页、折行、表格跨页与溢流处理未在快照中提供，不能从离线布局判断。",
+          "advice": "在真实 Adobe 渲染器/ADS 中做分页与溢出测试。"
+        },
+        "STYLES_FONTS_UNVERIFIED": {
+          "title": "样式/字体/条码/图像未验证",
+          "description": "样式继承、字体度量与嵌入、条码、图像等未在快照中提供或验证。",
+          "advice": "核对字体与图像资源、条码生成方式与许可后人工确认。"
+        },
+        "ADS_OUTPUT_UNAVAILABLE": {
+          "title": "ADS 渲染与 PDF 输出不可用",
+          "description": "当前没有 Adobe Document Services（ADS）连接与表单渲染能力，未调用 ADS、未产出 PDF 或 Adobe 表单模板。",
+          "advice": "未来接入真实 ADS/渲染器后另行验证；本计划不宣称可输出。"
+        }
+      }
+    },
+    "adobe": {
+      "bindingCandidateNote": "候选：未绑定真实数据源或目标字段，不得视为已建立绑定。",
+      "registryChecked": "已只读检查能力注册表：共 {count} 项已注册能力，其中与表单/Adobe/渲染/PDF 相关的 {formRelated} 项；注册不等于已绑定。",
+      "registryUnavailable": "未能读取能力注册表；本报告不声称任何表单设计器、渲染器或写入能力可用。",
+      "feasibility": {
+        "p1": "输入布局「{formTitle}」（{formName}）仅代表 SmartForm 的打印布局基线；本报告是 adobe-build 的离线可行性/规格草案，不是可部署表单。",
+        "p2": "按元素类型可给出 {groups} 个分组、{bindings} 个潜在字段绑定候选与 {caps} 项缺失能力；不生成 Adobe 表单模板（XDP/XML）、不生成可部署表单、不调用 ADS。",
+        "p3": "{registry} 未绑定任何表单设计器、渲染器或写入 API；即使未来注册表新增能力，也需显式绑定与用户确认。"
+      },
+      "groups": {
+        "staticText": {
+          "title": "静态文本组",
+          "description": "text 元素：未来可能对应 Adobe 静态文本对象；仅分组与位置基线，未生成对象。"
+        },
+        "fieldBindings": {
+          "title": "字段绑定候选组",
+          "description": "field 元素：潜在字段绑定候选；数据源、字段类型与绑定关系均未确定，不得视为已绑定。"
+        },
+        "tableStructures": {
+          "title": "表格/子表单结构组",
+          "description": "table 元素：未来可能对应子表单/表格结构候选；行增长、表头、跨页待确认。"
+        },
+        "vectorGraphics": {
+          "title": "矢量图形组",
+          "description": "line/rect 元素：未来可能对应矢量线条/矩形；仅几何与样式参考。"
+        }
+      },
+      "capabilities": {
+        "formDesigner": {
+          "title": "表单设计器 / 建模能力",
+          "description": "用于设计 Adobe 表单结构、脚本、交互与版式的表单设计器未提供。",
+          "impact": "无法生成或编辑可部署的 Adobe 表单设计。"
+        },
+        "renderer": {
+          "title": "表单渲染器",
+          "description": "用于渲染并核对表单输出的渲染器未提供。",
+          "impact": "无法验证版式、分页或打印输出。"
+        },
+        "writeApi": {
+          "title": "表单写入 API / 连接器",
+          "description": "用于创建、上传或激活 Adobe 表单或 SAP 表单对象的写入 API/连接器未提供。",
+          "impact": "无法写入任何系统；写入意图会被拒绝。"
+        },
+        "ads": {
+          "title": "Adobe Document Services（ADS）",
+          "description": "ADS 连接与调用能力未提供。",
+          "impact": "无法进行 Adobe 表单渲染或 PDF 输出。"
+        },
+        "sapFormConnector": {
+          "title": "SAP 表单对象连接器",
+          "description": "读取、创建或激活 SAP Smart Forms / Adobe 表单对象的 SAP 连接器未提供。",
+          "impact": "无法创建、读取或激活 SAP 侧表单对象。"
+        }
+      },
+      "prerequisites": {
+        "CAPABILITY_DECISION": {
+          "title": "确认是否立项/开放能力",
+          "detail": "实验/未来项不是基线承诺；若继续，需先明确目标 Adobe 表单技术栈（如 LiveCycle/AEM Forms 等）与能力开放范围。"
+        },
+        "ENVIRONMENT": {
+          "title": "确认目标环境与版本",
+          "detail": "确认目标系统版本、Adobe 工具/渲染器版本、许可与兼容性；本快照未读取任何环境信息。"
+        },
+        "DESIGNER_ACCESS": {
+          "title": "提供表单设计器访问",
+          "detail": "提供可用的表单设计器/建模工具及操作人员；当前未提供。"
+        },
+        "RENDERER_AND_ADS": {
+          "title": "提供渲染器与 ADS",
+          "detail": "提供表单渲染器与 ADS 连接以验证版式和输出；当前未提供。"
+        },
+        "WRITE_GATE": {
+          "title": "建立写入门禁与逐次确认",
+          "detail": "任何写入必须在展示目标、规格与差异后取得用户逐次明确确认，并记录审计；当前未实现。"
+        },
+        "DESIGN_REVIEW": {
+          "title": "人工评审规格草案",
+          "detail": "由表单/业务人员评审元素分组、字段绑定候选与缺口；本报告不构成设计定稿。"
+        }
+      },
+      "writeGate": {
+        "BINDING_REQUIRED": {
+          "title": "能力绑定前置",
+          "detail": "仅在宿主明确绑定并授权真实写入能力后才可考虑写入；缺失时一律拒绝。"
+        },
+        "DRY_RUN_PREVIEW": {
+          "title": "写入前预览",
+          "detail": "每次写入前必须生成精确目标、规格草案与影响范围，并展示给用户。"
+        },
+        "EXPLICIT_CONFIRMATION": {
+          "title": "逐次用户确认",
+          "detail": "每次创建/修改/激活都需要用户明确确认，禁止默认或静默执行。"
+        },
+        "READBACK": {
+          "title": "写入后读回",
+          "detail": "写入后必须读回真实结果并留存证据；失败需回滚或说明。"
+        },
+        "AUDIT_ROLLBACK": {
+          "title": "审计与回滚",
+          "detail": "记录操作人、时间、目标、结果与回滚方案。"
+        },
+        "NO_FABRICATION": {
+          "title": "不伪造绑定与结果",
+          "detail": "不得把未提供的设计器、渲染器或写入 API 声称为可用。"
+        }
+      }
+    },
+    "execution": {
+      "rowNote": "仅离线规格/计划，不是实际执行结果",
+      "status": {
+        "notExecuted": "未执行",
+        "notConnected": "未连接"
+      },
+      "rows": {
+        "sapConnected": "连接 SAP",
+        "sapFormRead": "读取/解析 SAP 表单对象",
+        "formCreated": "创建 SAP 表单对象",
+        "formActivated": "激活 SAP 表单对象",
+        "formPrinted": "调用 SAP 表单打印",
+        "converted": "执行 SmartForm → Adobe 转换",
+        "adsCalled": "调用 Adobe Document Services（ADS）",
+        "adobeFormGenerated": "生成可部署 Adobe 表单",
+        "pdfGenerated": "产出 PDF",
+        "sapWritten": "写入 SAP",
+        "transportCreated": "创建/释放/导入传输请求"
+      }
+    },
+    "warnings": {
+      "BUILD_META_NOT_PROVIDED": "未提供 build 元数据（formName/package/transport）；构建目标未指定，写入前必须补充并人工确认。"
+    },
+    "notices": {
+      "smartformBuild": {
+        "offline": "本报告是离线 SmartForm 构建规格/元数据包：不生成可导入 SAP 的 SmartForm 源码或 XML，不创建/激活/打印 SmartForm，不产出真实表单或 PDF，未连接 SAP。",
+        "snapshotScope": "结论只来自输入布局快照（meta/form/page/items/sampleData 与可选 build 元数据）与确定性规则；快照不包含 SmartForm 源码、窗口、逻辑处理或样式继承，相关能力未验证。",
+        "writeGate": "当前没有 SAP 表单写入/激活连接器；传入 --apply 等写入意图会以 WRITE_CAPABILITY_UNAVAILABLE 拒绝。真实创建/激活/打印需未来宿主连接器与用户逐次确认，本基线未实现。",
+        "noRealOutput": "本次仅写出三份离线报告（HTML/Markdown/JSON）；未创建任何 SAP 对象、未写 SAP、未导出 PDF。",
+        "notImplemented": "未实现：连接 SAP、SmartForm 源码/XML 生成与导入、创建/激活/打印、传输释放/导入、ADS 调用、PDF/图片产出、非 zh-CN 语言。"
+      },
+      "toAdobe": {
+        "offline": "本报告是离线 SmartForm → Adobe 映射计划：不执行转换、不生成 Adobe 表单模板、不调用 ADS、不产出 PDF，未连接 SAP。",
+        "snapshotScope": "输入快照不包含 SmartForm 源码、窗口、逻辑处理（条件/循环/事件）或打印控制；动态逻辑、复杂窗口、条件打印等无法从本快照验证，已列为未验证缺口。",
+        "noOneToOne": "映射仅为按元素类型的布局基线对应，不宣称 1:1 等价或可自动执行；字体、折行、分页、数据绑定与输出需在真实 Adobe 工具中人工验证。",
+        "noRealOutput": "本次仅写出三份离线报告；未执行转换、未调用 ADS、未生成 Adobe 表单或 PDF。",
+        "notImplemented": "未实现：连接 SAP/ADS、解析 SmartForm 源对象、生成 XDP/XML 或 Adobe 表单、转换执行、PDF 输出、非 zh-CN 语言。"
+      },
+      "adobeBuild": {
+        "experimental": "实验/未来项 · 未执行/未生成可部署表单：adobe-build 是实验/未来槽，不是 v0.6.0 基线承诺。",
+        "missingCapabilities": "当前没有已绑定的表单设计器、渲染器、写入 API、ADS 或 SAP 表单连接器；本报告不伪造任何 Adobe/SAP 绑定或能力。",
+        "futureWriteGate": "任何写入都需未来真实连接器、逐次用户确认、读回与审计；当前传入 --apply 等写入意图会以 WRITE_CAPABILITY_UNAVAILABLE 拒绝。",
+        "noRealOutput": "本次仅写出三份离线报告；未生成可部署 Adobe 表单、未调用 ADS、未产出 PDF、未写入 SAP。",
+        "notImplemented": "未实现：Adobe LiveCycle/AEM Forms 设计器与模板生成、渲染器、ADS、SAP/Adobe 写入连接器、可部署表单与 PDF 输出、非 zh-CN 语言。"
+      }
+    }
+  }
+}

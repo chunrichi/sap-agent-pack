@@ -1,0 +1,245 @@
+{
+  "uatScenarios": {
+    "reportTitle": "UAT/SIT 测试场景与执行只读报告",
+    "subtitle": "{kind} 场景执行快照评审 · 评估日 {asOf} · 轮次 {round}（只读消费，不连接 SAP、不执行测试步骤）",
+    "verdict": {
+      "red": "存在失败步骤 {failed} 个、阻断步骤 {blocked} 个、未关闭严重/高缺陷 {highOpen} 个，请修复并重测后重新生成报告；本报告不构成验收签核。",
+      "amber": "未发现失败步骤或未关闭严重/高缺陷，但仍有阻断步骤 {blocked} 个、未执行步骤 {notRun} 个、未关闭中/低缺陷 {medLowOpen} 个，不能视为验收通过。",
+      "green": "全部 {passed} 个步骤通过且无未关闭缺陷（仅基于输入快照与确定性规则，不替代验收签核）。"
+    },
+    "summary": "本次 {kind} 快照覆盖 {scenarios} 个场景、{steps} 个步骤（通过 {passed}、失败 {failed}、阻断 {blocked}、未执行 {notRun}）；已执行口径通过率 {rateExecuted}，全量口径通过率 {rateAll}，未执行步骤不计为通过；缺陷 {defects} 个（未关闭 {unclosed}，其中严重/高 {highOpen}）；阻断项 {blocking} 个、注意项 {attention} 个、数据警告 {warnings} 个。结论仅来自输入快照与确定性规则。",
+    "kpis": {
+      "scenarios": {
+        "label": "场景通过",
+        "note": "通过 {passed} / 共 {total} · 失败 {failed} · 阻断 {blocked} · 进行中 {inProgress} · 未执行 {notRun}"
+      },
+      "passRateExecuted": {
+        "label": "步骤通过率（已执行口径）",
+        "note": "通过 {passed} / 已执行 {executed}（通过+失败+阻断）；未执行 {notRun} 不计入分母"
+      },
+      "passRateAll": {
+        "label": "步骤通过率（全量口径）",
+        "note": "通过 {passed} / 全部 {total}；未执行按未通过计"
+      },
+      "notRun": {
+        "label": "未执行步骤",
+        "note": "阻断 {blocked} · 已执行 {executed} / {total}；notRun 不计为通过"
+      },
+      "unclosedDefects": {
+        "label": "未关闭缺陷",
+        "note": "严重/高 {highOpen} · 中/低 {medLowOpen} · 全部缺陷 {total}"
+      },
+      "blocking": {
+        "label": "阻断项",
+        "note": "失败步骤 {failedSteps} · 阻断步骤 {blockedSteps} · 未关闭严重/高缺陷 {highOpenDefects}"
+      },
+      "attention": {
+        "label": "注意项",
+        "note": "未执行步骤 {notRunSteps} · 未关闭中/低缺陷 {medLowDefects}"
+      },
+      "warnings": {
+        "label": "数据警告",
+        "note": "重复/孤立/未知引用等，不直接改变 tone，但需人工核实"
+      }
+    },
+    "stepResult": {
+      "passed": "通过",
+      "failed": "失败",
+      "blocked": "阻断",
+      "notRun": "未执行"
+    },
+    "scenarioResult": {
+      "passed": "通过",
+      "failed": "失败",
+      "blocked": "阻断",
+      "inProgress": "部分执行（进行中）",
+      "notRun": "未执行"
+    },
+    "severity": {
+      "critical": "严重",
+      "high": "高",
+      "medium": "中",
+      "low": "低"
+    },
+    "priority": {
+      "critical": "严重",
+      "high": "高",
+      "medium": "中",
+      "low": "低"
+    },
+    "defectStatus": {
+      "open": "待处理",
+      "inProgress": "处理中",
+      "fixed": "已修复待验证",
+      "closed": "已关闭",
+      "rejected": "已拒绝"
+    },
+    "scopeKind": {
+      "UAT": "UAT（用户验收测试）",
+      "SIT": "SIT（系统集成测试）"
+    },
+    "emptyValue": "—",
+    "notProvided": "未提供",
+    "notAvailable": "—",
+    "warningBadge": "警告",
+    "sections": {
+      "blocking": {
+        "title": "阻断项",
+        "description": "失败步骤、阻断步骤与未关闭的严重/高缺陷；命中任一即 tone=red，需优先处理。",
+        "empty": "未发现阻断项。"
+      },
+      "attention": {
+        "title": "注意项",
+        "description": "未执行步骤与未关闭的中/低缺陷；无阻断项时命中任一即 tone=amber，不能视为全部通过。",
+        "empty": "未发现注意项。"
+      },
+      "scenarioProgress": {
+        "title": "场景进度表",
+        "description": "按场景汇总步骤结果与场景结果；场景结果按 failed > blocked > passed > inProgress > notRun 的优先级归并（有 failed→failed；否则有 blocked→blocked；否则全部 passed→passed；有 notRun 且有 passed→inProgress；全部 notRun→notRun）。",
+        "empty": "无场景记录。"
+      },
+      "defectStats": {
+        "title": "缺陷统计（按严重度与状态）",
+        "description": "未关闭 = open、inProgress、fixed（fixed 已修复但尚未验证关闭）；closed 与 rejected 不计入未关闭。",
+        "empty": "快照未提供缺陷记录。"
+      },
+      "stepDetails": {
+        "title": "步骤明细",
+        "description": "逐步骤列出操作、预期结果、实际结果、证据与关联缺陷；执行结果为 notRun 的步骤不计为通过。",
+        "empty": "无步骤记录。"
+      },
+      "defects": {
+        "title": "缺陷台账",
+        "description": "列出快照声明的全部缺陷与已解析的场景/步骤关联；关联无效或缺失时记入数据警告，不会丢弃缺陷记录。",
+        "empty": "快照未提供缺陷记录（未声明缺陷不代表没有缺陷）。"
+      },
+      "notRun": {
+        "title": "未执行清单",
+        "description": "执行结果为 notRun 的步骤；未执行步骤不计入通过数，不计入已执行口径的分母，但计入全量口径的分母。",
+        "empty": "没有未执行步骤。"
+      },
+      "coverage": {
+        "title": "覆盖与风险口径",
+        "description": "展示快照覆盖、两种通过率口径与阻断/注意项计数，避免混用分母。",
+        "empty": "无覆盖信息。"
+      },
+      "scopeInfo": {
+        "title": "范围、环境与准入/退出准则",
+        "description": "范围、环境、准入/退出准则仅按快照声明展示；entryCriteria 与 exitCriteria 不做门禁判定。",
+        "empty": "无范围信息。"
+      },
+      "warnings": {
+        "title": "数据警告",
+        "description": "结构校验通过后的数据质量提示（重复/孤立缺陷、未知引用等）；警告不丢弃记录，也不直接改变 tone，但需人工核实。",
+        "empty": "无数据警告，输入结构完整。"
+      }
+    },
+    "columns": {
+      "scenarioId": "场景 ID",
+      "scenario": "场景",
+      "priority": "优先级",
+      "owner": "负责人",
+      "stepCount": "步骤数",
+      "passed": "通过",
+      "failed": "失败",
+      "blocked": "阻断",
+      "notRun": "未执行",
+      "scenarioResult": "场景结果",
+      "severity": "严重度",
+      "open": "待处理",
+      "inProgress": "处理中",
+      "fixed": "已修复待验证",
+      "closed": "已关闭",
+      "rejected": "已拒绝",
+      "defectTotal": "合计",
+      "unclosed": "未关闭",
+      "stepId": "步骤 ID",
+      "action": "操作步骤",
+      "expected": "预期结果",
+      "stepResult": "执行结果",
+      "actual": "实际结果",
+      "evidence": "证据",
+      "defectIds": "缺陷 ID",
+      "defectId": "缺陷 ID",
+      "defectTitle": "标题",
+      "defectSeverity": "严重度",
+      "defectStatus": "状态",
+      "defectScenarioId": "场景 ID",
+      "defectStepId": "步骤 ID",
+      "defectNote": "说明"
+    },
+    "warnings": {
+      "DUPLICATE_DEFECT": "缺陷 {defectId} 与 {otherId} 的标题及关联场景/步骤相同，疑似重复记录（标题：{title}）。",
+      "ORPHAN_DEFECT": "缺陷 {defectId} 未关联到有效的场景/步骤（孤立缺陷）：{title}。",
+      "DEFECT_UNKNOWN_SCENARIO": "缺陷 {defectId} 的 scenarioId 引用了未知场景：{scenarioId}。",
+      "DEFECT_UNKNOWN_STEP": "缺陷 {defectId} 的 stepId 引用了未知步骤：{stepId}。",
+      "DEFECT_STEP_MISMATCH": "缺陷 {defectId} 的场景 {scenarioId} 与步骤 {stepId}（实际属于场景 {actualScenarioId}）不匹配。",
+      "UNKNOWN_DEFECT_ID": "步骤 {scenarioId} / {stepId} 的 defectId 引用了未知缺陷：{defectId}。",
+      "FAILED_STEP_WITHOUT_DEFECT": "失败步骤 {scenarioId} / {stepId} 未关联任何缺陷记录（所属场景也没有缺陷），请确认是否需要登记缺陷。"
+    },
+    "notices": {
+      "readOnly": "本报告为只读消费：不连接 SAP、不读取实时测试/缺陷数据、不执行测试步骤、不修改快照或任何系统；测试场景与执行结果均为团队整理或宿主提供的快照声明。",
+      "snapshotScope": "结论只覆盖快照声明的场景、步骤与缺陷；未提供的测试范围、未执行的步骤、未记录的缺陷均未核实。",
+      "toneRule": "tone 规则：存在失败步骤或未关闭严重/高缺陷 → red；否则存在阻断/未执行步骤或未关闭中/低缺陷 → amber；全部步骤通过且无未关闭缺陷 → green。数据警告不直接改变 tone，但需人工核实。",
+      "notRunAndRates": "notRun 不计为通过；已执行口径通过率 = 通过 /（通过+失败+阻断），全量口径通过率 = 通过 / 全部步骤；两种口径分别列示、不得混用。",
+      "defectSemantics": "未关闭缺陷 = 状态 open、inProgress 或 fixed（fixed 已修复但未验证关闭）；closed、rejected 不计未关闭。严重度等级为快照声明标签，不代表真实业务影响评级。",
+      "notSignoff": "本报告是基于输入快照的确定性只读检查，不是 UAT/SIT 验收签核、上线批准或缺陷关闭决定；验收结论须由业务负责人、测试负责人与变更/审批流程确认。",
+      "notImplemented": "未实现：从 SAP 或测试管理工具实时采集场景/步骤/缺陷、执行自动化或手工测试步骤、创建/更新/关闭缺陷、附件下载、签核审批、环境检查或准入/退出准则门禁判定。"
+    },
+    "items": {
+      "stepTitle": "{label}步骤：{scenarioId} / {stepId}",
+      "expected": "预期结果：{expected}",
+      "actual": "实际结果：{actual}",
+      "actualMissing": "实际结果：未提供",
+      "blockedActual": "阻断说明：{actual}",
+      "blockedActualMissing": "阻断说明：未提供",
+      "evidence": "证据：{evidence}",
+      "defects": "关联缺陷：{defects}",
+      "defectTitle": "未关闭缺陷：{defectId}",
+      "defectStatus": "状态：{status}",
+      "defectLink": "关联场景/步骤：{link}",
+      "defectNote": "说明：{note}"
+    },
+    "meta": {
+      "owner": "负责人",
+      "priority": "优先级"
+    },
+    "coverage": {
+      "scope": "快照覆盖 {kind}：{scenarios} 个场景、{steps} 个步骤；已执行 {executed}（通过 {passed}、失败 {failed}、阻断 {blocked}），未执行 {notRun}，已判定 {decided}。",
+      "rates": "通过率口径：已执行口径 = 通过 /（通过+失败+阻断）= {rateExecuted}（{passed}/{executed}）；全量口径 = 通过 / 全部步骤 = {rateAll}（{passed}/{total}）；未执行步骤不计为通过。",
+      "risk": "风险提示：阻断项 {blocking} 个、注意项 {attention} 个、数据警告 {warnings} 个；阻断项与注意项按发现计数，同一问题可能同时计入步骤与缺陷。"
+    },
+    "scopeInfo": {
+      "summary": "测试范围：{kind}；模块：{module}；流程：{process}；测试负责人/团队：{tester}；轮次：{round}；评估日：{asOf}；采集时间：{capturedAt}；来源：{source}。",
+      "environment": "环境（快照声明）：{environment}",
+      "environmentMissing": "环境（快照声明）：未提供",
+      "entryCriteria": "准入准则（仅展示）：{criteria}",
+      "entryCriteriaMissing": "准入准则（仅展示）：未提供",
+      "exitCriteria": "退出准则（仅展示）：{criteria}",
+      "exitCriteriaMissing": "退出准则（仅展示）：未提供",
+      "displayOnly": "以上范围/环境/准入退出准则仅来自快照声明；本技能不核对环境、不执行任何测试步骤，也不判断准入/退出准则是否满足或将其作为门禁。"
+    },
+    "csv": {
+      "steps": {
+        "scenarioId": "场景 ID",
+        "scenario": "场景",
+        "stepId": "步骤 ID",
+        "action": "操作步骤",
+        "expected": "预期结果",
+        "result": "执行结果",
+        "actual": "实际结果",
+        "evidence": "证据",
+        "defectId": "缺陷 ID"
+      },
+      "defects": {
+        "id": "缺陷 ID",
+        "title": "标题",
+        "severity": "严重度",
+        "status": "状态",
+        "scenarioId": "场景 ID",
+        "stepId": "步骤 ID",
+        "note": "说明"
+      }
+    }
+  }
+}

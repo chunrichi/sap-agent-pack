@@ -1,0 +1,33 @@
+name: abap-to-manual
+version: 0.6.0
+stage: realize
+summary: "基于人工整理的最终用户操作事实快照生成中文用户手册：校验步骤/字段/消息，标注未提供项与数据缺口，输出 HTML/Markdown/JSON。"
+description: "只读用户手册事实快照→中文最终用户操作手册；不连接 SAP、不执行界面、不自动发现字段、不补造步骤。"
+capabilities:
+  required: []
+  optional: []
+hostRequirements:
+  - file-read
+  - file-write
+  - terminal
+dependsOn:
+  - sap-setup
+snapshotSchema: "用户手册事实快照（schemaVersion 1：meta + program{name,title,purpose,audience?,relatedSpecProgram?} + prerequisites? + roles? + fields? + steps[] + outputs? + messages?/errors? + notes? + contacts?，见 SKILL.md）"
+produces:
+  - abap-manual-report-html
+  - abap-manual-report-json
+  - abap-manual-report-markdown
+artifacts:
+  - "sap-artifacts/manual/<id>/<id>-manual-zh-CN.html"
+commands:
+  - "node .agents/skills/abap-to-manual/scripts/abap-to-manual.mjs --snapshot <manual-facts.json> [--id <id>] [--root <dir>]"
+notIncluded:
+  - "连接 SAP 或读取实时程序/字段/业务数据"
+  - "截图、录屏、执行界面或自动发现真实字段/屏幕"
+  - "从 ABAP 源码或规格输出推断/补造操作步骤与字段"
+  - "非 zh-CN 交付语言"
+references:
+  - "../../sap/agent/AGENT.md"
+  - "../../sap/protocol/routing.md"
+  - "../../sap/protocol/evidence.md"
+  - "../../sap/protocol/confirmations.md"

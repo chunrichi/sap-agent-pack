@@ -1,5 +1,5 @@
 name: sap-transport-check
-version: 0.5.0
+version: 0.6.0
 stage: realize
 summary: "基于传输请求、对象、依赖与目标快照做只读导入前检查并输出中文证据报告。"
 description: "导入前只读传输检查；不释放、导入或回滚。"

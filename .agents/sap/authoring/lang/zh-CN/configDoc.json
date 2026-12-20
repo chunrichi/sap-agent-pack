@@ -1,0 +1,203 @@
+{
+  "configDoc": {
+    "reportTitle": "SAP 配置文档",
+    "subtitle": "项目「{project}」· 模块 {module} · 基于输入快照的中文只读配置记录（不连接 SAP、不读取实时 IMG）",
+    "verdict": {
+      "red": "未取得可读配置内容：{activities} 个活动中已读取 0 个（不可用 {unavailable} / 未提供 {notProvided}），另有 {gaps} 项数据缺口；不能作为配置文档使用",
+      "amber": "已记录 {read} 个可读活动（共 {activities} 个），但仍有 {gaps} 项数据缺口需补齐或确认；未读取/未提供项不代表无配置或默认值",
+      "green": "快照范围内 {read} 个活动均已读取且有配置记录，基线已提供，未识别数据缺口；仅表示输入快照完整，不代表配置正确或与生产一致"
+    },
+    "summary": "项目「{project}」模块 {module} 的配置文档共覆盖 {activities} 个活动（已读取 {read} / 不可用 {unavailable} / 未提供 {notProvided}），记录 {items} 个配置项、{tables} 张表与 {rows} 行表值；客户变更/传输记录 {changesText}；基线对比：{baselineState}；共识别 {gaps} 项数据缺口。结论仅描述输入快照的完整度，不代表配置正确、完整或与生产一致。",
+    "kpis": {
+      "activities": {
+        "label": "配置活动",
+        "note": "已读取 {read} · 不可用 {unavailable} · 未提供 {notProvided}"
+      },
+      "items": {
+        "label": "配置项",
+        "note": "仅统计状态为 read 的活动"
+      },
+      "tables": {
+        "label": "配置表 / 表行",
+        "note": "{withRows} 张有表行 / {withoutRows} 张无表行 · {rows} 行表值"
+      },
+      "changes": {
+        "label": "客户变更/传输记录",
+        "note": "含传输请求 {transport} 条 · 仅记录快照声明",
+        "noteMissing": "未提供变更记录，不代表没有变更"
+      },
+      "baseline": {
+        "label": "基线对比",
+        "noteProvided": "标准值/客户值 {rows} 行 · 不代表与标准一致",
+        "noteMissing": "未提供基线对比，不代表与标准一致"
+      },
+      "gaps": {
+        "label": "数据缺口",
+        "note": "未读取/未提供不等于无配置或默认值"
+      }
+    },
+    "status": {
+      "read": "已读取",
+      "unavailable": "不可用",
+      "notProvided": "未提供"
+    },
+    "baselineStatus": {
+      "provided": "已提供",
+      "notProvided": "未提供",
+      "unavailable": "不可用"
+    },
+    "overviewLabels": {
+      "project": "项目",
+      "module": "模块",
+      "scope": "范围",
+      "snapshotId": "快照 ID",
+      "source": "快照来源",
+      "system": "系统",
+      "asOf": "评估日",
+      "generatedAt": "生成时间"
+    },
+    "systemClient": "客户端 {client}",
+    "sections": {
+      "overview": {
+        "title": "文档范围与口径",
+        "description": "项目、模块、范围与快照口径；配置内容全部来自显式输入快照，不连接 SAP、不读取实时 IMG。",
+        "empty": "—"
+      },
+      "activityIndex": {
+        "title": "活动索引",
+        "description": "列出全部活动及其状态、配置项/表/表行数量；状态为 unavailable 或 notProvided 的活动没有可读配置记录，数量显示为“—”而不是 0，不能当成无配置或默认值。",
+        "empty": "快照未提供任何活动；不会推断该范围无配置，详见数据缺口章节。"
+      },
+      "items": {
+        "title": "配置项明细",
+        "description": "仅汇总状态为 read 的活动的配置项；value 未提供时显示“未提供”，description/note 原样展示。",
+        "empty": "没有已读取的配置项记录（不代表无配置）。"
+      },
+      "tables": {
+        "title": "配置表与表值",
+        "description": "仅展示状态为 read 的活动已提供 rows 的表；列由各行 fields/values 的字段并集组成，缺失字段显示为“—”。未提供表行的表只在数据缺口中列出。",
+        "empty": "没有已读取的配置表。"
+      },
+      "unreadActivities": {
+        "title": "未读取/未提供活动（单列）",
+        "description": "仅列出状态为 unavailable 或 notProvided 的活动。它们未被读取或未提供记录，配置状态未知，不得视为无配置、默认值或已核实。",
+        "empty": "没有状态为 unavailable 或 notProvided 的活动。"
+      },
+      "changes": {
+        "title": "客户变更与传输记录",
+        "description": "列出快照声明的客户变更/传输记录（如有）；未提供字段显示为“—”，不代表变更不存在。",
+        "emptyNone": "快照显式提供空变更列表（记录为 0 条）；不能据此推断目标系统没有变更。",
+        "emptyNotProvided": "快照未提供变更/传输记录（不代表没有变更）。"
+      },
+      "baseline": {
+        "title": "基线对比（标准值 / 客户值）",
+        "description": "按快照 baseline.rows 声明的对象逐行展示标准值与客户值；未提供或未读取的基线在数据缺口中单列，不得视为与标准一致。",
+        "empty": "没有可展示的基线对比行（未提供或未读取，不代表与标准一致）。"
+      },
+      "dataGaps": {
+        "title": "数据缺口与未读取项",
+        "description": "汇总未读取、未提供、未记录数据与基线缺口；每一项都必须在核验前补齐或由责任人确认，不得当成无配置或默认值。",
+        "empty": "未识别到数据缺口（仅表示快照范围内完整，不代表配置正确）。"
+      },
+      "verificationSteps": {
+        "title": "核验步骤",
+        "description": "以下步骤由配置责任人在目标系统只读核对；本技能未连接 SAP、未执行这些步骤。输入 verificationSteps（如有）附在内置步骤之后。",
+        "empty": "—"
+      }
+    },
+    "columns": {
+      "overviewItem": "项目",
+      "overviewValue": "内容",
+      "activityId": "活动 ID",
+      "activityName": "活动名称",
+      "status": "状态",
+      "imgActivity": "IMG 活动",
+      "path": "路径",
+      "items": "配置项",
+      "tables": "表",
+      "rows": "表行",
+      "note": "说明/备注",
+      "activity": "活动",
+      "name": "配置项",
+      "value": "值",
+      "description": "说明",
+      "key": "键",
+      "transport": "传输请求",
+      "owner": "负责人",
+      "date": "日期",
+      "object": "对象",
+      "oldValue": "原值",
+      "newValue": "新值",
+      "standardValue": "标准值",
+      "customerValue": "客户值"
+    },
+    "tableSection": {
+      "title": "配置表 {table} · 活动 {activityId}（{activityName}）",
+      "description": "配置表 {table}（视图：{view}）的表值；列由该表各行 fields/values 字段并集组成，缺失字段显示为“—”。未提供 rows 的表见数据缺口。",
+      "empty": "该表已读取且显式提供 rows，但快照记录为 0 行；不能据此推断目标系统中无配置数据。"
+    },
+    "gaps": {
+      "ACTIVITIES_NOT_PROVIDED": {
+        "title": "未提供配置活动",
+        "message": "快照未提供 activities/areas，或提供为空数组；无法呈现任何配置范围与活动记录。不得据此认定该范围无配置。"
+      },
+      "ACTIVITY_UNAVAILABLE": {
+        "title": "活动不可用",
+        "message": "活动 {id}「{name}」标记为 unavailable：{note}。该项未读取，不得当成无配置或默认值。"
+      },
+      "ACTIVITY_NOT_PROVIDED": {
+        "title": "活动未提供",
+        "message": "活动 {id}「{name}」标记为 notProvided：{note}。该项未提供配置记录，不得当成无配置或默认值。"
+      },
+      "READ_ACTIVITY_WITHOUT_DATA": {
+        "title": "已读取活动未记录数据",
+        "message": "活动 {id}「{name}」标记为 read，但未提供配置项或表定义；请补充读取结果，不能据此认定该活动无配置。"
+      },
+      "TABLE_WITHOUT_ROWS": {
+        "title": "配置表未提供表行",
+        "message": "活动 {id}「{name}」的表 {table} 未提供 rows；不得把未提供表行当成空表或默认值。"
+      },
+      "CHANGES_NOT_PROVIDED": {
+        "title": "未提供变更/传输记录",
+        "message": "快照未提供 customizing/changes；无法判断是否存在客户变更或传输，不代表无变更。"
+      },
+      "BASELINE_NOT_PROVIDED": {
+        "title": "未提供基线对比",
+        "message": "快照未提供 baseline；无法对比标准值与客户值，不代表与标准一致。"
+      },
+      "BASELINE_NOT_READ": {
+        "title": "基线未读取或未提供",
+        "message": "baseline.status 为 {status}：{note}。未取得标准值与客户值对比数据，不代表与标准一致。"
+      }
+    },
+    "steps": {
+      "step": "步骤 {n}",
+      "one": "确认快照范围（项目、模块、范围）与目标系统/客户端一致；如快照不是最新，请先重新整理快照再核验。",
+      "two": "对数据缺口章节列出的每个 unavailable/notProvided 活动，按 imgActivity/path 在目标系统只读查看并补齐状态与配置记录；未补齐前不得判定为无配置或默认值。",
+      "three": "对已读取的配置项与表行，按 imgActivity/path 在目标系统逐项只读核对（如配置路径或事务查看），比对值与说明/备注是否一致。",
+      "four": "对未提供表行的表、未提供或不可用的基线，读取标准值与客户值并补全；客户值与标准值差异需由配置责任人确认。",
+      "five": "对客户变更/传输记录逐条核对传输请求、对象、原值/新值；未提供变更记录时不得推断没有变更。",
+      "six": "核验完成后由配置责任人与业务负责人确认文档，并记录核验日期、核验人；本报告不替代正式签核。"
+    },
+    "notices": {
+      "readOnly": "本报告由本地确定性脚本只读生成，不连接 SAP、不读取实时 IMG、不修改任何配置或输入快照。",
+      "snapshotScope": "所有内容仅来自显式 --snapshot 提供的配置快照；快照为人工或只读导出整理，不代表实时系统配置。",
+      "missingNotDefault": "状态为 unavailable/notProvided 的活动、未提供表行、未提供的基线与变更记录，均保持缺口状态，不按“无配置”“默认值”或“与标准一致”处理。",
+      "noLive": "本技能不执行任何 SAP 调用，不验证配置正确性，也不替代目标系统 IMG/表数据核对。",
+      "notImplemented": "未实现：连接 SAP、实时读取 IMG/自定义表、修改配置或传输、自动生成配置手册、非 zh-CN 交付。"
+    },
+    "emptyValue": "—",
+    "notProvided": "未提供",
+    "valueMissing": "未提供",
+    "emptyStringValue": "（空字符串）",
+    "gapNoteMissing": "未提供说明",
+    "gapBadge": "缺口",
+    "listSeparator": "、",
+    "joiner": "；",
+    "changesCount": "{count} 条",
+    "findingMeta": {
+      "activityId": "活动 ID",
+      "table": "配置表"
+    }
+  }
+}

@@ -1,0 +1,259 @@
+{
+  "abapBuild": {
+    "reportTitle": "ABAP 离线构建计划与源码草稿",
+    "subtitle": "基于显式构建计划快照生成离线 ABAP 源码草稿、更新差异与写入门禁（不连接 SAP、不执行写入）",
+    "verdict": {
+      "built": "离线构建工件已生成（{warnings} 项警告），未连接或写入 SAP；必须经代码审查、ATC、传输释放与写入前确认，不得视为已激活或可上线即用。",
+      "builtClean": "离线构建工件已生成，未连接或写入 SAP；必须经代码审查、ATC、传输释放与写入前确认，不得视为已激活或可上线即用。",
+      "noChange": "更新模式重建结果与既有源码一致，未产生差异（NO_SOURCE_CHANGE），未生成补丁；未连接或写入 SAP。"
+    },
+    "summary": "对象 {object}（{template}，{mode}），包 {package}，传输 {transport}；生成 {lines} 行 / {bytes} 字节离线源码草稿，声明 {parameters} 个参数、{selects} 个 SELECT、{authorityChecks} 项权限检查、{steps} 个步骤，{warnings} 项警告。{diffSummary} 本结果仅为离线草稿与写入门禁，不代表对象已在 SAP 中创建、修改、激活或读回验证。",
+    "diffSummary": {
+      "create": "本次为新建模式，不涉及既有源码差异。",
+      "changed": "与既有源码差异：新增 {added} 行、删除 {removed} 行（{hunks} 个 hunk）。",
+      "noChange": "与既有源码无差异。"
+    },
+    "kpis": {
+      "mode": {
+        "label": "构建模式",
+        "note": "离线生成；未执行 SAP 写入"
+      },
+      "object": {
+        "label": "目标对象",
+        "note": "{template} · 包 {package}"
+      },
+      "sourceLines": {
+        "label": "生成源码行数",
+        "note": "{bytes} 字节 · SHA-256 {sha}"
+      },
+      "declared": {
+        "label": "声明步骤",
+        "note": "{parameters} 参数 · {selects} 个 SELECT · {authorityChecks} 项权限检查"
+      },
+      "diff": {
+        "label": "更新差异",
+        "createNote": "新建模式不生成差异",
+        "changedValue": "+{added} / -{removed}",
+        "changedNote": "{hunks} 个 diff hunk",
+        "noChangeNote": "重建结果一致，未生成补丁"
+      },
+      "warnings": {
+        "label": "警告",
+        "note": "警告不阻断离线生成，但需人工确认"
+      }
+    },
+    "modes": {
+      "create-program": "新建（create-program）",
+      "update-program": "更新（update-program）"
+    },
+    "templates": {
+      "report": "报表程序（report）",
+      "class": "类（class）"
+    },
+    "objectKinds": {
+      "program": "程序",
+      "class": "类"
+    },
+    "paramKinds": {
+      "param": "参数",
+      "select-option": "选择选项"
+    },
+    "stepKinds": {
+      "write": "输出",
+      "message": "消息",
+      "check": "检查",
+      "call": "函数调用",
+      "comment": "注释"
+    },
+    "values": {
+      "none": "无",
+      "notApplicable": "—",
+      "notProvided": "未提供",
+      "noChange": "无变化"
+    },
+    "sourceBadge": "ABAP 源码草稿",
+    "diffBadge": "Unified diff",
+    "warningBadge": "警告",
+    "requirementBadge": "需求",
+    "acceptanceBadge": "验收",
+    "listItem": "{index}. {text}",
+    "steps": {
+      "itemTitle": "步骤 {index}"
+    },
+    "stepSummary": {
+      "write": "输出 {items}",
+      "writeLoop": "遍历 {loop}（行变量 {row}）输出 {items}",
+      "message": "消息类型 {type}：{text}",
+      "check": "条件 {condition} 成立时发出 {type} 类型消息：{message}",
+      "call": "调用函数 {function}；导出：{exporting}；导入：{importing}；异常：{exceptions}"
+    },
+    "generatedSourceNote": "文件 {file} · {lines} 行 · {bytes} 字节；仅为离线草稿，未在 SAP 中创建、修改、激活或读回。本次生成未激活该对象。",
+    "sourceDiffNote": "补丁文件 {file} · 新增 {added} 行 / 删除 {removed} 行 · {hunks} 个 hunk；该 diff 未应用到 SAP，展示的是整文件重建的预期变化。",
+    "scope": {
+      "mode": "构建模式",
+      "template": "模板",
+      "objectKind": "对象类型",
+      "object": "对象",
+      "package": "包",
+      "transport": "传输请求",
+      "description": "描述",
+      "source": "生成源码",
+      "existing": "既有源码",
+      "diff": "与既有源码差异",
+      "transportLocal": "本地（$TMP，无传输请求）",
+      "sourceValue": "{lines} 行 · {bytes} 字节",
+      "existingCreate": "—（新建模式不读取既有源码）",
+      "existingUpdate": "{bytes} 字节 · {lines} 行 · SHA-256 {sha}",
+      "diffCreate": "新建模式不生成差异",
+      "diffChanged": "新增 {added} 行 / 删除 {removed} 行（{hunks} 个 hunk）",
+      "diffNoChange": "无变化（NO_SOURCE_CHANGE）"
+    },
+    "columns": {
+      "scopeItem": "项目",
+      "scopeValue": "值",
+      "paramName": "参数名",
+      "paramType": "类型",
+      "paramKind": "种类",
+      "paramLabel": "标签",
+      "index": "序号",
+      "selectFields": "字段",
+      "selectFrom": "来源表/视图",
+      "selectWhere": "WHERE 条件",
+      "selectInto": "目标内表",
+      "authObject": "授权对象",
+      "authField": "字段",
+      "authValue": "值表达式",
+      "checkItem": "检查项",
+      "checkRequirement": "要求",
+      "checkStatus": "状态"
+    },
+    "sections": {
+      "scope": {
+        "title": "构建范围与对象",
+        "description": "对象名、包与传输来自输入快照并经确定性格式校验；本技能不访问 SAP，也不创建或释放传输请求。",
+        "empty": "未提供构建范围信息。"
+      },
+      "parameters": {
+        "title": "选择屏幕参数",
+        "description": "report 模板生成 PARAMETERS / SELECT-OPTIONS；class 模板只支持 param（作为 run 方法的导入参数）。",
+        "empty": "快照未声明 spec.parameters。"
+      },
+      "selects": {
+        "title": "SELECT 读取声明",
+        "description": "仅为已声明的表/视图与字段生成 Open SQL 读取语句；不推导、不补造业务查询或连接条件。",
+        "empty": "快照未声明 spec.selects。"
+      },
+      "authorityChecks": {
+        "title": "权限检查",
+        "description": "按快照声明的授权对象、字段与值生成 AUTHORITY-CHECK 与 sy-subrc 检查；授权对象名称与取值需由人工在目标系统核实。",
+        "empty": "快照未声明 spec.authorityChecks（将产生 NO_AUTHORITY_CHECKS 警告）。"
+      },
+      "steps": {
+        "title": "结构化步骤",
+        "description": "仅支持 write、message、check、call、comment 五类有限步骤；未知 kind 或重复步骤会被拒绝。",
+        "empty": "快照未声明 spec.steps。"
+      },
+      "generatedSource": {
+        "title": "生成源码草稿",
+        "description": "以下为离线生成的 ABAP 源码草稿，仅用于人工审查；未在 SAP 中创建、修改、激活或读回验证，不得视为已激活或可上线即用。",
+        "empty": "未生成源码。"
+      },
+      "sourceDiff": {
+        "title": "与既有源码的差异",
+        "description": "update-program 模式按结构化 spec 整文件重建，并用 unified diff 展示与 existingSource 的差异；该差异不是已应用的补丁，spec 未建模的既有代码将被替换或移除。",
+        "empty": "无差异信息。",
+        "emptyCreate": "create-program 模式不涉及既有源码差异。",
+        "emptyNoChange": "重建结果与既有源码一致，无差异（NO_SOURCE_CHANGE）；未生成补丁文件。"
+      },
+      "requirements": {
+        "title": "需求声明",
+        "description": "来自快照 requirements 字段，仅作为验收与评审依据展示，不参与源码生成。",
+        "empty": "快照未提供 requirements。"
+      },
+      "acceptance": {
+        "title": "验收标准",
+        "description": "来自快照 acceptanceCriteria 字段；缺失时产生 NO_ACCEPTANCE_CRITERIA 警告。本技能不执行验收或签核。",
+        "empty": "快照未提供 acceptanceCriteria（将产生 NO_ACCEPTANCE_CRITERIA 警告）。"
+      },
+      "checklist": {
+        "title": "写入前后必须执行的检查",
+        "description": "以下检查均未由本技能执行；它们必须在具备权限的开发环境与变更流程中由责任人完成，本离线工件不是执行凭证。",
+        "empty": "无检查项。"
+      },
+      "warnings": {
+        "title": "警告与风险",
+        "description": "警告不阻断离线生成，但会影响人工审查重点；所有警告必须转告用户。",
+        "empty": "无警告。"
+      },
+      "writeGate": {
+        "title": "写入门禁与未执行声明",
+        "description": "本技能默认只生成离线构建包与计划，不连接 SAP、不创建/修改/激活/读回对象。",
+        "empty": "无写入门禁说明。"
+      }
+    },
+    "checklist": {
+      "items": {
+        "review": {
+          "item": "人工代码审查",
+          "requirement": "核对命名、包/传输、规格完整性、权限检查、异常处理与生成源码；由开发与评审人确认。"
+        },
+        "atc": {
+          "item": "目标系统语法检查与 ATC/SLIN",
+          "requirement": "在具备权限的目标开发系统执行语法检查、ATC/SLIN 或等价检查；本技能未执行。"
+        },
+        "transport": {
+          "item": "传输请求流程",
+          "requirement": "将源码草稿纳入受控传输请求，完成评审与释放流程；本技能不创建、释放或导入传输。"
+        },
+        "preview": {
+          "item": "写入前预览与明确确认",
+          "requirement": "由宿主真实写入连接器展示精确目标对象、完整源码与差异，并取得逐次明确确认；当前写入能力不可用。"
+        },
+        "readback": {
+          "item": "写入后读回与证据",
+          "requirement": "写入后读回真实对象/版本并与计划比对，留存证据；当前写入能力不可用。"
+        }
+      },
+      "status": {
+        "notExecuted": "未执行",
+        "unavailable": "不可用"
+      }
+    },
+    "warnings": {
+      "NO_AUTHORITY_CHECKS": "未声明任何 AUTHORITY-CHECK；生成源码可能缺少权限校验，需人工补充并确认授权对象与取值。",
+      "NO_ACCEPTANCE_CRITERIA": "未提供 acceptanceCriteria，无法核对构建验收范围；请补充验收标准后再进入代码审查。",
+      "UPDATE_REBUILDS_SOURCE": "update-program 按结构化 spec 整文件重建：spec 未建模的既有源码内容将被替换或移除，请逐行审阅差异后再决定是否进入写入流程。",
+      "NO_SOURCE_CHANGE": "update-program 重建结果与既有源码完全一致，未产生实质差异，未生成补丁文件。"
+    },
+    "writeGate": {
+      "paragraph1": "本次运行仅生成离线构建计划、ABAP 源码草稿（update 模式另含 unified diff）和本报告；未连接 SAP，未创建、修改、激活或读回任何对象，也未创建、释放或导入传输请求。",
+      "paragraph2": "当前基线没有 SAP 写入连接器/绑定，本环境未授权且不支持 SAP 写入；传入 --apply、--execute、--activate、--write、--deploy、--commit、--confirm、--yes、--mode apply 等写入意图参数会以 WRITE_CAPABILITY_UNAVAILABLE 拒绝，且不写产物、不建运行记录。",
+      "paragraph3": "M3 的实机创建/修改/激活/读回闭环需要宿主的真实写入连接器，并在每次写入前展示精确目标与差异、取得逐次明确确认、写入后读回真实结果并留存证据；当前基线只交付安全的离线生成、变更预览与门禁，实际 SAP 写入未验证且不可用，不得声称已创建、已修改或已激活。"
+    },
+    "notices": {
+      "offlineOnly": "本技能仅离线读取显式 --snapshot 并生成本地构建工件；不连接 SAP，不创建/修改/激活/读回任何 SAP 对象，不执行传输释放或导入。",
+      "notActivated": "生成的源码仅为草稿，尚未在 SAP 中创建、修改、激活或验证；不得表述为“已激活”“已上线”或“可直接上线”。",
+      "reviewRequired": "写入前必须完成人工代码审查、目标版本语法/ATC 检查与传输请求流程，并由宿主真实写入连接器逐次展示精确目标与差异、取得明确确认；当前基线不提供该写入能力。",
+      "writeGate": "任何 --apply 或其他写入意图参数都会被拒绝（WRITE_CAPABILITY_UNAVAILABLE），且不写产物、不建运行记录；当前没有已绑定的 SAP 写入连接器，本环境未授权或不支持 SAP 写入。",
+      "limits": "生成器仅支持有限的 report/class 结构化模板，不解析 ABAP 语法或数据流，不保证生成代码可编译或满足业务需求；未在目标系统执行 ATC/SLIN、单元测试或运行时验证。",
+      "noFabrication": "用途、参数、表、权限检查与函数调用均来自输入快照；生成器不补造业务逻辑，也不连接实时系统。"
+    },
+    "code": {
+      "header": "离线构建草稿（abap-build v{version}，模式 {mode}，模板 {template}）",
+      "warning": "本文件尚未在 SAP 中创建/修改/激活，也未读回校验；不得视为已激活或可上线即用。必须经过代码审查、ATC 检查、传输释放与写入前明确确认。",
+      "objectLine": "对象: {object} | 包: {package} | 传输: {transport}",
+      "purposeLine": "用途: {purpose}",
+      "authorLine": "作者: {author}",
+      "transportLocal": "本地（$TMP，无传输请求）",
+      "parametersComment": "选择屏幕参数",
+      "declarationsComment": "数据声明",
+      "authorityComment": "权限检查",
+      "selectComment": "数据读取",
+      "stepsComment": "处理步骤",
+      "endComment": "离线构建结束（未写入 SAP）",
+      "authorityMessage": "权限检查未通过：{object} / {field}",
+      "stepLine": "步骤 {index} · {kind}",
+      "callFailed": "调用函数 {function} 失败"
+    }
+  }
+}

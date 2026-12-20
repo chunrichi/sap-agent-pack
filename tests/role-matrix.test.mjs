@@ -148,7 +148,7 @@ test('role-matrix：矩阵、角色内与跨角色 SoD、high→red、合成标�
   assert.match(html, /<html lang="zh-CN">/);
   assert.match(html, /角色与授权矩阵只读设计评审/);
   assert.match(html, /合成样例数据，仅用于功能验证/);
-  assert.match(html, /sap-agent-pack v0\.5\.0/);
+  assert.match(html, /sap-agent-pack v0\.6\.0/);
   assert.match(html, /Z_MM_BUYER/); assert.match(html, /ME21N/); assert.match(html, /SOD-PO-GR/);
   assert.match(html, /<header class="hero hero-red">/);
   assert.doesNotMatch(html, /<script[^>]*src=|<link[^>]*rel="stylesheet"|<script>/i);
@@ -438,7 +438,7 @@ test('role-matrix：HTML 转义动态内容且原始快照文本保留在 JSON',
   assert.equal(report.resultSummary.warnings.total, 0);
 });
 
-test('role-matrix：中文语言包键完整、动态键齐全且布局与 manifest 符合 v0.5.0 契约', () => {
+test('role-matrix：中文语言包键完整、动态键齐全且布局与 manifest 符合 v0.6.0 契约', () => {
   const raw = JSON.parse(fs.readFileSync(LANG, 'utf8'));
   assert.deepEqual(Object.keys(raw), ['roleMatrix']);
   const t = createTranslator('zh-CN');
@@ -470,7 +470,7 @@ test('role-matrix：中文语言包键完整、动态键齐全且布局与 manif
   assert.equal(fm.name, 'role-matrix'); assert.ok(fm.description.length > 20 && fm.description.length <= 1024);
   assert.ok(skillText.split('\n').length <= 500); assert.match(skillText, /AGENT\.md/); assert.match(skillText, /routing\.md/);
   const manifest = parseYaml(fs.readFileSync(path.join(ROOT, '.agents/skills/role-matrix/skill.yaml'), 'utf8'));
-  assert.equal(manifest.name, 'role-matrix'); assert.equal(manifest.version, '0.5.0');
+  assert.equal(manifest.name, 'role-matrix'); assert.equal(manifest.version, '0.6.0');
   assert.deepEqual(manifest.capabilities.required, []); assert.deepEqual(manifest.capabilities.optional, []);
   assert.ok(manifest.dependsOn.includes('sap-setup')); assert.equal(manifest.produces.length, 3);
   for (const key of ['name', 'version', 'stage', 'summary', 'description', 'capabilities', 'hostRequirements', 'dependsOn', 'snapshotSchema', 'produces', 'artifacts', 'commands', 'notIncluded', 'references']) assert.ok(key in manifest, '缺少 manifest 字段 ' + key);

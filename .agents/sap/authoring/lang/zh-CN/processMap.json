@@ -1,0 +1,202 @@
+{
+  "processMap": {
+    "reportTitle": "流程地图与适配性只读报告",
+    "subtitle": "模块 {module} · 流程范围 {processName} · 节点 {total}（L1 {l1} / L2 {l2} / L3 {l3} / L4 {l4}）",
+    "summary": "基于快照 {snapshotId}（模块 {module}）共 {total} 个流程层级节点：fit {fit}、partial {partial}、gap {gap}、notAssessed {notAssessed}；Gap {gap} 个，未评估 {notAssessed} 个（未评估不计为 fit），CBO 覆盖对象 {cbo} 个，数据警告 {warnings} 项。",
+    "verdict": {
+      "red": "快照内存在 {gap} 个 Gap（缺口）节点，并伴随 {partial} 个部分满足、{notAssessed} 个未评估节点与 {warnings} 项数据警告；需制定 Gap 处置方案并复评，未评估不计为 fit",
+      "amber": "未发现 Gap，但存在 {partial} 个部分满足、{notAssessed} 个未评估节点与 {warnings} 项数据警告；未评估不计为 fit，请补齐评估与处置后复核",
+      "green": "快照内全部节点评估为 fit 且无数据警告；仅代表快照口径，不代表真实系统已验证或流程已验收"
+    },
+    "emptyValue": "—",
+    "notProvided": "未提供",
+    "levels": {
+      "L1": "L1 流程域",
+      "L2": "L2 流程",
+      "L3": "L3 步骤",
+      "L4": "L4 活动"
+    },
+    "fitLabels": {
+      "fit": "满足 (fit)",
+      "partial": "部分满足 (partial)",
+      "gap": "缺口 (gap)",
+      "notAssessed": "未评估 (notAssessed)"
+    },
+    "fitChart": {
+      "fit": "fit",
+      "partial": "partial",
+      "gap": "gap",
+      "notAssessed": "未评估"
+    },
+    "kpis": {
+      "nodes": {
+        "label": "节点总数",
+        "note": "L1 {l1} · L2 {l2} · L3 {l3} · L4 {l4}（占比分母=节点总数 {total}）"
+      },
+      "fit": {
+        "label": "评估为 fit",
+        "note": "fit 占节点总数 {fitOfTotal}；fit 占已评估节点 {fitOfAssessed}（分母=fit+partial+gap={assessed}）"
+      },
+      "partial": {
+        "label": "部分满足 (partial)",
+        "note": "占节点总数 {partialOfTotal}；需补齐能力并复评"
+      },
+      "gap": {
+        "label": "Gap 数",
+        "note": "占节点总数 {gapOfTotal}；需制定处置方案并明确责任人与复评时间"
+      },
+      "notAssessed": {
+        "label": "未评估数",
+        "note": "占节点总数 {notAssessedOfTotal}；不计为 fit，也不计入已评估 fit 占比的分母"
+      },
+      "cbo": {
+        "label": "CBO 覆盖对象数",
+        "note": "去重后 {distinct} 个；关联 {assignments} 次，涉及 {nodesWithCbo} 个节点"
+      },
+      "edges": {
+        "label": "流程顺序连接",
+        "note": "声明边 {total} 条；流程链覆盖 {flowNodes} 个节点"
+      },
+      "warnings": {
+        "label": "数据警告",
+        "note": "缺失负责人/系统、重复 CBO/节点名等；影响结论，不阻断生成"
+      }
+    },
+    "sections": {
+      "hierarchy": {
+        "title": "层级树与流程地图",
+        "description": "按 L1 流程域 → L2 流程 → L3 步骤 → L4 活动展示父子层级；节点色条与右侧徽标表示 fit/partial/gap/notAssessed，第二行显示节点 ID、负责人与系统。图为快照声明的层级结构，不代表实际系统配置。",
+        "empty": "没有可展示的层级节点。",
+        "caption": "层级图展示 {shown} / {total} 个节点（按层级树先序）；完整节点见“流程明细”与 JSON。",
+        "captionAll": "层级图展示全部 {total} 个节点。",
+        "mdNoteTruncated": "HTML 层级图最多展示 {limit} 个节点（当前展示 {shown} / {total}）；上方层级列表列出全部节点。"
+      },
+      "flowChain": {
+        "title": "流程顺序连接图",
+        "description": "有向边 from → to 表示快照声明的先后/衔接关系（来自 edges，不是实时流程日志）；箭头方向即声明方向，按拓扑层级从左到右排列。",
+        "empty": "快照未声明 edges，未绘制流程顺序连接图。",
+        "caption": "流程链展示 {shown} 个节点与 {edges} 条声明顺序边；按拓扑层级从左到右排列，箭头方向为声明方向。",
+        "captionTruncated": "流程链仅展示 {shown} / {total} 个涉及节点与 {edges} 条顺序边（超过 {limit} 个节点时截断）。",
+        "arrowLegend": "箭头表示声明的先后衔接（from → to），不是运行时流程日志。"
+      },
+      "overview": {
+        "title": "流程总览（按 L2 流程汇总）",
+        "description": "每行对应一个 L2 流程（无 L2 时回退为 L1 流程域），统计其整棵子树（含自身与下级 L3/L4）的节点数、各评估数量与去重后的 CBO 对象数。",
+        "empty": "未提供 L2 流程节点；请查看层级图与 L1 汇总。"
+      },
+      "details": {
+        "title": "流程明细（L2 / L3 / L4）",
+        "description": "按层级树先序列出 L2 流程、L3 步骤与 L4 活动；上级列显示父节点名称与 ID，评估列沿用快照声明，notAssessed 表示未评估而非 fit。",
+        "empty": "快照未提供 L2–L4 的流程或步骤节点。"
+      },
+      "disposition": {
+        "title": "Gap 与处置清单",
+        "description": "按 gap → partial → notAssessed → fit 的顺序列出全部节点；notAssessed 保持“未评估”，不计为 fit。处置建议为规则提示，需人工确认负责人、方案与复评时间。",
+        "empty": "没有可展示的节点。"
+      },
+      "cboMapping": {
+        "title": "CBO 对象对应表",
+        "description": "按 CBO 对象名称（不区分大小写归并，显示首次出现的写法）汇总关联节点、层级、系统与最高关注级别；重复出现在多个节点属于正常复用。",
+        "empty": "快照未声明 CBO 对象；CBO 覆盖为 0，不代表实际无对象。"
+      },
+      "systemMapping": {
+        "title": "系统对应表",
+        "description": "按节点声明的 system 与 systems 合并去重后汇总；未声明系统的节点见“数据校验与警告”，不会被当作已确认系统。",
+        "empty": "快照未声明任何系统；请在节点 system/systems 中补充。"
+      },
+      "warnings": {
+        "title": "数据校验与警告",
+        "description": "以下为通过结构校验后仍存在的数据完整性/质量警告；结构、层级或引用错误会直接拒绝快照，不写任何产物。",
+        "empty": "无数据警告，输入结构完整。"
+      },
+      "unconfirmed": {
+        "title": "未确认项与边界",
+        "description": "汇总未评估节点、缺失负责人/系统、评估占比口径与只读边界；未评估不计为 fit，缺失字段保持未提供。",
+        "empty": "无额外未确认项。"
+      }
+    },
+    "columns": {
+      "level": "层级",
+      "nodeId": "节点 ID",
+      "name": "名称",
+      "parent": "上级",
+      "owner": "负责人",
+      "systems": "系统",
+      "fit": "评估",
+      "cboObjects": "CBO 对象",
+      "description": "说明",
+      "note": "备注",
+      "domain": "流程域",
+      "process": "流程（L2）",
+      "nodeCount": "节点数",
+      "subLevels": "L3 / L4",
+      "fitCount": "fit",
+      "partialCount": "partial",
+      "gapCount": "gap",
+      "notAssessedCount": "未评估",
+      "cboCount": "CBO 对象数",
+      "cboName": "CBO 对象",
+      "cboNodeCount": "关联节点数",
+      "cboNodes": "涉及节点",
+      "cboLevels": "涉及层级",
+      "cboSystems": "涉及系统",
+      "worstFit": "最高关注",
+      "systemName": "系统",
+      "systemNodeCount": "关联节点数",
+      "systemNodes": "涉及节点",
+      "systemOwners": "负责人",
+      "systemFit": "fit / partial / gap / 未评估"
+    },
+    "warnings": {
+      "MISSING_OWNER": "节点 {nodeId}（{name}）未提供负责人（owner）。",
+      "MISSING_SYSTEM": "节点 {nodeId}（{name}）未声明系统（system/systems）。",
+      "DUPLICATE_CBO": "节点 {nodeId} 的 cboObjects 中重复出现 CBO 对象 {cbo}（{count} 次），已按首次出现去重。",
+      "DUPLICATE_NODE_NAME": "同级同父节点下出现重复名称“{name}”：{nodeIds}。",
+      "GAP_WITHOUT_NOTE": "gap 节点 {nodeId}（{name}）未提供 note 处置说明。",
+      "PARTIAL_WITHOUT_NOTE": "partial 节点 {nodeId}（{name}）未提供 note 补齐说明。"
+    },
+    "warningBadge": "警告",
+    "disposition": {
+      "suggestion": {
+        "fit": "快照评估为 fit；请结合证据人工复核，确认评估依据与快照范围后归档。",
+        "partial": "部分满足：请确认缺口范围、补齐方案、责任人和复评时间。",
+        "gap": "存在缺口：请制定处置方案（自建/配置/流程调整）并明确责任人、目标日期与复评证据。",
+        "notAssessed": "尚未评估：不得按 fit 处理；请补充评估结论、证据与负责人后再复评。"
+      },
+      "noDetail": "快照未提供说明或备注。",
+      "noteLabel": "备注"
+    },
+    "diagram": {
+      "hierarchyTitle": "流程层级地图（内联 SVG）",
+      "hierarchyDesc": "按 L1 流程域到 L4 活动的父子层级绘制；颜色表示 fit、partial、gap 与 notAssessed。",
+      "hierarchyAria": "流程层级图：展示 {shown} / {total} 个节点，按 L1 至 L4 层级排列。",
+      "flowTitle": "流程顺序连接图（内联 SVG）",
+      "flowDesc": "按 edges 声明的 from → to 关系绘制，箭头表示声明方向；不是运行时流程日志。",
+      "flowAria": "流程顺序图：展示 {shown} 个节点、{edges} 条顺序边。",
+      "legend": "节点评估颜色",
+      "nodeMeta": "{id} · 负责人 {owner} · 系统 {systems}"
+    },
+    "unconfirmed": {
+      "scope": "快照范围：{id} · 模块 {module} · 流程范围 {processName} · 评估日 {asOf} · 来源 {source} · 采集时间 {capturedAt} · 合成标记：{synthetic}。",
+      "assessment": "评估覆盖：节点总数 {total}（L1 {l1} / L2 {l2} / L3 {l3} / L4 {l4}）；fit {fit}、partial {partial}、gap {gap}、notAssessed {notAssessed}。未评估不计为 fit；fit 占节点总数（分母含 notAssessed）为 {fitOfTotal}，fit 占已评估节点（分母=fit+partial+gap={assessed}）为 {fitOfAssessed}。",
+      "notAssessed": "未评估节点（{count} 个）：{ids}。这些节点保持 notAssessed，不计为 fit，须补充评估结论与证据。",
+      "notAssessedNone": "未评估节点：0 个。",
+      "missingOwner": "缺失负责人（owner）的节点（{count} 个）：{ids}。",
+      "missingSystem": "未声明系统（system/systems）的节点（{count} 个）：{ids}。",
+      "warnings": "数据警告 {count} 项，详见“数据校验与警告”章节。",
+      "warningsNone": "数据警告：0 项。",
+      "boundary": "边界：全部结论仅反映输入快照与其声明规则，未连接 SAP、未核实目标系统配置/标准流程/业务证据，不构成改造承诺、工作量承诺或验收结论；处置建议需由业务与 IT 负责人确认。",
+      "notImplemented": "未实现：实时连接 SAP 读取流程/配置/对象、流程挖掘或日志还原、自动生成改造方案/工作量/排期、修改 SAP 配置或对象、非 zh-CN 交付语言。",
+      "syntheticValue": {
+        "true": "是（合成样例，不代表真实系统）",
+        "false": "否"
+      }
+    },
+    "notices": {
+      "readOnly": "本报告为只读流程地图：不连接 SAP、不读取实时流程/配置/对象、不修改任何 SAP 配置或对象；所有结论仅来自输入流程快照。",
+      "snapshotScope": "流程范围、层级、负责人、系统、CBO 对象与 fit/partial/gap/notAssessed 均来自快照声明；未声明的节点、流程、系统或证据未核实，不代表目标系统真实流程全貌。",
+      "fitSemantics": "fit 表示快照评估为满足，partial 为部分满足，gap 为缺口，notAssessed 为未评估；notAssessed 不计为 fit，fit/partial/gap/notAssessed 均为快照口径，不是实时系统验证或验收结论。",
+      "notImplemented": "未实现：连接 SAP 实时读取流程/配置/对象、流程挖掘或日志还原、自动生成改造方案/工作量/排期、修改 SAP 配置或对象、非 zh-CN 交付语言。"
+    }
+  }
+}

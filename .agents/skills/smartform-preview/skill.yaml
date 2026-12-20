@@ -1,0 +1,36 @@
+name: smartform-preview
+version: 0.6.0
+stage: realize
+summary: "基于显式 SmartForm 打印布局快照生成中文离线 SVG/HTML 预览与告警报告：逐页内联 SVG、文字/字段/表格/线条/矩形、越界与溢出标注；不连接 SAP、不产出 PDF。"
+description: "只读 SmartForm 离线打印布局预览；消费显式布局快照，渲染离线 SVG/HTML 与 Markdown/JSON 报告，不连接 SAP、不解析表单源对象、不调用 SAP 渲染/打印。"
+capabilities:
+  required: []
+  optional: []
+hostRequirements:
+  - file-read
+  - file-write
+  - terminal
+dependsOn:
+  - sap-setup
+snapshotSchema: "SmartForm 离线打印布局快照（schemaVersion 1；meta{id,synthetic,capturedAt,source,system?} + form{name,title,description?} + page?/pages?[] + items[]{kind:text|field|table|line|rect,x,y,w,h,...} + sampleData?{}，坐标/尺寸单位 mm，见 SKILL.md）"
+produces:
+  - smartform-preview-report-html
+  - smartform-preview-report-json
+  - smartform-preview-report-markdown
+artifacts:
+  - "sap-artifacts/forms/preview/<id>/<id>-smartform-preview-zh-CN.html"
+  - "sap-artifacts/forms/preview/<id>/<id>-smartform-preview-zh-CN.md"
+  - "sap-artifacts/forms/preview/<id>/<id>-smartform-preview-zh-CN.json"
+commands:
+  - "node .agents/skills/smartform-preview/scripts/smartform-preview.mjs --snapshot <layout.json> [--id <id>] [--root <dir>]"
+notIncluded:
+  - "连接 SAP 或读取/解析 Smart Forms 源对象、窗口、逻辑处理与样式继承"
+  - "调用 SAP 表单渲染、打印或任何 SAP 表单运行时"
+  - "产出 PDF、图片、条码或声称与 SAP 真实打印件像素级一致"
+  - "修改输入快照、项目配置或任何 SAP 对象"
+  - "非 zh-CN 交付语言"
+references:
+  - "../../sap/agent/AGENT.md"
+  - "../../sap/protocol/routing.md"
+  - "../../sap/protocol/evidence.md"
+  - "../../sap/protocol/confirmations.md"

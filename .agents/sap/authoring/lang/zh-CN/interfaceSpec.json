@@ -1,0 +1,191 @@
+{
+  "interfaceSpec": {
+    "reportTitle": "接口映射规格说明书",
+    "subtitle": "接口「{name}」· {direction} · 基于输入快照的字段映射、校验发现与未解决项（只读规格，不连接 SAP）",
+    "verdict": {
+      "red": "存在 {blocking} 项阻断性映射缺口（必填目标字段未映射），另有 {attention} 项待确认；规格补齐前不能视为可交付",
+      "amber": "未发现必填目标缺口，但有 {attention} 项待确认（必填源字段未使用、可选目标未映射、类型/长度风险或人工未决项），请逐项确认",
+      "green": "必填目标字段均已映射，启发式未发现类型/长度风险；{info} 项提示级事项（如可选源字段未使用）仅供确认"
+    },
+    "summary": "接口「{name}」（{direction}）共声明 {sourceFields} 个源字段、{targetFields} 个目标字段与 {mappings} 条映射；目标字段覆盖 {mappedTargets}/{targetFields}（{targetCoverage}），必填目标缺口 {requiredTargetUnmapped} 项；源字段未使用 {unmappedSources} 个（必填 {requiredSourceUnmapped} / 可选 {optionalSourceUnmapped}）；涉及类型/长度风险的映射 {riskMappings} 个（{riskFindings} 条风险发现）。未解决项 {unresolved} 项，前置假设 {assumptions} 条。结论仅来自输入快照与确定性启发式规则，不替代 SAP 类型系统、DDIC 校验或接口联调验证。",
+    "kpis": {
+      "targetCoverage": {
+        "label": "目标字段覆盖率",
+        "note": "已映射 {mapped}/{total} · 必填覆盖 {requiredMapped}/{requiredTotal}"
+      },
+      "requiredGap": {
+        "label": "必填目标缺口",
+        "note": "阻断项：必填目标字段未映射"
+      },
+      "sourceUnmapped": {
+        "label": "未使用源字段",
+        "note": "必填 {required} · 可选 {optional}（必填未使用为待确认，可选未使用为提示）"
+      },
+      "typeRisk": {
+        "label": "类型/长度风险",
+        "note": "共 {findings} 条发现（类型族 {family} / 长度 {length} / 未知类型 {unknown}）· 仅启发式提示"
+      },
+      "fixed": {
+        "label": "固定值映射",
+        "note": "带转换规则 {transformed} 条 · 总映射 {total} 条"
+      },
+      "unresolved": {
+        "label": "未解决项",
+        "note": "阻断 {blocking} · 待确认 {attention} · 提示 {info}"
+      }
+    },
+    "directions": {
+      "inbound": "入站（inbound）",
+      "outbound": "出站（outbound）",
+      "bidirectional": "双向（bidirectional）"
+    },
+    "levels": {
+      "blocking": "阻断",
+      "attention": "待确认",
+      "info": "提示"
+    },
+    "requiredLabels": {
+      "required": "必填",
+      "optional": "可选"
+    },
+    "statusLabels": {
+      "mapped": "已映射",
+      "fixed": "固定值",
+      "missingRequired": "缺失（必填）",
+      "missingOptional": "缺失（可选）"
+    },
+    "usage": {
+      "used": "已使用",
+      "unusedRequired": "未使用（必填）",
+      "unusedOptional": "未使用（可选）"
+    },
+    "overviewLabels": {
+      "interfaceName": "接口名称",
+      "direction": "方向",
+      "description": "接口描述",
+      "sourceSystem": "源系统",
+      "targetSystem": "目标系统",
+      "trigger": "触发方式",
+      "snapshot": "快照 ID",
+      "source": "快照来源",
+      "generatedAt": "生成时间"
+    },
+    "sections": {
+      "overview": {
+        "title": "接口概览",
+        "description": "接口名称、方向、源/目标系统与触发方式；全部来自显式输入快照，不连接 SAP。",
+        "empty": "—"
+      },
+      "mappingTable": {
+        "title": "接口映射规格表",
+        "description": "每个目标字段一行，按目标字段定义顺序排列；转换规则只原样记录快照中的 transform 或 fixedValue，不生成、不执行转换代码。",
+        "empty": "没有可展示的字段映射。"
+      },
+      "sourceUsage": {
+        "title": "源字段使用情况",
+        "description": "列出每个源字段被哪些目标字段引用，并区分必填/可选源字段的未使用情况；未使用仅表示快照内没有映射引用，不代表字段可删除。",
+        "empty": "没有源字段定义。"
+      },
+      "validationFindings": {
+        "title": "校验发现",
+        "description": "按确定性规则列出目标缺口、未使用源字段与类型/长度启发式风险；阻断项须在规格定稿前解决，提示项仅需确认。",
+        "empty": "未命中当前校验规则（不代表接口已验证或可交付）。"
+      },
+      "unresolved": {
+        "title": "未解决项",
+        "description": "汇总阻断项与待确认项，供规格评审逐项关闭；提示级事项不列入，仍可在校验发现中查看。",
+        "empty": "没有阻断或待确认的未解决项。"
+      },
+      "assumptions": {
+        "title": "前置假设",
+        "description": "本规格采用的口径假设与快照中声明的业务假设；使用前须与接口责任人确认。",
+        "empty": "未声明任何前置假设。"
+      }
+    },
+    "columns": {
+      "overviewItem": "项目",
+      "overviewValue": "内容",
+      "sourceField": "源字段",
+      "targetField": "目标字段",
+      "transform": "转换规则",
+      "required": "必填",
+      "statusNote": "状态/备注",
+      "type": "类型",
+      "length": "长度",
+      "usage": "使用情况",
+      "usedBy": "被引用目标字段",
+      "note": "说明/备注"
+    },
+    "findings": {
+      "REQUIRED_TARGET_UNMAPPED": {
+        "title": "必填目标字段未映射",
+        "message": "目标字段 {targetField} 为必填，但未找到任何映射；请补充 sourceField 或 fixedValue 映射，或与接口责任人确认后调整字段必填性。"
+      },
+      "OPTIONAL_TARGET_UNMAPPED": {
+        "title": "可选目标字段未映射",
+        "message": "可选目标字段 {targetField} 未映射；如非目标接口保留字段，请补充映射或在说明中记录不映射原因。"
+      },
+      "REQUIRED_SOURCE_UNMAPPED": {
+        "title": "必填源字段未被使用",
+        "message": "必填源字段 {sourceField} 未被任何映射引用；请确认是否遗漏映射，或该字段确实无需下发。"
+      },
+      "OPTIONAL_SOURCE_UNMAPPED": {
+        "title": "可选源字段未被使用",
+        "message": "可选源字段 {sourceField} 未被任何映射引用；如非预留字段，请确认无需映射。"
+      },
+      "TYPE_FAMILY_MISMATCH": {
+        "title": "类型族不一致（启发式）",
+        "message": "映射 {sourceField}（{sourceType}）→ {targetField}（{targetType}）的类型族不同（{sourceFamily} → {targetFamily}）；请确认格式转换已由 transform 处理或补充转换说明。"
+      },
+      "TYPE_UNKNOWN": {
+        "title": "类型未识别（启发式）",
+        "message": "映射 {sourceField}（{sourceType}）→ {targetField}（{targetType}）包含内置类型族未识别的类型；无法按启发式判断兼容性，需人工确认。"
+      },
+      "LENGTH_RISK": {
+        "title": "长度可能不足（启发式）",
+        "message": "映射 {sourceField}（长度 {sourceLength}）→ {targetField}（长度 {targetLength}）的源长度大于目标长度，存在截断风险；请确认 transform 已做截断/校验或目标长度足够。"
+      },
+      "MANUAL_OPEN_ISSUE": {
+        "title": "人工未决项",
+        "message": "快照 openIssues 声明：{text}"
+      }
+    },
+    "typeFamilies": {
+      "character": "字符",
+      "numeric": "数值",
+      "date": "日期",
+      "time": "时间",
+      "timestamp": "时间戳",
+      "binary": "二进制",
+      "boolean": "布尔",
+      "other": "未识别"
+    },
+    "baseAssumptions": {
+      "typeHeuristic": "类型/长度兼容判断仅基于字段声明的简单类型族与长度启发式，不是 SAP 类型系统、DDIC 校验或转换运行时验证。",
+      "noTransform": "报告只原样展示快照提供的 transform 与 fixedValue，不生成、不执行转换代码，也不推断未声明的转换逻辑。",
+      "scope": "规格仅覆盖快照列出的字段、映射与人工假设；数据字典域值、小数位/单位、消息与错误映射、幂等与异常处理不在本次范围。",
+      "snapshot": "快照由人工或只读导出整理，非 SAP 实时元数据；接口责任人需在联调前核实源/目标字段定义。"
+    },
+    "notices": {
+      "readOnly": "本报告由本地确定性脚本只读生成，不连接 SAP、不读取真实 DDIC、不修改任何系统或输入快照。",
+      "snapshotScope": "所有结论仅基于显式 --snapshot 提供的接口定义快照；快照是声明性输入，不等于 SAP 实时元数据或已实现的接口。",
+      "heuristic": "类型族与长度兼容为启发式提醒，不是 SAP 类型系统校验，也不替代联调、映射测试或数据字典核对。",
+      "noTransform": "本技能不生成转换代码或映射程序，只记录输入中的 transform 与 fixedValue。",
+      "notImplemented": "未实现：连接 SAP、读取真实 DDIC/接口仓库、执行转换或联调、自动生成映射代码、非 zh-CN 交付。"
+    },
+    "emptyValue": "—",
+    "notProvided": "未提供",
+    "listSeparator": "、",
+    "joiner": "；",
+    "fixedValueSource": "（固定值）",
+    "fixedValueDisplay": "固定值 {value}",
+    "codesPrefix": "规则码：{codes}",
+    "findingMeta": {
+      "ruleCode": "规则码",
+      "level": "级别",
+      "targetField": "目标字段",
+      "sourceField": "源字段",
+      "mapping": "映射序号"
+    }
+  }
+}

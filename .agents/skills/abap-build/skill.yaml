@@ -1,0 +1,39 @@
+name: abap-build
+version: 0.6.0
+stage: realize
+summary: "基于显式构建计划快照离线生成 ABAP 源码草稿、更新差异与写入门禁。"
+description: "离线生成 ABAP report/class 源码草稿与变更预览；不连接或写入 SAP，--apply 等写入意图一律拒绝。"
+capabilities:
+  required: []
+  optional: []
+hostRequirements:
+  - file-read
+  - file-write
+  - terminal
+dependsOn:
+  - sap-setup
+snapshotSchema: "构建计划快照（schemaVersion 1：meta + mode + template(report|class) + target{name,package,transport?,description?,existingSource?} + spec{purpose,parameters?,selects?,authorityChecks?,steps?,author?} + requirements? + acceptanceCriteria?，详见 SKILL.md）"
+produces:
+  - abap-build-plan-html
+  - abap-build-plan-json
+  - abap-build-plan-markdown
+  - abap-source-draft
+  - abap-update-patch
+artifacts:
+  - "sap-artifacts/builds/abap/<id>/<id>-abap-build-zh-CN.html"
+  - "sap-artifacts/builds/abap/<id>/<id>-abap-build-zh-CN.md"
+  - "sap-artifacts/builds/abap/<id>/<id>-abap-build-zh-CN.json"
+  - "sap-artifacts/builds/abap/<id>/<id>-<object>.abap"
+  - "sap-artifacts/builds/abap/<id>/<id>-<object>.abap.patch"
+commands:
+  - "node .agents/skills/abap-build/scripts/abap-build.mjs --snapshot <build-plan.json> [--id <id>] [--root <dir>]"
+notIncluded:
+  - "连接 SAP，创建、修改、激活或读回 ABAP 对象，或创建/释放/导入传输请求"
+  - "接受 --apply 等写入意图参数或执行任何 SAP 写入/部署动作"
+  - "alv-report 等其他模板、复杂业务逻辑自动补全、语法树/数据流分析与编译验证"
+  - "非 zh-CN 交付语言"
+references:
+  - "../../sap/agent/AGENT.md"
+  - "../../sap/protocol/routing.md"
+  - "../../sap/protocol/evidence.md"
+  - "../../sap/protocol/confirmations.md"

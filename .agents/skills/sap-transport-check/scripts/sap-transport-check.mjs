@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// sap-transport-check v0.5：只读快照 → 确定性报告；不连接 SAP、不写 SAP。
+// sap-transport-check v0.6：只读快照 → 确定性报告；不连接 SAP、不写 SAP。
 import { resolveReportRun } from '../../../sap/toolkit/lib/report-cli.mjs';
 import { buildTransportReport } from '../../../sap/toolkit/lib/transport-check.mjs';
 

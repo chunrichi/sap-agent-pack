@@ -1,0 +1,37 @@
+name: process-map
+version: 0.6.0
+stage: realize
+summary: "基于流程地图快照生成中文只读流程地图报告：校验 L1–L4 层级与流程顺序边，统计节点数、层级分布、fit/partial/gap/notAssessed、Gap 与 CBO 覆盖，输出内联 SVG 层级图/流程图、Gap 与处置清单、CBO/系统对应表及 HTML/Markdown/JSON。"
+description: "只读流程地图：消费显式 --snapshot 的本地 JSON 流程快照，校验层级、所有权/系统与 fit/partial/gap/notAssessed，生成内联 SVG 层级图/流程图、KPI、流程明细、Gap 与处置清单、CBO/系统对应表、未确认项与证据；不连接 SAP、不读取实时流程/配置、不修改对象，notAssessed 不计为 fit。"
+capabilities:
+  required: []
+  optional: []
+hostRequirements:
+  - file-read
+  - file-write
+  - terminal
+dependsOn:
+  - sap-setup
+snapshotSchema: "流程地图快照（schemaVersion 1；meta{id,synthetic,capturedAt?,source?,system?,asOf?} + scope{module,processName?} + nodes[]{id,name,level,parent?,owner?,system?,systems?,description?,fit,cboObjects?,inputs?,outputs?,controls?,note?} + edges?[{from,to,label?}]，见 SKILL.md）"
+produces:
+  - process-map-report-html
+  - process-map-report-json
+  - process-map-report-markdown
+artifacts:
+  - "sap-artifacts/process/<id>/<id>-process-map-zh-CN.html"
+  - "sap-artifacts/process/<id>/<id>-process-map-zh-CN.md"
+  - "sap-artifacts/process/<id>/<id>-process-map-zh-CN.json"
+commands:
+  - "node .agents/skills/process-map/scripts/process-map.mjs --snapshot <process.json>"
+  - "node .agents/skills/process-map/scripts/process-map.mjs --snapshot <process.json> --id <id> --root <dir>"
+notIncluded:
+  - "连接 SAP 或实时读取流程、配置、对象与日志"
+  - "流程挖掘、运行时日志还原或自动验证实际系统流程"
+  - "自动生成改造方案、工作量估算或排期"
+  - "修改 SAP 配置、对象或业务数据"
+  - "非 zh-CN 交付语言"
+references:
+  - "../../sap/agent/AGENT.md"
+  - "../../sap/protocol/routing.md"
+  - "../../sap/protocol/evidence.md"
+  - "../../sap/protocol/confirmations.md"

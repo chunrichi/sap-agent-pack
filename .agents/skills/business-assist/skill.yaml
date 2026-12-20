@@ -1,0 +1,35 @@
+name: business-assist
+version: 0.6.0
+stage: realize
+summary: "基于显式业务快照做销售订单交付预检、采购到货与发票状态、单据影响分析与动作计划预览（写入门禁）。"
+description: "业务单据只读预检与动作计划预览；不连接 SAP、不执行任何业务写入；--execute 必被拒绝。"
+capabilities:
+  required: []
+  optional: []
+hostRequirements:
+  - file-read
+  - file-write
+  - terminal
+dependsOn:
+  - sap-setup
+snapshotSchema: "只读业务快照（schemaVersion 1：meta + salesOrders?/purchaseOrders?/deliveries?/invoices?/stocks?/requestedActions?，见 SKILL.md）"
+produces:
+  - business-assist-report-html
+  - business-assist-report-json
+  - business-assist-report-markdown
+artifacts:
+  - "sap-artifacts/business/<id>/<id>-business-assist-zh-CN.html"
+  - "sap-artifacts/business/<id>/<id>-business-assist-zh-CN.md"
+  - "sap-artifacts/business/<id>/<id>-business-assist-zh-CN.json"
+commands:
+  - "node .agents/skills/business-assist/scripts/business-assist.mjs --snapshot <business.json> --intent <order-delivery|purchase-fulfillment|document-impact|action-plan> [--doc <单据ID|物料号>] [--id <id>] [--root <dir>]"
+notIncluded:
+  - "连接 SAP 或任何业务写入连接器/绑定、执行确认、自动执行过账/收货/发货/开票/清账/解除冻结/修改主数据"
+  - "实时读取库存、信用、ATP、批次、质检、凭证流、应收应付余额或付款/清账状态"
+  - "替代人工审批、业务决策或正式审计结论"
+  - "非 zh-CN 交付语言"
+references:
+  - "../../sap/agent/AGENT.md"
+  - "../../sap/protocol/routing.md"
+  - "../../sap/protocol/evidence.md"
+  - "../../sap/protocol/confirmations.md"

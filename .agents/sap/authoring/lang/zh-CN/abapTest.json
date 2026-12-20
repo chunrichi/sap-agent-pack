@@ -1,0 +1,198 @@
+{
+  "abapTest": {
+    "reportTitle": "ABAP 测试设计/执行快照只读汇总报告",
+    "subtitle": "基于显式测试快照的用例状态、通过率、覆盖矩阵、缺陷关联与缺口分析（不连接 SAP、不执行测试）",
+    "verdict": {
+      "red": "存在 {failed} 个失败用例、{unclosedHighCritical} 个未关闭的高/严重缺陷（已执行 {executed} / 共 {total}，其中阻塞 {blocked}、未执行 {notRun}），判定为红色阻断；本结论仅基于输入快照，不替代 ATC/SLIN、真实运行时测试或正式签核。",
+      "amber": "未发现失败用例或未关闭的高/严重缺陷，但仍有阻塞 {blocked} 个、未执行 {notRun} 个、证据/缺口警告 {warnings} 项、未关闭的其他缺陷 {openDefects} 个（其中未关闭高/严重缺陷 {unclosedHighCritical} 个），不能判为通过；需补齐证据与执行后再评审。",
+      "green": "全部 {passed} 个用例均为 passed 且提供证据，无阻塞、未执行、证据/缺口警告或未关闭缺陷（仅基于输入快照口径，不替代 ATC/SLIN、真实运行时测试或正式签核）。"
+    },
+    "reasonCodesLine": "判定依据码：{codes}。",
+    "summary": "快照日期 {asOf}：共 {total} 个用例，通过 {passed}、失败 {failed}、阻塞 {blocked}、未执行 {notRun}；已执行 {executed} 个（passed + failed），已执行口径通过率 {passRate}，总用例口径通过率 {passRateTotal}；缺陷 {defects} 个（未关闭 {openDefects} 个，其中高/严重 {unclosedHighCritical} 个），证据/缺口警告 {warnings} 项。未执行与阻塞均不计入已执行分母，未执行绝不计为通过；本报告只读消费显式快照，不代表真实 SAP 运行时结果或正式签核。",
+    "kpis": {
+      "total": {
+        "label": "用例总数",
+        "note": "unit {unit} · integration {integration} · regression {regression} · negative {negative} · 未标注 {unspecified}"
+      },
+      "passed": {
+        "label": "通过",
+        "note": "需 actual 或 evidence；仅有 actual 会触发 PASSED_WITHOUT_EVIDENCE"
+      },
+      "failed": {
+        "label": "失败",
+        "note": "存在任一 failed 用例即判定 red"
+      },
+      "blocked": {
+        "label": "阻塞",
+        "note": "需提供非空 note；计入未执行，不计为通过"
+      },
+      "notRun": {
+        "label": "未执行",
+        "note": "不计入已执行分母，绝不计为通过"
+      },
+      "passRate": {
+        "label": "通过率（已执行口径）",
+        "note": "{passed} / {executed}（passed + failed）；总用例口径 {totalBasis}"
+      },
+      "defects": {
+        "label": "未关闭缺陷",
+        "note": "缺陷总数 {total} · 其中高/严重未关闭 {unclosedHighCritical}"
+      }
+    },
+    "values": {
+      "notApplicable": "—",
+      "none": "无",
+      "notProvided": "未提供",
+      "percent": "{value}%"
+    },
+    "types": {
+      "unit": "单元测试（unit）",
+      "integration": "集成测试（integration）",
+      "regression": "回归测试（regression）",
+      "negative": "负向测试（negative）",
+      "unspecified": "未标注类型"
+    },
+    "priorities": {
+      "high": "高（high）",
+      "medium": "中（medium）",
+      "low": "低（low）",
+      "unspecified": "未标注优先级"
+    },
+    "statuses": {
+      "passed": "通过",
+      "failed": "失败",
+      "blocked": "阻塞",
+      "notRun": "未执行"
+    },
+    "severities": {
+      "critical": "严重（critical）",
+      "high": "高（high）",
+      "medium": "中（medium）",
+      "low": "低（low）"
+    },
+    "defectStatuses": {
+      "open": "未关闭（open）",
+      "inProgress": "处理中（inProgress）",
+      "closed": "已关闭（closed）"
+    },
+    "badges": {
+      "warning": "警告"
+    },
+    "scope": {
+      "object": "测试对象",
+      "package": "包",
+      "transport": "传输请求",
+      "specRef": "规格/构建引用",
+      "environmentSystem": "测试环境系统",
+      "environmentClient": "客户端",
+      "environmentNote": "环境说明",
+      "asOf": "状态截至日期（asOf）",
+      "capturedAt": "采集时间",
+      "source": "数据来源"
+    },
+    "columns": {
+      "scopeItem": "项目",
+      "scopeValue": "值",
+      "testType": "类型",
+      "priority": "优先级",
+      "passed": "通过",
+      "failed": "失败",
+      "blocked": "阻塞",
+      "notRun": "未执行",
+      "total": "合计",
+      "caseId": "用例 ID",
+      "caseTitle": "标题",
+      "status": "状态",
+      "defect": "关联缺陷",
+      "detail": "实际结果 / 阻塞说明",
+      "note": "备注",
+      "defectId": "缺陷 ID",
+      "defectTitle": "缺陷标题",
+      "severity": "严重度",
+      "defectStatus": "缺陷状态",
+      "linkedCases": "关联用例"
+    },
+    "sections": {
+      "scope": {
+        "title": "测试范围与环境",
+        "description": "测试对象、包、传输、规格引用与环境信息均来自输入快照；环境仅为快照声明，本技能未连接或探测该环境。",
+        "empty": "未提供测试范围信息。"
+      },
+      "typeCoverage": {
+        "title": "类型覆盖矩阵",
+        "description": "按用例 type 统计 passed / failed / blocked / notRun；type 省略时归入“未标注类型”。空白类型也显示为 0，不推断覆盖。",
+        "empty": "无用例可统计。"
+      },
+      "priorityCoverage": {
+        "title": "优先级覆盖矩阵",
+        "description": "按用例 priority 统计各状态数量；priority 省略时归入“未标注优先级”，不按默认优先级处理。",
+        "empty": "无用例可统计。"
+      },
+      "cases": {
+        "title": "用例明细",
+        "description": "按输入顺序列出全部用例：触发条件、预期、实际、证据、关联缺陷与逐条证据警告；仅反映快照声明。",
+        "empty": "无测试用例。"
+      },
+      "blockers": {
+        "title": "失败 / 阻塞阻断清单",
+        "description": "列出 failed 与 blocked 用例；failed 或未关闭的高/严重缺陷直接判定 red，blocked 至少判定 amber。",
+        "empty": "没有失败或阻塞用例。"
+      },
+      "notRun": {
+        "title": "未执行清单",
+        "description": "notRun 用例不计入已执行分母，也绝不计为通过；请补齐执行结果后再评审。",
+        "empty": "没有未执行（notRun）用例。"
+      },
+      "defects": {
+        "title": "缺陷关联",
+        "description": "缺陷来自快照 defects；关联用例由 case.defectId 与 defect.caseIds 合并去重。未关闭（open / inProgress）的高/严重缺陷判定 red。",
+        "empty": "快照未提供缺陷记录。"
+      },
+      "gaps": {
+        "title": "证据与缺口警告",
+        "description": "列出通过缺证据、失败未关联缺陷、缺陷未关联用例等缺口；存在任意警告时结论不会为 green。",
+        "empty": "未发现证据或缺口警告。"
+      },
+      "evidencePolicy": {
+        "title": "证据政策与统计口径",
+        "description": "以下规则决定快照校验、通过率与 tone，是确定性口径说明，不构成对真实测试完整性的保证。",
+        "empty": "无口径说明。"
+      }
+    },
+    "case": {
+      "itemTitle": "{id} · {title}",
+      "trigger": "触发/步骤：{trigger}",
+      "given": "前置条件：{given}",
+      "inputs": "输入：{inputs}",
+      "expected": "预期结果：{expected}",
+      "actual": "实际结果：{actual}",
+      "evidence": "证据：{evidence}",
+      "note": "备注：{note}",
+      "warnings": "证据/缺口警告：{warnings}",
+      "warningLine": "{code}",
+      "metaType": "类型",
+      "metaPriority": "优先级",
+      "metaStatus": "状态",
+      "metaDefect": "关联缺陷"
+    },
+    "warnings": {
+      "PASSED_WITHOUT_EVIDENCE": "用例 {caseId} 状态为 passed 但未提供 evidence；仅有 actual 不足以作为通过证据，需补充证据后再判定。",
+      "FAILED_WITHOUT_DEFECT": "用例 {caseId} 状态为 failed 但未关联 defectId；失败用例应关联缺陷以形成闭环。",
+      "DEFECT_WITHOUT_CASE": "缺陷 {defectId} 未关联任何用例；请核对缺陷与用例的对应关系。"
+    },
+    "evidencePolicy": {
+      "paragraph1": "必填与拒绝规则：passed 与 failed 必须至少提供非空 actual 或 evidence 之一，否则快照被拒绝（INVALID_SNAPSHOT）；blocked 必须提供非空 note；notRun 不要求 actual、evidence 或 note。ID 必须唯一，status/type/priority/severity 等枚举必须合法，when/trigger、then/expected 各为同一字段的别名且只能提供一种。",
+      "paragraph2": "证据与缺口警告：passed 未提供 evidence 时产生 PASSED_WITHOUT_EVIDENCE；failed 未提供 defectId 时产生 FAILED_WITHOUT_DEFECT；缺陷未关联任何用例时产生 DEFECT_WITHOUT_CASE。存在任一警告时结论不会为 green，警告必须在回复中转告。",
+      "paragraph3": "通过率口径：已执行口径 = passed / (passed + failed)，总用例口径 = passed / total；分母为 0 时显示“—”，不当作 0%。blocked 与 notRun 均不计入已执行，notRun 绝不计为通过；为 0 的计数不会用猜测数据填补。",
+      "paragraph4": "tone 规则：存在 failed 用例或未关闭（open / inProgress）的 high/critical 缺陷 → red；否则存在 blocked、notRun、证据/缺口警告或任何未关闭缺陷 → amber；全部用例 passed 且均有证据、无阻塞/未执行/警告/未关闭缺陷 → green。green 仅表示快照门禁通过，不代表真实系统验证或正式签核。"
+    },
+    "notices": {
+      "readOnly": "本技能只读消费显式 --snapshot 的测试设计/执行快照；不连接 SAP、不执行 SAP 程序、不写回测试结果、不修改任何系统或快照。",
+      "snapshotScope": "状态、实际结果、证据与缺陷均来自输入快照（团队人工整理或测试工具导出）；本技能未运行测试、未读取实时测试日志，快照未记录的内容保持未提供。",
+      "passRate": "通过率仅以已执行用例（passed + failed）为分母；blocked 与 notRun 不计入已执行，notRun 绝不计为通过。报告同时给出总用例口径的通过率作为参考。",
+      "notAtc": "本报告不替代 ATC/SLIN 静态检查、ABAP Unit 或真实运行时测试、性能与安全测试；passed 仅表示快照声明该用例通过。",
+      "notSignoff": "green 仅表示输入快照内用例全部通过且无证据/缺陷缺口，不代表正式测试签核或上线批准；业务验收与 Go/No-Go 决策仍需负责人确认。",
+      "toneRule": "tone 只是快照门禁提示：failed 或未关闭高/严重缺陷 → red；blocked、notRun、证据警告或任何未关闭缺陷 → amber；其余全通过且有证据 → green。"
+    }
+  }
+}

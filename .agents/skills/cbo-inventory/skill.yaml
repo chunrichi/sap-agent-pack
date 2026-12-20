@@ -1,5 +1,5 @@
 name: cbo-inventory
-version: 0.5.0
+version: 0.6.0
 stage: explore
 summary: "基于客户业务对象包盘点快照生成中文只读 CBO 盘点报告：类型/包计数、复用排行、未引用/孤岛候选与重复/近似线索。"
 description: "只读 CBO 客户业务对象盘点；不连接 SAP、不修改对象、候选仅为推断提示。"

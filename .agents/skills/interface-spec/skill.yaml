@@ -1,0 +1,35 @@
+name: interface-spec
+version: 0.6.0
+stage: explore
+summary: "基于接口定义快照生成中文接口映射规格：字段映射表、覆盖率、必填缺口、类型/长度启发式风险与未解决项。"
+description: "只读接口映射规格与缺口检查；不连接 SAP、不读真实 DDIC、不生成或执行转换代码。"
+capabilities:
+  required: []
+  optional: []
+hostRequirements:
+  - file-read
+  - file-write
+  - terminal
+dependsOn:
+  - sap-setup
+snapshotSchema: "接口定义快照（schemaVersion 1；meta + interface + sourceFields[] + targetFields[] + mappings[] + assumptions? + openIssues?，见 SKILL.md）"
+produces:
+  - interface-spec-report-html
+  - interface-spec-report-markdown
+  - interface-spec-report-json
+artifacts:
+  - "sap-artifacts/interfaces/<id>/<id>-interface-spec-zh-CN.html"
+  - "sap-artifacts/interfaces/<id>/<id>-interface-spec-zh-CN.md"
+  - "sap-artifacts/interfaces/<id>/<id>-interface-spec-zh-CN.json"
+commands:
+  - "node .agents/skills/interface-spec/scripts/interface-spec.mjs --snapshot <interface.json> [--id <id>] [--root <dir>]"
+notIncluded:
+  - "连接 SAP、读取真实 DDIC/接口仓库或执行接口联调"
+  - "生成或执行转换代码/映射程序，解析 transform 做真实类型推导"
+  - "验证域值、小数位/单位、消息与错误映射、幂等与异常处理"
+  - "非 zh-CN 交付语言"
+references:
+  - "../../sap/agent/AGENT.md"
+  - "../../sap/protocol/routing.md"
+  - "../../sap/protocol/evidence.md"
+  - "../../sap/protocol/confirmations.md"

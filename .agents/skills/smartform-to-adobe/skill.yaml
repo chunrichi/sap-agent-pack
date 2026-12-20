@@ -1,0 +1,36 @@
+name: smartform-to-adobe
+version: 0.6.0
+stage: realize
+summary: "基于代表待转换 SmartForm 布局的显式布局快照离线生成 SmartForm → Adobe 映射计划：逐类型规则、逐元素映射、等价/需人工确认状态、人工步骤与启发式工作量、未验证缺口与 ADS 未实现声明。"
+description: "离线 SmartForm → Adobe 布局映射计划；只读布局快照，不执行转换、不调用 ADS、不生成 Adobe 表单模板或 PDF、不连接 SAP，不宣称 1:1 等价；--apply 等写入意图一律拒绝。"
+capabilities:
+  required: []
+  optional: []
+hostRequirements:
+  - file-read
+  - file-write
+  - terminal
+dependsOn:
+  - sap-setup
+snapshotSchema: "SmartForm 离线打印布局快照（schemaVersion 1；meta{id,synthetic,capturedAt,source,system?} + form{name,title,description?} + page?/pages?[] + items[]{kind:text|field|table|line|rect,x,y,w,h,...} + sampleData?{}；代表待转换 SmartForm 布局，不含源码/窗口/逻辑处理，坐标/尺寸单位 mm，见 SKILL.md）"
+produces:
+  - smartform-to-adobe-plan-html
+  - smartform-to-adobe-plan-json
+  - smartform-to-adobe-plan-markdown
+artifacts:
+  - "sap-artifacts/forms/convert/<id>/<id>-smartform-to-adobe-zh-CN.html"
+  - "sap-artifacts/forms/convert/<id>/<id>-smartform-to-adobe-zh-CN.md"
+  - "sap-artifacts/forms/convert/<id>/<id>-smartform-to-adobe-zh-CN.json"
+commands:
+  - "node .agents/skills/smartform-to-adobe/scripts/smartform-to-adobe.mjs --snapshot <layout.json> [--id <id>] [--root <dir>]"
+notIncluded:
+  - "执行 SmartForm → Adobe 转换、调用 ADS 或任何 Adobe/SAP 表单渲染/打印"
+  - "生成 Adobe 表单模板（XDP/XML）、脚本、交互、字体嵌入或 PDF/图片/条码"
+  - "解析 SmartForm 源码/窗口/逻辑处理/条件打印，或宣称 1:1 等价、可自动执行"
+  - "连接 SAP 或写入任何系统；接受 --apply 等写入意图参数"
+  - "非 zh-CN 交付语言"
+references:
+  - "../../sap/agent/AGENT.md"
+  - "../../sap/protocol/routing.md"
+  - "../../sap/protocol/evidence.md"
+  - "../../sap/protocol/confirmations.md"

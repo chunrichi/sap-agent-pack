@@ -1,0 +1,36 @@
+name: smartform-build
+version: 0.6.0
+stage: realize
+summary: "基于显式布局快照离线生成 SmartForm 构建规格/元数据包、构造映射、前置条件与验收/回读清单；不连接 SAP、不生成可导入 SmartForm 源码/XML、不创建/激活/打印表单。"
+description: "离线 SmartForm 构建规格与写入门禁；只读布局快照与可选 build 元数据（表单名/包/传输），输出中文 HTML/Markdown/JSON；--apply 等写入意图一律以 WRITE_CAPABILITY_UNAVAILABLE 拒绝。"
+capabilities:
+  required: []
+  optional: []
+hostRequirements:
+  - file-read
+  - file-write
+  - terminal
+dependsOn:
+  - sap-setup
+snapshotSchema: "SmartForm 离线打印布局快照（schemaVersion 1；meta{id,synthetic,capturedAt,source,system?} + form{name,title,description?} + page?/pages?[] + items[]{kind:text|field|table|line|rect,x,y,w,h,...} + sampleData?{} + 可选 build{formName,package,transport?,owner?,note?}，坐标/尺寸单位 mm，见 SKILL.md）"
+produces:
+  - smartform-build-spec-html
+  - smartform-build-spec-json
+  - smartform-build-spec-markdown
+artifacts:
+  - "sap-artifacts/forms/build/<id>/<id>-smartform-build-zh-CN.html"
+  - "sap-artifacts/forms/build/<id>/<id>-smartform-build-zh-CN.md"
+  - "sap-artifacts/forms/build/<id>/<id>-smartform-build-zh-CN.json"
+commands:
+  - "node .agents/skills/smartform-build/scripts/smartform-build.mjs --snapshot <layout.json> [--id <id>] [--root <dir>]"
+notIncluded:
+  - "连接 SAP、读取实时对象目录/授权，或创建/修改/激活/读回/打印 SmartForm"
+  - "生成可导入 SAP 的 SmartForm 源码/XML，或解析 SmartForm 源码/窗口/逻辑处理/样式继承"
+  - "调用 ADS、产出 PDF/图片/条码，或声称已渲染/已打印真实表单"
+  - "接受 --apply 等写入意图参数或执行任何 SAP 写入/传输动作"
+  - "非 zh-CN 交付语言"
+references:
+  - "../../sap/agent/AGENT.md"
+  - "../../sap/protocol/routing.md"
+  - "../../sap/protocol/evidence.md"
+  - "../../sap/protocol/confirmations.md"

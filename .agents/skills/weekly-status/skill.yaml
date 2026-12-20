@@ -1,5 +1,5 @@
 name: weekly-status
-version: 0.5.0
+version: 0.6.0
 stage: run
 summary: "基于项目模型与执行快照生成中文项目周报并做 Q-gate 只读证据检查。"
 description: "只读周报与 Q-gate 检查；不改基线模型或看板、不连接 SAP。"

@@ -1,9 +1,9 @@
 ---
 name: cutover-readiness
-description: 基于项目团队整理的切换计划与演练快照生成中文只读“切换就绪”检查报告：校验任务依赖、负责人、重要度、状态与日期，按规则列出关键/高重要任务受阻、逾期未完成、依赖未完成、已完成缺证据、演练 failed/planned/notRun、回滚计划未就绪或未演练、Go/No-Go 审批 pending/rejected 与未决问题，区分红色阻断与关注项，给出 ready 布尔、KPI、阻断/关注清单（含规则码与证据）、任务检查表、演练与审批表、数据缺口声明，输出自包含离线 HTML、Markdown 与 JSON。用于“检查切换是否就绪 / 生成 cutover readiness 报告 / 演练结果够不够 / 回滚计划是否验证 / Go/No-Go 审批是否齐全”等请求。当前 v0.5 只读消费输入快照，不连接 SAP、不执行切换或回滚演练、不修改系统或快照、不批准 Go/No-Go；合成快照会显式标注。
+description: 基于项目团队整理的切换计划与演练快照生成中文只读“切换就绪”检查报告：校验任务依赖、负责人、重要度、状态与日期，按规则列出关键/高重要任务受阻、逾期未完成、依赖未完成、已完成缺证据、演练 failed/planned/notRun、回滚计划未就绪或未演练、Go/No-Go 审批 pending/rejected 与未决问题，区分红色阻断与关注项，给出 ready 布尔、KPI、阻断/关注清单（含规则码与证据）、任务检查表、演练与审批表、数据缺口声明，输出自包含离线 HTML、Markdown 与 JSON。用于“检查切换是否就绪 / 生成 cutover readiness 报告 / 演练结果够不够 / 回滚计划是否验证 / Go/No-Go 审批是否齐全”等请求。当前 v0.6 只读消费输入快照，不连接 SAP、不执行切换或回滚演练、不修改系统或快照、不批准 Go/No-Go；合成快照会显式标注。
 ---
 
-# 切换就绪与演练只读检查（v0.5）
+# 切换就绪与演练只读检查（v0.6）
 
 > 先读 [AGENT.md](../../sap/agent/AGENT.md)、[routing.md](../../sap/protocol/routing.md)、[evidence.md](../../sap/protocol/evidence.md)。本技能只读校验输入快照并按确定性规则生成中文报告；不连接 SAP、不执行切换或回滚、不修改任何系统、项目配置或快照，不构成 Go/No-Go 批准。
 

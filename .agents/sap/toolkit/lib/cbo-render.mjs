@@ -1,7 +1,7 @@
 import { REPORT_VERSION, escapeReportHtml, renderReportMarkdown } from './report-render.mjs';
 import { OBJECT_TYPES, EDGE_GROUPS, KIND_GROUP } from './cbo-model.mjs';
 
-// cbo-render v0.5.0：自包含中文离线 HTML（关系图技能含内联 SVG）、Markdown 壳与通用分段渲染。
+// cbo-render v0.6.0：自包含中文离线 HTML（关系图技能含内联 SVG）、Markdown 壳与通用分段渲染。
 // 不引用任何外部资源或脚本；所有动态文本经 escapeReportHtml 转义。
 
 export const TYPE_COLORS = {

@@ -1,9 +1,9 @@
 ---
 name: cbo-relation-map
-description: 基于客户业务对象关系快照生成中文只读 CBO 关系图报告：校验 nodes/edges 与每条关系的 stated/inferred 来源，计算排除 DDIC typing 后的业务 hub、连通分组、孤立点、邻接表与直接/间接影响面提示，并在自包含 HTML 中输出确定性内联 SVG 关系图（节点按类型着色、边带箭头、推断关系虚线、超过 30 节点绘制 Top hub 子图），同时输出 Markdown 与 JSON。用于“画客户业务对象关系图 / CBO 对象依赖关系 / 看哪些对象是关系 hub / 找孤立对象或连通分组 / 评估变更影响面”。当前 v0.5.0 只读消费显式 --snapshot 的 JSON 快照，不连接 SAP、不读取实时对象或源码、不修改对象，关系来源与影响面仅为快照口径。
+description: 基于客户业务对象关系快照生成中文只读 CBO 关系图报告：校验 nodes/edges 与每条关系的 stated/inferred 来源，计算排除 DDIC typing 后的业务 hub、连通分组、孤立点、邻接表与直接/间接影响面提示，并在自包含 HTML 中输出确定性内联 SVG 关系图（节点按类型着色、边带箭头、推断关系虚线、超过 30 节点绘制 Top hub 子图），同时输出 Markdown 与 JSON。用于“画客户业务对象关系图 / CBO 对象依赖关系 / 看哪些对象是关系 hub / 找孤立对象或连通分组 / 评估变更影响面”。当前 v0.6.0 只读消费显式 --snapshot 的 JSON 快照，不连接 SAP、不读取实时对象或源码、不修改对象，关系来源与影响面仅为快照口径。
 ---
 
-# CBO 客户业务对象关系图（v0.5.0）
+# CBO 客户业务对象关系图（v0.6.0）
 
 > 先读 [AGENT.md](../../sap/agent/AGENT.md)、[routing.md](../../sap/protocol/routing.md)、[evidence.md](../../sap/protocol/evidence.md)。本技能只分析显式传入的 JSON 关系快照并写本地报告与证据；不连接 SAP、不读取实时对象目录、不修改对象。
 

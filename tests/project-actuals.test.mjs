@@ -203,7 +203,7 @@ test('project-actuals：基线/实际融合看板、未上报语义、延迟颜�
   assert.match(html, /项目基线 \/ 实际进度融合看板/); assert.match(html, /实际进度测试项目（示例）/);
   assert.match(html, /bar-track/); assert.match(html, /bar-fill actual tone-red" style="width:43%"/);
   assert.match(html, /bar-fill plan" style="width:63%"/);
-  assert.match(html, /未上报/); assert.match(html, /sap-artifacts|sap-agent-pack v0\.5\.0/);
+  assert.match(html, /未上报/); assert.match(html, /sap-artifacts|sap-agent-pack v0\.6\.0/);
   const md = fs.readFileSync(path.join(dir, out.markdownPath), 'utf8');
   assert.match(md, /^# 项目基线 \/ 实际进度融合看板/m); assert.match(md, /## 按工作流：基线计划 vs 实际上报/);
   assert.match(md, /基线模型 SHA-256/); assert.match(md, /未上报/); assert.doesNotMatch(md, /MISSING_I18N|undefined/);

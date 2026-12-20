@@ -1,0 +1,476 @@
+{
+  "abapDocs": {
+    "common": {
+      "yes": "是",
+      "no": "否",
+      "notProvided": "未提供",
+      "emptyValue": "—",
+      "warning": "警告",
+      "syntheticSpec": "合成样例快照：本规格观察仅用于功能验证，不代表任何真实 SAP 系统、客户源码或业务逻辑。",
+      "syntheticManual": "合成样例快照：本用户手册仅用于功能验证，不代表任何真实 SAP 系统、业务流程或最终用户操作指引。"
+    },
+    "spec": {
+      "reportTitle": "ABAP 程序规格观察：{program}",
+      "subtitle": "基于显式源码快照的只读、确定性、行号级启发式观察（不编译、不连接 SAP、非完整语义还原）",
+      "verdict": "启发式静态规格观察 · 未验证/缺口 {gaps} 项 · 非完整语义还原",
+      "summary": "共观察 {files} 个源码文件（主程序 1 个、include {includes} 个，合计 {lines} 行），识别选择屏幕字段 {selectFields} 个、数据声明/字段 {fieldTotal} 条、表/视图对象 {tables} 个、SELECT 语句 {selects} 条（循环内数据库访问 {loopDbAccess} 条）、权限检查 {authorityChecks} 项、步骤/处理块 {steps} 个；列出未验证/缺口 {gaps} 项、数据质量警告 {warnings} 项。所有结论均为逐行文本规则得到的启发式观察，需人工在目标系统核实。",
+      "kpis": {
+        "files": {
+          "label": "源码文件",
+          "note": "主程序 1 · include {includes} · 共 {lines} 行"
+        },
+        "tables": {
+          "label": "表/视图对象",
+          "note": "读取 {reads} 个 · 修改 {writes} 个 · 未核实 DDIC 类型"
+        },
+        "selects": {
+          "label": "SELECT 语句",
+          "note": "循环内数据库访问 {loopDb} · FOR ALL ENTRIES {fae}"
+        },
+        "authority": {
+          "label": "权限检查",
+          "note": "不同权限对象 {objects} 个"
+        },
+        "steps": {
+          "label": "步骤/处理块",
+          "note": "展示 {shown} 个 · 未闭合 {unclosed} 个"
+        },
+        "gaps": {
+          "label": "未验证/缺口",
+          "note": "未验证 {unverified} · 不可用 {unavailable} · 警告 {warnings}"
+        }
+      },
+      "origins": {
+        "snapshot": "快照 program 字段",
+        "sourceRef": "{file} 第 {line} 行"
+      },
+      "headerRows": {
+        "programName": "程序名（快照）",
+        "programType": "程序类型（源码声明）",
+        "declaredName": "声明名称（源码）",
+        "snapshotTitle": "快照标题",
+        "snapshotDescription": "快照说明",
+        "headerDescription": "源码头注释描述",
+        "author": "作者",
+        "created": "创建日期",
+        "changedBy": "修改人",
+        "changedOn": "修改日期"
+      },
+      "selectionKinds": {
+        "parameter": "PARAMETERS 参数",
+        "select-option": "SELECT-OPTIONS 选择选项"
+      },
+      "fieldKinds": {
+        "data": "DATA 变量",
+        "types": "TYPES 类型",
+        "constants": "CONSTANTS 常量",
+        "statics": "STATICS 静态变量",
+        "class-data": "CLASS-DATA 类属性",
+        "field-symbols": "FIELD-SYMBOLS 字段符号",
+        "ranges": "RANGES 范围表",
+        "tables": "TABLES 表工作区"
+      },
+      "fieldNotes": {
+        "structure": "结构体定义（BEGIN OF … END OF）",
+        "inline": "内联声明 DATA(…) = …"
+      },
+      "selectForms": {
+        "single": "单行 SELECT",
+        "standard": "标准 SELECT"
+      },
+      "blockKinds": {
+        "event": "事件块",
+        "form": "子程序 FORM",
+        "method": "方法 METHOD",
+        "function": "函数 FUNCTION",
+        "loop": "循环 LOOP",
+        "if": "分支 IF",
+        "case": "分支 CASE",
+        "do": "循环 DO",
+        "while": "循环 WHILE",
+        "try": "异常处理 TRY",
+        "select": "SELECT…ENDSELECT 循环",
+        "class": "类 CLASS",
+        "enhancement": "增强 ENHANCEMENT"
+      },
+      "messageTypes": {
+        "E": "错误 E",
+        "W": "警告 W",
+        "I": "信息 I",
+        "S": "成功 S",
+        "A": "中止 A",
+        "X": "退出 X",
+        "dynamic": "动态类型",
+        "unknown": "未知类型"
+      },
+      "messageCategories": {
+        "message": "MESSAGE 消息",
+        "sy-subrc": "sy-subrc 检查",
+        "raise": "异常抛出 RAISE",
+        "catch": "异常捕获 CATCH"
+      },
+      "dependencyKinds": {
+        "function-module": "函数模块 CALL FUNCTION",
+        "class": "类 / 实例化",
+        "method": "方法调用",
+        "form": "子程序 PERFORM",
+        "program": "程序调用 SUBMIT",
+        "transaction": "事务调用",
+        "include": "INCLUDE 包含"
+      },
+      "enhancementKinds": {
+        "enhancement": "ENHANCEMENT 增强",
+        "enhancement-point": "ENHANCEMENT-POINT 增强点",
+        "enhancement-section": "ENHANCEMENT-SECTION 增强段",
+        "customer-function": "CUSTOMER-FUNCTION 客户函数"
+      },
+      "hardcodingKinds": {
+        "hardcoded-url": "硬编码 URL",
+        "hardcoded-client": "硬编码客户端",
+        "secret-like": "疑似凭据类字面量（已脱敏）"
+      },
+      "hardcodingDetails": {
+        "hardcoded-url": "字面量 {value}（仅记录到路径，已截断并去除查询串）",
+        "hardcoded-client": "与固定客户端字面量 {values} 比较或赋值",
+        "secret-like": "疑似凭据类标识 {identifier} 被赋予字面量；取值已脱敏，不展示，请人工核查",
+        "queryOmitted": "（查询串已省略）",
+        "unknownIdentifier": "未识别标识符"
+      },
+      "statusLabels": {
+        "unverified": "未验证",
+        "unavailable": "不可用"
+      },
+      "loopMark": "循环内",
+      "unclosedMark": "未找到结束语句",
+      "selectNoWhere": "无 WHERE 子句",
+      "messageDynamic": "动态消息（目标文本未解析）",
+      "dependencyClassNote": "所属类 {className}",
+      "sections": {
+        "programHeader": {
+          "title": "程序头与元信息",
+          "description": "来源分为快照字段与源码观察：源码声明类型/名称来自 REPORT 等声明语句或 *& 头注释；标题、说明、作者、日期均按识别结果展示，未识别时明确写“未提供”，不推断补齐。"
+        },
+        "selectionScreen": {
+          "title": "选择屏幕（PARAMETERS / SELECT-OPTIONS）",
+          "description": "仅记录声明位置可见的参数名、类型/参照、默认值、必填与修饰词；选择文本（Selection Texts）未随源码提供，界面标签需另行确认。",
+          "empty": "未发现 PARAMETERS 或 SELECT-OPTIONS 声明；程序可能没有选择屏幕，或其声明位于未提供的 include 中。"
+        },
+        "fields": {
+          "title": "字段与数据声明",
+          "description": "有限抽取 DATA / TYPES / CONSTANTS / STATICS / CLASS-DATA / FIELD-SYMBOLS / RANGES / TABLES 的声明名与类型参照；不展开结构体组件、不解析 DDIC 定义。",
+          "empty": "未发现可识别的数据声明语句。"
+        },
+        "tables": {
+          "title": "透明表/视图访问（读取与修改）",
+          "description": "从 FROM / JOIN / UPDATE / INSERT / MODIFY / DELETE 子句按名称抽取；未连接数据字典，无法确认对象是透明表、视图还是其他对象；MODIFY 目标可能是内表，需人工确认。",
+          "empty": "未发现可识别的数据库访问语句；通过函数模块、类或动态 SQL 产生的访问未纳入。"
+        },
+        "selects": {
+          "title": "关键 SELECT 语句",
+          "description": "每条 SELECT 记录读取字段、FROM/JOIN 目标、WHERE 条件（截断展示）、UP TO n ROWS、FOR ALL ENTRIES、INTO 目标与是否位于循环内；条件与子查询仅按文本截取，不还原语义。",
+          "empty": "未发现 SELECT 语句。"
+        },
+        "loopDbAccess": {
+          "title": "循环内数据库访问",
+          "description": "按已识别的 LOOP / DO / WHILE / SELECT…ENDSELECT 块结构判断；宏、动态调用或其他未识别循环不在此列，标记为启发式观察。",
+          "empty": "未发现循环（LOOP/DO/WHILE/SELECT…ENDSELECT）内的数据库访问；未识别循环不在此列。"
+        },
+        "steps": {
+          "title": "关键业务步骤与处理块",
+          "description": "有限抽取事件块、FORM、METHOD、FUNCTION、LOOP、IF、CASE、DO、WHILE、TRY、SELECT…ENDSELECT、CLASS 与 ENHANCEMENT 的起止行；步骤编号按文件顺序与起始行稳定生成，未闭合块会标注。",
+          "empty": "未发现可识别的结构化处理块。"
+        },
+        "authorityChecks": {
+          "title": "权限检查（AUTHORITY-CHECK）",
+          "description": "仅记录 OBJECT 与 ID 后面的字段名；不验证权限对象/字段在目标系统是否存在，也不评估授权值是否满足最小权限原则。",
+          "empty": "未在已提供源码中发现 AUTHORITY-CHECK；不表示程序没有权限校验（可能位于未提供的 include、外部逻辑或由其他机制实现）。"
+        },
+        "messages": {
+          "title": "消息与错误处理（MESSAGE / sy-subrc / 异常）",
+          "description": "汇总 MESSAGE 语句的类型/编号/消息类或字面量文本、引用 sy-subrc 的语句，以及 RAISE/CATCH 的异常类；消息文本元素未提供时仅记录编号，异常文本与运行时上下文未核实。",
+          "empty": "未发现 MESSAGE、sy-subrc 检查或异常语句；不表示程序没有错误处理。"
+        },
+        "dependencies": {
+          "title": "调用依赖（CALL FUNCTION / 类 / 方法等）",
+          "description": "抽取函数模块调用、方法调用与实例化、PERFORM、SUBMIT、事务调用与 INCLUDE；动态目标无法静态确认时标为动态，未验证被调用对象在目标系统是否存在。",
+          "empty": "未发现可识别的调用依赖。"
+        },
+        "enhancements": {
+          "title": "增强点线索",
+          "description": "按 ENHANCEMENT / ENHANCEMENT-POINT / ENHANCEMENT-SECTION 与 CALL CUSTOMER-FUNCTION 语句识别；不代表增强已激活或实现存在。",
+          "empty": "未发现增强点语句线索。"
+        },
+        "outputs": {
+          "title": "输出语句线索（WRITE）",
+          "description": "有限抽取 WRITE 语句的输出表达式（截断展示）；输出也可能通过 ALV、表单、文件或类实现，未纳入观察。",
+          "empty": "未发现 WRITE 输出语句；输出可能通过 ALV、表单、文件或调用类实现，未纳入观察。"
+        },
+        "hardcoding": {
+          "title": "硬编码线索",
+          "description": "按字面量与关键字模式匹配 URL、固定客户端和疑似凭据类赋值；疑似凭据的取值已脱敏且不展示，URL 去除查询串；仅为人工复核入口，可能漏报/误报。",
+          "empty": "未命中当前硬编码线索规则；未命中不等于没有硬编码。"
+        },
+        "gaps": {
+          "title": "未确认 / 缺口清单",
+          "description": "逐项列出本次观察的未验证与不可用范围；未发现某项不等于不存在。所有条目均为推断/未验证或不可用，不是已确认事实。",
+          "empty": "没有未确认或缺口条目（仅表示规则未产生条目，不代表已完整还原语义）。"
+        },
+        "assumptions": {
+          "title": "ASSUMPTIONS / 未验证 / 启发式范围声明",
+          "description": "使用本规格前请先阅读以下口径与假设；规格内容不构成编译结果、完整语义还原或目标系统行为确认。"
+        },
+        "warnings": {
+          "title": "数据质量警告",
+          "description": "以下为通过结构校验后仍存在的数据质量或截断警告；结构或输入错误会直接拒绝快照，不写任何产物。",
+          "empty": "无数据质量警告。"
+        }
+      },
+      "columns": {
+        "item": "项目",
+        "value": "内容",
+        "basis": "依据",
+        "selectionKind": "类型",
+        "name": "名称",
+        "typeRef": "类型/参照",
+        "defaultValue": "默认值",
+        "obligatory": "必填",
+        "modifiers": "修饰词",
+        "location": "位置",
+        "fieldName": "字段/变量",
+        "fieldKind": "声明类别",
+        "note": "备注",
+        "object": "对象",
+        "readCount": "读取",
+        "writeCount": "修改",
+        "accessDetail": "访问明细（文件:行 操作）",
+        "selectId": "SELECT",
+        "selectForm": "形式",
+        "selectFields": "读取字段",
+        "selectTables": "表/视图",
+        "selectWhere": "WHERE 条件",
+        "flags": "其他标记",
+        "operation": "操作",
+        "enclosingLoop": "所在循环",
+        "stepId": "步骤",
+        "blockKind": "结构",
+        "stepName": "名称/摘要",
+        "lineRange": "行范围（文件:起–止）",
+        "parentStep": "上层步骤",
+        "authObject": "权限对象",
+        "authFields": "检查字段",
+        "enclosingBlock": "所在块",
+        "messageCategory": "类别",
+        "messageContent": "内容",
+        "dependencyKind": "类别",
+        "dependencyTarget": "名称/目标",
+        "dynamic": "动态",
+        "enhancementKind": "种类",
+        "outputText": "输出内容",
+        "hardcodingKind": "类别",
+        "hardcodingDetail": "线索（已脱敏/截断）"
+      },
+      "warnings": {
+        "PROGRAM_NAME_MISMATCH": "源码声明的程序名 {declared} 与快照 program.name {snapshot} 不一致（不区分大小写比较）；请确认快照是否对应此源码。",
+        "HEADER_NOT_FOUND": "源码开头未识别到 *& 报表头注释块；标题、作者、创建日期等元信息无法从源码观察。",
+        "UNCLOSED_BLOCK": "{file} 第 {line} 行起始的块未找到匹配的结束语句；其结束行按后续语句或文件末尾估算，需人工确认。",
+        "BLOCKS_TRUNCATED": "步骤/处理块共识别 {total} 个，报告仅展示前 {shown} 个；未展示的块未纳入步骤清单。",
+        "FIELDS_TRUNCATED": "字段/数据声明共识别 {total} 条，报告仅保留前 {shown} 条；其余声明未纳入字段清单。",
+        "UNMATCHED_BLOCK_END": "{file} 第 {line} 行出现没有对应起始语句的块结束关键字；该行未匹配到块。"
+      },
+      "gaps": {
+        "STATIC_SCOPE": "本规格仅依据输入源码做逐行文本与有限块结构的确定性启发式观察：未编译、未生成语法树、未做数据流/控制流分析，不是完整语义还原。",
+        "SAP_NOT_CONNECTED": "未连接 SAP，未读取运行时数据、数据字典、文本元素、变式、权限对象、函数模块或类定义；源码之外的事实不可用。",
+        "INCLUDES_NOT_PROVIDED": "快照未提供 include 源码；被包含代码中的表访问、权限检查、消息和处理块未纳入观察。",
+        "INCLUDES_PARTIAL": "快照提供了 {includes} 个 include；仅分析这些源码，未被提供或嵌套的 include 未纳入观察。",
+        "DDIC_UNVERIFIED": "未连接数据字典，无法确认被访问的 {tables} 个表/视图对象的类型、存在性或字段；仅按语句中的名称记录。",
+        "DYNAMIC_TARGETS": "发现 {count} 处动态表名/动态目标（见位置），无法静态确认目标对象，未计入表/视图清单。",
+        "NO_AUTHORITY_CHECK_OBSERVED": "未在已提供源码中发现 AUTHORITY-CHECK；不表示程序没有权限校验（可能位于未提供的 include、外部逻辑或由其他机制实现）。",
+        "NO_ERROR_HANDLING_OBSERVED": "未发现 MESSAGE、sy-subrc 检查或异常语句；不表示程序没有错误处理（可能位于未提供的 include 或由框架处理）。",
+        "NO_DB_ACCESS_OBSERVED": "未发现可识别的数据库访问语句；可能通过函数模块、类、动态 SQL 或未提供的 include 访问数据。",
+        "MODIFY_TARGET_AMBIGUOUS": "发现 {count} 条 MODIFY 语句目标；MODIFY 既可作用于透明表也可作用于内表，未做类型解析，表/视图清单中的 MODIFY 目标需人工确认。",
+        "SELECTION_TEXTS_NOT_PROVIDED": "选择屏幕共 {count} 个字段，但选择文本/参数文本未随源码提供；界面标签需另行确认。",
+        "MESSAGE_TEXT_NOT_PROVIDED": "发现 {count} 条未含字面量文本的 MESSAGE；消息文本元素未提供，仅记录类型、编号与消息类，实际文本需在目标系统核实。",
+        "HEADER_METADATA_PARTIAL": "源码头注释未识别到以下字段：{missing}；缺失项按“未提供”处理，不表示程序没有这些属性。",
+        "HARDCODING_HEURISTIC": "发现 {count} 条硬编码线索；规则仅基于字面量与关键字模式，可能漏报/误报，疑似凭据取值已脱敏，请人工核实。",
+        "SELECT_WITHOUT_WHERE": "发现 {count} 条未带 WHERE 子句的 SELECT；可能为全表读取，也可能受客户端、权限或其他机制限制，需人工确认。"
+      },
+      "assumptions": {
+        "staticScope": "观察对象仅限快照 program 与 includes 中提供的源码；未提供的 include、宏展开、动态调用目标与外部逻辑不在观察范围。",
+        "heuristic": "所有结果为逐行文本规则与有限块结构匹配的启发式观察，不是编译结果、语法树或完整语义还原；控制流/数据流仅做有限登记。",
+        "lineNumbers": "行号为各源码文件内从 1 开始的物理行号（换行已归一）；include 的观察项带文件名与行号，语句跨行时以起始行为准并记录结束行。",
+        "noSap": "未连接 SAP，不核实数据字典类型、权限对象、函数模块、类、消息文本或运行时行为；源码中提到的对象是否存在未验证。",
+        "absence": "“未发现”某项（如 AUTHORITY-CHECK、错误处理、数据库访问）只表示已提供源码与当前规则未命中，不等于不存在；可能存在漏报。",
+        "hardcoding": "硬编码与增强线索仅为人工复核入口，可能漏报/误报；疑似凭据类字面量已脱敏且不展示取值，请按安全流程人工处理。"
+      },
+      "notices": {
+        "readOnly": "本报告为只读源码规格观察：不连接 SAP、不编译、不激活、不修改 ABAP 源码或任何 SAP 对象，不替代完整代码审查、运行时测试或 ATC/SLIN 检查。",
+        "sourceScope": "结论仅覆盖输入源码快照（主程序与声明的 include）；快照即证据，不等于实时系统或完整程序行为。",
+        "heuristic": "全部抽取基于确定性文本/有限块结构启发式规则，带源码行号；不保证完整或零误报，未验证/缺口清单列出了已知范围限制。",
+        "noSap": "未连接 SAP，未核实数据字典对象、权限对象、函数模块、类、消息文本、文本元素与实际运行时行为。",
+        "privacy": "如源码包含疑似凭据、密钥或个人信息，请人工脱敏后再分享本报告；硬编码线索的取值已做脱敏/截断处理，但仍可能存在遗漏。",
+        "notImplemented": "未实现：连接 SAP 读取源码或 DDIC、编译/语法检查、AST/数据流/控制流分析、完整语义还原、运行时追踪、自动生成或修改 ABAP 代码，以及非 zh-CN 交付语言。"
+      },
+      "programTypes": {
+        "report": "可执行报表 REPORT",
+        "program": "通用程序 PROGRAM",
+        "function-pool": "函数组 FUNCTION-POOL",
+        "class-pool": "类池 CLASS-POOL",
+        "interface-pool": "接口池 INTERFACE-POOL",
+        "type-pool": "类型池 TYPE-POOL",
+        "include": "包含程序 INCLUDE",
+        "unknown": "未识别类型"
+      }
+    },
+    "manual": {
+      "reportTitle": "最终用户操作手册：{program}",
+      "subtitle": "基于人工整理的用户操作事实快照生成 · {title}",
+      "verdict": {
+        "complete": "用户手册基于已提供事实生成 · 未发现数据缺口警告",
+        "partial": "用户手册基于已提供事实生成 · 数据缺口/警告 {warnings} 项"
+      },
+      "summary": "本手册依据显式人工事实快照整理：包含操作步骤 {steps} 步、字段说明 {fields} 个、常见消息 {messages} 条、前置条件 {prerequisites} 项、预期输出 {outputs} 项、注意事项 {notes} 条、联系人 {contacts} 个；数据缺口/警告 {warnings} 项。未提供的字段、步骤或说明保持“未提供”，不做推断或补造。",
+      "notSpecified": "未说明",
+      "kpis": {
+        "steps": {
+          "label": "操作步骤",
+          "note": "含预期结果 {withExpected} 步 · 含界面说明 {withScreen} 步"
+        },
+        "fields": {
+          "label": "字段说明",
+          "note": "必填 {required} 个 · 必填性未说明 {unspecified} 个"
+        },
+        "messages": {
+          "label": "常见消息",
+          "note": "来自快照声明的消息与处理说明"
+        },
+        "prerequisites": {
+          "label": "前置条件",
+          "note": "适用角色 {roles} 个 · 仅来自快照"
+        },
+        "warnings": {
+          "label": "数据缺口警告",
+          "note": "不阻断生成，但提示事实不完整"
+        }
+      },
+      "overview": {
+        "programName": "程序名",
+        "title": "程序标题",
+        "purpose": "程序用途",
+        "audience": "适用对象",
+        "roles": "适用角色",
+        "relatedSpecProgram": "关联规格程序",
+        "relatedSpecNote": "仅在元数据中记录的程序名，未与规格输出核对，也未据此补造步骤"
+      },
+      "steps": {
+        "badge": "步骤 {n}",
+        "expectedLine": "预期结果：{value}",
+        "screenLine": "界面/屏幕：{value}",
+        "idLabel": "步骤 ID",
+        "fieldsLabel": "引用字段"
+      },
+      "prerequisites": {
+        "itemTitle": "前置条件 {n}"
+      },
+      "outputs": {
+        "itemTitle": "输出 {n}"
+      },
+      "notes": {
+        "itemTitle": "注意事项 {n}"
+      },
+      "sections": {
+        "overview": {
+          "title": "概览与适用对象",
+          "description": "程序名、标题、用途与适用对象全部来自快照 program 字段；未提供的项明确标注“未提供”。"
+        },
+        "prerequisites": {
+          "title": "前置条件",
+          "description": "执行本手册步骤前需要满足的条件（权限、主数据、前置单据等）由快照声明；未提供时不代表没有前置条件。",
+          "empty": "快照未提供前置条件；请向流程负责人确认后再操作。"
+        },
+        "fields": {
+          "title": "字段说明表",
+          "description": "字段名、界面标签、是否必填、类型与帮助说明均来自快照 fields；必填性未说明时显示“未说明”，不默认按必填或非必填处理。",
+          "empty": "快照未提供字段说明；请勿依据本手册猜测界面字段。"
+        },
+        "steps": {
+          "title": "操作步骤",
+          "description": "按快照顺序编号展示；预期结果与界面/屏幕未提供时标注“未提供”，不推断界面、按钮或系统行为。",
+          "empty": "快照未提供操作步骤；本工具不会编造步骤。"
+        },
+        "outputs": {
+          "title": "预期结果与输出",
+          "description": "列出快照声明的预期结果或输出物；实际系统结果仍需在目标环境核实。",
+          "empty": "快照未提供预期结果与输出说明；请以实际系统结果和流程负责人确认为准。"
+        },
+        "messages": {
+          "title": "常见消息与处理",
+          "description": "消息代码、文本、含义、可能原因与建议处理均来自快照；未提供的原因或处理显示“未提供”，不推断系统消息含义。",
+          "empty": "快照未提供常见消息/错误；请勿据此推断系统消息含义。"
+        },
+        "notes": {
+          "title": "注意事项",
+          "description": "列出快照声明的注意事项与操作提醒。",
+          "empty": "快照未提供注意事项。"
+        },
+        "contacts": {
+          "title": "联系人与支持",
+          "description": "列出快照声明的工作联系人/支持渠道；请勿在快照中写入个人敏感信息或凭据。",
+          "empty": "快照未提供联系人或支持渠道。"
+        },
+        "limitations": {
+          "title": "范围与限制",
+          "description": "本手册的生成边界与未实现能力如下；使用前请确认。"
+        },
+        "warnings": {
+          "title": "数据缺口与警告",
+          "description": "以下为通过结构校验后仍存在的事实缺口或引用警告；警告不阻断生成，但表示手册事实不完整，需补充快照后重新生成。",
+          "empty": "无数据缺口警告。"
+        }
+      },
+      "columns": {
+        "item": "项目",
+        "value": "内容",
+        "fieldName": "字段名",
+        "fieldLabel": "界面标签",
+        "required": "是否必填",
+        "fieldType": "类型",
+        "fieldHelp": "帮助说明",
+        "messageCode": "消息代码",
+        "messageText": "消息文本",
+        "messageMeaning": "含义",
+        "messageCause": "可能原因",
+        "messageAction": "建议处理",
+        "contactName": "姓名",
+        "contactRole": "角色",
+        "contactInfo": "联系方式"
+      },
+      "warnings": {
+        "NO_PREREQUISITES_PROVIDED": "快照未提供前置条件；手册无法说明操作前需要满足的权限、主数据或前置单据，请补充确认。",
+        "NO_FIELDS_PROVIDED": "快照未提供字段说明；手册不会推断或补造界面字段。",
+        "NO_OUTPUTS_PROVIDED": "快照未提供预期结果与输出；手册无法说明操作完成后的预期结果。",
+        "NO_MESSAGES_PROVIDED": "快照未提供常见消息/错误及处理说明；手册不会推断系统消息含义。",
+        "NO_NOTES_PROVIDED": "快照未提供注意事项。",
+        "NO_CONTACTS_PROVIDED": "快照未提供联系人或支持渠道。",
+        "AUDIENCE_NOT_PROVIDED": "快照未提供适用对象（program.audience）；请在发布前确认手册面向的角色或用户群体。",
+        "STEP_EXPECTED_MISSING": "步骤 {order}（{stepId}，{title}）未提供预期结果（expected）；手册中显示“未提供”。",
+        "STEP_FIELD_UNDEFINED": "步骤 {order}（{stepId}）引用了未在 fields 中定义的字段：{field}；该字段无字段说明，请补充 fields 定义或核对引用名称。"
+      },
+      "limitations": {
+        "noSap": "不连接 SAP，不读取或修改任何 SAP 系统、程序、表或数据；本手册仅为离线文档。",
+        "noUi": "不截图、不执行界面、不访问 GUI/浏览器、不自动发现真实字段、按钮、菜单路径或屏幕布局。",
+        "noDiscovery": "不读取程序源码、不调用 abap-to-spec、不依据关联程序名补造步骤或字段；全部内容来自本事实快照。",
+        "noFabrication": "未提供的字段、步骤、前置条件、输出、消息与注意事项保持“未提供”并给出警告，不做推断或编造。",
+        "snapshotOnly": "手册只反映快照声明的事实；实际系统行为、界面与权限需由流程负责人在目标系统核实。",
+        "notImplemented": "未实现：实时读取 SAP、截图/录屏、界面自动化、字段自动发现、步骤自动生成、发布到文档平台，以及非 zh-CN 交付语言。"
+      },
+      "notices": {
+        "readOnly": "本手册为只读离线文档：不连接 SAP、不执行任何界面操作、不修改任何系统或数据，不替代正式培训、标准操作程序或流程负责人的确认。",
+        "sourceScope": "全部内容来自显式 --snapshot 的人工事实快照（meta.source）；快照即证据，未提供项不会从其他来源补全。",
+        "noFabrication": "未提供的字段、步骤或说明保持“未提供”；如快照与真实系统不一致，以目标系统与流程负责人确认为准。",
+        "toneMeaning": "结论颜色仅提示快照事实完整性（绿色=未发现缺口警告，黄色=存在数据缺口警告），不是对业务正确性、权限或上线就绪的判定。",
+        "privacy": "请在快照中仅保留必要的工作联系人信息，不要写入密码、令牌、个人敏感信息或客户业务数据；分享手册前请人工复核。",
+        "notImplemented": "未实现：连接 SAP、截图/执行界面、自动发现真实字段、从规格输出补造步骤、发布/审批流程，以及非 zh-CN 交付语言。"
+      }
+    }
+  }
+}

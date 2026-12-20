@@ -1,6 +1,6 @@
 import { TOOL_VERSION } from './project-render.mjs';
 
-export const REPORT_VERSION = '0.5.0';
+export const REPORT_VERSION = '0.6.0';
 
 const CSS = `
 :root{--ink:#13233f;--muted:#63718a;--line:#dfe5ef;--bg:#f2f5fa;--card:#fff;--brand:#155eef;--brand-soft:#eaf1ff;--navy:#0c1f3d;--green:#0e8a5f;--amber:#b25e00;--red:#c53030;--radius:16px;--shadow:0 10px 30px rgba(15,36,72,.06)}
@@ -32,7 +32,7 @@ h1,h2,h3{margin:0;line-height:1.3;font-weight:700}h2{font-size:21px}h3{font-size
 .section-kicker{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--brand);text-transform:uppercase;margin-bottom:4px}
 .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px;box-shadow:var(--shadow);min-height:100px;display:flex;flex-direction:column;justify-content:space-between}
-.kpi-label{font-size:12px;color:var(--muted);font-weight:600}.kpi-value{font-size:24px;font-weight:750;letter-spacing:-.02em;color:var(--ink);margin-top:6px;word-break:break-word}.kpi-note{font-size:11px;color:var(--muted)}
+.kpi-label{font-size:12px;color:var(--muted);font-weight:600}.kpi-value{font-size:24px;font-weight:750;letter-spacing:-.02em;color:var(--ink);margin-top:6px;word-break:break-word}.kpi-value.kpi-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;font-weight:700;letter-spacing:0;line-height:1.45;overflow-wrap:anywhere}.kpi-note{font-size:11px;color:var(--muted)}
 .summary-text{font-size:14px;color:#2b3a55;background:#f8faff;border:1px solid #e3ecfa;border-radius:12px;padding:13px 15px;margin-top:14px}
 .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;font-size:13px}th{background:#f6f8fc;color:#50617b;text-align:left;font-size:11px;font-weight:700;letter-spacing:.05em;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:10px 12px;border-bottom:1px solid #edf1f7;vertical-align:top}tr:last-child td{border-bottom:0}
 .badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:650;padding:2px 8px;border-radius:999px;background:#eef3fb;color:#39527a;white-space:nowrap}.badge.red{background:#fde9e7;color:#a0241e}.badge.amber{background:#fff1dc;color:#8e4c00}.badge.green{background:#e6f6ef;color:#0b6e4c}.badge.blue{background:var(--brand-soft);color:#1248b5}.badge.gray{background:#eef1f6;color:#53627b}.badge.purple{background:#f0ebff;color:#5b3dc4}
@@ -75,7 +75,7 @@ export function renderReportHtml(report, t, { generatedAt = report.generatedAt, 
   const metaHtml = meta.map(([k, v]) => `<div class="meta-item"><div class="meta-label">${esc(k)}</div><div class="meta-value">${esc(v)}</div></div>`).join('');
   const bannerSynthetic = snap.synthetic ? `<div class="banner synthetic"><span>!</span><span>${esc(t('reports.shell.synthetic'))}</span></div>` : '';
   const bannerReadOnly = `<div class="banner info"><span>i</span><span>${esc(t('reports.shell.readOnly'))}</span></div>`;
-  const kpis = Array.isArray(report.kpis) && report.kpis.length ? `<div class="kpi-grid">${report.kpis.map((k) => `<div class="kpi"><div class="kpi-label">${esc(k.label)}</div><div class="kpi-value">${esc(k.value)}</div>${k.note ? `<div class="kpi-note">${esc(k.note)}</div>` : ''}</div>`).join('')}</div>` : '';
+  const kpis = Array.isArray(report.kpis) && report.kpis.length ? `<div class="kpi-grid">${report.kpis.map((k) => `<div class="kpi"><div class="kpi-label">${esc(k.label)}</div><div class="kpi-value${/^[A-Z0-9][A-Z0-9_\/-]{10,}$/.test(String(k.value ?? '')) ? ' kpi-code' : ''}">${esc(k.value)}</div>${k.note ? `<div class="kpi-note">${esc(k.note)}</div>` : ''}</div>`).join('')}</div>` : '';
   const sections = (report.sections || []).map((s, idx) => {
     const n = String(idx + 1).padStart(2, '0');
     let content = '';

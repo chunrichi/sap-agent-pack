@@ -1,0 +1,35 @@
+name: config-doc
+version: 0.6.0
+stage: realize
+summary: "基于配置范围与活动快照生成中文只读配置文档：活动索引、配置项与表值、变更/传输记录、基线对比、数据缺口与核验步骤。"
+description: "只读整理配置快照并单列未读取/未提供缺口；不连接 SAP、不读取实时 IMG、不修改配置。"
+capabilities:
+  required: []
+  optional: []
+hostRequirements:
+  - file-read
+  - file-write
+  - terminal
+dependsOn:
+  - sap-setup
+snapshotSchema: "配置文档快照（schemaVersion 1；meta + project/module/scope + activities|areas[] + changes|customizing? + baseline? + verificationSteps?，见 SKILL.md）"
+produces:
+  - config-doc-report-html
+  - config-doc-report-markdown
+  - config-doc-report-json
+artifacts:
+  - "sap-artifacts/config/<id>/<id>-config-doc-zh-CN.html"
+  - "sap-artifacts/config/<id>/<id>-config-doc-zh-CN.md"
+  - "sap-artifacts/config/<id>/<id>-config-doc-zh-CN.json"
+commands:
+  - "node .agents/skills/config-doc/scripts/config-doc.mjs --snapshot <config.json> [--id <id>] [--root <dir>]"
+notIncluded:
+  - "连接 SAP、读取实时 IMG/SPRO 配置/自定义表/基线"
+  - "修改配置或传输请求、自动生成配置手册"
+  - "验证配置正确性或与生产的一致性，未读取项按无配置或默认值处理"
+  - "非 zh-CN 交付语言"
+references:
+  - "../../sap/agent/AGENT.md"
+  - "../../sap/protocol/routing.md"
+  - "../../sap/protocol/evidence.md"
+  - "../../sap/protocol/confirmations.md"
