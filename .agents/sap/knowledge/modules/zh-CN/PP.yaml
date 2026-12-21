@@ -29,7 +29,7 @@ entries:
       - SMOD
       - "Enhancement Spot"
       - S/4HANA
-    summary: "整理 PP 生产计划 的客户出口（CMOD/SMOD）、BAdI、Enhancement Spot、模块专属增强、自定义字段与 S/4HANA 扩展的参考入口；仅增强参考索引，不覆盖流程、配置、表结构等完整模块知识。"
+    summary: "整理 PP 生产计划 的客户出口（CMOD/SMOD）、BAdI、Enhancement Spot、模块专属增强、自定义字段与 S/4HANA 扩展的参考入口；本条仅索引增强入口，流程/配置/主数据/表等见同模块六类基础条目。"
     bullets:
       - "经典客户出口（CMOD/SMOD）（14 项）：PPCO0001 – PPCO0023、CONFPP01 – CONFPP06、CONFPS01 – CONFPS05、COBL0001 – COBL0002、PCSD0001 – PCSD0008、PLM_AUDIT 等。"
       - "BAdI（17 项）：WORKORDER_UPDATE、WORKORDER_STATUS、WORKORDER_GOODSMVT、MD_CHANGE_MRP_DATA、MD_ADD_ELEMENTS、MD_MRP_LIST 等。"
@@ -44,3 +44,108 @@ entries:
       - QM
       - CO
       - WM
+  - id: PP-OVERVIEW-01
+    category: overview
+    title: "PP 生产计划：范围与核心对象"
+    tags:
+      - PP
+      - "生产计划"
+      - "概览"
+      - "生产计划"
+      - "生产订单"
+    summary: "PP 生产计划围绕 MRP、生产订单/流程订单、BOM 与工艺路线、生产确认、能力计划与重复制造展开，并与 MM、CO、QM、WM、SD 紧密集成。"
+    bullets:
+      - "计划链：物料主数据 MRP 视图、BOM、工艺路线、工作中心与生产版本 → MRP 运行 → 计划订单/采购申请 → 生产订单/流程订单。"
+      - "执行链：订单创建、下达、领料、确认/报工、收货与差异处理；确认与物料反冲影响 CO 成本与库存。"
+      - "常用入口（示例，按版本核实）：MD01N/MD02/MD03、CO01/CO02/CO03、CA01/CA02/CA03、CS01/CS02/CS03、MFBF、MIGO、COOIS。"
+      - "S/4HANA：嵌入式 PP 使用简化数据模型与 Fiori 应用；MRP Live、生产版本和激活范围需按版本确认。"
+      - "详细参考（按需读取）：.agents/sap/knowledge/references/modules/PP-workflows.md、PP-tcodes.md、PP-tables.md、PP-spro.md、PP-bapi.md。"
+    caveats: "通用参考资料：SAP 版本、激活业务功能、授权与项目配置会改变事务代码、表与流程；须在目标系统核实，不代表客户现状或可执行配置指南。"
+  - id: PP-PROCESS-01
+    category: process
+    title: "PP 生产计划：关键流程与工作流"
+    tags:
+      - PP
+      - "生产计划"
+      - "流程"
+      - "工作流"
+      - "事务代码"
+    summary: "生产计划 的端到端工作流参考（3 个流程）：工作流 1：Create and Release Production Order via BAPI；工作流 2：Custom MRP User Exit for Special Procurement；工作流 3：Production Order Confirmation with Goods Movement。"
+    bullets:
+      - "工作流 1：Create and Release Production Order via BAPI"
+      - "工作流 2：Custom MRP User Exit for Special Procurement"
+      - "工作流 3：Production Order Confirmation with Goods Movement"
+      - "详细步骤、相关配置与 BAPI/T-code 提示见：.agents/sap/knowledge/references/modules/PP-workflows.md。"
+    caveats: "工作流步骤为参考清单（含英文技术描述），未在目标系统逐项验证；事务代码、权限与前置配置需按版本核实。"
+  - id: PP-MASTER-DATA-01
+    category: master-data
+    title: "PP 生产计划：主数据与关键表"
+    tags:
+      - PP
+      - "生产计划"
+      - "主数据"
+      - 表
+      - DDIC
+    summary: "关键表参考（按主数据/交易/配置/版本分组）。 共 3 组、26 条参考。"
+    bullets:
+      - "主数据（11 项）：MARA、MARC、STKO、STPO、MAST 等。"
+      - "交易数据（11 项）：AUFK、AFKO、AFPO、AFVC、AFVV 等。"
+      - "配置表（4 项）：T399D、T460A、T024D、T399A。"
+      - "表名仅作为定位线索；需在目标系统 SE11/SE16N 等核实字段、键值与数据范围。"
+      - "完整清单与说明见：.agents/sap/knowledge/references/modules/PP-tables.md（按需读取）。"
+    caveats: "参考清单来自参考仓库（MIT），已去韩文；英文技术描述保留；配置路径、表名与业务对象须按目标版本在系统核实，不构成配置指令。"
+  - id: PP-CONFIG-01
+    category: config
+    title: "PP 生产计划：配置框架（SPRO）"
+    tags:
+      - PP
+      - "生产计划"
+      - "配置"
+      - SPRO
+      - IMG
+    summary: "SPRO 配置项/视图参考。 共 6 组、35 条参考。"
+    bullets:
+      - "企业结构（4 项）：Define Plant、Define MRP Controller、Define Production Scheduler、Assign MRP Controller to Plant。"
+      - "主数据（9 项）：Define Work Center Categories、Define Work Center Formulas、Define Routing Types、Define Control Keys for Operations、Define Standard Values 等。"
+      - "MRP 配置（8 项）：Define MRP Types、Define Lot Sizing Procedures、Define Special Procurement Types、Configure MRP Parameters per Plant、Define Safety Stock / Reorder Point 等。"
+      - "生产订单（7 项）：Define Order Types (PP)、Define Order Type Parameters、Define Confirmation Parameters、Define Goods Movement Defaults、Configure Backflushing 等。"
+      - "能力计划（4 项）：Define Capacity Categories、Define Shift Sequences、Define Factory Calendar、Configure Capacity Leveling。"
+      - "重复制造（3 项）：Define Repetitive Manufacturing Profile、Configure Backflush Control、Define Line Hierarchy。"
+      - "配置路径与表/视图随版本与激活行业解决方案变化；需由相应模块负责人按项目配置核实。"
+      - "完整清单与说明见：.agents/sap/knowledge/references/modules/PP-spro.md（按需读取）。"
+    caveats: "参考清单来自参考仓库（MIT），已去韩文；英文技术描述保留；配置路径、表名与业务对象须按目标版本在系统核实，不构成配置指令。"
+  - id: PP-INTEGRATION-01
+    category: integration
+    title: "PP 生产计划：BAPI / 接口与函数模块"
+    tags:
+      - PP
+      - "生产计划"
+      - "集成"
+      - BAPI
+      - "接口"
+    summary: "BAPI / 函数模块参考。 共 4 组、22 条参考。"
+    bullets:
+      - "核心 BAPI（9 项）：BAPI_PRODORD_CREATE、BAPI_PRODORD_CHANGE、BAPI_PRODORD_GET_DETAIL、BAPI_PRODORD_GETLIST、BAPI_PRODORDCONF_CREATE_HDR 等。"
+      - "BOM 与工艺路线（3 项）：BAPI_BOM_GETDETAIL、BAPI_ROUTING_GET_DETAIL、BAPI_WORKCENTER_GET_DETAIL。"
+      - "MRP BAPI（5 项）：BAPI_REQUIREMENTS_CREATE、BAPI_REQUIREMENTS_CHANGE、BAPI_PLANNEDORDER_CREATE、BAPI_PLANNEDORDER_CHANGE、BAPI_PLANNEDORDER_GET_DETAIL。"
+      - "工具 FM（5 项）：CO_BO_PRODUCTION_ORDER_READ、CS_BOM_EXPL_MAT_V2、MD_MRP_PARAMETERS_MATERIAL、BAPI_CAPACITY_REQUIREMENTS、CF_MATERIAL_PROPERTIES_GET。"
+      - "BAPI/FM 的可用性、参数与提交/回滚语义需以目标版本 BAPI 文档与测试为准；参考清单不是已调用或已验证的接口。"
+      - "完整清单与说明见：.agents/sap/knowledge/references/modules/PP-bapi.md（按需读取）。"
+    caveats: "参考清单来自参考仓库（MIT），已去韩文；英文技术描述保留；配置路径、表名与业务对象须按目标版本在系统核实，不构成配置指令。"
+  - id: PP-PITFALL-01
+    category: pitfall
+    title: "PP 生产计划：版本陷阱与核实要点"
+    tags:
+      - PP
+      - "生产计划"
+      - "陷阱"
+      - "版本差异"
+      - "注意事项"
+    summary: "生产计划 在版本、主数据、配置、权限与集成方面的主要核实要点。"
+    bullets:
+      - "MRP 运行/计划订单转换影响面大：先做范围、参数与模拟验证，避免把计划订单当已下达生产订单。"
+      - "生产订单/流程订单的确认、反冲与 CO 结算相互影响；确认前核对物料、工作中心、成本与状态。"
+      - "BOM/工艺路线存在有效期、替代与生产版本；不要只看当前有效版本而忽略历史/未来日期。"
+      - "S/4HANA 与 ECC 的 MRP/PP 事务代码与表可能不同；以目标版本和激活范围为准。"
+      - "详细参考按需读取：PP-workflows.md / tcodes.md / tables.md / spro.md / bapi.md。"
+    caveats: "风险提示为通用参考，不替代目标系统分析、开发评审、权限与合规确认；不得据此直接变更生产系统。"

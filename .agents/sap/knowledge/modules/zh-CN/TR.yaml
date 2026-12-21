@@ -27,7 +27,7 @@ entries:
       - SMOD
       - "Enhancement Spot"
       - S/4HANA
-    summary: "整理 TR 财资与风险管理 的客户出口（CMOD/SMOD）、BAdI、Enhancement Spot、模块专属增强、自定义字段与 S/4HANA 扩展的参考入口；仅增强参考索引，不覆盖流程、配置、表结构等完整模块知识。"
+    summary: "整理 TR 财资与风险管理 的客户出口（CMOD/SMOD）、BAdI、Enhancement Spot、模块专属增强、自定义字段与 S/4HANA 扩展的参考入口；本条仅索引增强入口，流程/配置/主数据/表等见同模块六类基础条目。"
     bullets:
       - "经典客户出口（CMOD/SMOD）（10 项）：FEBOLD0001、FEB00001、FEB00002、FEB00003、TPMW_GENERIC、TPMPROD01 等。"
       - "业务交易事件（BTE）（4 项）：00001063、00001820、00001830、00001840。"
@@ -42,3 +42,110 @@ entries:
       - FI
       - CO
       - SD
+  - id: TR-OVERVIEW-01
+    category: overview
+    title: "TR 财资与风险管理：范围与核心对象"
+    tags:
+      - TR
+      - "财资与风险管理"
+      - "概览"
+      - "财资管理"
+      - "财资与风险管理"
+    summary: "TR 财资与风险管理（Treasury and Risk Management）覆盖现金管理、资金管理、贷款/投资、电子银行对账单、支付与风险；与 FI/CO 紧密集成。注意 TR 不是传输管理（transport）。"
+    bullets:
+      - "现金/流动性：现金头寸、现金管理、银行账户与账户管理；相关事务代码/表按版本核实。"
+      - "电子银行对账单（EBS）：导入/解析、后处理与清账；BTE 与相关 BAdI是常见增强点。"
+      - "资金交易、贷款、市场风险与支付：交易管理、贷款管理、风险分析等；需相应业务功能和授权。"
+      - "集成：与 FI 会计凭证、银行通信、支付流程相连；BTE 事件与 BAdI（如 FTR_*、FEB*、IHC_*）需按目标版本与增强实现核实。"
+      - "详细参考（按需读取）：.agents/sap/knowledge/references/modules/TR-workflows.md、TR-tcodes.md、TR-tables.md、TR-spro.md、TR-bapi.md。"
+    caveats: "通用参考资料：SAP 版本、激活业务功能、授权与项目配置会改变事务代码、表与流程；须在目标系统核实，不代表客户现状或可执行配置指南。"
+  - id: TR-PROCESS-01
+    category: process
+    title: "TR 财资与风险管理：关键流程与工作流"
+    tags:
+      - TR
+      - "财资与风险管理"
+      - "流程"
+      - "工作流"
+      - "事务代码"
+    summary: "财资与风险管理 的端到端工作流参考（3 个流程）：工作流 1：Electronic Bank Statement Processing Enhancement；工作流 2：Cash Position Report Enhancement；工作流 3：Treasury Deal Confirmation via IDoc/BAPIs。"
+    bullets:
+      - "工作流 1：Electronic Bank Statement Processing Enhancement"
+      - "工作流 2：Cash Position Report Enhancement"
+      - "工作流 3：Treasury Deal Confirmation via IDoc/BAPIs"
+      - "详细步骤、相关配置与 BAPI/T-code 提示见：.agents/sap/knowledge/references/modules/TR-workflows.md。"
+    caveats: "工作流步骤为参考清单（含英文技术描述），未在目标系统逐项验证；事务代码、权限与前置配置需按版本核实。"
+  - id: TR-MASTER-DATA-01
+    category: master-data
+    title: "TR 财资与风险管理：主数据与关键表"
+    tags:
+      - TR
+      - "财资与风险管理"
+      - "主数据"
+      - 表
+      - DDIC
+    summary: "关键表参考（按主数据/交易/配置/版本分组）。 共 6 组、25 条参考。"
+    bullets:
+      - "主数据（7 项）：T012、T012K、T028B、TIBAN、BNKA 等。"
+      - "主数据（2 项）：VDARL、VDKOPF。"
+      - "交易数据（5 项）：VTBFHA、VTBFHAPO、VTBBEWO、VTBFHAZU、VTBNACHL。"
+      - "交易数据（5 项）：FDSR、FDES、FDSB、FQM_FLOW、FQMA。"
+      - "交易数据（3 项）：IHC_DB_HEAD、IHC_DB_ITEM、IHC_ACC。"
+      - "配置表（3 项）：T036、EWUFI_CMAN、T058A。"
+      - "表名仅作为定位线索；需在目标系统 SE11/SE16N 等核实字段、键值与数据范围。"
+      - "完整清单与说明见：.agents/sap/knowledge/references/modules/TR-tables.md（按需读取）。"
+    caveats: "参考清单来自参考仓库（MIT），已去韩文；英文技术描述保留；配置路径、表名与业务对象须按目标版本在系统核实，不构成配置指令。"
+  - id: TR-CONFIG-01
+    category: config
+    title: "TR 财资与风险管理：配置框架（SPRO）"
+    tags:
+      - TR
+      - "财资与风险管理"
+      - "配置"
+      - SPRO
+      - IMG
+    summary: "SPRO 配置项/视图参考。 共 5 组、31 条参考。"
+    bullets:
+      - "企业结构（5 项）：Define Company Code for TR、Define House Banks、Define Bank Accounts、Assign Bank Accounts to G/L Accounts、Define Business Areas for TR。"
+      - "现金管理（9 项）：Define Planning Levels、Define Planning Groups、Assign G/L Accounts to Planning Levels、Define Cash Concentration Groups、Configure Electronic Bank Statement 等。"
+      - "财资与风险管理（8 项）：Define Transaction Types (TRM)、Define Product Types、Define Portfolio、Define Risk Types、Configure Market Risk Analyzer 等。"
+      - "贷款管理（5 项）：Define Loan Types、Define Condition Types for Loans、Define Interest Calculation Methods、Define Collateral Types、Configure Repayment Methods。"
+      - "支付管理（4 项）：Define Payment Methods for TR、Configure SWIFT Message Types、Define Netting Procedures、Configure Payment Medium Formats。"
+      - "配置路径与表/视图随版本与激活行业解决方案变化；需由相应模块负责人按项目配置核实。"
+      - "完整清单与说明见：.agents/sap/knowledge/references/modules/TR-spro.md（按需读取）。"
+    caveats: "参考清单来自参考仓库（MIT），已去韩文；英文技术描述保留；配置路径、表名与业务对象须按目标版本在系统核实，不构成配置指令。"
+  - id: TR-INTEGRATION-01
+    category: integration
+    title: "TR 财资与风险管理：BAPI / 接口与函数模块"
+    tags:
+      - TR
+      - "财资与风险管理"
+      - "集成"
+      - BAPI
+      - "接口"
+    summary: "BAPI / 函数模块参考。 共 4 组、19 条参考。"
+    bullets:
+      - "核心 BAPI（7 项）：BAPI_BANKACCOUNT_GETLIST、BAPI_BANKDETAIL_GETLIST、BAPI_PAYMENT_GETLIST、BAPI_ACC_GL_POSTING_POST、BAPI_FINTRANS_CREATE 等。"
+      - "现金管理（4 项）：CASHMANAGEMENT_UPDATE、TR_CM_PLANNING_LEVEL_GET、FIEB_CHANGE_BSTATEMENT、BAPI_CAMT_STATEMENT_CREATE。"
+      - "电子银行对账单 FM（3 项）：FEBC_IMPORT_BANK_STATEMENT、OFX_IMPORT_STATEMENT、FEBC_POST_BANK_STATEMENT。"
+      - "工具 FM（5 项）：BAPI_EXCHANGERATE_GETDETAIL、BAPI_EXCHANGERATE_SAVEREPLICA、FTR_POSITION_GET、BAPI_LOAN_GETDETAIL、TR_COUNTERPARTY_LIMIT_CHECK。"
+      - "BAPI/FM 的可用性、参数与提交/回滚语义需以目标版本 BAPI 文档与测试为准；参考清单不是已调用或已验证的接口。"
+      - "完整清单与说明见：.agents/sap/knowledge/references/modules/TR-bapi.md（按需读取）。"
+    caveats: "参考清单来自参考仓库（MIT），已去韩文；英文技术描述保留；配置路径、表名与业务对象须按目标版本在系统核实，不构成配置指令。"
+  - id: TR-PITFALL-01
+    category: pitfall
+    title: "TR 财资与风险管理：版本陷阱与核实要点"
+    tags:
+      - TR
+      - "财资与风险管理"
+      - "陷阱"
+      - "版本差异"
+      - "注意事项"
+    summary: "财资与风险管理 在版本、主数据、配置、权限与集成方面的主要核实要点。"
+    bullets:
+      - "TR 是 Treasury and Risk Management（财资与风险管理），不是 transport 传输管理；不要把别名混用。"
+      - "电子银行对账单导入依赖银行格式、规则与 BTE/BAdI；上线前需用实际样例和银行确认。"
+      - "资金交易/贷款/支付涉及 FI 记账与权限，需按组织与审批规则；任何过账都要核实。"
+      - "部分功能需要启用业务功能/行业组件；具体事务代码与表按 S/4HANA 版本核实。"
+      - "详细参考按需读取：TR-workflows.md / tcodes.md / tables.md / spro.md / bapi.md。"
+    caveats: "风险提示为通用参考，不替代目标系统分析、开发评审、权限与合规确认；不得据此直接变更生产系统。"

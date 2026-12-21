@@ -2,7 +2,7 @@ name: sap-consult
 version: 0.8.0
 stage: explore
 summary: "基于内置中文模块知识包检索并生成带引用的 SAP 模块咨询简报。"
-description: "模块知识只读咨询；MM/SD/FI/CO/WM 六类完整基础包，PP/QM/PM/PS/TM/HCM/BW/Ariba/TR 仅增强参考；不连接 SAP。"
+description: "模块知识只读咨询；18 个模块代码全六类基础，14 个模块含增强入口参考；不连接 SAP。"
 capabilities:
   required: []
   optional: []
@@ -32,6 +32,9 @@ knowledge:
     - BW
     - Ariba
     - TR
+    - EWM
+    - LE
+    - BC
     - CROSS
 snapshotSchema: "无外部 SAP 快照；查询来自内置知识包，问题长度 2–500 字符"
 produces:
@@ -45,9 +48,8 @@ commands:
 notIncluded:
   - "连接 SAP 或读取客户配置/数据"
   - "外部网络/SAP Help 检索与自动知识更新"
-  - "EWM/LE/BC 专属知识包"
-  - "PP/QM/PM/PS/TM/HCM/BW/Ariba/TR 的完整流程/配置/表知识（仅增强参考）"
   - "非 zh-CN 语言知识包"
+  - "客户项目实际配置/当前系统事实（仅通用参考）"
 references:
   - "../../sap/agent/AGENT.md"
   - "../../sap/protocol/routing.md"

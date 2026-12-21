@@ -7,40 +7,45 @@
 | 层 | 位置 | 规模/用途 | 谁读取 |
 |---|---|---|---|
 | 入口 | `.agents/skills/sap-consult/SKILL.md` | 流程、命令、回答与边界 | Agent（调用该 skill 时） |
-| 检索数据 | `.agents/sap/knowledge/modules/index.yaml` + `zh-CN/*.yaml` | 15 个模块/领域、49 条短条目、约 107 KB YAML | **只由 `sap-consult` 的 Node 脚本读取、建立词面索引并评分** |
-| 命中简报 | `sap-artifacts/consult/<ID>/<ID>-brief-zh-CN.md` | 默认 top 5；实测 5 条命中约 13 KB Markdown（每次问题不同而变） | Agent 读简报并结合 stdout 摘要回答 |
-| 增强全文参考 | `.agents/sap/knowledge/references/modules/<CODE>-enhancements.md` | 15 个文件、约 64 KB Markdown；完整 BAdI / 用户出口 / Enhancement Spot 表格 | **仅在用户明确要完整增强清单时按命中提示读对应一个文件** |
+| 检索数据 | `.agents/sap/knowledge/modules/index.yaml` + `zh-CN/*.yaml` | 18 个模块代码、127 条短条目、约 207 KB YAML | **只由 `sap-consult` 的 Node 脚本读取、建立词面索引并评分** |
+| 命中简报 | `sap-artifacts/consult/<ID>/<ID>-brief-zh-CN.md` | 默认 top 5；实测 5 条命中约 13 KB Markdown（随问题变化） | Agent 读简报并结合 stdout 摘要回答 |
+| 模块详细参考 | `.agents/sap/knowledge/references/modules/<CODE>-{workflows,tcodes,tables,spro,bapi,enhancements}.md` | 14 模块 × 6 类，约 276 KB Markdown | **仅在需要详细清单时按命中提示读对应一个文件** |
+| 通用/关系/国家/行业等 | `references/{common,country,industry,relations}/`、`abap/`、`policies/` | 约 146 KB 的按需参考 | 仅在触发相应主题时读取**一个**文件 |
 
 ### 为什么不是让 AI 直接读 YAML
 
-- 全量知识约 107 KB（49 条）；如果直接塞给模型，会占用大量上下文且与问题无关。
+- 全量检索知识约 207 KB（127 条）；如果直接塞给模型，会占用大量上下文且与问题无关。
 - 实际路径：`sap-consult` 脚本在 Node 内加载 YAML、构建 ASCII 词/中文二元组 + IDF 的确定性索引，按问题取默认 1–8 条（默认 5）命中，渲染为一份小简报；Agent 只读简报。
 - YAML 适合机器解析和稳定 ID；长表格放 Markdown reference。两者都**不会**在未调用 `sap-consult` 时进入模型上下文。
-- 也**不要**为了“看看有什么”直接 `cat` 全部 `knowledge/`。需要时先跑检索脚本；需要完整增强表时只读对应的一个 `<CODE>-enhancements.md`。
+- 也**不要**为了“看看有什么”直接 `cat` 全部 `knowledge/`。需要时先跑检索脚本；需要详细参考时只读对应的一个文件。
 
-## 覆盖矩阵（v0.8.0）
+## 覆盖矩阵（v0.8.0 补齐后）
 
-| 模块 | 覆盖级别 | 条目/内容 |
+| 模块 | 条目 | 详细参考 |
 |---|---|---|
-| MM / SD / FI / CO / WM | 六类基础 + enhancement | 每模块 7 条：概览、流程、主数据与表、配置、集成、陷阱、增强入口 |
-| PP / QM / PM / PS / TM / HCM / BW / Ariba / TR | **仅 enhancement（增强参考）** | 每模块 1 条 `*-ENHANCEMENTS-01` + 完整增强参考文件；不含该模块的流程、配置、表字段等完整知识 |
-| CROSS | 流程/主数据 + enhancement | 4 条跨模块流程 + `CROSS-ENHANCEMENTS-01`（通用增强） |
-| EWM / LE / BC | 未提供专属知识包 | 检索返回 `OUT_OF_SCOPE_ONLY`；WM 条目仅提醒 WM/EWM 边界 |
+| MM / SD / FI / CO / WM | 各 7：六类基础 + enhancement | 6 类参考齐全 |
+| PP / QM / PM / PS / TM / HCM / BW / Ariba / TR | 各 7：六类基础 + enhancement | 6 类参考齐全 |
+| EWM / LE / BC | 各 6：六类基础 | 无 enhancement 参考（参考仓库没有该文档） |
+| CROSS | 11：4 跨模块流程 + 增强 + 通用/关系/国家/行业/ABAP/政策索引 | 通用参考在 `references/common/` 等目录 |
 
-共 49 条知识条目：5×7 + 9×1 + 5 = 49。
+共 **127 条知识条目、18 个模块代码**。17 个模块全部有六类基础；14 个模块有增强参考。原 `outOfScopeModules` 已清空。
 
-**覆盖级别必须在回复中说明**：例如 QM 命中 `QM-ENHANCEMENTS-01` 只能回答增强入口参考，不能把它当作 QM 配置步骤/流程/表的完整答案；用户问“检验批采样方案怎么配置”时，要明确当前仅覆盖增强入口，未覆盖完整 QM 配置知识。
+**覆盖边界必须如实说明**：所有条目都是通用参考，不代表目标 SAP 版本或客户现状；增强参考未逐项实机核实。提及国家/税务/合规或 EWM/LE/BC 等细节时，说明是通用参考并建议目标系统/负责人核实。
 
-## 增强参考怎么用
+## 参考文件怎么用（按需，一次只读一个）
 
-- `sap-consult` 命中的 `enhancement` 条目会列出每类增强的代表名称和完整参考路径。
-- 如果用户只需要方向/几个例子：直接基于简报回答并引用条目 ID（如 `[MM-ENHANCEMENTS-01]`）。
-- 如果用户要**完整清单**：读该条目指向的**一个** `.agents/sap/knowledge/references/modules/<CODE>-enhancements.md`，不要同时读多个模块。
-- 参考资料由 MIT 参考仓库的增强清单整理（去除韩文对照、统一表头）；表格中的说明保留英文原文。**不是 SAP 官方文档**，名称、接口签名、可用性、系统适用性必须在目标版本 SE18/SE19、SMOD/CMOD、SE11/SE24 中核实。
+- 一次命中只给短条目与相关路径。用户要“完整清单/详细步骤/表/SPRO/BAPI”时，读条目指向的**一个**文件，例如 `.agents/sap/knowledge/references/modules/QM-workflows.md` 或 `QM-tcodes.md`；不要一次读同模块全部文件，更不要读全目录。
+- 通用知识：`references/common/{tcodes,tables,spro,bapi,naming-conventions,naming-conventions-objects}.md`（按问题取一个）。
+- 国家/地区：`references/country/<code>.md`（16 个，含 `eu-common.md`；仅当用户问某国家/地区时读一个）。
+- 行业：`references/industry/<name>.md`（14 个；按项目行业读一个）。
+- 跨模块关系：`references/relations/<domain>.json`（5 个域：procurement、orders、supply、controlling、finance；按需读一个）。
+- ABAP 命名规范在 `knowledge/abap/`；数据/只读政策在 `knowledge/policies/README.md`。
+- 参考资料由 MIT 参考仓库整理（`THIRD-PARTY-NOTICES.md`）；去除韩文对照、统一中文表头、保留英文技术说明；不是 SAP 官方文档，必须在目标版本 SE18/SE19、SMOD/CMOD、SE11/SE24 等核实。
 
 ## 常见问题与边界
 
-- 问题是英文缩写/别名时，`sap-consult` 会把模块名/别名加权；仍建议用标准术语（例如 BAdI、CMOD、Enhancement Spot）。
-- “绿色/高相关”只表示词面分数，不代表答案权威或正确。
+- 问题是英文缩写/别名时，`sap-consult` 会把模块名/别名加权；仍建议用标准术语（例如 BAdI、CMOD、Enhancement Spot、MRP）。
+- “高相关”只表示词面分数，不代表答案权威或正确。
+- 检索只加载 `modules/` 的短条目；`references/`、国家、行业等长文档**不会**自动进入简报。
 - 结果里的 `knowledgeDigest` 是知识包文件摘要；知识包更新后需重新生成简报。
-- 新增知识：在 `knowledge/modules/zh-CN/<CODE>.yaml` 增加稳定 ID 条目（或新模块时更新 `index.yaml` 与模块元数据），在 `knowledge/modules` 对应位置补充参考文档并跑 `node --test tests/consult.test.mjs`。不要直接在 SKILL.md 里堆全文。
+- 新增知识：在 `modules/zh-CN/<CODE>.yaml` 增加条目（新模块还要更新 `index.yaml` 与模块元数据），长参考放对应 references 目录并运行 `node --test tests/consult.test.mjs` 与 `npm test`。不要直接在 SKILL.md 里堆全文。

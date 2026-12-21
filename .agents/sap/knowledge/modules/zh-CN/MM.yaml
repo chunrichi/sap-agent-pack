@@ -67,6 +67,8 @@ entries:
       - "物流发票校验：MIRO 核对采购订单/收货/发票并过账应付；后续发票可用 MIR7/MIR4 等（以系统菜单/版本为准）；MRBR 可释放被冻结的发票。"
       - "退货/冲销：退货或收货冲销需选择正确移动类型和业务场景，并关注已产生的发票/付款影响；不要用自由文本假设库存或凭证已更正。"
       - "追踪：MB51 物料凭证清单、MB5B 期内收发存、MMBE 库存总览、ME2N/ME2M 采购查询、FBL1N 供应商行项目（FI）。"
+      - "详细参考（按需）：.agents/sap/knowledge/references/modules/MM-workflows.md。"
+      - "详细参考（按需）：.agents/sap/knowledge/references/modules/MM-tcodes.md。"
     caveats: "事务代码对应关系与可用性取决于版本、授权和激活业务功能；链路中的审批、容差、冻结和自动输出需结合项目配置。"
     relatedModules:
       - FI
@@ -102,6 +104,7 @@ entries:
       - "采购凭证与历史：EKKO 采购抬头、EKPO 项目、EKET 计划行、EKKN 科目分配、EKBE 采购订单历史；查询入口 ME23N/ME2N 等。"
       - "库存与物料凭证：ECC 常用 MKPF（抬头）/MSEG（项目）；S/4HANA 中 MATDOC 及兼容视图很关键，写自定义报表/接口前需确认目标版本表访问方式。"
       - "发票校验：RBKP（发票抬头）/RSEG（发票项目）；GR/IR 与清账状态需结合 FI 凭证/行项目查看，不能只看采购订单状态。"
+      - "详细参考（按需）：.agents/sap/knowledge/references/modules/MM-tables.md。"
     caveats: "表名与字段随版本、激活业务功能和部署模式不同；S/4HANA 中旧表可能保留兼容视图或已简化，开发前必须在目标系统 DDIC 中确认。"
     relatedModules:
       - FI
@@ -129,6 +132,7 @@ entries:
       - "库存与移动类型：移动类型（101/122/261/301/311 等）及相关科目修改、原因代码、批次/序列号/预留；自定义移动类型必须核对 FI 自动记账和 WM 移动类型映射。"
       - "发票校验配置：容差、冻结原因、税码、付款条件及采购订单/收货对照逻辑；GR/IR 科目与发票冻结/清账流程需要 FI/MM 联合验证。"
       - "传输与验证：配置应按环境与传输顺序迁移；在只读咨询中只提建议，不直接修改配置，具体配置表/视图以目标系统 SPRO 搜索为准。"
+      - "详细参考（按需）：.agents/sap/knowledge/references/modules/MM-spro.md。"
     caveats: "SPRO 路径、视图名和配置细节高度依赖版本与业务功能；应先读取目标系统配置与项目蓝图，再给出精确变更步骤。"
     relatedModules:
       - FI
@@ -159,6 +163,7 @@ entries:
       - "MM↔WM：启用仓库管理后，收货/发货/转储按移动类型映射触发仓库流程；必须确认仓库号、存储类型和物料 WM 视图已配置。"
       - "接口/扩展：常见标准接口包括 BAPI_PO_CREATE1、BAPI_GOODSMVT_CREATE、BAPI_INCOMINGINVOICE_CREATE 等；调用前需按目标版本 BAPI 文档核对字段、前置条件与提交/回滚行为。增强点（采购/收货校验 BAdI、用户出口、输出/工作流）名称与可用性随版本不同，必须在系统中查询。"
       - "数据迁移：物料、供应商（BP）和采购信息记录常见做法是批量校验后通过标准导入/BAPI/LTMC 等加载，避免直接写表；需先清理单位、科目、供应商主数据。"
+      - "详细参考（按需）：.agents/sap/knowledge/references/modules/MM-bapi.md。"
     caveats: "BAPI/增强名称在不同版本/业务功能下可能不同；本条目只提供常见入口，不替代目标系统 Repository 信息与接口设计评审。"
     relatedModules:
       - FI
@@ -207,7 +212,7 @@ entries:
       - SMOD
       - "Enhancement Spot"
       - S/4HANA
-    summary: "整理 MM 物料管理 的客户出口（CMOD/SMOD）、BAdI、Enhancement Spot、模块专属增强、自定义字段与 S/4HANA 扩展的参考入口；仅增强参考索引，不覆盖流程、配置、表结构等完整模块知识。"
+    summary: "整理 MM 物料管理 的客户出口（CMOD/SMOD）、BAdI、Enhancement Spot、模块专属增强、自定义字段与 S/4HANA 扩展的参考入口；本条仅索引增强入口，流程/配置/主数据/表等见同模块六类基础条目。"
     bullets:
       - "经典客户出口（CMOD/SMOD）（17 项）：MM06E005、MM06E001、MM06E003、MM06E007、MBCF0002、MBCF0005 等。"
       - "BAdI（18 项）：ME_PROCESS_PO_CUST、ME_PROCESS_REQ_CUST、ME_PROCESS_OUT_CUST、ME_GUI_PO_CUST、ME_REQ_POSTED、ME_REL_CHECK 等。"

@@ -72,6 +72,8 @@ entries:
       - "盘点：仓库盘点可使用 WM 盘点事务（如 LI01N 创建/WM 盘点单相关入口、LI04? 录入、LI20? 过账差异；具体入口以系统为准）或 IM 盘点（MI01/MI04/MI07）触发 WM；差异调整需冻结/核对库存与会计影响。"
       - "查询/监控：LX02 仓位库存清单、LX03? 仓位状态、LX04 容量负载、LS26? 仓储概述、MB52 库存（按库存地点/工厂）等；常用表见 WM-MASTER-01。"
       - "事务代码说明：本条目列出的 LT01/LT0A/LT12/LB01/LI01/LI04/LI20 等属于经典 WM 常见入口，不同版本/自定义菜单可用性会变化；不能用它们假设 EWM 行为。"
+      - "详细参考（按需）：.agents/sap/knowledge/references/modules/WM-workflows.md。"
+      - "详细参考（按需）：.agents/sap/knowledge/references/modules/WM-tcodes.md。"
     caveats: "TO/TR 的自动创建与确认逻辑、HU/存储单位、批次/序列号、库存差异与记账处理高度依赖配置与业务场景，应在目标系统验证。"
     relatedModules:
       - MM
@@ -109,6 +111,7 @@ entries:
       - "转储单（TO）：LTAK（TO 抬头）、LTAP（TO 项目，含源/目标仓位、数量、确认状态）；转储需求（TR）：LTBK（TR 抬头）、LTBP（TR 项目）；不同版本/业务类型可能还有关联表/附加字段。"
       - "盘点：LINP（WM 盘点凭证项目）、LINV（盘点数据/差异）；IM 盘点凭证还涉及 IKPF/ISEG 等表，WM 与 IM 盘点通过配置/流程衔接，需按场景核实。"
       - "跨模块表：物料/采购/交货的 MM/SD 表（如 MARA、MARC、LIPS、LIKP）仍是业务上游凭证；WM 查询要结合 Doc 流/转储单，不要用 EWM 的 `/SCWM/*` 表解释经典 WM。"
+      - "详细参考（按需）：.agents/sap/knowledge/references/modules/WM-tables.md。"
     caveats: "表结构/字段随版本和激活组件变化；S/4HANA 中经典 WM 与 EWM 的数据模型完全不同，必须先确认实际使用的仓库方案。"
     relatedModules:
       - MM
@@ -138,6 +141,7 @@ entries:
       - "移动类型映射：MM 移动类型（收货、发货、转储）须映射到 WM 移动类型，控制是否创建 TR/TO、上架/拣配行为等；常见配置表 T340D、OMBO（Define Movement Types for WM，入口/菜单随版本）等需在系统核实。"
       - "其他对象：存储单位（SU）/处理单元（HU）能力、批次/序列号集成、盘点设置、WM 输出/打印与仓库监控（具体范围随项目）；经典 WM 并非所有 EWM 功能都可用。"
       - "实施注意：配置变更会影响实物库存与在途/仓位状态；只读咨询不得直接修改配置。必须结合仓库实际布局、作业流程与版本（经典 WM vs EWM）评估。"
+      - "详细参考（按需）：.agents/sap/knowledge/references/modules/WM-spro.md。"
     caveats: "WM 配置/菜单/表名对版本敏感，且经典 WM 在 S/4HANA 的可用性需按目标系统确认；此处只呈现配置主题与常见入口，不替代实施验证。"
     relatedModules:
       - MM
@@ -166,6 +170,7 @@ entries:
       - "EWM 区别：EWM 有自己的仓库组织/仓位/任务与资源、波次、质检、生产集成等；Fiori 应用、表（常见 `/SCWM/*`）、T-code/配置与经典 WM 不同。若目标方案是 EWM，本包经典 WM 条目仅作概念对照。"
       - "接口/自动化：收货/发货/TO 创建与确认可以通过标准工作流/BAPI/IDoc 或 Fiori/射频集成；设计需处理幂等、状态回写、部分确认、错误队列和库存一致性，不能绕过仓库控制直接改库存表。"
       - "不要在只读问答中承诺具体增强/BAdI 名称：WM 增强点因版本/业务功能而变，应在目标系统查扩展定义并经技术评审。"
+      - "详细参考（按需）：.agents/sap/knowledge/references/modules/WM-bapi.md。"
     caveats: "经典 WM 与 EWM 的边界是首要澄清项；实际能否/应否使用经典 WM 取决于版本、部署、许可证/维护策略和仓库复杂度，需由 Basis/架构与 SAP 路线共同确认。"
     relatedModules:
       - MM
@@ -212,7 +217,7 @@ entries:
       - SMOD
       - "Enhancement Spot"
       - S/4HANA
-    summary: "整理 WM 仓库管理 的客户出口（CMOD/SMOD）、BAdI、Enhancement Spot、模块专属增强、自定义字段与 S/4HANA 扩展的参考入口；仅增强参考索引，不覆盖流程、配置、表结构等完整模块知识。"
+    summary: "整理 WM 仓库管理 的客户出口（CMOD/SMOD）、BAdI、Enhancement Spot、模块专属增强、自定义字段与 S/4HANA 扩展的参考入口；本条仅索引增强入口，流程/配置/主数据/表等见同模块六类基础条目。"
     bullets:
       - "经典客户出口（CMOD/SMOD）（10 项）：MWMIDO06、MWM2S001、MWMTO001、MWMRF001-999、LMIW0001、LEMEC001 等。"
       - "LE-WM BAdI（经典）（7 项）：LE_WM_TO_CONFIRMATION、WM_PUTAWAY_STRATEGY、WM_PICKING_STRATEGY、MB_MIGO_BADI、LE_WM_TR_CREATE、LE_SHP_DELIVERY_PROC 等。"

@@ -28,7 +28,7 @@ entries:
       - SMOD
       - "Enhancement Spot"
       - S/4HANA
-    summary: "整理 BW 数据仓库 的客户出口（CMOD/SMOD）、BAdI、Enhancement Spot、模块专属增强、自定义字段与 S/4HANA 扩展的参考入口；仅增强参考索引，不覆盖流程、配置、表结构等完整模块知识。"
+    summary: "整理 BW 数据仓库 的客户出口（CMOD/SMOD）、BAdI、Enhancement Spot、模块专属增强、自定义字段与 S/4HANA 扩展的参考入口；本条仅索引增强入口，流程/配置/主数据/表等见同模块六类基础条目。"
     bullets:
       - "经典客户出口（CMOD/SMOD）（9 项）：RSR00001、RSAP0001、EXIT_SAPLRSAP_001、EXIT_SAPLRSAP_002、EXIT_SAPLRSAP_003、EXIT_SAPLRSAP_004 等。"
       - "BAdI（9 项）：RSR_OLAP_BADI、RSAP_BIW_APPEND、RSU5_SAPI_BADI、RSCNV_BADI、RSROUTINE_SUPPORT、RSSB_AUTH_BIW_GENERATE 等。"
@@ -41,3 +41,111 @@ entries:
       - MM
       - FI
       - CO
+  - id: BW-OVERVIEW-01
+    category: overview
+    title: "BW 数据仓库：范围与核心对象"
+    tags:
+      - BW
+      - "数据仓库"
+      - "概览"
+      - "数据仓库"
+      - "数据建模"
+    summary: "BW 数据仓库/分析覆盖数据源与抽取器、InfoObject、InfoProvider、数据流、转换与查询报表，支持企业级分析与抽取。"
+    bullets:
+      - "数据建模：InfoObject（特性/关键值）、InfoCube/ADSO、CompositeProvider、HANA 视图等（按 BW/4HANA 或 BW on HANA 版本）。"
+      - "数据流：DataSource、抽取器（含增强）、转换、加载与 Delta、DTP；业务内容需激活并核实版本。"
+      - "报表：BEx Query、分析应用/Fiori；查询性能与数据模型密切相关。"
+      - "集成：从 S/4HANA/ECC 等系统抽取；数据源/抽取器版本、权限与数据延迟必须按目标系统确认。"
+      - "详细参考（按需读取）：.agents/sap/knowledge/references/modules/BW-workflows.md、BW-tcodes.md、BW-tables.md、BW-spro.md、BW-bapi.md。"
+    caveats: "通用参考资料：SAP 版本、激活业务功能、授权与项目配置会改变事务代码、表与流程；须在目标系统核实，不代表客户现状或可执行配置指南。"
+  - id: BW-PROCESS-01
+    category: process
+    title: "BW 数据仓库：关键流程与工作流"
+    tags:
+      - BW
+      - "数据仓库"
+      - "流程"
+      - "工作流"
+      - "事务代码"
+    summary: "数据仓库 的端到端工作流参考（3 个流程）：工作流 1：Custom DataSource Creation and Delta Load Setup；工作流 2：Custom BEx Query with Calculated and Restricted Key Figures；工作流 3：Enhance Standard BW Extractor (Enhancement Spot / Customer Exit)。"
+    bullets:
+      - "工作流 1：Custom DataSource Creation and Delta Load Setup"
+      - "工作流 2：Custom BEx Query with Calculated and Restricted Key Figures"
+      - "工作流 3：Enhance Standard BW Extractor (Enhancement Spot / Customer Exit)"
+      - "详细步骤、相关配置与 BAPI/T-code 提示见：.agents/sap/knowledge/references/modules/BW-workflows.md。"
+    caveats: "工作流步骤为参考清单（含英文技术描述），未在目标系统逐项验证；事务代码、权限与前置配置需按版本核实。"
+  - id: BW-MASTER-DATA-01
+    category: master-data
+    title: "BW 数据仓库：主数据与关键表"
+    tags:
+      - BW
+      - "数据仓库"
+      - "主数据"
+      - 表
+      - DDIC
+    summary: "关键表参考（按主数据/交易/配置/版本分组）。 共 5 组、25 条参考。"
+    bullets:
+      - "主数据（10 项）：RSDIOBJ、RSDCUBE、RSDODSO、RSDADSO、RSTRAN 等。"
+      - "交易数据（5 项）：RSPCPROCESSLOG、RSMONICDP、RSSELDONE、RSREQDONE、RSSTATMANPART。"
+      - "交易数据（6 项）：/BIC/A{dso}00、/BIC/F{cube}, /BIC/E{cube}、/BIC/S{iobj}、/BIC/P{iobj}、/BIC/T{iobj} 等。"
+      - "交易数据（3 项）：RODCHA、ROIDOCPRMS、RSA7TAB。"
+      - "配置表（1 项）：RSADMINA。"
+      - "表名仅作为定位线索；需在目标系统 SE11/SE16N 等核实字段、键值与数据范围。"
+      - "完整清单与说明见：.agents/sap/knowledge/references/modules/BW-tables.md（按需读取）。"
+    caveats: "参考清单来自参考仓库（MIT），已去韩文；英文技术描述保留；配置路径、表名与业务对象须按目标版本在系统核实，不构成配置指令。"
+  - id: BW-CONFIG-01
+    category: config
+    title: "BW 数据仓库：配置框架（SPRO）"
+    tags:
+      - BW
+      - "数据仓库"
+      - "配置"
+      - SPRO
+      - IMG
+    summary: "SPRO 配置项/视图参考。 共 6 组、38 条参考。"
+    bullets:
+      - "企业结构（5 项）：Define Source Systems、Define BW System Settings、Configure RFC Connections for BW、Define Currency Translation Types、Define Time-Dependent Hierarchies。"
+      - "InfoObject（7 项）：Define InfoObject Catalog、Create Characteristic InfoObjects、Create Key Figure InfoObjects、Define Attributes for Characteristics、Configure Hierarchies for InfoObjects 等。"
+      - "InfoProvider（7 项）：Create InfoCube、Create DataStore Object (DSO)、Create Advanced DSO、Create Composite Provider、Create InfoSet (Joins) 等。"
+      - "数据流（7 项）：Create InfoSource、Define DataSources、Create Transformation Rules、Create Data Transfer Process (DTP)、Define InfoPackage 等。"
+      - "报表（7 项）：Create Query (BEx Query Designer)、Define Workbooks、Configure Web Templates、Define Variables、Create Restricted Key Figures 等。"
+      - "性能（5 项）：Define Aggregates、Configure BW Accelerator (BWA)、Define Partitioning for InfoCubes、Configure Compression Settings、Define Data Archiving。"
+      - "配置路径与表/视图随版本与激活行业解决方案变化；需由相应模块负责人按项目配置核实。"
+      - "完整清单与说明见：.agents/sap/knowledge/references/modules/BW-spro.md（按需读取）。"
+    caveats: "参考清单来自参考仓库（MIT），已去韩文；英文技术描述保留；配置路径、表名与业务对象须按目标版本在系统核实，不构成配置指令。"
+  - id: BW-INTEGRATION-01
+    category: integration
+    title: "BW 数据仓库：BAPI / 接口与函数模块"
+    tags:
+      - BW
+      - "数据仓库"
+      - "集成"
+      - BAPI
+      - "接口"
+    summary: "BAPI / 函数模块参考。 共 5 组、26 条参考。"
+    bullets:
+      - "核心 BAPI（8 项）：BAPI_IOBJ_GETLIST、BAPI_IOBJ_GETDETAIL、BAPI_CUBE_GETLIST、BAPI_CUBE_GETDETAIL、BAPI_ODSO_GETLIST 等。"
+      - "数据加载 FM（8 项）：RSDMD_MASTERDATA_WRITE、RSDMD_MASTERDATA_READ、RSIODS_WRITE_TO_ODSO、RSIODS_READ_FROM_ODSO、RSB_API_IPAK_GET_LIST 等。"
+      - "查询（4 项）：BICS_PROV_OPEN、BICS_PROV_GET_RESULT_SET、BICS_PROV_CLOSE、RSBOLAP_READ_DATA。"
+      - "抽取器（3 项）：RSA3_DATASOURCE_TEST、RODPS_REPL_ODATA_SRV_CALL、BAPI_MASTERDATA_SEND。"
+      - "工具 FM（3 项）：RSDRI_INFOPROV_READ、RSSEM_BPS_WRITE_DATA、RSZR_GET_OBJECTS。"
+      - "BAPI/FM 的可用性、参数与提交/回滚语义需以目标版本 BAPI 文档与测试为准；参考清单不是已调用或已验证的接口。"
+      - "完整清单与说明见：.agents/sap/knowledge/references/modules/BW-bapi.md（按需读取）。"
+    caveats: "参考清单来自参考仓库（MIT），已去韩文；英文技术描述保留；配置路径、表名与业务对象须按目标版本在系统核实，不构成配置指令。"
+  - id: BW-PITFALL-01
+    category: pitfall
+    title: "BW 数据仓库：版本陷阱与核实要点"
+    tags:
+      - BW
+      - "数据仓库"
+      - "陷阱"
+      - "版本差异"
+      - "注意事项"
+    summary: "数据仓库 在版本、主数据、配置、权限与集成方面的主要核实要点。"
+    bullets:
+      - "数据源/抽取器与业务内容随 SAP 版本和 BW 版本（BW/4HANA、BW on HANA）不同；激活前确认。"
+      - "Delta 加载依赖增量队列、数据源与初始化；无数据不等于源系统无变化。"
+      - "建模与查询性能受分区/聚合/索引影响；参考清单不是性能设计。"
+      - "跨系统授权和数据权限必须配置；不要在 BW 中假设看到全部底层数据。"
+      - "详细参考按需读取：BW-workflows.md / tcodes.md / tables.md / spro.md / bapi.md。"
+    caveats: "风险提示为通用参考，不替代目标系统分析、开发评审、权限与合规确认；不得据此直接变更生产系统。"

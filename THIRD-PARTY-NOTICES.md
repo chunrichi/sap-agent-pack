@@ -2,7 +2,7 @@
 
 ## Module enhancement reference material
 
-Files under `.agents/sap/knowledge/references/modules/` and the enhancement knowledge entries derived from them were adapted from the module enhancement lists in **SuperClaude for SAP (sc4sap)** source materials (https://github.com/babamba2/superclaude-for-sap), previously reviewed in the local workspace. The original descriptions (English) are retained; Korean parallel text was removed; headings and metadata were restructured.
+Files under `.agents/sap/knowledge/references/` (module enhancement/workflows/tcodes/tables/spro/bapi, common, country, industry, relations) and the knowledge entries derived from them were adapted from the **SuperClaude for SAP (sc4sap)** reference materials (https://github.com/babamba2/superclaude-for-sap). The original technical descriptions (English) are retained where used; Korean parallel text was removed; headings and metadata were restructured.
 
 ```text
 MIT License

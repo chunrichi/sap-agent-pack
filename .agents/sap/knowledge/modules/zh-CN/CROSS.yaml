@@ -163,7 +163,7 @@ entries:
       - SMOD
       - "Enhancement Spot"
       - S/4HANA
-    summary: "整理 CROSS 跨模块通用 的客户出口（CMOD/SMOD）、BAdI、Enhancement Spot、模块专属增强、自定义字段与 S/4HANA 扩展的参考入口；仅增强参考索引，不覆盖流程、配置、表结构等完整模块知识。"
+    summary: "整理 CROSS 跨模块通用 的客户出口（CMOD/SMOD）、BAdI、Enhancement Spot、模块专属增强、自定义字段与 S/4HANA 扩展的参考入口；本条仅索引增强入口，流程/配置/主数据/表等见同模块六类基础条目。"
     bullets:
       - "权限检查（4 项）：SUSR0001、SUSR0002、BADI_CCM_AUTHORITY、AUTHORITY_CHECK。"
       - "编号范围（3 项）：NUMBER_RANGE_NR_DATE、SAPLSNR3 customer exit、BAdI EXIT_SAPLSNR3_001。"
@@ -192,3 +192,176 @@ entries:
       - BW
       - Ariba
       - TR
+  - id: CROSS-COMMON-01
+    category: overview
+    title: "跨模块通用参考：事务代码 / 表 / SPRO / BAPI / 命名规范"
+    tags:
+      - CROSS
+      - "跨模块"
+      - "通用"
+      - "事务代码"
+      - 表
+      - SPRO
+      - BAPI
+      - "命名规范"
+    summary: "跨模块共用的通用 SAP 参考资料：事务代码、关键表、SPRO 配置、BAPI/函数模块与 ABAP 命名约定；具体对象与可用性须按目标版本核实。"
+    bullets:
+      - "事务代码 / 关键表 / SPRO / BAPI：完整表分别见 .agents/sap/knowledge/references/common/{tcodes,tables,spro,bapi}.md（按需读取）。"
+      - "ABAP 命名规范：.agents/sap/knowledge/abap/naming-conventions.md 与 naming-conventions-objects.md；对象前缀、类型命名与校验约定。"
+      - "通用增强入口：见 CROSS-ENHANCEMENTS-01 与 .agents/sap/knowledge/references/modules/CROSS-enhancements.md。"
+      - "跨模块关系/国家/行业/ABAP 政策索引见 .agents/sap/knowledge/README.md；不要一次读取全部通用参考。"
+    caveats: "通用基线来自参考仓库（MIT），已去韩文；不保证目标系统事务代码、表、配置或 BAPI 可用，须在目标版本/授权下核实。"
+    relatedModules:
+      - MM
+      - SD
+      - FI
+      - CO
+      - WM
+      - PP
+      - QM
+      - PM
+      - PS
+      - TM
+      - HCM
+      - BW
+      - Ariba
+      - TR
+      - EWM
+      - LE
+      - BC
+  - id: CROSS-RELATIONS-01
+    category: integration
+    title: "跨模块关系模型：采购 / 订单 / 供应 / 财务 / 控制"
+    tags:
+      - CROSS
+      - "关系模型"
+      - "采购"
+      - "订单"
+      - "供应"
+      - "财务"
+      - "控制"
+      - "影响分析"
+    summary: "参考仓库提供 5 个跨模块关系域（procurement、orders、supply、controlling、finance）的 context 问题、entities 与 edges；用于影响分析前核对业务上下文。"
+    bullets:
+      - "5 个 JSON：.agents/sap/knowledge/references/relations/{procurement,orders,supply,controlling,finance}.json（按需读取对应域）。"
+      - "每个文件含 schemaVersion、domain、context（业务上下文问题）、entities、edges；先确认问题口径再使用关系。"
+      - "关系模型是参考数据模型，不是客户实际配置或实时依赖；用于启发式和人工确认。"
+      - "与 system-logic / business-assist 等显式快照技能互补：本关系包不连接 SAP、不查询实际数据。"
+    caveats: "关系模型来自参考仓库（MIT），字段/实体可能随版本与业务不同；不可当作客户影响分析结论或运行时依赖事实。"
+    relatedModules:
+      - MM
+      - SD
+      - FI
+      - CO
+      - WM
+  - id: CROSS-LOCALIZATION-01
+    category: overview
+    title: "国家 / 地区业务参考（按需读取）"
+    tags:
+      - CROSS
+      - "国家"
+      - "地区"
+      - "本地化"
+      - "税务"
+      - "电子发票"
+      - "银行"
+      - "格式"
+    summary: "国家/地区本地化参考：格式、税制、电子发票、银行/支付、法定报表与 SAP 国家版本等；仅当涉及具体国家/地区时读取对应文件。"
+    bullets:
+      - "覆盖 16 个文件：au、br、cn、de、es、eu-common、fr、gb、in、it、jp、kr、mx、nl、sg、us，位于 .agents/sap/knowledge/references/country/。"
+      - "先读 index 说明/对应国家文件；例如中国税务与电子发票看 country/cn.md，欧盟共同规则看 country/eu-common.md。"
+      - "国家资料是通用参考，税务/合规/银行细节必须由当地负责人和目标版本/法规核实。"
+      - "不要一次加载所有国家文件；只读与项目业务国家相关的文件。"
+    caveats: "来自参考仓库（MIT）；税率、法规和银行格式会变，不构成税务/法律意见，也不代表目标 SAP 国家版本已支持。"
+    relatedModules:
+      - FI
+      - SD
+      - MM
+      - CO
+      - BC
+  - id: CROSS-INDUSTRIES-01
+    category: overview
+    title: "行业参考（按需读取）"
+    tags:
+      - CROSS
+      - "行业"
+      - "零售"
+      - "汽车"
+      - "医药"
+      - "制造"
+      - "金融"
+      - "公共部门"
+    summary: "14 个行业参考：汽车、银行、化工、建筑、化妆品、电子、时尚、食品饮料、医药、公共部门、零售、钢铁、轮胎、公用事业。"
+    bullets:
+      - "行业文件位于 .agents/sap/knowledge/references/industry/（automotive、banking、chemical、construction、cosmetics、electronics、fashion、food-beverage、pharmaceutical、public-sector、retail、steel、tire、utilities）。"
+      - "仅在项目涉及该行业时读对应一个文件；内容包含业务特征、关键流程与主数据/模块含义。"
+      - "行业比例与流程为参考视角，不代表任何客户实际流程或 SAP 行业解决方案已启用。"
+      - "与 project-dashboard/行业选项或项目上下文对齐后再引用。"
+    caveats: "来自参考仓库（MIT），为通用概述；具体行业解决方案、法规和客户流程须以目标系统与项目确认为准。"
+    relatedModules:
+      - SD
+      - MM
+      - FI
+      - CO
+      - WM
+      - HCM
+      - Ariba
+  - id: CROSS-ABAP-01
+    category: overview
+    title: "ABAP 规范参考：命名 / 对象类型 / 质量入口"
+    tags:
+      - CROSS
+      - ABAP
+      - "命名规范"
+      - "对象命名"
+      - "开发规范"
+      - "代码审查"
+    summary: "ABAP 规范参考入口：客户命名空间与对象命名约定，以及项目内 ABAP 审查、规格、构建技能的质量入口。"
+    bullets:
+      - "命名规范：.agents/sap/knowledge/abap/naming-conventions.md；对象级命名：naming-conventions-objects.md（按需读取）。"
+      - "ABAP 静态审查规则/证据口径见 .agents/skills/abap-review/SKILL.md；规格观察见 abap-to-spec；离线构建规则见 abap-build。"
+      - "ABAP 规范仅作参考，具体命名需遵循客户命名空间与项目开发准则；不要为了改名修改 SAP 标准对象。"
+      - "Compact/clean ABAP、格式化与代码审查以目标系统版本和团队规范为准。"
+    caveats: "命名资料来自参考仓库（MIT），已去韩文；不保证覆盖目标版本/团队规范的所有约束，不是 ATC/SLIN 或正式代码审查结论。"
+    relatedModules:
+      - MM
+      - SD
+      - FI
+      - CO
+      - WM
+  - id: CROSS-POLICIES-01
+    category: pitfall
+    title: "数据 / 只读 / 证据边界政策"
+    tags:
+      - CROSS
+      - "政策"
+      - "只读"
+      - "数据保护"
+      - "合成"
+      - "证据"
+      - "安全"
+    summary: "项目统一的数据边界与只读政策：默认离线只读、不写 SAP，不把真实客户数据/凭据/本地路径写进公开仓库，区分 observed/inferred/unverified。"
+    bullets:
+      - "只读与写门禁：技能脚本默认离线只读；--apply/--execute 等以 WRITE_CAPABILITY_UNAVAILABLE 拒绝（见 .agents/sap/agent/AGENT.md、protocol/routing.md）。"
+      - "快照与合成：使用显式 --snapshot 与 meta.synthetic；缺失/未读取/未验证不能按 0、通过或就绪处理。"
+      - "数据安全：不收集凭据，不把真实客户数据/个人数据/内部路径提交到公开仓库；仅提交合成夹具与脱敏总结。"
+      - "详细规则：.agents/sap/knowledge/policies/README.md、AGENTS.md、protocol/，以及各技能 SKILL.md 的边界段。"
+    caveats: "政策摘要不替代完整协议/组织安全规定；如有冲突，以组织安全与协议文件为准。"
+    relatedModules:
+      - MM
+      - SD
+      - FI
+      - CO
+      - WM
+      - PP
+      - QM
+      - PM
+      - PS
+      - TM
+      - HCM
+      - BW
+      - Ariba
+      - TR
+      - EWM
+      - LE
+      - BC

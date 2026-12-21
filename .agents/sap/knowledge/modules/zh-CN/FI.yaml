@@ -80,6 +80,8 @@ entries:
       - "资产会计（AA）：AS01/AS02/AS03 维护资产；折旧运行、资产购置/处置等事务代码随版本不同；报表与年结需与总账核对。"
       - "月结/期间：记账/过账期间由配置控制（常用 OB52 维护 FI 期间，具体权限与变式按项目）；GR/IR、暂估、外币评估（如 F.05）、重复分录/结转（如 F101、F.16，按版本确认）等应形成关账清单。"
       - "查询：FBL1N（供应商行项目）、FBL3N（总账行项目，S/4 可用 FAGLL03 等新应用）、FBL5N（客户行项目）；FAGLB03/FS10N 查看余额，具体可用性随版本和 Fiori 激活变化。"
+      - "详细参考（按需）：.agents/sap/knowledge/references/modules/FI-workflows.md。"
+      - "详细参考（按需）：.agents/sap/knowledge/references/modules/FI-tcodes.md。"
     caveats: "上述事务代码为常见入口，版本/授权/Fiori 激活可能改变；月结自动程序与过账期间配置需以目标系统和财务政策为准，不能按条目直接执行。"
     relatedModules:
       - MM
@@ -110,6 +112,7 @@ entries:
       - "凭证/行项目：BKPF 凭证抬头（凭证号、公司代码、会计年度、过账日期/期间、凭证类型等）、BSEG 行项目（科目、金额、客户/供应商、税码、成本对象等）；BSEG 是簇表，直接 SQL 查询有限制，建议用 CDS/标准报表/API。"
       - "S/4HANA Universal Journal：ACDOCA 集中存储总账/应收/应付/资产/成本等实际过账明细（来自各子分类账的对账统一），是许多新报表和 CDS 视图的事实源；兼容视图可访问旧表结构但需版本核实。"
       - "索引/状态表（ECC 常见 BSID/BSAD、BSIK/BSAK 等）在 S/4HANA 中由新模型/兼容视图处理，写自定义报表或接口前必须依据目标版本数据模型，不要默认旧索引表可用。"
+      - "详细参考（按需）：.agents/sap/knowledge/references/modules/FI-tables.md。"
     caveats: "S/4HANA 的 Universal Journal、BSEG 索引和旧表兼容性随版本不同；涉及直接 SQL、接口或迁移时需核对目标系统 DDIC/CDS 及 SAP 官方简化项说明。"
     relatedModules:
       - MM
@@ -142,6 +145,7 @@ entries:
       - "税与自动记账：税码/税计算过程（如 OB40 等以系统为准）；MM/SD 自动记账科目确定（常用 OBYC 等，具体事务/路径随版本），涉及存货、GR/IR、收入、费用等关键科目。"
       - "资产会计配置：折旧范围、折旧码、资产类别与科目确定、过期/期间控制；资产折旧运行与过账需纳入月结顺序。"
       - "过账期间与关账：按公司代码和科目类型维护开放期间（常用 OB52 等，需权限与变式），月结/年结清单需覆盖 GR/IR 清理、外币评估、应计/递延、资产折旧、CO 结算和总账对账；具体关账顺序由项目确定。"
+      - "详细参考（按需）：.agents/sap/knowledge/references/modules/FI-spro.md。"
     caveats: "财务配置与法定要求、税制、公司政策紧密相关；本条目仅为通用框架，不能代替项目蓝图、当地税务/会计顾问和目标系统配置核对。"
     relatedModules:
       - MM
@@ -170,6 +174,7 @@ entries:
       - "对账：BKPF/BSEG 对 GL/AR/AP，ACDOCA 在 S/4HANA 汇总实际过账；子分类账与总账应通过对账科目/ reconciliation account 一致；GR/IR 余额需要按业务成熟度分析，不应简单视为异常。"
       - "接口：常见方式包括标准过账 BAPI（如 BAPI_ACC_DOCUMENT_POST，按版本确认）、IDoc、Fiori/SAP GUI 标准事务、银行/付款文件；任何凭证接口需处理凭证类型、公司代码、币种、税、过账期间、科目/客户/供应商校验和幂等。"
       - "数据提取与报表：优先使用标准报表/CDS/API；不要直接写表，谨慎使用 BSEG/BKPF 大表直接查询以免性能与语义问题；具体权限与审计要求需遵守。"
+      - "详细参考（按需）：.agents/sap/knowledge/references/modules/FI-bapi.md。"
     caveats: "不同业务/评估/税场景的会计处理差异大；应以实际凭证流、科目确定配置和财务关账/税务要求核实。"
     relatedModules:
       - MM
@@ -218,7 +223,7 @@ entries:
       - SMOD
       - "Enhancement Spot"
       - S/4HANA
-    summary: "整理 FI 财务会计 的客户出口（CMOD/SMOD）、BAdI、Enhancement Spot、模块专属增强、自定义字段与 S/4HANA 扩展的参考入口；仅增强参考索引，不覆盖流程、配置、表结构等完整模块知识。"
+    summary: "整理 FI 财务会计 的客户出口（CMOD/SMOD）、BAdI、Enhancement Spot、模块专属增强、自定义字段与 S/4HANA 扩展的参考入口；本条仅索引增强入口，流程/配置/主数据/表等见同模块六类基础条目。"
     bullets:
       - "经典客户出口（CMOD/SMOD）（12 项）：RFKORIEX、F050S001、F050S002、F050S003、F050S004、F050S005 等。"
       - "业务交易事件（BTE）（14 项）：00001025、00001030、00001050、00001120、00001130、00001320 等。"

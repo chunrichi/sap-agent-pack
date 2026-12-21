@@ -1,0 +1,157 @@
+schemaVersion: 1
+language: zh-CN
+module:
+  code: LE
+  name: "物流执行"
+  nameEn: "Logistics Execution"
+  aliases:
+    - LE
+    - "物流执行"
+    - "装运"
+    - "交货"
+    - "发货"
+  relatedModules:
+    - SD
+    - MM
+    - WM
+    - TM
+    - FI
+entries:
+  - id: LE-OVERVIEW-01
+    category: overview
+    title: "LE 物流执行：范围与核心对象"
+    tags:
+      - LE
+      - "物流执行"
+      - "交货"
+      - "装运"
+      - "发货"
+      - LE-TRA
+    summary: "LE（Logistics Execution）覆盖销售交货、拣配/包装、装运/运输计划与发货过账，并连接 SD、WM/EWM、TM 与 FI。"
+    bullets:
+      - "交货：创建/修改/查看交货、交货拆分/合并、拣配/包装与发货过账（PGI）；常见入口 VL01N/VL02N/VL03N、VL06 等（按版本）。"
+      - "装运/运输：装运点、路线、装运单据与运输计划；ECC 的 LE-TRA 常见入口 VT01N/VT02N/VT03N（需与 S/4HANA TM 区别）。"
+      - "集成：SD 订单/开票、WM/EWM 拣配、FI 过账、TM 与输出/EDI（ASN 等）。"
+      - "边界：LE 与 TM/EWM 的功能边界随 S/4HANA 版本变化，先确认部署架构。"
+    caveats: "LE 是通用参考：ECC 与 S/4HANA、LE-TRA/TM/EWM 的边界随版本不同；未连接 SAP 或验证客户配置。"
+    relatedModules:
+      - SD
+      - MM
+      - WM
+      - TM
+      - FI
+  - id: LE-PROCESS-01
+    category: process
+    title: "LE 物流执行：关键流程与步骤"
+    tags:
+      - LE
+      - "物流执行"
+      - "流程"
+      - "交货"
+      - "装运"
+      - "发货过账"
+    summary: "LE 的销售交货主流程从销售订单/库存需求到交货创建、拣配、装运、发货过账与开票。"
+    bullets:
+      - "销售订单/库存需求 → 创建交货（VL01N 等）→ 拣配/包装 → 装运/装车 → 发货过账（PGI）→ 后续开票（SD）。"
+      - "运输计划/装运单据（LE-TRA）在 ECC 常见；S/4HANA 的运输场景可能由 TM 承载，须按版本判断。"
+      - "与 WM/EWM：交货触发拣配/仓库任务，状态需联动；与 FI：发货过账产生成本/库存/会计凭证。"
+      - "退货、反向交货/冲销、批次/序列号、交货拆分等需单独核对规则和权限。"
+    caveats: "流程步骤与事务按版本、交货类型和配置变化；请以目标系统和实际菜单核实。"
+    relatedModules:
+      - SD
+      - MM
+      - WM
+      - TM
+      - FI
+  - id: LE-MASTER-DATA-01
+    category: master-data
+    title: "LE 物流执行：主数据与关键对象"
+    tags:
+      - LE
+      - "物流执行"
+      - "主数据"
+      - LIKP
+      - LIPS
+      - "装运点"
+    summary: "LE 主数据包括客户/供应商、物料、装运点、路线、交货类型/项目类别等，交货与装运数据通常存于 LIKP/LIPS 等表。"
+    bullets:
+      - "主数据：客户/供应商、物料（交货单位、批次、包装）、装运点、路线/运输连接点、仓库与存储地点。"
+      - "交货：交货抬头/行（常见表 LIKP、LIPS）、交货类型/项目类别、计划/实际日期；状态影响后续过账。"
+      - "装运/运输：装运单据、路线、装运点、承运人（涉及 TM 时对象不同）；表与事务按版本。"
+      - "批次/序列号、包装/HU、拣配状态；与 WM/EWM 的对象联动。"
+    caveats: "表名/字段和主数据需在目标系统 SE11 与配置中核对；不保证跨版本一致。"
+    relatedModules:
+      - SD
+      - MM
+      - WM
+      - TM
+      - FI
+  - id: LE-CONFIG-01
+    category: config
+    title: "LE 物流执行：配置框架"
+    tags:
+      - LE
+      - "物流执行"
+      - "配置"
+      - SPRO
+      - "装运点"
+      - "路线"
+    summary: "LE 配置涉及交货类型、装运点/路线确定、拾配/包装/装运流程、输出与运输计划等。"
+    bullets:
+      - "SD/LE：交货类型、项目类别、装运点与路线确定、拣配/包装规则、计划交货日期。"
+      - "装运/运输：装运单据类型、运输计划点、路线与承运人配置（LE-TRA）；与 TM 的切换需单独评估。"
+      - "输出与接口：交货打印、EDI/IDoc/ASN、装运/跟踪输出；按业务流程配置。"
+      - "集成配置：WM/EWM 拣配联动、FI 过账、库存地点/工厂组织；配置路径以 SPRO 为准。"
+    caveats: "配置项、事务与表随版本/激活模块变化；需由负责人按目标系统核实，不应把通用资料作为配置指令。"
+    relatedModules:
+      - SD
+      - MM
+      - WM
+      - TM
+      - FI
+  - id: LE-INTEGRATION-01
+    category: integration
+    title: "LE 物流执行：集成与接口"
+    tags:
+      - LE
+      - "物流执行"
+      - "集成"
+      - SD
+      - WM
+      - IDoc
+    summary: "LE 连接 SD、WM/EWM、TM、FI 等，业务单据与状态跨模块联动，并常有输出/EDI 接口。"
+    bullets:
+      - "SD：销售订单/交货/开票衔接；交货状态影响客户交付与开票。"
+      - "WM/EWM：交货触发拣配/仓库任务，仓内状态回写；需联动监控。"
+      - "TM/装运：路线、运输计划与发货；EDI/IDoc（ASN 等）与输出需配置。"
+      - "FI：发货过账的库存与会计影响；成本/收入确认由 SD/FI 规则决定。"
+    caveats: "只给出集成概念与常见方向；接口与版本相关，未验证任何客户系统。"
+    relatedModules:
+      - SD
+      - MM
+      - WM
+      - TM
+      - FI
+  - id: LE-PITFALL-01
+    category: pitfall
+    title: "LE 物流执行：版本陷阱与核实要点"
+    tags:
+      - LE
+      - "物流执行"
+      - "陷阱"
+      - "版本差异"
+      - LE-TRA
+      - TM
+    summary: "LE 需特别区分 ECC 与 S/4HANA，以及 LE-TRA、TM 与 EWM 的边界。"
+    bullets:
+      - "先确认 S/4HANA 是否启用 TM/EWM；LE-TRA 装运与 TM 对象/事务不同。"
+      - "装运点/路线确定、交货类型/项目类别、工厂/存储地点配置不正确会导致交货创建/过账失败。"
+      - "批次/序列号、包装、拣配状态与 WM/EWM 集成不一致时，交货状态可能不同步。"
+      - "发货过账/冲销影响库存与 FI；需审批、检查期间并读回；版本差异与权限不可忽略。"
+    caveats: "风险提示为通用参考，不替代目标系统验证和变更管理。"
+    relatedModules:
+      - SD
+      - MM
+      - WM
+      - TM
+      - FI

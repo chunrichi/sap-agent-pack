@@ -61,7 +61,7 @@
     },
     "coverage": {
       "supported": "当前已加载知识模块：{modules}（共 {entries} 条知识条目）。",
-      "scopeNote": "当前完整六类基础包：MM、SD、FI、CO、WM；CROSS 提供跨模块流程与通用增强。增强参考覆盖：MM/SD/FI/CO/WM/PP/QM/PM/PS/TM/HCM/BW/Ariba/TR 与 CROSS；其中 PP/QM/PM/PS/TM/HCM/BW/Ariba/TR 仅有增强参考，不包含流程、配置、表字段等完整知识。尚未提供专属知识包：EWM、LE、BC（WM 条目仅提醒 WM/EWM 边界）。",
+      "scopeNote": "当前知识包覆盖 18 个模块代码：MM/SD/FI/CO/WM/PP/QM/PM/PS/TM/HCM/BW/Ariba/TR/EWM/LE/BC 与 CROSS。17 个模块均为六类基础（概览、流程、主数据与表、配置、集成、陷阱），其中 MM 到 TR 的 14 个模块另有增强入口参考；CROSS 含跨模块流程、通用增强及通用/关系/国家/行业/ABAP/政策索引。所有内容均为通用参考，须按目标 SAP 版本与项目配置核实。",
       "limit": "知识条目是人工整理的通用基线；事务代码、表名、配置路径、接口/增强名称和版本可用性必须在目标 SAP 版本、部署和实际配置中核实。涉及财务/税务/合规或生产变更时需由相应负责人确认，本简报不是实施蓝图、配置指令或审批结论。",
       "outOfScopeMiss": "未覆盖领域：{items}；当前未提供详细条目，未生成猜测性答案。"
     },
@@ -72,7 +72,7 @@
       "readOnly": "如命中不足或问题属于未覆盖领域，应明确说明“当前知识包未覆盖”，并给出可缩小的问题或需补充的知识主题；不要编造事务代码、表名、配置路径或结论。"
     },
     "snapshot": {
-      "source": "内置模块知识包 v0.8.0（六类基础：MM/SD/FI/CO/WM+CROSS；增强参考：PP/QM/PM/PS/TM/HCM/BW/Ariba/TR）",
+      "source": "内置模块知识包 v0.8.0（18 个模块代码：17 个模块 + CROSS；127 条短条目 + 按需参考文档）",
       "system": "通用参考基线 · 非实时 SAP"
     }
   }

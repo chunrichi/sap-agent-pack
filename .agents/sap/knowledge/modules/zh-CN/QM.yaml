@@ -30,7 +30,7 @@ entries:
       - SMOD
       - "Enhancement Spot"
       - S/4HANA
-    summary: "整理 QM 质量管理 的客户出口（CMOD/SMOD）、BAdI、Enhancement Spot、模块专属增强、自定义字段与 S/4HANA 扩展的参考入口；仅增强参考索引，不覆盖流程、配置、表结构等完整模块知识。"
+    summary: "整理 QM 质量管理 的客户出口（CMOD/SMOD）、BAdI、Enhancement Spot、模块专属增强、自定义字段与 S/4HANA 扩展的参考入口；本条仅索引增强入口，流程/配置/主数据/表等见同模块六类基础条目。"
     bullets:
       - "经典客户出口（CMOD/SMOD）（14 项）：QAAT0001、QAPP0001、QBCK0001、QC010001、QEEM0001、QISR0001 – QISR0007 等。"
       - "BAdI（11 项）：INSPECTIONLOT_UPDATE、INSPECTIONLOT_STATUS、INSPECTIONLOT_STOCKPOSTING、INSPRES_RECORD、INSPUSAGEDEC_UPDATE、NOTIF_EVENT_HANDLER 等。"
@@ -45,3 +45,109 @@ entries:
       - PP
       - SD
       - PM
+  - id: QM-OVERVIEW-01
+    category: overview
+    title: "QM 质量管理：范围与核心对象"
+    tags:
+      - QM
+      - "质量管理"
+      - "概览"
+      - "质量管理"
+      - "检验批"
+    summary: "QM 质量管理围绕检验批、检验计划、主检验特性与采样、结果记录、使用决策和质量通知/证书，覆盖来料、生产和交付等检验触发点。"
+    bullets:
+      - "计划与主数据：检验类型（TQ30）、主检验特性（QS21）、检验方法（QS41）、采样方案（QS51）、动态修改规则（QS61）、检验计划（QP01/QP02/QP03）。"
+      - "检验执行：按物料 QM 视图/检验类型触发或手工创建检验批；QE01/QE51N 录结果，QA11 记录使用决策，QA03 查看检验批；使用决策可触发库存过账。"
+      - "质量通知与证书：QM01/QM02/QM03 质量通知、Q1 客户投诉、缺陷代码与证书；与 MM/PP/SD/PM 的单据关联。"
+      - "配置与集成：检验类型、采样方案/采样计划（V_T710）、动态修改规则（QDDR）、缺陷类别/代码组；版本与激活状态需在目标系统验证。"
+      - "详细参考（按需读取）：.agents/sap/knowledge/references/modules/QM-workflows.md、QM-tcodes.md、QM-tables.md、QM-spro.md、QM-bapi.md。"
+    caveats: "通用参考资料：SAP 版本、激活业务功能、授权与项目配置会改变事务代码、表与流程；须在目标系统核实，不代表客户现状或可执行配置指南。"
+  - id: QM-PROCESS-01
+    category: process
+    title: "QM 质量管理：关键流程与工作流"
+    tags:
+      - QM
+      - "质量管理"
+      - "流程"
+      - "工作流"
+      - "事务代码"
+    summary: "质量管理 的端到端工作流参考（3 个流程）：工作流 1：Automatic Inspection Lot Processing Interface；工作流 2：Customer Complaint (Q1 Notification) Process Enhancement；工作流 3：Statistical Process Control (SPC) Data Collection。"
+    bullets:
+      - "工作流 1：Automatic Inspection Lot Processing Interface"
+      - "工作流 2：Customer Complaint (Q1 Notification) Process Enhancement"
+      - "工作流 3：Statistical Process Control (SPC) Data Collection"
+      - "详细步骤、相关配置与 BAPI/T-code 提示见：.agents/sap/knowledge/references/modules/QM-workflows.md。"
+    caveats: "工作流步骤为参考清单（含英文技术描述），未在目标系统逐项验证；事务代码、权限与前置配置需按版本核实。"
+  - id: QM-MASTER-DATA-01
+    category: master-data
+    title: "QM 质量管理：主数据与关键表"
+    tags:
+      - QM
+      - "质量管理"
+      - "主数据"
+      - 表
+      - DDIC
+    summary: "关键表参考（按主数据/交易/配置/版本分组）。 共 3 组、27 条参考。"
+    bullets:
+      - "主数据（13 项）：MARA + Q Views、QMAT、QPMK、QPGR、QPGT 等。"
+      - "交易数据（11 项）：QALS、QASR、QAVE、QASE、QAMR 等。"
+      - "配置表（3 项）：TQ70、TQ32、TQ15。"
+      - "表名仅作为定位线索；需在目标系统 SE11/SE16N 等核实字段、键值与数据范围。"
+      - "完整清单与说明见：.agents/sap/knowledge/references/modules/QM-tables.md（按需读取）。"
+    caveats: "参考清单来自参考仓库（MIT），已去韩文；英文技术描述保留；配置路径、表名与业务对象须按目标版本在系统核实，不构成配置指令。"
+  - id: QM-CONFIG-01
+    category: config
+    title: "QM 质量管理：配置框架（SPRO）"
+    tags:
+      - QM
+      - "质量管理"
+      - "配置"
+      - SPRO
+      - IMG
+    summary: "SPRO 配置项/视图参考。 共 7 组、34 条参考。"
+    bullets:
+      - "企业结构（3 项）：Define Plant for QM、Activate QM for Materials、Define QM Control in Plant。"
+      - "主数据（9 项）：Define Inspection Types、Define Sampling Procedures、Define Sampling Schemes、Define Dynamic Modification Rules、Define Sampling Instructions 等。"
+      - "检验计划（6 项）：Define Control Keys for Characteristics、Define Master Inspection Characteristics、Configure Inspection Plan Usage、Define Inspection Plan Status、Configure Characteristic Attributes 等。"
+      - "质量检验（6 项）：Define Usage Decision Catalog、Define Follow-Up Actions、Configure Stock Posting Rules、Define QM Order Types、Configure Defect Recording 等。"
+      - "质量通知（4 项）：Define QM Notification Types、Configure Catalog Profile for QM、Define 8D Report Settings、Configure Partner Functions for QM。"
+      - "证书（4 项）：Define Certificate Types、Configure Q-Info Record、Define Vendor Evaluation Criteria、Configure QM Procurement Key。"
+      - "稳定性研究（2 项）：Define Storage Conditions、Define Study Types。"
+      - "配置路径与表/视图随版本与激活行业解决方案变化；需由相应模块负责人按项目配置核实。"
+      - "完整清单与说明见：.agents/sap/knowledge/references/modules/QM-spro.md（按需读取）。"
+    caveats: "参考清单来自参考仓库（MIT），已去韩文；英文技术描述保留；配置路径、表名与业务对象须按目标版本在系统核实，不构成配置指令。"
+  - id: QM-INTEGRATION-01
+    category: integration
+    title: "QM 质量管理：BAPI / 接口与函数模块"
+    tags:
+      - QM
+      - "质量管理"
+      - "集成"
+      - BAPI
+      - "接口"
+    summary: "BAPI / 函数模块参考。 共 4 组、20 条参考。"
+    bullets:
+      - "核心 BAPI（9 项）：BAPI_INSPLOT_CREATE、BAPI_INSPLOT_GETDETAIL、BAPI_INSPLOT_GETLIST、BAPI_QUALNOT_CREATE、BAPI_QUALNOT_SAVE 等。"
+      - "检验计划 BAPI（3 项）：BAPI_INSPPLAN_CREATE、BAPI_INSPPLAN_CHANGE、BAPI_INSPPLAN_GETDETAIL。"
+      - "采样 BAPI（2 项）：BAPI_SAMPLE_CREATE、BAPI_SAMPLE_GETLIST。"
+      - "工具 FM（6 项）：QA_SET_INSPECTIONLOT_STATUS、QM_MOVE_STOCK_TO_UNRESTRICTED、BAPI_QINFORECORD_CREATE、BAPI_QINFORECORD_CHANGE、QI_QMEL_HEADER_READ 等。"
+      - "BAPI/FM 的可用性、参数与提交/回滚语义需以目标版本 BAPI 文档与测试为准；参考清单不是已调用或已验证的接口。"
+      - "完整清单与说明见：.agents/sap/knowledge/references/modules/QM-bapi.md（按需读取）。"
+    caveats: "参考清单来自参考仓库（MIT），已去韩文；英文技术描述保留；配置路径、表名与业务对象须按目标版本在系统核实，不构成配置指令。"
+  - id: QM-PITFALL-01
+    category: pitfall
+    title: "QM 质量管理：版本陷阱与核实要点"
+    tags:
+      - QM
+      - "质量管理"
+      - "陷阱"
+      - "版本差异"
+      - "注意事项"
+    summary: "质量管理 在版本、主数据、配置、权限与集成方面的主要核实要点。"
+    bullets:
+      - "检验批是否生成取决于物料 QM 视图、检验类型、工厂和业务触发；未触发不一定是配置错误，先核对来源与激活状态。"
+      - "采样方案、动态修改规则、检验计划/主检验特性互相引用；修改后需验证新检验批与结果记录。"
+      - "使用决策（UD）可能触发库存过账/质量冻结变更，属于关键业务动作，需审批与读回。"
+      - "事务代码/表在 S/4HANA 与 ECC 有差异；不要把参考清单当目标系统现状。"
+      - "详细参考按需读取：QM-workflows.md / tcodes.md / tables.md / spro.md / bapi.md。"
+    caveats: "风险提示为通用参考，不替代目标系统分析、开发评审、权限与合规确认；不得据此直接变更生产系统。"

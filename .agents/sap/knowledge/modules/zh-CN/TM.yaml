@@ -28,7 +28,7 @@ entries:
       - SMOD
       - "Enhancement Spot"
       - S/4HANA
-    summary: "整理 TM 运输管理 的客户出口（CMOD/SMOD）、BAdI、Enhancement Spot、模块专属增强、自定义字段与 S/4HANA 扩展的参考入口；仅增强参考索引，不覆盖流程、配置、表结构等完整模块知识。"
+    summary: "整理 TM 运输管理 的客户出口（CMOD/SMOD）、BAdI、Enhancement Spot、模块专属增强、自定义字段与 S/4HANA 扩展的参考入口；本条仅索引增强入口，流程/配置/主数据/表等见同模块六类基础条目。"
     bullets:
       - "经典客户出口（CMOD/SMOD）（11 项）：V55K0001、V55K0002、V55K0003、V55S0001、V54B0001、V54U0001 等。"
       - "LE-TRA BAdI（经典）（3 项）：LE_SHIPMENT、BADI_LE_SHP_01、BADI_LE_SHP_CHRG_CUSTOM。"
@@ -43,3 +43,111 @@ entries:
       - MM
       - WM
       - FI
+  - id: TM-OVERVIEW-01
+    category: overview
+    title: "TM 运输管理：范围与核心对象"
+    tags:
+      - TM
+      - "运输管理"
+      - "概览"
+      - "运输管理"
+      - "运输计划"
+    summary: "TM 运输管理在 S/4HANA 中覆盖运输需求/货运单元、货运订单、承运人选择与招标、费用计算和事件管理；须与 ECC 的 LE-TRA 区别。"
+    bullets:
+      - "S/4HANA TM：货运单元/运输需求、货运订单、计划与优化、标书与承运人选择、货运结算；核心对象与 Fiori 应用按版本核实。"
+      - "ECC LE-TRA：装运单据与运输计划（如 VT01N/VT02N/VT03N）属于不同架构；迁移/并存需单独评估。"
+      - "集成：销售交货或采购订单可触发运输需求；费用计算/结算与 FI 集成；事件管理与跟踪。"
+      - "主数据：承运人/服务提供商、运输路线、费率/费用条件、位置等；具体表与配置见按需参考。"
+      - "详细参考（按需读取）：.agents/sap/knowledge/references/modules/TM-workflows.md、TM-tcodes.md、TM-tables.md、TM-spro.md、TM-bapi.md。"
+    caveats: "通用参考资料：SAP 版本、激活业务功能、授权与项目配置会改变事务代码、表与流程；须在目标系统核实，不代表客户现状或可执行配置指南。"
+  - id: TM-PROCESS-01
+    category: process
+    title: "TM 运输管理：关键流程与工作流"
+    tags:
+      - TM
+      - "运输管理"
+      - "流程"
+      - "工作流"
+      - "事务代码"
+    summary: "运输管理 的端到端工作流参考（3 个流程）：工作流 1：Freight Unit Building and Freight Order Creation；工作流 2：Carrier Tendering and Rate Comparison；工作流 3：Real-Time Tracking Integration (GPS/Telematics)。"
+    bullets:
+      - "工作流 1：Freight Unit Building and Freight Order Creation"
+      - "工作流 2：Carrier Tendering and Rate Comparison"
+      - "工作流 3：Real-Time Tracking Integration (GPS/Telematics)"
+      - "详细步骤、相关配置与 BAPI/T-code 提示见：.agents/sap/knowledge/references/modules/TM-workflows.md。"
+    caveats: "工作流步骤为参考清单（含英文技术描述），未在目标系统逐项验证；事务代码、权限与前置配置需按版本核实。"
+  - id: TM-MASTER-DATA-01
+    category: master-data
+    title: "TM 运输管理：主数据与关键表"
+    tags:
+      - TM
+      - "运输管理"
+      - "主数据"
+      - 表
+      - DDIC
+    summary: "关键表参考（按主数据/交易/配置/版本分组）。 共 4 组、21 条参考。"
+    bullets:
+      - "主数据（6 项）：/SCMTMS/D_LOC、/SCMTMS/D_LANE、/SCMTMS/D_ZONE、/SCMTMS/D_CARRR、/SCMTMS/D_FAGR 等。"
+      - "交易数据（8 项）：/SCMTMS/D_TORROT、/SCMTMS/D_TORREQ、/SCMTMS/D_TORFU、/SCMTMS/D_TORFB、/SCMTMS/D_TCOND 等。"
+      - "交易数据（6 项）：VTTK、VTTP、VTTS、VTSP、VFKP 等。"
+      - "配置表（1 项）：TVRO。"
+      - "表名仅作为定位线索；需在目标系统 SE11/SE16N 等核实字段、键值与数据范围。"
+      - "完整清单与说明见：.agents/sap/knowledge/references/modules/TM-tables.md（按需读取）。"
+    caveats: "参考清单来自参考仓库（MIT），已去韩文；英文技术描述保留；配置路径、表名与业务对象须按目标版本在系统核实，不构成配置指令。"
+  - id: TM-CONFIG-01
+    category: config
+    title: "TM 运输管理：配置框架（SPRO）"
+    tags:
+      - TM
+      - "运输管理"
+      - "配置"
+      - SPRO
+      - IMG
+    summary: "SPRO 配置项/视图参考。 共 6 组、36 条参考。"
+    bullets:
+      - "企业结构（6 项）：Define Organizational Units for TM、Define Transportation Planning Point、Assign Transportation Planning Point to Company Code、Define Shipping Types、Define Means of Transport 等。"
+      - "主数据（9 项）：Define Transportation Zones、Define Routes、Define Route Stages、Define Legs、Define Location Types 等。"
+      - "货运订单管理（6 项）：Define Freight Order Types、Define Freight Booking Types、Define Delivery-Based Freight Unit Building Rules、Configure Tendering Settings、Define Incompatibility Groups 等。"
+      - "计划与优化（6 项）：Configure VSR Optimizer Settings、Define Planning Profile、Define Selection Profile、Configure Scheduling Settings、Define Constraint Profiles 等。"
+      - "费用计算（6 项）：Define Freight Agreement Types、Define Rate Tables、Define Calculation Sheets、Configure Tariff Zones、Define Surcharge Types 等。"
+      - "事件管理集成（3 项）：Configure TM-EM Integration、Define Tracking and Tracing Events、Configure Expected Events。"
+      - "配置路径与表/视图随版本与激活行业解决方案变化；需由相应模块负责人按项目配置核实。"
+      - "完整清单与说明见：.agents/sap/knowledge/references/modules/TM-spro.md（按需读取）。"
+    caveats: "参考清单来自参考仓库（MIT），已去韩文；英文技术描述保留；配置路径、表名与业务对象须按目标版本在系统核实，不构成配置指令。"
+  - id: TM-INTEGRATION-01
+    category: integration
+    title: "TM 运输管理：BAPI / 接口与函数模块"
+    tags:
+      - TM
+      - "运输管理"
+      - "集成"
+      - BAPI
+      - "接口"
+    summary: "BAPI / 函数模块参考。 共 6 组、19 条参考。"
+    bullets:
+      - "核心 BAPI（6 项）：/SCMTMS/CL_FO_BAPI=>CREATE、/SCMTMS/CL_FO_BAPI=>CHANGE、/SCMTMS/CL_FO_BAPI=>GET_LIST、/SCMTMS/CL_FO_BAPI=>GET_DETAIL、/SCMTMS/CL_FU_BAPI=>CREATE 等。"
+      - "装运 BAPI（3 项）：BAPI_SHIPMENT_CREATE、BAPI_SHIPMENT_CHANGE、BAPI_SHIPMENT_GETDETAIL。"
+      - "地点（3 项）：/SCMTMS/CL_LOC_BAPI=>CREATE、/SCMTMS/CL_LOC_BAPI=>GET_DETAIL、/SCMTMS/CL_LANE_BAPI=>GET_LIST。"
+      - "费用计算（2 项）：/SCMTMS/CL_FCC_BAPI=>CALCULATE、/SCMTMS/CL_FCC_BAPI=>GET_RESULT。"
+      - "事件（2 项）：/SCMTMS/CL_TTE_BAPI=>POST_EVENT、/SCMTMS/CL_TTE_BAPI=>GET_EVENTS。"
+      - "工具 FM（3 项）：/SCMTMS/CL_TEND_BAPI=>EXECUTE、/SCMTMS/CL_TEND_BAPI=>ACCEPT、BAPI_TRANSACTION_COMMIT。"
+      - "BAPI/FM 的可用性、参数与提交/回滚语义需以目标版本 BAPI 文档与测试为准；参考清单不是已调用或已验证的接口。"
+      - "完整清单与说明见：.agents/sap/knowledge/references/modules/TM-bapi.md（按需读取）。"
+    caveats: "参考清单来自参考仓库（MIT），已去韩文；英文技术描述保留；配置路径、表名与业务对象须按目标版本在系统核实，不构成配置指令。"
+  - id: TM-PITFALL-01
+    category: pitfall
+    title: "TM 运输管理：版本陷阱与核实要点"
+    tags:
+      - TM
+      - "运输管理"
+      - "陷阱"
+      - "版本差异"
+      - "注意事项"
+    summary: "运输管理 在版本、主数据、配置、权限与集成方面的主要核实要点。"
+    bullets:
+      - "先确认目标系统是 ECC LE-TRA 还是 S/4HANA TM；两者的装运/运输对象、事务和增强完全不同。"
+      - "承运人确定、费率/费用计算依赖运输主数据和条件；缺少数据会造成运费/结算错误。"
+      - "S/4HANA TM 的货运订单/货运单元状态、计划和执行需按版本功能范围核实。"
+      - "跨系统集成（承运人/跟踪/财务）需额外配置和接口；不要假设内置连通。"
+      - "详细参考按需读取：TM-workflows.md / tcodes.md / tables.md / spro.md / bapi.md。"
+    caveats: "风险提示为通用参考，不替代目标系统分析、开发评审、权限与合规确认；不得据此直接变更生产系统。"

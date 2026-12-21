@@ -69,6 +69,8 @@ entries:
       - "开票：VF01 创建开票、VF04 处理到期开票清单；VFX3 将开票凭证释放到会计（配置决定是否自动过账）。开票冻结、交货差异、信用与定价差异需先解决。"
       - "收款与清账：应收收款（F-28、F-32 清账）和催款（F150）属于 FI-AR；不要在 SD 咨询中把 FI 收款/总账过账说成 SD 操作。"
       - "追踪：VA05、VBFA 文档流、VF04 开票到期清单（以版本为准）；标准表 VBAK/VBAP/VBEP/VBFA/LIKP/LIPS/VBRK/VBRP。"
+      - "详细参考（按需）：.agents/sap/knowledge/references/modules/SD-workflows.md。"
+      - "详细参考（按需）：.agents/sap/knowledge/references/modules/SD-tcodes.md。"
     caveats: "开票类型、复制控制、发货过账与会计释放设置由配置决定；退货、贷项、冲销和跨公司销售必须按具体场景确认，不能只按标准正向流程推断。"
     relatedModules:
       - FI
@@ -103,6 +105,7 @@ entries:
       - "价格与条件：VK11/VK12/VK13 维护条件记录；定价过程/条件类型/访问顺序由配置决定（如 V/06、V/07、V/08、OVKK 等）。ECC 文档条件表常见 KONV；S/4HANA 中 PRCD_ELEMENTS 是重要变化，报表/接口需按目标版本确认。"
       - "销售与交货凭证表：VBAK（订单抬头）、VBAP（项目）、VBEP（计划行）、VBUK/VBUP（ECC 状态表，S/4 状态位置变化需核实）、LIKP/LIPS（交货）、VBRK/VBRP（开票）、VBFA（文档流）。"
       - "主数据/配置表：KNA1/KNB1（ECC，S/4 用 BP）、TVKO（销售组织）、TVTW（分销渠道）、TVAK（销售凭证类型）、TVAP（项目类别）、T683/T685（定价过程/条件类型）等，具体以目标版本为准。"
+      - "详细参考（按需）：.agents/sap/knowledge/references/modules/SD-tables.md。"
     caveats: "S/4HANA 中 BP、状态字段和定价条件表的访问方式与 ECC 差异明显；自定义查询/接口需在目标系统核实表/视图和字段。"
     relatedModules:
       - FI
@@ -135,6 +138,7 @@ entries:
       - "信用与可用性：自动信用控制（如 OVA8 等入口，具体视图随版本）依赖信用控制范围、信用段与风险类别；ATP/可用性检查（如 OVZ2 等）依赖需求类型、检查范围和库存/计划数据，需区分“系统允许创建订单”与“承诺可用”。"
       - "履约与开票：交货类型、发货点、拣配/包装、开票类型、开票到期清单、会计科目确定（如 VKOA 等以系统为准）、税码和过账冻结；复制控制决定订单→交货→开票字段传递。"
       - "输出与接口：输出类型/确定、打印/邮件/EDI，IDoc 与 BAPI 集成需结合合作伙伴类型与接口设计；增强点包括用户出口、BAdI、副本控制/定价例程等，名称随版本不同。"
+      - "详细参考（按需）：.agents/sap/knowledge/references/modules/SD-spro.md。"
     caveats: "SD 配置项目间耦合强，修改凭证类型/定价/复制控制会影响订单到开票；须在目标版本和 dev/test 环境验证，不应据通用条目直接变更。"
     relatedModules:
       - MM
@@ -166,6 +170,7 @@ entries:
       - "SD-CO：开票及销售相关过账进入成本对象/利润中心，CO-PA 可基于开票/定价/成本分析盈利；盈利分析结构与特征取决于经营关注点/科目分配，需在目标系统确认。"
       - "接口：常见集成包括销售订单/客户/价格/库存/信用/交货/开票接口；IDoc（ORDERS、DELVRY、INVOIC 等按场景）与 BAPI（如 BAPI_SALESORDER_CREATEFROMDAT2，按版本确认）是常见入口，需处理幂等、状态回写、错误重试、税/单位/价格一致性。"
       - "扩展：定价例程、交货/开票校验和复制控制用户出口/BAdI 属常见扩展点；名称与增强实现需在系统中查 REPOSITORY/SPRO，不要编造。"
+      - "详细参考（按需）：.agents/sap/knowledge/references/modules/SD-bapi.md。"
     caveats: "跨模块问题应沿端到端凭证流定位（订单→交货→发货→开票→会计）；具体 IDoc/BAPI/增强名称和可用性随版本和业务功能而异。"
     relatedModules:
       - MM
@@ -215,7 +220,7 @@ entries:
       - SMOD
       - "Enhancement Spot"
       - S/4HANA
-    summary: "整理 SD 销售与分销 的客户出口（CMOD/SMOD）、BAdI、Enhancement Spot、模块专属增强、自定义字段与 S/4HANA 扩展的参考入口；仅增强参考索引，不覆盖流程、配置、表结构等完整模块知识。"
+    summary: "整理 SD 销售与分销 的客户出口（CMOD/SMOD）、BAdI、Enhancement Spot、模块专属增强、自定义字段与 S/4HANA 扩展的参考入口；本条仅索引增强入口，流程/配置/主数据/表等见同模块六类基础条目。"
     bullets:
       - "经典客户出口（CMOD/SMOD）（19 项）：V45A0001、V45A0002、V45A0003、V45A0004、V45E0001、V45E0002 等。"
       - "BAdI（17 项）：BADI_SD_SALES、BADI_SD_SALES_ITEM、BADI_SD_SALES_HEADER、SD_SALES_DOCUMENT_CHECK、SD_SALES_DOCUMENT_SAVE、BADI_SD_V46H0001_CHECK 等。"

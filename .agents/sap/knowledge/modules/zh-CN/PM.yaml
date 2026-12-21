@@ -27,7 +27,7 @@ entries:
       - SMOD
       - "Enhancement Spot"
       - S/4HANA
-    summary: "整理 PM 工厂维护 的客户出口（CMOD/SMOD）、BAdI、Enhancement Spot、模块专属增强、自定义字段与 S/4HANA 扩展的参考入口；仅增强参考索引，不覆盖流程、配置、表结构等完整模块知识。"
+    summary: "整理 PM 工厂维护 的客户出口（CMOD/SMOD）、BAdI、Enhancement Spot、模块专属增强、自定义字段与 S/4HANA 扩展的参考入口；本条仅索引增强入口，流程/配置/主数据/表等见同模块六类基础条目。"
     bullets:
       - "经典客户出口（CMOD/SMOD）（10 项）：IWO10001 – IWO10033、IWOC0001 – IWOC0004、ICA10001、IMRC0001 – IMRC0007、ITOB0001、IEQM0001 – IEQM0004 等。"
       - "BAdI（16 项）：WORKORDER_UPDATE、WORKORDER_STATUS、WORKORDER_GOODSMVT、NOTIF_EVENT_HANDLER、NOTIF_AUTH_CHECK_BADI、EQUIPMENT_MODIFY 等。"
@@ -41,3 +41,109 @@ entries:
       - MM
       - CO
       - QM
+  - id: PM-OVERVIEW-01
+    category: overview
+    title: "PM 工厂维护：范围与核心对象"
+    tags:
+      - PM
+      - "工厂维护"
+      - "概览"
+      - "工厂维护"
+      - "设备维护"
+    summary: "PM 工厂维护管理功能位置、设备、维护通知、维护订单、维护计划与计量点，覆盖纠正性维护和预防性维护，并与 MM、CO、QM 集成。"
+    bullets:
+      - "主数据：功能位置、设备、设备 BOM、工作中心、维护计划、计量点/计量凭证；物料主数据与备件集成。"
+      - "维护流程：维护通知 → 维护订单 → 计划/排程/执行/确认 → 结算；常见入口 IW21/IW22/IW23、IW31/IW32/IW33、IW38、IP10/IP30（按版本核实）。"
+      - "预防性与计量：时间/计数器/条件计划触发；计量点读数可用于触发维护计划。"
+      - "集成：订单成本归集到成本中心/内部订单/资产等（由 FI/CO 配置决定）；质量检验可由 QM 通知关联。"
+      - "详细参考（按需读取）：.agents/sap/knowledge/references/modules/PM-workflows.md、PM-tcodes.md、PM-tables.md、PM-spro.md、PM-bapi.md。"
+    caveats: "通用参考资料：SAP 版本、激活业务功能、授权与项目配置会改变事务代码、表与流程；须在目标系统核实，不代表客户现状或可执行配置指南。"
+  - id: PM-PROCESS-01
+    category: process
+    title: "PM 工厂维护：关键流程与工作流"
+    tags:
+      - PM
+      - "工厂维护"
+      - "流程"
+      - "工作流"
+      - "事务代码"
+    summary: "工厂维护 的端到端工作流参考（3 个流程）：工作流 1：Create PM Notification and Work Order via BAPI；工作流 2：Automated Preventive Maintenance Scheduling；工作流 3：Equipment Installation/Dismantling Integration。"
+    bullets:
+      - "工作流 1：Create PM Notification and Work Order via BAPI"
+      - "工作流 2：Automated Preventive Maintenance Scheduling"
+      - "工作流 3：Equipment Installation/Dismantling Integration"
+      - "详细步骤、相关配置与 BAPI/T-code 提示见：.agents/sap/knowledge/references/modules/PM-workflows.md。"
+    caveats: "工作流步骤为参考清单（含英文技术描述），未在目标系统逐项验证；事务代码、权限与前置配置需按版本核实。"
+  - id: PM-MASTER-DATA-01
+    category: master-data
+    title: "PM 工厂维护：主数据与关键表"
+    tags:
+      - PM
+      - "工厂维护"
+      - "主数据"
+      - 表
+      - DDIC
+    summary: "关键表参考（按主数据/交易/配置/版本分组）。 共 3 组、27 条参考。"
+    bullets:
+      - "主数据（12 项）：IFLO、IFLOT、IFLOTX、EQUI、EQKT 等。"
+      - "交易数据（13 项）：AUFK、AFIH、AFKO、AFVC、RESB 等。"
+      - "配置表（2 项）：T352T、T370K。"
+      - "表名仅作为定位线索；需在目标系统 SE11/SE16N 等核实字段、键值与数据范围。"
+      - "完整清单与说明见：.agents/sap/knowledge/references/modules/PM-tables.md（按需读取）。"
+    caveats: "参考清单来自参考仓库（MIT），已去韩文；英文技术描述保留；配置路径、表名与业务对象须按目标版本在系统核实，不构成配置指令。"
+  - id: PM-CONFIG-01
+    category: config
+    title: "PM 工厂维护：配置框架（SPRO）"
+    tags:
+      - PM
+      - "工厂维护"
+      - "配置"
+      - SPRO
+      - IMG
+    summary: "SPRO 配置项/视图参考。 共 7 组、34 条参考。"
+    bullets:
+      - "企业结构（4 项）：Define Maintenance Plant、Define Maintenance Planning Plant、Assign Maintenance Planning Plant to Maintenance Plant、Define Business Area for PM。"
+      - "技术对象（8 项）：Define Functional Location Categories、Define Structure Indicators for FL、Configure Functional Location Hierarchy、Define Equipment Categories、Define Object Types 等。"
+      - "维护处理（8 项）：Define Order Types (PM)、Define Maintenance Activity Types、Define Priority Types、Define Notification Types、Define Catalog Profiles 等。"
+      - "预防性维护（5 项）：Define Maintenance Strategies、Define Maintenance Packages、Configure Scheduling Indicators、Define Cycle Sets、Configure Call Object Parameters。"
+      - "工作中心（4 项）：Define Work Center Categories for PM、Define Qualification Types、Define Personnel Work Centers、Configure Capacities for PM。"
+      - "CO 集成（3 项）：Define Maintenance Cost Centers、Configure WBS Element Integration、Define Activity Types for PM。"
+      - "值表（2 项）：PM_NOTIFICATION_TYPE、PM_ORDER_TYPE。"
+      - "配置路径与表/视图随版本与激活行业解决方案变化；需由相应模块负责人按项目配置核实。"
+      - "完整清单与说明见：.agents/sap/knowledge/references/modules/PM-spro.md（按需读取）。"
+    caveats: "参考清单来自参考仓库（MIT），已去韩文；英文技术描述保留；配置路径、表名与业务对象须按目标版本在系统核实，不构成配置指令。"
+  - id: PM-INTEGRATION-01
+    category: integration
+    title: "PM 工厂维护：BAPI / 接口与函数模块"
+    tags:
+      - PM
+      - "工厂维护"
+      - "集成"
+      - BAPI
+      - "接口"
+    summary: "BAPI / 函数模块参考。 共 4 组、22 条参考。"
+    bullets:
+      - "核心 BAPI（12 项）：BAPI_ALM_ORDER_MAINTAIN、BAPI_ALM_ORDER_GET_DETAIL、BAPI_ALM_ORDER_CONFIRM_ADD、BAPI_ALM_NOTIF_CREATE、BAPI_ALM_NOTIF_SAVE 等。"
+      - "计量 BAPI（3 项）：BAPI_MEASUREPOINT_CREATE、BAPI_MEASUREDOCUMENT_CREATE、BAPI_MEASUREDOCUMENT_GETLIST。"
+      - "维护计划 BAPI（2 项）：BAPI_MAINTPLAN_CREATE、BAPI_MAINTPLAN_GETDETAIL。"
+      - "工具 FM（5 项）：RIIFLO20、PM_ORDER_READ、BAPI_GOODSMVT_CREATE、CS_BOM_EXPL_MAT_V2、BAPI_TRANSACTION_COMMIT。"
+      - "BAPI/FM 的可用性、参数与提交/回滚语义需以目标版本 BAPI 文档与测试为准；参考清单不是已调用或已验证的接口。"
+      - "完整清单与说明见：.agents/sap/knowledge/references/modules/PM-bapi.md（按需读取）。"
+    caveats: "参考清单来自参考仓库（MIT），已去韩文；英文技术描述保留；配置路径、表名与业务对象须按目标版本在系统核实，不构成配置指令。"
+  - id: PM-PITFALL-01
+    category: pitfall
+    title: "PM 工厂维护：版本陷阱与核实要点"
+    tags:
+      - PM
+      - "工厂维护"
+      - "陷阱"
+      - "版本差异"
+      - "注意事项"
+    summary: "工厂维护 在版本、主数据、配置、权限与集成方面的主要核实要点。"
+    bullets:
+      - "功能位置/设备/计量点主数据与技术对象层级必须先核实；错误挂接会导致维护订单成本与计划错误。"
+      - "维护计划排程依赖工厂日历、工作中心与容差；日期/提前期假设会影响计划。"
+      - "维护订单成本归集到成本中心/内部订单/资产由 CO 配置决定；结算前确认订单状态与成本。"
+      - "S/4HANA Fiori 与经典 GUI 入口并存/变化；以目标版本授权为准。"
+      - "详细参考按需读取：PM-workflows.md / tcodes.md / tables.md / spro.md / bapi.md。"
+    caveats: "风险提示为通用参考，不替代目标系统分析、开发评审、权限与合规确认；不得据此直接变更生产系统。"

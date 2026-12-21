@@ -25,7 +25,7 @@ entries:
       - SMOD
       - "Enhancement Spot"
       - S/4HANA
-    summary: "整理 Ariba Ariba 采购云 的客户出口（CMOD/SMOD）、BAdI、Enhancement Spot、模块专属增强、自定义字段与 S/4HANA 扩展的参考入口；仅增强参考索引，不覆盖流程、配置、表结构等完整模块知识。"
+    summary: "整理 Ariba Ariba 采购云 的客户出口（CMOD/SMOD）、BAdI、Enhancement Spot、模块专属增强、自定义字段与 S/4HANA 扩展的参考入口；本条仅索引增强入口，流程/配置/主数据/表等见同模块六类基础条目。"
     bullets:
       - "IDoc 处理客户出口（5 项）：EXIT_SAPLVED1_002、EXIT_SAPLVED1_004、EXIT_SAPLMRMH_001、EXIT_SAPLMRMH_002、EXIT_SAPLV55K_001。"
       - "IDoc BAdI（6 项）：IDOC_DATA_MAPPER、INBOUND_IDOC_ORDERS、MRM_HEADER_CHECK、MRM_ITEM_CUST、MRM_CUSTOM_FIELDS、CCIH_MAPPER。"
@@ -38,3 +38,108 @@ entries:
     relatedModules:
       - MM
       - FI
+  - id: Ariba-OVERVIEW-01
+    category: overview
+    title: "Ariba Ariba 采购云：范围与核心对象"
+    tags:
+      - Ariba
+      - "Ariba 采购云"
+      - "概览"
+      - "Ariba 采购云"
+      - "采购云"
+    summary: "SAP Ariba 采购云覆盖寻源、采购、发票、供应商生命周期与目录；与 SAP 后端（S/4HANA/ECC）通过 Ariba Network、Cloud Integration Gateway 等集成。"
+    bullets:
+      - "业务域：Ariba Buying/Procurement、Sourcing、Contracts、Invoice Management、Supplier Lifecycle/Performance、Ariba Network。"
+      - "集成：采购订单传输、发票/收货等消息（常见 IDoc 如 ORDERS05、INVOIC02、DESADV，实际按集成场景确认）；CIG/Cloud Integration Gateway 是常见中间层。"
+      - "供应商：SLP 供应商入驻，与 SAP 供应商主数据/BP 同步；字段映射与重复校验需核实。"
+      - "配置与边界：Ariba 云端配置与 SAP 侧分离；Ariba 数据通常通过 API/集成访问，不能当作 SAP 内部表；具体版本/集成组件以项目为准。"
+      - "详细参考（按需读取）：.agents/sap/knowledge/references/modules/Ariba-workflows.md、Ariba-tcodes.md、Ariba-tables.md、Ariba-spro.md、Ariba-bapi.md。"
+    caveats: "通用参考资料：SAP 版本、激活业务功能、授权与项目配置会改变事务代码、表与流程；须在目标系统核实，不代表客户现状或可执行配置指南。"
+  - id: Ariba-PROCESS-01
+    category: process
+    title: "Ariba Ariba 采购云：关键流程与工作流"
+    tags:
+      - Ariba
+      - "Ariba 采购云"
+      - "流程"
+      - "工作流"
+      - "事务代码"
+    summary: "Ariba 采购云 的端到端工作流参考（3 个流程）：工作流 1：Purchase Order Transfer from SAP to Ariba Network；工作流 2：Ariba e-Invoice Processing in SAP (LIV Integration)；工作流 3：Supplier Onboarding Automation (Ariba SLP → SAP Vendor)。"
+    bullets:
+      - "工作流 1：Purchase Order Transfer from SAP to Ariba Network"
+      - "工作流 2：Ariba e-Invoice Processing in SAP (LIV Integration)"
+      - "工作流 3：Supplier Onboarding Automation (Ariba SLP → SAP Vendor)"
+      - "详细步骤、相关配置与 BAPI/T-code 提示见：.agents/sap/knowledge/references/modules/Ariba-workflows.md。"
+    caveats: "工作流步骤为参考清单（含英文技术描述），未在目标系统逐项验证；事务代码、权限与前置配置需按版本核实。"
+  - id: Ariba-MASTER-DATA-01
+    category: master-data
+    title: "Ariba Ariba 采购云：主数据与关键表"
+    tags:
+      - Ariba
+      - "Ariba 采购云"
+      - "主数据"
+      - 表
+      - DDIC
+    summary: "关键表参考（按主数据/交易/配置/版本分组）。 共 3 组、14 条参考。"
+    bullets:
+      - "主数据（2 项）：LFA1、BUT000。"
+      - "交易数据（10 项）：EKKO、EKPO、EBAN、RBKP、RSEG 等。"
+      - "交易数据（2 项）：SWEQADM、SXMSMSTORE。"
+      - "表名仅作为定位线索；需在目标系统 SE11/SE16N 等核实字段、键值与数据范围。"
+      - "完整清单与说明见：.agents/sap/knowledge/references/modules/Ariba-tables.md（按需读取）。"
+    caveats: "参考清单来自参考仓库（MIT），已去韩文；英文技术描述保留；配置路径、表名与业务对象须按目标版本在系统核实，不构成配置指令。"
+  - id: Ariba-CONFIG-01
+    category: config
+    title: "Ariba Ariba 采购云：配置框架（SPRO）"
+    tags:
+      - Ariba
+      - "Ariba 采购云"
+      - "配置"
+      - SPRO
+      - IMG
+    summary: "SPRO 配置项/视图参考。 共 6 组、29 条参考。"
+    bullets:
+      - "企业结构（6 项）：Define Integration Scenarios for Ariba、Configure Ariba Network Connection、Define Ariba System ID、Configure RFC Destinations for Ariba、Define Logical Ports for Ariba Web Services 等。"
+      - "采购集成（6 项）：Configure Punch-Out Catalog Integration、Define Requisition Transfer to Ariba、Configure PO Transfer from SAP to Ariba、Define Confirmation/Invoice Transfer、Configure Goods Receipt Transfer 等。"
+      - "寻源集成（4 项）：Configure RFx Transfer to Ariba、Define Contract Transfer (Ariba→SAP)、Configure Supplier Qualification Data、Define Commodity Code Mapping。"
+      - "供应商管理（4 项）：Configure Supplier Master Data Sync、Define Vendor Account Group for Ariba Suppliers、Configure Ariba Network Vendor ID Mapping、Define Supplier Evaluation Transfer。"
+      - "发票管理（5 项）：Configure Invoice Transfer from Ariba、Define Three-Way Match Settings、Configure Invoice Approval Routing、Define Tolerance Settings for e-Invoicing、Configure Payment Terms Mapping。"
+      - "IDoc（4 项）：Define IDoc Message Types for Ariba、Configure Partner Profiles for Ariba、Define Port for Ariba IDoc Exchange、Configure cXML Mapping Rules。"
+      - "配置路径与表/视图随版本与激活行业解决方案变化；需由相应模块负责人按项目配置核实。"
+      - "完整清单与说明见：.agents/sap/knowledge/references/modules/Ariba-spro.md（按需读取）。"
+    caveats: "参考清单来自参考仓库（MIT），已去韩文；英文技术描述保留；配置路径、表名与业务对象须按目标版本在系统核实，不构成配置指令。"
+  - id: Ariba-INTEGRATION-01
+    category: integration
+    title: "Ariba Ariba 采购云：BAPI / 接口与函数模块"
+    tags:
+      - Ariba
+      - "Ariba 采购云"
+      - "集成"
+      - BAPI
+      - "接口"
+    summary: "BAPI / 函数模块参考。 共 4 组、19 条参考。"
+    bullets:
+      - "核心集成 BAPI（7 项）：BAPI_PO_CREATE1、BAPI_PO_CHANGE、BAPI_INCOMINGINVOICE_CREATE、BAPI_GOODSMVT_CREATE、BAPI_VENDOR_CREATE 等。"
+      - "IDoc（5 项）：IDOC_INPUT_ORDERS、IDOC_OUTPUT_ORDCHG、IDOC_INPUT_INVOIC、IDOC_OUTPUT_DESADV、IDOC_INPUT_SHPMNT。"
+      - "Catalog / Punch-Out FMs（2 项）：BBP_PD_PO_CREATE、BBP_CATALOG_TRANSFER。"
+      - "工具 FM（5 项）：EDI_DOCUMENT_OPEN_FOR_PROCESS、IDOC_STATUS_WRITE_TO_DATABASE、ARIBA_PO_OUTBOUND_SEND、BAPI_EXCHANGERATE_GETDETAIL、BAPI_TRANSACTION_COMMIT。"
+      - "BAPI/FM 的可用性、参数与提交/回滚语义需以目标版本 BAPI 文档与测试为准；参考清单不是已调用或已验证的接口。"
+      - "完整清单与说明见：.agents/sap/knowledge/references/modules/Ariba-bapi.md（按需读取）。"
+    caveats: "参考清单来自参考仓库（MIT），已去韩文；英文技术描述保留；配置路径、表名与业务对象须按目标版本在系统核实，不构成配置指令。"
+  - id: Ariba-PITFALL-01
+    category: pitfall
+    title: "Ariba Ariba 采购云：版本陷阱与核实要点"
+    tags:
+      - Ariba
+      - "Ariba 采购云"
+      - "陷阱"
+      - "版本差异"
+      - "注意事项"
+    summary: "Ariba 采购云 在版本、主数据、配置、权限与集成方面的主要核实要点。"
+    bullets:
+      - "Ariba 云端配置与 SAP 内部配置是两套系统；排障时同时核对 Ariba Network/CIG 日志与 SAP 端处理。"
+      - "不同集成组件（CI/CIG/旧 Ariba Network 连接）的消息流与版本不同，先确认实际架构。"
+      - "发票/采购订单/供应商同步需核对消息 IDoc/字段映射与错误状态；单向或部分成功不等于完成。"
+      - "Ariba 数据通常需要 API/集成访问，不能当作 SAP 标准表直接查询。"
+      - "详细参考按需读取：Ariba-workflows.md / tcodes.md / tables.md / spro.md / bapi.md。"
+    caveats: "风险提示为通用参考，不替代目标系统分析、开发评审、权限与合规确认；不得据此直接变更生产系统。"

@@ -27,7 +27,7 @@ entries:
       - SMOD
       - "Enhancement Spot"
       - S/4HANA
-    summary: "整理 HCM 人力资本管理 的客户出口（CMOD/SMOD）、BAdI、Enhancement Spot、模块专属增强、自定义字段与 S/4HANA 扩展的参考入口；仅增强参考索引，不覆盖流程、配置、表结构等完整模块知识。"
+    summary: "整理 HCM 人力资本管理 的客户出口（CMOD/SMOD）、BAdI、Enhancement Spot、模块专属增强、自定义字段与 S/4HANA 扩展的参考入口；本条仅索引增强入口，流程/配置/主数据/表等见同模块六类基础条目。"
     bullets:
       - "经典客户出口（CMOD/SMOD）（16 项）：PBAS0001 – PBAS0002、PBASRP01、PSPAR001、PSST0001、PAOC_GBN_01 – PAOC_GBN_04、HRBAS00INFTY 等。"
       - "BAdI（15 项）：HRPAD00INFTY、HRPAD00INFTYMENU、HRPAD00_BADI_EMPLOYEE、HRCPY00_PAYROLL、HRPTIM00_TIMEEVAL、HRHAP00_DOC_FAV 等。"
@@ -42,3 +42,109 @@ entries:
     relatedModules:
       - FI
       - CO
+  - id: HCM-OVERVIEW-01
+    category: overview
+    title: "HCM 人力资本管理：范围与核心对象"
+    tags:
+      - HCM
+      - "人力资本管理"
+      - "概览"
+      - "人力资本"
+      - "人力资源"
+    summary: "HCM 人力资本管理包括人事管理（PA）、组织管理（OM）、时间管理与薪资核算，与 FI/CO 集成，并涉及敏感员工数据与合规要求。"
+    bullets:
+      - "主数据：人员编号、信息类型（如 0001/0002/0007/0008 等）、组织单位/岗位/职务、员工组与子组；组织管理使用 HRP 表。"
+      - "流程：入职/调转/离职（如 PA40/PA30 等）、缺勤/考勤与时间评估、薪资核算；事务代码随国家版本变化。"
+      - "薪资与集成：Wage Types、Schema/规则、薪资核算结果过账到 FI/CO；成本分配与权限控制重要。"
+      - "HCM 增强（客户出口/BAdI、信息类型扩展）与版本/国家规范相关；任何员工数据处理须遵守隐私和授权边界。"
+      - "详细参考（按需读取）：.agents/sap/knowledge/references/modules/HCM-workflows.md、HCM-tcodes.md、HCM-tables.md、HCM-spro.md、HCM-bapi.md。"
+    caveats: "通用参考资料：SAP 版本、激活业务功能、授权与项目配置会改变事务代码、表与流程；须在目标系统核实，不代表客户现状或可执行配置指南。"
+  - id: HCM-PROCESS-01
+    category: process
+    title: "HCM 人力资本管理：关键流程与工作流"
+    tags:
+      - HCM
+      - "人力资本管理"
+      - "流程"
+      - "工作流"
+      - "事务代码"
+    summary: "人力资本管理 的端到端工作流参考（3 个流程）：工作流 1：Employee Hire Action via BAPI；工作流 2：Custom Payroll Wage Type Calculation (Schema Rule)；工作流 3：Absence Quota Accrual Automation。"
+    bullets:
+      - "工作流 1：Employee Hire Action via BAPI"
+      - "工作流 2：Custom Payroll Wage Type Calculation (Schema Rule)"
+      - "工作流 3：Absence Quota Accrual Automation"
+      - "详细步骤、相关配置与 BAPI/T-code 提示见：.agents/sap/knowledge/references/modules/HCM-workflows.md。"
+    caveats: "工作流步骤为参考清单（含英文技术描述），未在目标系统逐项验证；事务代码、权限与前置配置需按版本核实。"
+  - id: HCM-MASTER-DATA-01
+    category: master-data
+    title: "HCM 人力资本管理：主数据与关键表"
+    tags:
+      - HCM
+      - "人力资本管理"
+      - "主数据"
+      - 表
+      - DDIC
+    summary: "关键表参考（按主数据/交易/配置/版本分组）。 共 4 组、38 条参考。"
+    bullets:
+      - "主数据（16 项）：PA0000、PA0001、PA0002、PA0006、PA0007 等。"
+      - "主数据（7 项）：HRP1000、HRP1001、HRP1002、HRP1007、HRP1008 等。"
+      - "交易数据（8 项）：PCL1、PCL2、PCL3、PCL4、T549A 等。"
+      - "配置表（7 项）：T500P、T001P、T503、T510、T526 等。"
+      - "表名仅作为定位线索；需在目标系统 SE11/SE16N 等核实字段、键值与数据范围。"
+      - "完整清单与说明见：.agents/sap/knowledge/references/modules/HCM-tables.md（按需读取）。"
+    caveats: "参考清单来自参考仓库（MIT），已去韩文；英文技术描述保留；配置路径、表名与业务对象须按目标版本在系统核实，不构成配置指令。"
+  - id: HCM-CONFIG-01
+    category: config
+    title: "HCM 人力资本管理：配置框架（SPRO）"
+    tags:
+      - HCM
+      - "人力资本管理"
+      - "配置"
+      - SPRO
+      - IMG
+    summary: "SPRO 配置项/视图参考。 共 5 组、38 条参考。"
+    bullets:
+      - "企业结构（7 项）：Define Personnel Area、Define Personnel Subarea、Define Employee Group、Define Employee Subgroup、Assign Employee Subgroup to Employee Group 等。"
+      - "人事管理（9 项）：Define Info Types、Define Number Ranges for Personnel Numbers、Define Actions、Define Reasons for Actions、Configure Personnel Action Types 等。"
+      - "组织管理（5 项）：Define Object Types、Define Relationship Types、Define Plan Versions、Configure Evaluation Paths、Define Feature for OM Integration。"
+      - "时间管理（9 项）：Define Work Schedule Rules、Define Break Schedules、Define Daily Work Schedules、Define Period Work Schedules、Define Public Holiday Classes 等。"
+      - "薪资核算（8 项）：Define Payroll Area、Define Control Record for Payroll、Define Wage Types、Define Processing Classes、Define Evaluation Classes 等。"
+      - "配置路径与表/视图随版本与激活行业解决方案变化；需由相应模块负责人按项目配置核实。"
+      - "完整清单与说明见：.agents/sap/knowledge/references/modules/HCM-spro.md（按需读取）。"
+    caveats: "参考清单来自参考仓库（MIT），已去韩文；英文技术描述保留；配置路径、表名与业务对象须按目标版本在系统核实，不构成配置指令。"
+  - id: HCM-INTEGRATION-01
+    category: integration
+    title: "HCM 人力资本管理：BAPI / 接口与函数模块"
+    tags:
+      - HCM
+      - "人力资本管理"
+      - "集成"
+      - BAPI
+      - "接口"
+    summary: "BAPI / 函数模块参考。 共 5 组、28 条参考。"
+    bullets:
+      - "核心 BAPI（11 项）：BAPI_EMPLOYEE_GETDATA、BAPI_EMPLOYEE_ENQUEUE、BAPI_EMPLOYEE_DEQUEUE、BAPI_PERSDATA_CREATE、BAPI_PERSDATA_CHANGE 等。"
+      - "组织管理（4 项）：BAPI_POSITION_GETDETAIL、BAPI_POSITION_GETLIST、BAPI_ORGOBJECT_CREATE、BAPI_ORGOBJECT_CHANGE。"
+      - "时间管理（5 项）：BAPI_ABSENCE_CREATE、BAPI_ABSENCE_GETLIST、BAPI_TIMESHEETADM_APPROVE、BAPI_TIMESHEETADM_REJECT、RPTQTA00。"
+      - "薪资核算（4 项）：PYXX_READ_PAYROLL_RESULT、HR_DISPLAY_PAYRESULT、CU_READ_RGDIR、BAPI_PAYROLL_SIMULATION。"
+      - "工具 FM（4 项）：HR_READ_INFOTYPE、RP_READ_ALL_TIME_ITY、BAPI_HRPAYROLL_GETLIST、RH_READ_OBJECT。"
+      - "BAPI/FM 的可用性、参数与提交/回滚语义需以目标版本 BAPI 文档与测试为准；参考清单不是已调用或已验证的接口。"
+      - "完整清单与说明见：.agents/sap/knowledge/references/modules/HCM-bapi.md（按需读取）。"
+    caveats: "参考清单来自参考仓库（MIT），已去韩文；英文技术描述保留；配置路径、表名与业务对象须按目标版本在系统核实，不构成配置指令。"
+  - id: HCM-PITFALL-01
+    category: pitfall
+    title: "HCM 人力资本管理：版本陷阱与核实要点"
+    tags:
+      - HCM
+      - "人力资本管理"
+      - "陷阱"
+      - "版本差异"
+      - "注意事项"
+    summary: "人力资本管理 在版本、主数据、配置、权限与集成方面的主要核实要点。"
+    bullets:
+      - "员工数据属于敏感个人信息：只处理授权范围与最小必要字段，不把真实员工数据写入公开仓库或提示。"
+      - "薪资核算时间/工资类型/Schema 与评估类高度依赖国家版本；不要跨国家直接套用事务代码或规则。"
+      - "信息类型的时间约束、组织分配与权限会改变可编辑性；修改前看员工组的范围。"
+      - "时间评估/薪资过账到 FI/CO 需要配置与测试；版本和 HR 支持包会影响结果。"
+      - "详细参考按需读取：HCM-workflows.md / tcodes.md / tables.md / spro.md / bapi.md。"
+    caveats: "风险提示为通用参考，不替代目标系统分析、开发评审、权限与合规确认；不得据此直接变更生产系统。"

@@ -28,7 +28,7 @@ entries:
       - SMOD
       - "Enhancement Spot"
       - S/4HANA
-    summary: "整理 PS 项目系统 的客户出口（CMOD/SMOD）、BAdI、Enhancement Spot、模块专属增强、自定义字段与 S/4HANA 扩展的参考入口；仅增强参考索引，不覆盖流程、配置、表结构等完整模块知识。"
+    summary: "整理 PS 项目系统 的客户出口（CMOD/SMOD）、BAdI、Enhancement Spot、模块专属增强、自定义字段与 S/4HANA 扩展的参考入口；本条仅索引增强入口，流程/配置/主数据/表等见同模块六类基础条目。"
     bullets:
       - "经典客户出口（CMOD/SMOD）（19 项）：CNEX0001、CNEX0002、CNEX0003、CNEX0004、CNEX0005、CNEX0007 等。"
       - "BAdI（16 项）：WORKORDER_UPDATE、WORKORDER_STATUS、WORKORDER_GOODSMVT、PS_MILESTONE_BILL、PS_CASH_MGMT、BADI_SCOL_PROJ_COST 等。"
@@ -43,3 +43,115 @@ entries:
       - CO
       - MM
       - SD
+  - id: PS-OVERVIEW-01
+    category: overview
+    title: "PS 项目系统：范围与核心对象"
+    tags:
+      - PS
+      - "项目系统"
+      - "概览"
+      - "项目系统"
+      - "项目定义"
+    summary: "PS 项目系统通过项目定义、WBS、网络/活动、里程碑、预算与结算管理项目全周期，并与 FI、CO、MM、SD、HCM 等集成。"
+    bullets:
+      - "结构：项目定义 → WBS 元素 → 网络/活动 → 里程碑；常见入口 CJ20N/CJ01/CJ02/CJ03 等（以版本核实）。"
+      - "计划与预算：网络排程、资源/成本计划、预算分配与可用性控制、进度分析。"
+      - "执行与结算：采购、服务、工时与成本归集；里程碑开票、资源相关开票、期末结算到 CO/资产/成本中心等。"
+      - "增强与版本：CNEX* 客户出口、PS BAdI 与 S/4HANA 特性需按版本确认；跨公司/跨模块规则以项目配置为准。"
+      - "详细参考（按需读取）：.agents/sap/knowledge/references/modules/PS-workflows.md、PS-tcodes.md、PS-tables.md、PS-spro.md、PS-bapi.md。"
+    caveats: "通用参考资料：SAP 版本、激活业务功能、授权与项目配置会改变事务代码、表与流程；须在目标系统核实，不代表客户现状或可执行配置指南。"
+  - id: PS-PROCESS-01
+    category: process
+    title: "PS 项目系统：关键流程与工作流"
+    tags:
+      - PS
+      - "项目系统"
+      - "流程"
+      - "工作流"
+      - "事务代码"
+    summary: "项目系统 的端到端工作流参考（5 个流程）：工作流 1：Create Project Structure (Def + WBS + Network) via BAPI；工作流 2：WBS Validation Enhancement (CNEX0007 / BAdI)；工作流 3：Milestone Billing Automation。"
+    bullets:
+      - "工作流 1：Create Project Structure (Def + WBS + Network) via BAPI"
+      - "工作流 2：WBS Validation Enhancement (CNEX0007 / BAdI)"
+      - "工作流 3：Milestone Billing Automation"
+      - "工作流 4：Project Cost Rollup Report (CDS on S/4HANA)"
+      - "工作流 5：Progress Analysis with Custom POC (CNE1 / PROGRESS_CUST)"
+      - "详细步骤、相关配置与 BAPI/T-code 提示见：.agents/sap/knowledge/references/modules/PS-workflows.md。"
+    caveats: "工作流步骤为参考清单（含英文技术描述），未在目标系统逐项验证；事务代码、权限与前置配置需按版本核实。"
+  - id: PS-MASTER-DATA-01
+    category: master-data
+    title: "PS 项目系统：主数据与关键表"
+    tags:
+      - PS
+      - "项目系统"
+      - "主数据"
+      - 表
+      - DDIC
+    summary: "关键表参考（按主数据/交易/配置/版本分组）。 共 5 组、49 条参考。"
+    bullets:
+      - "主数据（15 项）：PROJ、PRPS、PRHI、PRTE、PRPS_R 等。"
+      - "成本与预算表（14 项）：COSP、COSS、COEP、COEJ、ACDOCA 等。"
+      - "投资与结算表（7 项）：IMPR、IMZO、AUAK、AUAA、AUAI 等。"
+      - "开票（4 项）：AD01DLI、AD01C_H、VBAK / VBAP、FPLA / FPLT。"
+      - "状态与配置表（9 项）：JEST、JCDS、TJ30 / TJ30T、TCJ41、TCNT 等。"
+      - "表名仅作为定位线索；需在目标系统 SE11/SE16N 等核实字段、键值与数据范围。"
+      - "完整清单与说明见：.agents/sap/knowledge/references/modules/PS-tables.md（按需读取）。"
+    caveats: "参考清单来自参考仓库（MIT），已去韩文；英文技术描述保留；配置路径、表名与业务对象须按目标版本在系统核实，不构成配置指令。"
+  - id: PS-CONFIG-01
+    category: config
+    title: "PS 项目系统：配置框架（SPRO）"
+    tags:
+      - PS
+      - "项目系统"
+      - "配置"
+      - SPRO
+      - IMG
+    summary: "SPRO 配置项/视图参考。 共 8 组、38 条参考。"
+    bullets:
+      - "企业结构（5 项）：Define Controlling Area、Define Company Code、Assign Controlling Area to Company Code、Define Business Area、Define Plant for PS。"
+      - "项目定义（6 项）：Create Project Profile (OPSA)、Define Status Profile (OK02)、Define Project Types、Define Priorities、Number Range for Project Definition (CJ81) 等。"
+      - "网络（6 项）：Define Network Types (OPSC)、Define Network Profile (OPUU)、Define Control Keys for Networks (OPSU)、Define Parameters for Network Type、Number Range for Network 等。"
+      - "计划与预算（6 项）：Create Planning Profile (OPSB)、Planner Profile for Cost Planning (KP34)、Create Budget Profile (OPS9)、Define Tolerance Limits (OPS8)、Activate Project Cash Management (OT14) 等。"
+      - "里程碑与日期（3 项）：Define Milestone Usage (OPT6)、Standard Milestones、Define Date Rules。"
+      - "结算（5 项）：Define Settlement Profile (OKO7)、Define Allocation Structure (OKO6)、Define PA Transfer Structure (KEI1)、Define Source Structure (OKEU)、Default Settlement Rules。"
+      - "开票（4 项）：DIP Profile (ODP1)、Sales Pricing Source (ODP2)、Milestone Billing Plan Type (OVBO)、Assign Billing Plan to Sales Doc。"
+      - "进度（3 项）：Progress Version (OPTV)、Define Measurement Methods (OPS6)、Info System Profile (CNS41)。"
+      - "配置路径与表/视图随版本与激活行业解决方案变化；需由相应模块负责人按项目配置核实。"
+      - "完整清单与说明见：.agents/sap/knowledge/references/modules/PS-spro.md（按需读取）。"
+    caveats: "参考清单来自参考仓库（MIT），已去韩文；英文技术描述保留；配置路径、表名与业务对象须按目标版本在系统核实，不构成配置指令。"
+  - id: PS-INTEGRATION-01
+    category: integration
+    title: "PS 项目系统：BAPI / 接口与函数模块"
+    tags:
+      - PS
+      - "项目系统"
+      - "集成"
+      - BAPI
+      - "接口"
+    summary: "BAPI / 函数模块参考。 共 5 组、37 条参考。"
+    bullets:
+      - "项目定义（12 项）：BAPI_PROJECTDEF_CREATE、BAPI_PROJECTDEF_UPDATE、BAPI_PROJECTDEF_GETDETAIL、BAPI_PROJECT_GETINFO、BAPI_PROJECT_MAINTAIN 等。"
+      - "网络（8 项）：BAPI_NETWORK_MAINTAIN、BAPI_NETWORK_GETLIST、BAPI_NETWORK_GETDETAIL、BAPI_NETWORK_COMP_ADD、BAPI_NETWORK_COMP_CHANGE 等。"
+      - "流程与提交 BAPI（5 项）：BAPI_PS_INITIALIZATION、BAPI_PS_PRECOMMIT、BAPI_PS_POSTCOMMIT、BAPI_TRANSACTION_COMMIT、BAPI_TRANSACTION_ROLLBACK。"
+      - "里程碑、计划与开票（7 项）：BAPI_BUS2040_CREATE、BAPI_BUS2040_CHANGE、BAPI_PROJECT_SIMULATION_CREATE、BAPI_PROJECT_SIMULATION_TRANSFER、BAPI_NETWORKCONF_CREATE_MULTI 等。"
+      - "工具 FM（5 项）：CJDB_PROJ_GET、CNIF_PS_OBJECT_READ、CN_AC_LIST_SELECTION、K_WBS_ELEMENT_GET、BAPI_BUS2054_PARTNER_ASSIGN。"
+      - "BAPI/FM 的可用性、参数与提交/回滚语义需以目标版本 BAPI 文档与测试为准；参考清单不是已调用或已验证的接口。"
+      - "完整清单与说明见：.agents/sap/knowledge/references/modules/PS-bapi.md（按需读取）。"
+    caveats: "参考清单来自参考仓库（MIT），已去韩文；英文技术描述保留；配置路径、表名与业务对象须按目标版本在系统核实，不构成配置指令。"
+  - id: PS-PITFALL-01
+    category: pitfall
+    title: "PS 项目系统：版本陷阱与核实要点"
+    tags:
+      - PS
+      - "项目系统"
+      - "陷阱"
+      - "版本差异"
+      - "注意事项"
+    summary: "项目系统 在版本、主数据、配置、权限与集成方面的主要核实要点。"
+    bullets:
+      - "WBS/网络/预算的可用性控制与预算轮廓必须在目标系统确认；超出预算时不要绕过控制。"
+      - "项目结算、里程碑开票与收入确认涉及 FI/CO 配置；跨公司代码还需核对组织规则。"
+      - "用户状态与系统状态控制业务操作；状态未就绪时不要认为流程可执行。"
+      - "S/4HANA 简化项目/事件有版本差异；增强（CNEX/BAdI）需单独检查是否启用。"
+      - "详细参考按需读取：PS-workflows.md / tcodes.md / tables.md / spro.md / bapi.md。"
+    caveats: "风险提示为通用参考，不替代目标系统分析、开发评审、权限与合规确认；不得据此直接变更生产系统。"

@@ -1,0 +1,178 @@
+schemaVersion: 1
+language: zh-CN
+module:
+  code: BC
+  name: "Basis 基础"
+  nameEn: "SAP Basis"
+  aliases:
+    - BC
+    - Basis
+    - "基础架构"
+    - "系统管理"
+    - "SAP Basis"
+  relatedModules:
+    - MM
+    - SD
+    - FI
+    - CO
+    - WM
+    - EWM
+    - LE
+    - PP
+entries:
+  - id: BC-OVERVIEW-01
+    category: overview
+    title: "BC SAP Basis：范围与核心对象"
+    tags:
+      - BC
+      - Basis
+      - "基础架构"
+      - "系统管理"
+      - "权限"
+      - "传输"
+    summary: "BC（Basis）是 SAP 系统的技术底座：用户与权限、传输与变更、后台作业、系统日志与接口、数据库/性能与系统配置。"
+    bullets:
+      - "用户/权限：SU01、SU10、PFCG、SU24、SU53、SUIM 等用于用户、角色、授权对象与权限分析（按版本）。"
+      - "传输/变更：SE09/SE10、STMS、SE01/SE03；系统变更选项与客户端设置（SCC4/SE06 等）需严格控制。"
+      - "运行/监控：SM36/SM37 后台作业、SM21 系统日志、ST22 dump、SM12 锁、SM50/SM66、SP01 输出、ST04/DB02 等。"
+      - "接口与系统：SM59/RFC、IDoc（WE02/WE19/WE20）、CCMS、系统复制/客户端管理；具体功能按版本和授权。"
+    caveats: "Basis 事务、表与菜单随版本/安装组件变化；涉及系统级变更需变更管理与有权限负责人，本文仅作只读参考。"
+    relatedModules:
+      - MM
+      - SD
+      - FI
+      - CO
+      - WM
+      - EWM
+      - LE
+      - PP
+  - id: BC-PROCESS-01
+    category: process
+    title: "BC SAP Basis：关键流程与步骤"
+    tags:
+      - BC
+      - Basis
+      - "流程"
+      - "权限"
+      - "传输"
+      - "后台作业"
+    summary: "Basis 支持用户/权限、传输请求、后台作业、系统故障与接口排障等运维流程。"
+    bullets:
+      - "用户与权限：用户主数据/角色分配（SU01/PFCG）→ 权限检查/分析（SU53/SUIM）→ 变更需审批与复核。"
+      - "传输：创建/释放请求与任务（SE09/SE10）→ STMS 导入目标系统；生产传输按发布时间窗与审批。"
+      - "后台作业：SM36 计划、SM37 监控/日志；失败从 SM21/ST22/作业日志定位。"
+      - "故障与接口：检查系统日志、dump、锁、RFC/IDoc 状态与队列；性能需 ST05/ST04 等工具与权限。"
+    caveats: "具体事务/参数按系统版本与权限不同；运维变更必须按变更流程执行，本条目不构成操作指令。"
+    relatedModules:
+      - MM
+      - SD
+      - FI
+      - CO
+      - WM
+      - EWM
+      - LE
+      - PP
+  - id: BC-MASTER-DATA-01
+    category: master-data
+    title: "BC SAP Basis：主数据与关键对象"
+    tags:
+      - BC
+      - Basis
+      - "主数据"
+      - "用户"
+      - "角色"
+      - 表
+    summary: "Basis 的主数据/配置对象包括用户、角色、授权对象、系统/客户端、后台作业、传输请求与 RFC 目标等。"
+    bullets:
+      - "用户与角色：用户主数据、角色/参数文件、授权对象与授权值；权限分析看用户分配与角色内容。"
+      - "系统/客户端与传输：系统景观、客户端、系统变更选项、传输请求/任务、对象目录；需按 landscape 核实。"
+      - "作业/接口/输出：后台作业、Spool/输出请求、RFC 目标、IDoc 端口与合作伙伴参数。"
+      - "常见表：USR02、AGR_USERS、AGR_1251、TADIR、TRDIR、SMODI、TBTCO 等（仅示例，按版本核实）。"
+    caveats: "Basis 表名与对象依赖版本/组件；不要直接修改底层表，须通过事务和变更流程。"
+    relatedModules:
+      - MM
+      - SD
+      - FI
+      - CO
+      - WM
+      - EWM
+      - LE
+      - PP
+  - id: BC-CONFIG-01
+    category: config
+    title: "BC SAP Basis：配置框架"
+    tags:
+      - BC
+      - Basis
+      - "配置"
+      - "权限"
+      - "接口"
+      - "传输"
+    summary: "Basis 配置覆盖用户/权限模型、客户端/系统设置、后台作业/输出、RFC/接口、传输组织与数据库/性能参数。"
+    bullets:
+      - "用户与权限：角色/授权对象设计、用户分配、密码/登录策略、SU24 检查；按最小权限原则。"
+      - "系统/客户端：客户端设置、系统变更选项、系统日志/跟踪、时区/语言/打印；系统级参数需谨慎变更。"
+      - "接口/作业：RFC 目标、IDoc/端口、后台作业调度、Spool 打印；CCMS 与监控告警。"
+      - "传输/变更：STMS 传输域/路由、请求类型与审批；与开发系统/生产系统 landscape 一致。"
+    caveats: "Basis 配置很多属于系统级/跨模块，必须按变更管理与授权验证；参考清单不是目标系统的实际配置。"
+    relatedModules:
+      - MM
+      - SD
+      - FI
+      - CO
+      - WM
+      - EWM
+      - LE
+      - PP
+  - id: BC-INTEGRATION-01
+    category: integration
+    title: "BC SAP Basis：集成与接口"
+    tags:
+      - BC
+      - Basis
+      - "集成"
+      - RFC
+      - IDoc
+      - CCMS
+    summary: "Basis 提供其他模块共享的权限、传输、后台调度、RFC/IDoc 与系统监控等集成基础。"
+    bullets:
+      - "业务模块的权限对象、角色与用户分配依赖 Basis 权限模型；改动影响全系统，需复核。"
+      - "跨系统/跨客户端传输与系统复制由 Basis 管理；生产导入需审批与回滚方案。"
+      - "RFC/SM59、IDoc（WE20/WE21/WE02/WE19）与输出/Spool 是常见接口/运维通道。"
+      - "CCMS/系统日志/作业监控与性能工具；接口失败需结合应用日志、队列与网络排查。"
+    caveats: "仅描述常见机制；具体接口、队列与系统 landscape 需按目标环境和授权确认。"
+    relatedModules:
+      - MM
+      - SD
+      - FI
+      - CO
+      - WM
+      - EWM
+      - LE
+      - PP
+  - id: BC-PITFALL-01
+    category: pitfall
+    title: "BC SAP Basis：版本陷阱与核实要点"
+    tags:
+      - BC
+      - Basis
+      - "陷阱"
+      - "版本差异"
+      - "变更管理"
+      - "安全"
+    summary: "Basis 需注意系统级影响、权限/合规、版本差异与术语混淆。"
+    bullets:
+      - "TR 在 SAP 中通常指 Treasury and Risk Management（财资），不是 transport；传输/变更由 SE09/SE10/STMS 与 Basis 管理。"
+      - "系统级/客户端级变更影响所有用户与模块；必须先评估、审批、备份/回滚并读回。"
+      - "版本升级、SAP Note 与权限对象/事务可用性会变化；不要直接沿用旧版菜单或表格。"
+      - "用户、密码、系统 ID/客户端、RFC 目标与日志含敏感信息，不可写入公开知识或报告样例。"
+    caveats: "风险提示是通用参考；实际系统操作必须遵循用户组织变更/安全流程并由有权限负责人实施。"
+    relatedModules:
+      - MM
+      - SD
+      - FI
+      - CO
+      - WM
+      - EWM
+      - LE
+      - PP

@@ -1,10 +1,8 @@
-# 模块增强参考文档
+# 模块详细参考文档
 
-本目录是从参考仓库（MIT License，Copyright (c) 2026.04.14 paek seunghyun）各模块 `enhancements.md` 清单整理的离线参考：去除韩文对照、统一中文表头、保留英文技术说明。仅作为增强入口索引；不保证逐项实机验证，不代表 SAP 官方文档或项目现状。
+本目录由参考仓库（MIT License，Copyright (c) 2026.04.14 paek seunghyun）的各模块资料整理：去韩文对照、统一中文表头、保留英文技术说明。
 
-- 覆盖：MM/SD/FI/CO/WM/PP/QM/PM/PS/TM/HCM/BW/Ariba/TR/CROSS（`CROSS` 来自 common 通用增强）。
-- 配套检索条目：`<CODE>-ENHANCEMENTS-01`（位于 `knowledge/modules/zh-CN/`）。
-- 读取原则：仅在需要完整增强清单时读对应模块的单个文件；不要一次加载全部。
-- 核实：SE18/SE19 查看 BAdI，SMOD/CMOD 查看客户出口，SE11/SE24 查看表/结构；名称与签名以目标 SAP 版本为准。
-
-MIT License 原文见仓库根目录的 `THIRD-PARTY-NOTICES.md`。
+- 14 个模块（MM/SD/FI/CO/WM/PP/QM/PM/PS/TM/HCM/BW/Ariba/TR）× 6 类：`workflows`、`tcodes`、`tables`、`spro`、`bapi`、`enhancements` = 84 份 + 本 README。
+- 检索条目：`<CODE>-WORKFLOWS` 等类别分别在 `knowledge/modules/zh-CN/*.yaml` 的六类基础条目与 `*-ENHANCEMENTS-01` 中引用；表头/标题已中文化。
+- 读取原则：按需读取对应模块的一个文件，不要一次加载全部；约 276 KB。
+- 核实：BAdI/Exit 在 SE18/SE19、SMOD/CMOD；表/结构在 SE11/SE24；事务与配置路径以目标版本和权限为准；不代表 SAP 官方文档或项目现状。
