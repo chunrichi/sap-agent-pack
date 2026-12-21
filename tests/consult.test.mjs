@@ -22,12 +22,17 @@ function initProject(t) {
 test('consult：知识包完整性、中文检索相关性、模块过滤与未覆盖边界', () => {
   assert.equal(CONSULT_KNOWLEDGE_VERSION, '0.8.0');
   const kb = loadKnowledgeModules();
-  assert.deepEqual(kb.modules.map((m) => m.code), ['MM', 'SD', 'FI', 'CO', 'WM', 'CROSS']);
-  assert.deepEqual(kb.modules.map((m) => m.entries.length), [6, 6, 6, 6, 6, 4]);
-  assert.equal(kb.entries.length, 34); assert.equal(new Set(kb.entries.map((e) => e.id)).size, 34);
-  const categories = new Set(['overview', 'process', 'master-data', 'config', 'integration', 'pitfall']); const codes = new Set(kb.modules.map((m) => m.code));
+  assert.deepEqual(kb.modules.map((m) => m.code), ['MM', 'SD', 'FI', 'CO', 'WM', 'PP', 'QM', 'PM', 'PS', 'TM', 'HCM', 'BW', 'Ariba', 'TR', 'CROSS']);
+  assert.deepEqual(kb.modules.slice(0, 5).map((m) => m.entries.length), [7, 7, 7, 7, 7]);
+  assert.ok(kb.modules.slice(5, 14).every((m) => m.entries.length === 1 && m.entries[0].category === 'enhancement'));
+  assert.equal(kb.modules[14].entries.length, 5);
+  assert.equal(kb.entries.length, 49); assert.equal(new Set(kb.entries.map((e) => e.id)).size, 49);
+  const categories = new Set(['overview', 'process', 'master-data', 'config', 'integration', 'pitfall', 'enhancement']); const codes = new Set(kb.modules.map((m) => m.code));
   for (const e of kb.entries) { assert.ok(e.id && e.title && e.summary && e.category && e.module); assert.ok(categories.has(e.category), e.id); assert.ok(e.bullets.length >= 4, e.id); assert.ok(e.tags.length >= 3, e.id); assert.ok(e.caveats.length > 10, e.id); for (const rel of e.relatedModules) assert.ok(codes.has(rel), `${e.id}: ${rel}`); }
-  for (const mod of kb.modules.filter((m) => m.code !== 'CROSS')) for (const c of ['overview', 'process', 'master-data', 'config', 'integration', 'pitfall']) assert.ok(mod.entries.some((e) => e.category === c), `${mod.code} 缺少 ${c}`);
+  for (const mod of kb.modules.slice(6, 14)) assert.equal(mod.entries[0].category, 'enhancement', `${mod.code} 仅增强参考`);
+  for (const mod of kb.modules.slice(0, 5)) for (const c of ['overview', 'process', 'master-data', 'config', 'integration', 'pitfall', 'enhancement']) assert.ok(mod.entries.some((e) => e.category === c), `${mod.code} 缺少 ${c}`);
+  for (const mod of kb.modules) assert.ok(mod.entries.some((e) => e.category === 'enhancement'), `${mod.code} 缺少增强参考`);
+  for (const mod of kb.modules.slice(5, 14)) { const e = mod.entries[0]; assert.ok(e.bullets.length >= 4 && e.tags.length >= 3 && e.caveats.includes('SE18/SE19')); assert.ok(fs.existsSync(path.join(ROOT, '.agents/sap/knowledge/references/modules', mod.code + '-enhancements.md')), mod.code + ' 参考文件'); }
   const digest = knowledgePackDigest(kb); assert.match(digest, /^[0-9a-f]{64}$/); assert.equal(digest, knowledgePackDigest(kb));
 
   const p2p = searchKnowledge('采购订单收货后发票校验差异怎么排查？MM 与 FI 分别看什么？');
@@ -49,10 +54,11 @@ test('consult：知识包完整性、中文检索相关性、模块过滤与未�
   const ewm = searchKnowledge('EWM 仓储任务和波次怎么配置？');
   assert.equal(ewm.hits.length, 0); assert.deepEqual(ewm.outOfScopeMentions, ['EWM']); assert.equal(ewm.noHitReason, 'OUT_OF_SCOPE_ONLY');
   const qm = searchKnowledge('QM 检验批的采样方案和检验计划怎么设置？');
-  assert.equal(qm.hits.length, 0); assert.deepEqual(qm.outOfScopeMentions, ['QM']); assert.equal(qm.noHitReason, 'OUT_OF_SCOPE_ONLY'); assert.deepEqual(qm.matchedModules, []);
+  assert.ok(qm.hits.length > 0); assert.equal(qm.hits[0].id, 'QM-ENHANCEMENTS-01'); assert.equal(qm.hits[0].category, 'enhancement'); assert.deepEqual(qm.outOfScopeMentions, []); assert.equal(qm.noHitReason, null);
+  for (const code of ['PP', 'QM', 'PM', 'PS', 'TM', 'HCM', 'BW', 'Ariba', 'TR']) { const q = searchKnowledge(code + ' 增强 BAdI 客户出口', { modules: [code], top: 1 }); assert.ok(q.hits.length === 1 && q.hits[0].id === code + '-ENHANCEMENTS-01' && q.hits[0].category === 'enhancement', code + ' 应能检索增强条目'); }
   const miss = searchKnowledge('量子纠缠与中世纪炼金术有什么共同点？');
   assert.equal(miss.hits.length, 0); assert.equal(miss.noHitReason, 'NO_RELEVANT_KNOWLEDGE');
-  assert.throws(() => searchKnowledge('采购订单', { modules: ['PP'] }), (e) => e.code === 'UNSUPPORTED_MODULE');
+  assert.throws(() => searchKnowledge('采购订单', { modules: ['EWM'] }), (e) => e.code === 'UNSUPPORTED_MODULE');
   assert.throws(() => searchKnowledge('a'), (e) => e.code === 'INVALID_QUESTION');
   assert.throws(() => searchKnowledge('有效问题测试', { top: 9 }), (e) => e.code === 'INVALID_TOP');
 
@@ -82,9 +88,14 @@ test('consult CLI：简报三格式、运行证据、零命中不编造与 XSS �
   const ev = fs.readFileSync(path.join(dir, '.sap-workbench/runs', out.runId, 'evidence.jsonl'), 'utf8'); assert.match(ev, /knowledge-search/); assert.match(ev, /consult-brief-rendered/);
 
   res = run(CONSULT, ['--question', 'QM 检验批的采样方案和检验计划怎么设置？', '--id', 'C-QM-01'], dir);
+  assert.equal(res.status, 0, res.stderr); const qmOut = JSON.parse(res.stdout);
+  assert.ok(qmOut.hitCount > 0); assert.equal(qmOut.topHits[0].id, 'QM-ENHANCEMENTS-01'); assert.equal(qmOut.topHits[0].category, 'enhancement');
+  const qmMd = fs.readFileSync(path.join(dir, qmOut.markdownPath), 'utf8'); assert.match(qmMd, /增强与扩展/); assert.match(qmMd, /SE18\/SE19/);
+
+  res = run(CONSULT, ['--question', 'EWM 仓储任务和波次怎么配置？', '--id', 'C-EWM-01'], dir);
   assert.equal(res.status, 0, res.stderr); const miss = JSON.parse(res.stdout);
-  assert.equal(miss.hitCount, 0); assert.deepEqual(miss.matchedModules, []); assert.deepEqual(miss.outOfScopeMentions, ['QM']); assert.deepEqual(miss.warnings, ['NO_KNOWLEDGE_HIT']);
-  const missHtml = fs.readFileSync(path.join(dir, miss.htmlPath), 'utf8'); assert.match(missHtml, /未命中内置知识/); assert.match(missHtml, /QM/); assert.match(missHtml, /尚未提供专属知识包/);
+  assert.equal(miss.hitCount, 0); assert.deepEqual(miss.matchedModules, []); assert.deepEqual(miss.outOfScopeMentions, ['EWM']); assert.deepEqual(miss.warnings, ['NO_KNOWLEDGE_HIT']);
+  const missHtml = fs.readFileSync(path.join(dir, miss.htmlPath), 'utf8'); assert.match(missHtml, /未命中内置知识/); assert.match(missHtml, /EWM/); assert.match(missHtml, /尚未提供专属知识包/);
   const missReport = JSON.parse(fs.readFileSync(path.join(dir, miss.jsonPath), 'utf8')); assert.equal(missReport.resultSummary.noHitReason, 'OUT_OF_SCOPE_ONLY'); assert.deepEqual(missReport.knowledgeHits, []);
   const missRun = JSON.parse(fs.readFileSync(path.join(dir, '.sap-workbench/runs', miss.runId, 'run.json'), 'utf8')); assert.deepEqual(missRun.warnings, ['NO_KNOWLEDGE_HIT']); assert.equal(missRun.status, 'completed');
 
@@ -101,7 +112,7 @@ test('consult CLI：参数与初始化错误码且不写产物', (t) => {
   const dir = initProject(t);
   const cases = [
     [[], 'INVALID_ARGUMENTS'], [['--question', 'a'], 'INVALID_QUESTION'], [['--question', 'x'.repeat(501)], 'INVALID_QUESTION'],
-    [['--question', '采购订单流程', '--module', 'PP'], 'UNSUPPORTED_MODULE'], [['--question', '采购订单流程', '--top', '9'], 'INVALID_TOP'],
+    [['--question', '采购订单流程', '--module', 'EWM'], 'UNSUPPORTED_MODULE'], [['--question', '采购订单流程', '--top', '9'], 'INVALID_TOP'],
     [['--question', '采购订单流程', '--id', '../escape'], 'INVALID_ID'], [['--question', '采购订单流程', '--unknown', 'x'], 'INVALID_ARGUMENTS']
   ];
   for (const [args, code] of cases) {

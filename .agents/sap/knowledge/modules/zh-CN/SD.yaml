@@ -201,3 +201,36 @@ entries:
       - WM
       - FI
       - CO
+  - id: SD-ENHANCEMENTS-01
+    category: enhancement
+    title: "SD 销售与分销：增强与扩展入口参考"
+    tags:
+      - SD
+      - "销售与分销"
+      - "增强"
+      - enhancement
+      - BAdI
+      - "用户出口"
+      - CMOD
+      - SMOD
+      - "Enhancement Spot"
+      - S/4HANA
+    summary: "整理 SD 销售与分销 的客户出口（CMOD/SMOD）、BAdI、Enhancement Spot、模块专属增强、自定义字段与 S/4HANA 扩展的参考入口；仅增强参考索引，不覆盖流程、配置、表结构等完整模块知识。"
+    bullets:
+      - "经典客户出口（CMOD/SMOD）（19 项）：V45A0001、V45A0002、V45A0003、V45A0004、V45E0001、V45E0002 等。"
+      - "BAdI（17 项）：BADI_SD_SALES、BADI_SD_SALES_ITEM、BADI_SD_SALES_HEADER、SD_SALES_DOCUMENT_CHECK、SD_SALES_DOCUMENT_SAVE、BADI_SD_V46H0001_CHECK 等。"
+      - "Enhancement Spot（增强点）（2 项）：ES_SAPLV45A、ES_SAPLV60A。"
+      - "销售订单（5 项）：MV45AFZZ、MV45AFZB、MV45AFZD、MV45AFZF、MV45AFZA。"
+      - "开票（4 项）：RV60AFZZ、RV60AFZB、RV60AFZC、RV60AFZD。"
+      - "计划行（3 项）：MV61AFZA、MV61AFZB、FV45EFZ1。"
+      - "IDoc 处理（3 项）：LVEDAF0F、MV50AFZ1、MV50AFZK。"
+      - "自定义字段 / Append 结构（8 项）：CI_VBAK、CI_VBAP、CI_LIKP、CI_LIPS、CI_VBRK、CI_VBRP 等。"
+      - "完整清单与说明（按需读取，不自动加载）：.agents/sap/knowledge/references/modules/SD-enhancements.md。"
+      - "核实方式：SE18/SE19 查看 BAdI 定义与实现，SMOD/CMOD 查看客户出口，SE11/SE24 查看表/结构；具体名称与签名以目标版本为准。"
+      - "边界：这里只索引增强入口，不覆盖配置步骤、主数据、表字段或流程；不能代替目标系统核实。"
+    caveats: "仅为离线增强入口参考（来源：MIT 参考仓库，已去韩文，未逐项实机核实）；名称、可用性、接口签名与系统版本适用性需在目标系统 SE18/SE19、SMOD/CMOD、SE11/SE24 中确认，不代表系统已启用或项目已采用；完整表见参考文档。"
+    relatedModules:
+      - MM
+      - WM
+      - FI
+      - CO

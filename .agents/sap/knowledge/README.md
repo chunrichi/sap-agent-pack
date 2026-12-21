@@ -1,20 +1,36 @@
-# 领域知识目录（按阶段增量）
+# 领域知识目录（模块增强参考与检索）
 
-当前 v0.8 交付 30 个技能（v0.7 起 29 + v0.8 system-logic）：M1 只读闭环 14 个、M2 文档/场景/预览 8 个（`abap-to-spec`、`abap-to-manual`、`interface-spec`、`config-doc`、`process-map`、`uat-scenarios`、`smartform-preview`、`adobe-preview`）、M3–M4 离线/只读与门禁 6 个（`abap-build`、`abap-test`、`smartform-build`、`smartform-to-adobe`、`adobe-build`、`business-assist`）。知识包本身未扩容，仍为下列内置模块基线；新技能的领域知识来自显式输入快照与规则，不从知识包编造。
+本目录是 `sap-consult` 的内置知识包。设计目标是**把短而可检索的知识条目与按需读取的详细参考资料分开**，避免把长资料直接塞进模型上下文。
 
-## 已交付知识资产
+## 层的分工
 
-- `modules/index.yaml` 与 `modules/zh-CN/{MM,SD,FI,CO,WM,CROSS}.yaml`：初始模块知识包（5 个模块各 6 条 + 4 条跨模块流程，共 34 条；随 v0.8.0 发布，内容与 v0.4/v0.5 基线相同）。每条有稳定 ID、类别（概览/流程/主数据与表/配置/集成/陷阱）、标签、要点与注意事项；全部用户可见简报标签来自 `authoring/lang/zh-CN/consult.json`。
-- 知识包是人工整理的**通用参考基线**，不是 SAP 官方文档全文、客户配置快照或实时数据。事务代码、表名、配置路径、BAPI/增强名称与版本可用性须在目标 SAP 版本与项目中核实。
-- 当前仅覆盖 MM/SD/FI/CO/WM 与跨模块流程；PP、QM、PM、PS、EWM、TM、LE、HCM、BW、Ariba、TR、BC 等没有详细包，未命中/未覆盖时 `sap-consult` 返回空命中/提示，回答必须说明未覆盖。
-- 规则与中文规则文案位于 `toolkit/lib/` 与 `authoring/lang/zh-CN/`；知识文本在 `knowledge/modules/zh-CN/`。
+- `modules/index.yaml`：模块索引、名称/别名、知识包路径和 `outOfScopeModules`。
+- `modules/zh-CN/<CODE>.yaml`：**短检索条目**（稳定 ID、类别、标签、摘要、要点、caveat）。`sap-consult` 的 Node 脚本加载并评分，默认只把 1–8 条（默认 5）命中写入简报。
+- `references/modules/<CODE>-enhancements.md`：**按需长参考**（完整增强表格、BAdI/用户出口/Enhancement Spot 名称与说明），只在用户要求完整增强清单时读对应一个文件。
 
-## 规划中的目录（后续增量，不预建空目录）
+不要把整个 `knowledge/` 目录或全部 YAML 直接交给模型读取；运行 `sap-consult` 即可。完整分层与 token 说明见 `.agents/skills/sap-consult/references/knowledge-guide.md`。
 
-- `abap/`：ABAP 源码规范/模板/模式等详细知识（当前 `abap-build` 只按结构化构建计划生成有限模板，不依赖该目录）。
-- `modules/`：扩展其他模块与 EWM 详细知识包、行业模板化知识；当前仅有上列初始包。
-- `integration/`：共享集成模式/关系图；当前跨模块流程仅以 `CROSS` 知识条目存在。
-- `localization/`：国家/地区业务与格式参考（与语言解耦）。
-- `industries/`：行业参考；`policies/`：数据提取与安全政策。
+## 当前覆盖（v0.8.0）
 
-当前仅 `zh-CN` 语言目录（24 个语言/术语文件，JSON/YAML）：既有 setup/projectDashboard/readonly/共享报告壳/weeklyStatus/consult/abapReview/ops-report/transport-check/diagnose/cbo/roleMatrix/abapCompare/projectActuals/cutoverReadiness，以及新增 abapDocs/interfaceSpec/configDoc/processMap/uatScenarios/formPreview/abapBuild/abapTest/formBuild/businessAssist 对应顶层键。新增语言需补齐全部键并通过缺键测试。
+| 模块 | 覆盖 | 条目 |
+|---|---|---|
+| MM / SD / FI / CO / WM | 六类基础 + 增强入口 | 每模块 7 条（概览、流程、主数据与表、配置、集成、陷阱、增强入口） |
+| PP / QM / PM / PS / TM / HCM / BW / Ariba / TR | **仅增强参考** | 每模块 1 条 `*-ENHANCEMENTS-01` + 完整增强参考文件 |
+| CROSS | 跨模块流程 + 通用增强 | 4 条流程/主数据 + `CROSS-ENHANCEMENTS-01` |
+| EWM / LE / BC | 未提供专属知识包 | 检索返回 `OUT_OF_SCOPE_ONLY`；WM 条目仅提醒 WM/EWM 边界 |
+
+共 **49 条知识条目**（5×7 + 9×1 + 5 = 49），`modules` 共 15 个代码（含 CROSS）。
+
+- 增强参考来自参考仓库（MIT）各模块 enhancement 清单：已去韩文对照、统一中文表头、保留英文技术说明；**未逐项实机核实**，不是 SAP 官方文档或项目现状。
+- 名称、接口签名、可用性与适用版本必须在目标系统 SE18/SE19、SMOD/CMOD、SE11/SE24 核实。
+- PP/QM/PM/PS/TM/HCM/BW/Ariba/TR 目前**只有增强入口参考**，不能当作流程、配置框架或表字段的完整答案；回答时必须说明这一覆盖边界。
+- 原始来源与 MIT 许可见 `THIRD-PARTY-NOTICES.md`；参考目录说明见 `references/modules/README.md`。
+
+## 新增知识
+
+1. 在对应 `modules/zh-CN/<CODE>.yaml` 的 `entries` 中加短条目（稳定 ID、`category`、`title`、`tags`、`summary`、`bullets`、`caveats`、`relatedModules`）。`category` 取值：overview/process/master-data/config/integration/pitfall/enhancement（语言包 `authoring/lang/zh-CN/consult.json` 的 `consult.categories` 也要有对应标签）。
+2. 若增加完整长参考：放在 `references/modules/`，并在条目的要点里给出准确路径（按需读取）。
+3. 新增模块还需更新 `modules/index.yaml` 的 `modules` 列表和模块包元数据；从未支持领域移出 `outOfScopeModules`。
+4. 运行 `node --test tests/consult.test.mjs`（覆盖完整性/检索/边界）与 `npm test`。不要直接把全文堆进 `SKILL.md`。
+
+知识规则与中文文案位于 `toolkit/lib/consult*.mjs` 与 `authoring/lang/zh-CN/consult.json`。

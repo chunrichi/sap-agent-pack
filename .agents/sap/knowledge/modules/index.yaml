@@ -1,6 +1,6 @@
 schemaVersion: 1
 language: zh-CN
-description: "模块咨询知识包索引（v0.4 初始包：MM/SD/FI/CO/WM + 跨模块流程）。每条知识有稳定 ID、类别、标签与要点，供 sap-consult 检索引用；内容为人工整理的通用基线，不替代目标 SAP 版本、系统配置和项目文档核实。"
+description: "模块咨询知识包索引（v0.8.0）：MM/SD/FI/CO/WM 为六类完整基础包；PP/QM/PM/PS/TM/HCM/BW/Ariba/TR 与 CROSS 补充增强与扩展参考；每条有稳定 ID、类别、标签、要点与核实边界，供 sap-consult 检索引用。通用基线不替代目标 SAP 版本、系统配置和项目文档核实。"
 modules:
   - code: MM
     name: "物料管理"
@@ -22,38 +22,47 @@ modules:
     name: "仓库管理"
     nameEn: "Warehouse Management (WM)"
     pack: zh-CN/WM.yaml
+  - code: PP
+    name: "生产计划"
+    nameEn: "Production Planning"
+    pack: zh-CN/PP.yaml
+  - code: QM
+    name: "质量管理"
+    nameEn: "Quality Management"
+    pack: zh-CN/QM.yaml
+  - code: PM
+    name: "工厂维护"
+    nameEn: "Plant Maintenance"
+    pack: zh-CN/PM.yaml
+  - code: PS
+    name: "项目系统"
+    nameEn: "Project System"
+    pack: zh-CN/PS.yaml
+  - code: TM
+    name: "运输管理"
+    nameEn: "Transportation Management"
+    pack: zh-CN/TM.yaml
+  - code: HCM
+    name: "人力资本管理"
+    nameEn: "Human Capital Management"
+    pack: zh-CN/HCM.yaml
+  - code: BW
+    name: "数据仓库"
+    nameEn: "Business Warehouse"
+    pack: zh-CN/BW.yaml
+  - code: Ariba
+    name: "Ariba 采购云"
+    nameEn: "SAP Ariba"
+    pack: zh-CN/Ariba.yaml
+  - code: TR
+    name: "财资与风险管理"
+    nameEn: "Treasury and Risk Management"
+    pack: zh-CN/TR.yaml
   - code: CROSS
     name: "跨模块集成"
     nameEn: "Cross-module Integration"
     pack: zh-CN/CROSS.yaml
 outOfScopeModules:
-  - code: PP
-    name: "生产计划"
-    aliases:
-      - "生产计划"
-      - "生产订单"
-      - "物料需求计划"
-      - MRP
-  - code: QM
-    name: "质量管理"
-    aliases:
-      - "质量管理"
-      - "质量检验"
-      - "检验批"
-      - "检验计划"
-      - "采样方案"
-  - code: PM
-    name: "工厂维护"
-    aliases:
-      - "工厂维护"
-      - "设备维护"
-      - "维修工单"
-  - code: PS
-    name: "项目系统"
-    aliases:
-      - "项目系统"
-      - "项目定义"
-      - "项目结构"
   - code: EWM
     name: "扩展仓库管理"
     aliases:
@@ -62,41 +71,11 @@ outOfScopeModules:
       - "仓储任务"
       - "波次管理"
       - "仓库资源"
-  - code: TM
-    name: "运输管理"
-    aliases:
-      - "运输管理"
-      - "运输计划"
-      - "运费结算"
   - code: LE
     name: "物流执行"
     aliases:
       - "物流执行"
       - "装运"
-  - code: HCM
-    name: "人力资本管理"
-    aliases:
-      - "人力资本"
-      - "人力资源"
-      - "薪资核算"
-      - "考勤"
-  - code: BW
-    name: "数据仓库"
-    aliases:
-      - "数据仓库"
-      - "数据建模"
-      - "数据抽取"
-  - code: Ariba
-    name: "Ariba 采购云"
-    aliases:
-      - Ariba
-      - "采购云"
-  - code: TR
-    name: "传输管理"
-    aliases:
-      - "传输管理"
-      - "传输请求"
-      - "传输组织器"
   - code: BC
     name: "Basis 基础"
     aliases:

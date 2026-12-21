@@ -204,3 +204,34 @@ entries:
       - MM
       - SD
       - CO
+  - id: FI-ENHANCEMENTS-01
+    category: enhancement
+    title: "FI 财务会计：增强与扩展入口参考"
+    tags:
+      - FI
+      - "财务会计"
+      - "增强"
+      - enhancement
+      - BAdI
+      - "用户出口"
+      - CMOD
+      - SMOD
+      - "Enhancement Spot"
+      - S/4HANA
+    summary: "整理 FI 财务会计 的客户出口（CMOD/SMOD）、BAdI、Enhancement Spot、模块专属增强、自定义字段与 S/4HANA 扩展的参考入口；仅增强参考索引，不覆盖流程、配置、表结构等完整模块知识。"
+    bullets:
+      - "经典客户出口（CMOD/SMOD）（12 项）：RFKORIEX、F050S001、F050S002、F050S003、F050S004、F050S005 等。"
+      - "业务交易事件（BTE）（14 项）：00001025、00001030、00001050、00001120、00001130、00001320 等。"
+      - "BAdI（12 项）：FI_HEADER_SUB_1100、BADI_FDCB_SUBBST、ACC_DOCUMENT、FI_RES_ITEM_CURRENCY、FI_AUTHORITY_ITEM、FAGL_RWIN_COMP_CHECK 等。"
+      - "Coding Block（FI 关键增强）（5 项）：Transaction OXK3、Table COBL、Append CI_COBL、CI_COBL_EI_EXTEND、Transaction FAGL_LEDGER_CUST_GL。"
+      - "校验与替代（5 项）：GGB0、GGB1、OB28、OBBH、GCX2。"
+      - "自定义字段 / Append 结构（4 项）：CI_COBL、CI_BKPF、CI_BSEG、CI_ANLA。"
+      - "S/4HANA 扩展（CDS / RAP）（5 项）：ACDOCA extension via INCL_EEW_ACDOC、I_JournalEntry、I_JournalEntryItem、FINS_ACDOCA_CUSTOM_BADI、Key User Extensibility (Fiori)。"
+      - "完整清单与说明（按需读取，不自动加载）：.agents/sap/knowledge/references/modules/FI-enhancements.md。"
+      - "核实方式：SE18/SE19 查看 BAdI 定义与实现，SMOD/CMOD 查看客户出口，SE11/SE24 查看表/结构；具体名称与签名以目标版本为准。"
+      - "边界：这里只索引增强入口，不覆盖配置步骤、主数据、表字段或流程；不能代替目标系统核实。"
+    caveats: "仅为离线增强入口参考（来源：MIT 参考仓库，已去韩文，未逐项实机核实）；名称、可用性、接口签名与系统版本适用性需在目标系统 SE18/SE19、SMOD/CMOD、SE11/SE24 中确认，不代表系统已启用或项目已采用；完整表见参考文档。"
+    relatedModules:
+      - MM
+      - SD
+      - CO

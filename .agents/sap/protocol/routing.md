@@ -11,7 +11,7 @@
 | 周报、里程碑/Q-gate 证据检查、风险/待决/KPI 周期更新 | `weekly-status` | 只消费基线+执行快照；不改模型/看板；未上报/未核实不按完成/通过；非正式签核 |
 | 基线 vs 实际融合看板、进度偏差/延迟天数、里程碑偏差 | `project-actuals` | 只读基线+实际快照；不改基线/看板/快照；未上报不计 0%；非实时数据 |
 | 切换/上线准备就绪检查：任务依赖/演练/回滚/Go-No-Go 清单 | `cutover-readiness` | 只读计划/演练快照；不执行切换/回滚/演练、不批准 Go-No-Go；缺数据不视为就绪 |
-| 模块知识咨询、流程/T-code/表/配置框架/集成与版本陷阱 | `sap-consult` | 只检索 34 条内置知识（MM/SD/FI/CO/WM+CROSS）；不连 SAP、不读客户配置、不查 SAP Help；未覆盖必须说明 |
+| 模块知识咨询、流程/T-code/表/配置框架/集成与版本陷阱 | `sap-consult` | 只检索 49 条内置知识（MM/SD/FI/CO/WM 六类 + PP/QM/PM/PS/TM/HCM/BW/Ariba/TR 仅增强 + CROSS）；不连 SAP、不读客户配置、不查 SAP Help；未覆盖必须说明 |
 | 审查 ABAP 源码、找性能/健壮性/安全线索 | `abap-review` | 单份源码文本规则；不修复、不做 AST/数据流/ATC/SLIN |
 | 对比 2–5 个 ABAP 版本/实现差异与风险信号 | `abap-compare` | 文本 diff/启发式信号；不判定哪个更安全、不替代 ATC/运行时测试 |
 | 盘点客户对象包 CBO：类型/包、复用度、未引用/重复线索 | `cbo-inventory` | 只读对象包快照；不连 Repository、不修改对象；复用/未使用只是线索 |
@@ -69,7 +69,7 @@
 
 1. **新技能统一显式 `--snapshot`**：全部 M2–M4、v0.7 `solution-docs`、v0.8 `system-logic` 与多份 M1 技能只读显式本地 JSON，要求项目已由 `sap-setup init` 初始化；未知/非法/超限/缺字段在写产物与建 run 前拒绝。快照是人工/团队/宿主整理，不是 SAP 自动遥测。
 2. **人工/项目快照不是 SAP 能力**：`weekly-status` 执行快照、`project-actuals` 实际快照、`cutover-readiness`、`role-matrix`、`cbo-*`、`abap-compare` 与所有 M2–M4 快照均为团队整理或导出；不得伪造成实时 SAP 遥测。
-3. **只读绑定与知识包**：`sap-setup` 只记录本机能力；`file-snapshot`/`host-tool`/`connector-cli` 按绑定只声明只读能力；注册表不含写入/ADS/业务执行。`sap-consult` 只检索内置 34 条通用知识。
+3. **只读绑定与知识包**：`sap-setup` 只记录本机能力；`file-snapshot`/`host-tool`/`connector-cli` 按绑定只声明只读能力；注册表不含写入/ADS/业务执行。`sap-consult` 只检索内置 49 条通用知识。
 4. **合成与缺失**：`meta.synthetic` 必须显式为 true/false；合成样例标注；未读取/未上报/未核实/未提供/缺字段保持原状，不按 0、完成、通过、安全或就绪处理。
 5. **先环境后工作**：没有 `.sap-workbench/project.yaml` 先 `sap-setup init`；`weekly-status`/`project-actuals` 需要已有 `project-dashboard` 模型；不要临时造基线或伪造快照。
 6. **写入门禁不可绕过**：`abap-build`/`smartform-build`/`adobe-build` 收到 `--apply`/`--execute`/`--activate`/`--deploy`/`--release` 等写入意图、或 `business-assist` 收到 `--execute`，一律退出码 1、`WRITE_CAPABILITY_UNAVAILABLE`、不写产物/不建 run。实际 SAP 写入/测试/ADS/业务执行未实现；不得绕过门禁或直接手写 SAP 命令。

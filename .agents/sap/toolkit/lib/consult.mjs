@@ -8,7 +8,7 @@ import { CliError } from './report-cli.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const KNOWLEDGE_ROOT = path.resolve(HERE, '..', '..', 'knowledge', 'modules');
 export const CONSULT_KNOWLEDGE_VERSION = '0.8.0';
-const CATEGORY_TONES = { overview: 'blue', process: 'green', 'master-data': 'purple', config: 'amber', integration: 'blue', pitfall: 'red' };
+const CATEGORY_TONES = { overview: 'blue', process: 'green', 'master-data': 'purple', config: 'amber', integration: 'blue', pitfall: 'red', enhancement: 'purple' };
 const STOP_WORDS_ZH = ['共同点','共同','有什么','为什么','怎么样','怎么','怎样','什么','哪些','多少','如何','是否','可以','需要','应该','请问','一下','以及','关于','对于','这个','那个','一个','有没有','有哪些','介绍','解释','说明','了解','情况','内容','方面','地方','主要','具体','一般','通常','相关','进行','处理','问题','方法','模块','系统','功能','操作','设置','请','我','我们','你','的','了','和','与','及','在','是','中','里','时','后','吗','呢']; 
 const STOP_WORDS_EN = new Set(['the', 'and', 'for', 'with', 'how', 'what', 'why', 'which', 'does', 'do', 'is', 'are', 'to', 'of', 'in', 'on', 'a', 'an', 'i', 'we', 'you', 'sap', 's4hana', 's/4hana']);
 
@@ -93,7 +93,7 @@ function detectOutOfScope(kb, query) {
 export function searchKnowledge(question, { modules: moduleFilter = [], top = 5 } = {}) {
   const q = String(question || '').trim(); if (q.length < 2) throw new CliError('INVALID_QUESTION', '问题至少需要 2 个字符'); if (q.length > 500) throw new CliError('INVALID_QUESTION', '问题过长（最多 500 字符）；请拆分为更聚焦的问题');
   const kb = loadKnowledgeModules(); const supported = kb.modules.map((m) => m.code);
-  const filter = [...new Set((Array.isArray(moduleFilter) ? moduleFilter : []).map((x) => String(x).trim().toUpperCase()).filter(Boolean))];
+  const filter = [...new Set((Array.isArray(moduleFilter) ? moduleFilter : []).map((x) => { const up = String(x).trim().toUpperCase(); return supported.find((c) => c.toUpperCase() === up) || up; }).filter(Boolean))];
   for (const code of filter) if (!supported.includes(code)) throw new CliError('UNSUPPORTED_MODULE', `不支持的知识模块: ${code}；当前知识包覆盖 ${supported.join('/')}`);
   if (!Number.isInteger(top) || top < 1 || top > 8) throw new CliError('INVALID_TOP', 'top 必须是 1–8 的整数');
   const index = buildFeatureIndex(kb.entries); const qFeatures = [...new Set(featuresOf(q))];

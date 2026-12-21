@@ -198,3 +198,33 @@ entries:
     relatedModules:
       - MM
       - SD
+  - id: WM-ENHANCEMENTS-01
+    category: enhancement
+    title: "WM 仓库管理：增强与扩展入口参考"
+    tags:
+      - WM
+      - "仓库管理"
+      - "增强"
+      - enhancement
+      - BAdI
+      - "用户出口"
+      - CMOD
+      - SMOD
+      - "Enhancement Spot"
+      - S/4HANA
+    summary: "整理 WM 仓库管理 的客户出口（CMOD/SMOD）、BAdI、Enhancement Spot、模块专属增强、自定义字段与 S/4HANA 扩展的参考入口；仅增强参考索引，不覆盖流程、配置、表结构等完整模块知识。"
+    bullets:
+      - "经典客户出口（CMOD/SMOD）（10 项）：MWMIDO06、MWM2S001、MWMTO001、MWMRF001-999、LMIW0001、LEMEC001 等。"
+      - "LE-WM BAdI（经典）（7 项）：LE_WM_TO_CONFIRMATION、WM_PUTAWAY_STRATEGY、WM_PICKING_STRATEGY、MB_MIGO_BADI、LE_WM_TR_CREATE、LE_SHP_DELIVERY_PROC 等。"
+      - "EWM BAdI（S/4HANA）（14 项）：/SCWM/EX_CORE_CO、/SCWM/EX_CORE_CO_PRE_UP、/SCWM/EX_CORE_CO_POST_UP、/SCWM/EX_RF_BL_CUST、/SCWM/EX_RF_FLOW_CUSTOMIZE、/SCWM/EX_DLV_DET_AUTO 等。"
+      - "Enhancement Spot（增强点）（2 项）：/SCWM/ES_CORE、/SCWM/ES_RF。"
+      - "自定义字段 / Append 结构（4 项）：CI_LTAK、CI_LTAP、CI_LQUA、/SCWM/INCL_EEW_*。"
+      - "完整清单与说明（按需读取，不自动加载）：.agents/sap/knowledge/references/modules/WM-enhancements.md。"
+      - "核实方式：SE18/SE19 查看 BAdI 定义与实现，SMOD/CMOD 查看客户出口，SE11/SE24 查看表/结构；具体名称与签名以目标版本为准。"
+      - "边界：这里只索引增强入口，不覆盖配置步骤、主数据、表字段或流程；不能代替目标系统核实。"
+    caveats: "仅为离线增强入口参考（来源：MIT 参考仓库，已去韩文，未逐项实机核实）；名称、可用性、接口签名与系统版本适用性需在目标系统 SE18/SE19、SMOD/CMOD、SE11/SE24 中确认，不代表系统已启用或项目已采用；完整表见参考文档。"
+    relatedModules:
+      - MM
+      - SD
+      - LE
+      - FI

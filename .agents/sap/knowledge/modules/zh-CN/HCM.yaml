@@ -1,0 +1,44 @@
+schemaVersion: 1
+language: zh-CN
+module:
+  code: HCM
+  name: "人力资本管理"
+  nameEn: "Human Capital Management"
+  aliases:
+    - "人力资本"
+    - "人力资源"
+    - "薪资核算"
+    - "考勤"
+  relatedModules:
+    - FI
+    - CO
+entries:
+  - id: HCM-ENHANCEMENTS-01
+    category: enhancement
+    title: "HCM 人力资本管理：增强与扩展入口参考"
+    tags:
+      - HCM
+      - "人力资本管理"
+      - "增强"
+      - enhancement
+      - BAdI
+      - "用户出口"
+      - CMOD
+      - SMOD
+      - "Enhancement Spot"
+      - S/4HANA
+    summary: "整理 HCM 人力资本管理 的客户出口（CMOD/SMOD）、BAdI、Enhancement Spot、模块专属增强、自定义字段与 S/4HANA 扩展的参考入口；仅增强参考索引，不覆盖流程、配置、表结构等完整模块知识。"
+    bullets:
+      - "经典客户出口（CMOD/SMOD）（16 项）：PBAS0001 – PBAS0002、PBASRP01、PSPAR001、PSST0001、PAOC_GBN_01 – PAOC_GBN_04、HRBAS00INFTY 等。"
+      - "BAdI（15 项）：HRPAD00INFTY、HRPAD00INFTYMENU、HRPAD00_BADI_EMPLOYEE、HRCPY00_PAYROLL、HRPTIM00_TIMEEVAL、HRHAP00_DOC_FAV 等。"
+      - "Enhancement Spot（增强点）（2 项）：ES_HRPAD00INFTY、ES_HRESS00。"
+      - "HR 特性（PE03）（9 项）：ACTIO、PINCH、SCHKZ、ABKRS、IGMOD、LGMST 等。"
+      - "薪资核算定制（4 项）：PE01、PE02、PE04、PE51。"
+      - "自定义字段 / Append 结构（3 项）：CI_P0001、CI_PAnnnn、CI_HRP1000。"
+      - "完整清单与说明（按需读取，不自动加载）：.agents/sap/knowledge/references/modules/HCM-enhancements.md。"
+      - "核实方式：SE18/SE19 查看 BAdI 定义与实现，SMOD/CMOD 查看客户出口，SE11/SE24 查看表/结构；具体名称与签名以目标版本为准。"
+      - "边界：这里只索引增强入口，不覆盖配置步骤、主数据、表字段或流程；不能代替目标系统核实。"
+    caveats: "仅为离线增强入口参考（来源：MIT 参考仓库，已去韩文，未逐项实机核实）；名称、可用性、接口签名与系统版本适用性需在目标系统 SE18/SE19、SMOD/CMOD、SE11/SE24 中确认，不代表系统已启用或项目已采用；完整表见参考文档。"
+    relatedModules:
+      - FI
+      - CO

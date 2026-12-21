@@ -1,0 +1,45 @@
+schemaVersion: 1
+language: zh-CN
+module:
+  code: PS
+  name: "项目系统"
+  nameEn: "Project System"
+  aliases:
+    - "项目系统"
+    - "项目定义"
+    - "项目结构"
+  relatedModules:
+    - FI
+    - CO
+    - MM
+    - SD
+entries:
+  - id: PS-ENHANCEMENTS-01
+    category: enhancement
+    title: "PS 项目系统：增强与扩展入口参考"
+    tags:
+      - PS
+      - "项目系统"
+      - "增强"
+      - enhancement
+      - BAdI
+      - "用户出口"
+      - CMOD
+      - SMOD
+      - "Enhancement Spot"
+      - S/4HANA
+    summary: "整理 PS 项目系统 的客户出口（CMOD/SMOD）、BAdI、Enhancement Spot、模块专属增强、自定义字段与 S/4HANA 扩展的参考入口；仅增强参考索引，不覆盖流程、配置、表结构等完整模块知识。"
+    bullets:
+      - "经典客户出口（CMOD/SMOD）（19 项）：CNEX0001、CNEX0002、CNEX0003、CNEX0004、CNEX0005、CNEX0007 等。"
+      - "BAdI（16 项）：WORKORDER_UPDATE、WORKORDER_STATUS、WORKORDER_GOODSMVT、PS_MILESTONE_BILL、PS_CASH_MGMT、BADI_SCOL_PROJ_COST 等。"
+      - "Enhancement Spot（增强点）（4 项）：ES_SAPLCOZF、ES_SAPLCJWB、ES_SAPLIHEX、ES_BUPA_PS。"
+      - "自定义字段 / Append 结构（7 项）：CI_PROJ、CI_PRPS、CI_AUFK、CI_AFKO、CI_AFVC、CI_MLST 等。"
+      - "完整清单与说明（按需读取，不自动加载）：.agents/sap/knowledge/references/modules/PS-enhancements.md。"
+      - "核实方式：SE18/SE19 查看 BAdI 定义与实现，SMOD/CMOD 查看客户出口，SE11/SE24 查看表/结构；具体名称与签名以目标版本为准。"
+      - "边界：这里只索引增强入口，不覆盖配置步骤、主数据、表字段或流程；不能代替目标系统核实。"
+    caveats: "仅为离线增强入口参考（来源：MIT 参考仓库，已去韩文，未逐项实机核实）；名称、可用性、接口签名与系统版本适用性需在目标系统 SE18/SE19、SMOD/CMOD、SE11/SE24 中确认，不代表系统已启用或项目已采用；完整表见参考文档。"
+    relatedModules:
+      - FI
+      - CO
+      - MM
+      - SD

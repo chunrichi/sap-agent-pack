@@ -7,6 +7,7 @@
 - Markdown 输出与 HTML 同步重排：摘要/KPI 表、ASCII 进度条、Mermaid 拓扑/代表链/阅读流与 `<details>` 完整清单；保留来源、边界与缺口披露。
 - 新增阅读体验契约测试；测试套件共 179 项全部通过。
 - 修复 `business-assist` 在同一快照上生成多个意图（如 `order-delivery` 与 `action-plan`）时默认 `reportId` 相同、会静默覆盖旧报告的问题：写入前检测不同 `intent` 的既有报告并以 `REPORT_ID_CONFLICT` 拒绝，提示使用 `--id` 区分；补充对应测试与使用说明。
+- 知识包扩展（`sap-consult`）：从参考仓库恢复 14 个模块的增强资料（BAdI、客户出口、Enhancement Spot、Append、S/4HANA 扩展等），共 49 条知识条目；MM/SD/FI/CO/WM 六类基础 + 9 个模块仅增强参考 + CROSS。新增 `.agents/sap/knowledge/references/modules/` 按需长参考与 `sap-consult/references/knowledge-guide.md`；`sap-consult` SKILL.md 精简并明确“Node 内检索 top-k，不直接读全量 YAML”的 token 边界。新增 `THIRD-PARTY-NOTICES.md`。
 - 开源发布准备：MIT License、贡献指南、安全策略、GitHub Actions CI、PR/Issue 模板、合成演示示例（`examples/`）与公开文档清理。
 
 ## v0.7.0 — 解决方案文档中心

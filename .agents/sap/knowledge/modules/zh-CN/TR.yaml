@@ -1,0 +1,44 @@
+schemaVersion: 1
+language: zh-CN
+module:
+  code: TR
+  name: "财资与风险管理"
+  nameEn: "Treasury and Risk Management"
+  aliases:
+    - "传输管理"
+    - "传输请求"
+    - "传输组织器"
+  relatedModules:
+    - FI
+    - CO
+    - SD
+entries:
+  - id: TR-ENHANCEMENTS-01
+    category: enhancement
+    title: "TR 财资与风险管理：增强与扩展入口参考"
+    tags:
+      - TR
+      - "财资与风险管理"
+      - "增强"
+      - enhancement
+      - BAdI
+      - "用户出口"
+      - CMOD
+      - SMOD
+      - "Enhancement Spot"
+      - S/4HANA
+    summary: "整理 TR 财资与风险管理 的客户出口（CMOD/SMOD）、BAdI、Enhancement Spot、模块专属增强、自定义字段与 S/4HANA 扩展的参考入口；仅增强参考索引，不覆盖流程、配置、表结构等完整模块知识。"
+    bullets:
+      - "经典客户出口（CMOD/SMOD）（10 项）：FEBOLD0001、FEB00001、FEB00002、FEB00003、TPMW_GENERIC、TPMPROD01 等。"
+      - "业务交易事件（BTE）（4 项）：00001063、00001820、00001830、00001840。"
+      - "BAdI（13 项）：FTR_BADI、FTR_TRANSACTION_CONTROL、FTR_VALUATION、FSCM_CMAN_MEMO、FDCB_SUBBST、IHC_PAYMENT 等。"
+      - "Enhancement Spot（增强点）（1 项）：ES_FSCM_CMAN。"
+      - "自定义字段 / Append 结构（4 项）：CI_VTBFHA、CI_FDSR、CI_FPOS、CI_T012K。"
+      - "完整清单与说明（按需读取，不自动加载）：.agents/sap/knowledge/references/modules/TR-enhancements.md。"
+      - "核实方式：SE18/SE19 查看 BAdI 定义与实现，SMOD/CMOD 查看客户出口，SE11/SE24 查看表/结构；具体名称与签名以目标版本为准。"
+      - "边界：这里只索引增强入口，不覆盖配置步骤、主数据、表字段或流程；不能代替目标系统核实。"
+    caveats: "仅为离线增强入口参考（来源：MIT 参考仓库，已去韩文，未逐项实机核实）；名称、可用性、接口签名与系统版本适用性需在目标系统 SE18/SE19、SMOD/CMOD、SE11/SE24 中确认，不代表系统已启用或项目已采用；完整表见参考文档。"
+    relatedModules:
+      - FI
+      - CO
+      - SD

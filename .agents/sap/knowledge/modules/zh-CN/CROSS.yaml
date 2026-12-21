@@ -149,3 +149,46 @@ entries:
       - FI
       - CO
       - WM
+  - id: CROSS-ENHANCEMENTS-01
+    category: enhancement
+    title: "CROSS 跨模块通用：增强与扩展入口参考"
+    tags:
+      - CROSS
+      - "跨模块通用"
+      - "增强"
+      - enhancement
+      - BAdI
+      - "用户出口"
+      - CMOD
+      - SMOD
+      - "Enhancement Spot"
+      - S/4HANA
+    summary: "整理 CROSS 跨模块通用 的客户出口（CMOD/SMOD）、BAdI、Enhancement Spot、模块专属增强、自定义字段与 S/4HANA 扩展的参考入口；仅增强参考索引，不覆盖流程、配置、表结构等完整模块知识。"
+    bullets:
+      - "权限检查（4 项）：SUSR0001、SUSR0002、BADI_CCM_AUTHORITY、AUTHORITY_CHECK。"
+      - "编号范围（3 项）：NUMBER_RANGE_NR_DATE、SAPLSNR3 customer exit、BAdI EXIT_SAPLSNR3_001。"
+      - "IDoc 处理（6 项）：IDOC_DATA_MAPPER、EDI_IDOC_INPUT、BD_BADI_IDOC_DATA_MAPPER、Change view for inbound: WE57、Outbound exit per message type、ZXEDIZZZ。"
+      - "变更文档（5 项）：CHANGEDOCUMENT_OPEN、CHANGEDOCUMENT_SINGLE_CASE、CHANGEDOCUMENT_CLOSE、Object-specific CHANGEDOCUMENT_*、SCDO。"
+      - "应用日志（3 项）：BAL_LOG_CREATE、BAL_LOG_MSG_ADD、BAL_CALLBACK_SETUP。"
+      - "工作流（4 项）：SAP_WAPI_CREATE_EVENT、SWO1、WF_BADI_BACKGROUND、WORKITEM_CHANGE。"
+      - "批输入（4 项）：BDC_OPEN_GROUP、BDC_INSERT、BDC_CLOSE_GROUP、Custom BDC session handling。"
+      - "Output Determination (NACE generic)（3 项）：EXIT_SAPLV61B_001、OUTPUT_DETERMINATION、VOFM routines。"
+      - "完整清单与说明（按需读取，不自动加载）：.agents/sap/knowledge/references/modules/CROSS-enhancements.md。"
+      - "核实方式：SE18/SE19 查看 BAdI 定义与实现，SMOD/CMOD 查看客户出口，SE11/SE24 查看表/结构；具体名称与签名以目标版本为准。"
+      - "边界：这里只索引增强入口，不覆盖配置步骤、主数据、表字段或流程；不能代替目标系统核实。"
+    caveats: "仅为离线增强入口参考（来源：MIT 参考仓库，已去韩文，未逐项实机核实）；名称、可用性、接口签名与系统版本适用性需在目标系统 SE18/SE19、SMOD/CMOD、SE11/SE24 中确认，不代表系统已启用或项目已采用；完整表见参考文档。"
+    relatedModules:
+      - MM
+      - SD
+      - FI
+      - CO
+      - WM
+      - PP
+      - QM
+      - PM
+      - PS
+      - TM
+      - HCM
+      - BW
+      - Ariba
+      - TR

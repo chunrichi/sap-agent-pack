@@ -1,0 +1,43 @@
+schemaVersion: 1
+language: zh-CN
+module:
+  code: BW
+  name: "数据仓库"
+  nameEn: "Business Warehouse"
+  aliases:
+    - "数据仓库"
+    - "数据建模"
+    - "数据抽取"
+  relatedModules:
+    - SD
+    - MM
+    - FI
+    - CO
+entries:
+  - id: BW-ENHANCEMENTS-01
+    category: enhancement
+    title: "BW 数据仓库：增强与扩展入口参考"
+    tags:
+      - BW
+      - "数据仓库"
+      - "增强"
+      - enhancement
+      - BAdI
+      - "用户出口"
+      - CMOD
+      - SMOD
+      - "Enhancement Spot"
+      - S/4HANA
+    summary: "整理 BW 数据仓库 的客户出口（CMOD/SMOD）、BAdI、Enhancement Spot、模块专属增强、自定义字段与 S/4HANA 扩展的参考入口；仅增强参考索引，不覆盖流程、配置、表结构等完整模块知识。"
+    bullets:
+      - "经典客户出口（CMOD/SMOD）（9 项）：RSR00001、RSAP0001、EXIT_SAPLRSAP_001、EXIT_SAPLRSAP_002、EXIT_SAPLRSAP_003、EXIT_SAPLRSAP_004 等。"
+      - "BAdI（9 项）：RSR_OLAP_BADI、RSAP_BIW_APPEND、RSU5_SAPI_BADI、RSCNV_BADI、RSROUTINE_SUPPORT、RSSB_AUTH_BIW_GENERATE 等。"
+      - "完整清单与说明（按需读取，不自动加载）：.agents/sap/knowledge/references/modules/BW-enhancements.md。"
+      - "核实方式：SE18/SE19 查看 BAdI 定义与实现，SMOD/CMOD 查看客户出口，SE11/SE24 查看表/结构；具体名称与签名以目标版本为准。"
+      - "边界：这里只索引增强入口，不覆盖配置步骤、主数据、表字段或流程；不能代替目标系统核实。"
+    caveats: "仅为离线增强入口参考（来源：MIT 参考仓库，已去韩文，未逐项实机核实）；名称、可用性、接口签名与系统版本适用性需在目标系统 SE18/SE19、SMOD/CMOD、SE11/SE24 中确认，不代表系统已启用或项目已采用；完整表见参考文档。"
+    relatedModules:
+      - SD
+      - MM
+      - FI
+      - CO
